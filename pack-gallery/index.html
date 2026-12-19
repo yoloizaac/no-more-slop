@@ -11971,20 +11971,16 @@ const loco = (() => {
 const LEN = K * W
 
 /* ---------- timing ---------- */
-const T_IN = 0.95, L0 = 1.0, LSPREAD = 0.3, LD = 0.5, D0 = 1.42, END = 2.4
-let Xs = 400, Dd = 1800, Acc = 3000
+const T_IN = 1.25, L0 = 1.4, LSPREAD = .3, LD = .52, END = 2.6
+// A centred platform stop keeps the entire train on the final frame.
+const Xs = (1920 - LEN) / 2, Dd = Xs + LEN + 40
 const kin = t => {
-  if (t <= 0) return [-LEN - 40, 0]
-  if (t <= T_IN) { const p = t / T_IN; return [Xs - Dd * (1 - p) ** 2, 2 * Dd * (1 - p) / T_IN] }
-  if (t <= D0) return [Xs, 0]
-  const u = t - D0; return [Xs + .5 * Acc * u * u, Acc * u]
+  const remaining = 1 - clamp(t / T_IN)
+  return [Xs - Dd * remaining ** 2, 2 * Dd * remaining / T_IN]
 }
-// couplings: a buffer ripple runs from the loco to the van when it stops; slack pulls out one by one when it starts
-const ripple = (t, j) => {                       // j = couplings from the loco
+const ripple = (t, j) => {
   const a = t - T_IN - j * .028
-  let d = a > 0 ? 3.6 * Math.exp(-a / .13) * Math.sin(a / .2 * Math.PI * 2) : 0
-  if (t > D0) d += Math.max(kin(t - j * .03)[0] - kin(t)[0], -j * 3.2)
-  return d
+  return a > 0 ? 3.6 * Math.exp(-a / .13) * Math.sin(a / .2 * Math.PI * 2) : 0
 }
 
 /* ---------- precompute: wheel angles, chuffs, sparks (deterministic, so any t can be drawn) ---------- */
@@ -12000,12 +11996,6 @@ const prep = () => {
   s0 = 56 * K / parseFloat(css('--rv-fs'))
   letters.forEach((l, i) => { l._wi = Math.floor(i / PER) })
   for (let w = 0; w < NW; w++) { const ls = letters.filter(l => l._wi === w), tot = ls.reduce((a, l) => a + l._w * s0, 0); let c = -tot / 2; ls.forEach(l => { l._wo = c + l._w * s0 / 2; c += l._w * s0 }) }
-  // stop where the cargo sits under the word
-  const cargoMid = (56 + VAN + GAP + (NW - 1) * (WAG + GAP) + WAG / 2) / 2
-  const wordMid = (markEl._x + (letters.length ? letters[n - 1]._x : markEl._x)) / 2
-  Xs = Math.max(20, Math.min(1900 - LEN, wordMid - K * cargoMid))
-  Dd = Xs + LEN
-  Acc = 2 * (1940 - Xs) / (END - D0) ** 2
   const R = rng(11)
   table = []; puffs = []; sparks = []
   let thd = 0, thw = 0, lastChuff = -1, nextQ = Math.PI / 2, lastSpark = 0, lastStream = -1e9
@@ -12013,18 +12003,16 @@ const prep = () => {
   for (let t = 0; t <= END + 1e-6; t += DT) {
     const [x, v] = kin(t)
     const skid = t > .5 && t < T_IN ? 1 - .75 * E.sine(P(t, .5, .3)) : 1
-    const slip = t > D0 ? 26 * Math.sin(Math.PI * P(t, D0, .34)) : 0          // the drivers slip once on the start
-    thd += (v * skid / rd + slip) * DT
+    thd += v * skid / rd * DT
     thw += v / rw * DT
     table.push([x, v, thd, thw])
     const chimX = x + K * (loco.x0 + 157), chimY = RY - K * 146
-    // exhaust beats: four per driver turn; steam shut off while braking; the first two on the start are big
+    // Exhaust pulses slow with the drivers and stop under braking.
     if (thd >= nextQ) {
       nextQ += Math.PI / 2
-      const steam = t < T_IN ? 1 - .85 * P(t, .3, .35) : t > D0 ? 1 : 0
-      if (steam > .05 && t - lastChuff > (t > D0 ? .06 : .032)) {
-        const first = t > D0 ? Math.max(0, 1 - (t - D0) / .45) : 0
-        puffs.push({ t, x: chimX, y: chimY, vx: v * .22, s: (.75 + .35 * R()) * (1 + .8 * first) * (t < T_IN ? .9 : 1), life: 1.25 + .5 * R(), a: .9 * steam, seed: R() * 6.28, up: 140 + 50 * R() })
+      const steam = 1 - P(t, .34, .58)
+      if (steam > .05 && t - lastChuff > .046) {
+        puffs.push({ t, x: chimX, y: chimY, vx: v * .16, s: .6 + .25 * R(), life: .9 + .3 * R(), a: .65 * steam, seed: R() * 6.28, up: 110 + 40 * R() })
         lastChuff = t
       }
     }
@@ -12042,11 +12030,8 @@ const prep = () => {
       for (const lx of pts) if (R() < .55 * heat + .15) sparks.push({ t, x: x + K * lx + (R() - .5) * 8, y: RY - 1, vx: v * (.35 + .5 * R()) + 60 * (R() - .3), vy: -(120 + 320 * R()), life: .16 + .2 * R() })
     }
   }
-  // safety valve feathers while it stands, then the whistle and the cylinder cocks on the start
-  const lx = Xs + K * loco.x0
-  ;[1.0, 1.12, 1.24].forEach((t, k) => puffs.push({ t, x: lx + K * 110, y: RY - K * 123, vx: 0, s: .32 + .06 * k, life: .9, a: .55, seed: k * 2.1, up: 90 }))
-  for (let k = 0; k < 5; k++) puffs.push({ t: D0 - .2 + k * .03, x: lx + K * 61, y: RY - K * 143, vx: 0, s: .22, life: .55, a: .9, seed: k * 1.7, up: 270 })
-  for (let k = 0; k < 14; k++) { const t = D0 + .02 + k * .028; const [x] = kin(t); puffs.push({ t, x: x + K * (loco.x0 + (k % 2 ? 212 : 176)), y: RY - K * 34, vx: (k % 2 ? 1 : -1) * (240 + 80 * R()), s: .5 + .25 * R(), life: .55, a: .75, seed: R() * 6, up: 20, low: 1 }) }
+  // A last wisp at the platform clears before the lettering settles.
+  for (const dt of [0,.12,.24]) puffs.push({ t: T_IN + dt, x: Xs + K * (loco.x0 + 110), y: RY - K * 123, vx: 0, s: .32, life: .85, a: .38, seed: dt * 18, up: 90 })
 }
 const at = t => { const i = clamp(Math.floor(t / DT), 0, table.length - 1); return table[i] || [-LEN - 40, 0, 0, 0] }
 
@@ -12103,11 +12088,11 @@ const drawSparks = t => {
 const dsin = (a, amp, tau, per) => a > 0 ? amp * Math.exp(-a / tau) * Math.sin(a / per * Math.PI * 2) : 0
 const pose = t => {
   const hidden = t < 0, done = t >= END
-  trainSvg.style.visibility = hidden || done ? 'hidden' : 'visible'
+  trainSvg.style.visibility = hidden ? 'hidden' : 'visible'
   if (hidden || done) { sx.clearRect(0, 0, 1920, 1080); kx.clearRect(0, 0, 1920, 220) }
   const [x, v, thd, thw] = hidden ? [-LEN - 40, 0, 0, 0] : at(t)
-  if (!hidden && !done) {
-    const pitch = dsin(t - T_IN + .06, -1.1, .16, .5) + (t > D0 ? -.5 * Math.sin(Math.PI * P(t, D0, .4)) : 0)   // nose dips on the stop, squats on the start
+  if (!hidden) {
+    const pitch = dsin(t - T_IN + .06, -1.1, .16, .5)
     for (const vh of vehicles) {
       const j = vh.kind === 'loco' ? 0 : vh.kind === 'van' ? NW + 1 : NW - vh.i
       const vx = x + K * vh.x0 + ripple(t, j)
@@ -12133,7 +12118,7 @@ const pose = t => {
     loco.conn.setAttribute('x2', chx.toFixed(2)); loco.conn.setAttribute('y2', -40)
     loco.head.setAttribute('x', (chx - 5).toFixed(2)); loco.head.setAttribute('y', -43.5)
     shadow.setAttribute('x', (x + 6).toFixed(1)); shadow.setAttribute('width', (LEN - 10).toFixed(1))
-    drawSteam(t); drawSparks(t)
+    if (!done) { drawSteam(t); drawSparks(t) }
   }
   // the cargo: mark on the van side, letters on the flatcars; then they lift into the lockup
   const deckY = RY - K * 32
@@ -12166,7 +12151,11 @@ let raf = 0, played = false
 const show = mode => {
   cancelAnimationFrame(raf)
   played = mode !== 'empty'
-  if (mode !== 'play') return pose(mode === 'done' ? END : -1)
+  if (mode === 'empty') return pose(-1)
+  if (mode === 'done') {
+    if (!table.length) prep()
+    return pose(END)
+  }
   letters.forEach(l => l.style.transform = 'none'); markEl.style.transform = 'none'
   prep()
   const t0 = performance.now()

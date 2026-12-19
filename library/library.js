@@ -12,6 +12,7 @@
   const art = path => window.stillImages?.[path] || path
   const frame = $('#frame')
   const compare = $('#compare')
+  const demo = $('#demo')
   const lab = $('#try')
   const search = $('#filter')
   const walk = $('#walk')
@@ -31,6 +32,7 @@
     if (group !== 'All') params.set('group', group)
     if (search.value) params.set('q', search.value)
     if (walk.value !== '0') params.set('stop', walk.value)
+    if (demo.open) params.set('demo','1')
     if (compare.open && selected) {
       params.set('compare', selected.id)
       if (frame.value !== String(selected.cover)) params.set('frame', frame.value)
@@ -51,7 +53,7 @@
   function feature() {
     const n = walk.valueAsNumber
     const [moment, caption] = lines[n]
-    const src = art('stills/sengkang/' + pad(n) + '.webp')
+    const src = art('stills/sengkang/' + pad(n) + '.webp?v=2')
     $('#sky').src = src
     $('#sky').alt = 'Sengkang housing estate, ' + moment.toLowerCase()
     $('#moment').textContent = moment
@@ -330,9 +332,70 @@
     }
   })
 
+  // Set a source only when the demo is opened. A blocked autoplay attempt
+  // needs a new gesture, while a missing file or decoder needs a new source.
+  const video = $('#film')
+  const playButton = $('#start-film')
+  const retry = $('#retry-film')
+  const notice = $('#film-notice')
+  const formats = [
+    ['demo.mp4', 'video/mp4; codecs="avc1.64001F, mp4a.40.2"'],
+    ['demo.webm', 'video/webm; codecs="vp9, opus"']
+  ].filter(([, type]) => video.canPlayType(type))
+  let source = 0, attempt = 0
+  function loadFilm(play) {
+    notice.textContent = ''
+    retry.hidden = true
+    if (!formats[source]) {
+      playButton.hidden = true
+      notice.textContent = 'Video unavailable. Try the MP4.'
+      retry.hidden = false
+      return
+    }
+    video.src = formats[source][0]
+    playButton.hidden = play
+    if (play) playFilm()
+  }
+  async function playFilm() {
+    const id = ++attempt
+    playButton.hidden = true
+    try {
+      await video.play()
+    } catch (error) {
+      if (id !== attempt || !demo.open || error.name === 'AbortError') return
+      // Media failures are handled by the error event below.
+      if (!video.error) playButton.hidden = false
+    }
+  }
+  video.addEventListener('error', () => {
+    if (!demo.open || !video.error) return
+    ++attempt
+    ++source
+    loadFilm(true)
+  })
+  video.addEventListener('play', () => { playButton.hidden = true })
+  function openFilm(play) {
+    source = 0
+    demo.showModal()
+    address()
+    loadFilm(play)
+  }
+  $('#watch-demo').onclick = () => openFilm(true)
+  playButton.onclick = playFilm
+  retry.onclick = () => { source = 0; loadFilm(true) }
+  demo.addEventListener('close', () => {
+    if (demo.open) return
+    ++attempt
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+    address()
+  })
+
   render()
   const selectedFromUrl = filtered.find(row => row.id === init.get('compare'))
-  if (selectedFromUrl) inspect(selectedFromUrl, init.get('frame'))
+  if (init.get('demo') === '1') openFilm(false)
+  else if (selectedFromUrl) inspect(selectedFromUrl, init.get('frame'))
 })()
 
 ;(() => {

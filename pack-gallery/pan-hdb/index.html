@@ -179,6 +179,7 @@
   const REVEAL = [[24, 1], [5, 4], [17, 0], [11, 5], [20, 2], [2, 2], [14, 4], [26, 3], [9, 1], [22, 5], [6, 0], [18, 3], [12, 2]]
 
   /* ---------- the street (1.0) ---------- */
+  const trackY = 622  // keep the running surface above the foreground canopy
   const D_ST = 1, G_ST = 932
   const SEESAW_X = 5060
 
@@ -385,7 +386,7 @@
     { /* the LRT viaduct and the last train */
       depth: .8,
       draw: c => {
-        const out = [], y = 748
+        const out = [], y = trackY
         for (let x = -c.m; x < c.w + c.m; x += 340) { const col = tone(x, c.depth, .18); out.push(`<rect x="${f1(x - 11)}" y="${y + 18}" width="22" height="${G_ST - y - 18}" fill="${col}"/><path d="M${f1(x - 26)} ${y + 18}h52l-10 12h-32z" fill="${col}"/>`) }
         for (let x = -c.m; x < c.w + c.m; x += 120) {
           const col = tone(x, c.depth, .18), lit = mix(col, hour(pAt(x, c.depth)).mid, .4)
@@ -394,18 +395,50 @@
         return out.join('')
       },
       live: () => {
-        const car = dx => `<g transform="translate(${dx} 0)"><path d="M6 0h84q8 0 10 8v22H-4V8q2-8 10-8z" fill="#D9E4E8"/><rect x="-4" y="20" width="104" height="6" fill="#8FA5AE"/>${[8, 30, 52, 74].map(x => `<rect x="${x}" y="5" width="16" height="11" rx="2" fill="#FFF3C4"/>`).join('')}</g>`
-        return `<g class="train" opacity="0"><g class="glow"><ellipse cx="100" cy="14" rx="150" ry="26" fill="#FFF3C4" opacity=".1"/></g>${car(0)}${car(104)}<circle cx="205" cy="20" r="3" fill="#FFF8DE"/></g>`
+        // Two coupled cars. Only the lamps change intensity at dawn.
+        const car = tail => {
+          const windows = [40, 64, 105, 129].map(x =>
+            `<rect x="${x}" y="13" width="20" height="13" rx="2" fill="currentColor"/>
+             <path d="M${x+10} 13v13" stroke="#485864" stroke-width="1.5"/>`).join('')
+          const doors = [20, 86, 153].map(x =>
+            `<rect x="${x}" y="10" width="15" height="30" rx="2" fill="#afc3c9" stroke="#526478"/>
+             <rect x="${x+2}" y="13" width="11" height="13" rx="1" fill="currentColor"/>
+             <path d="M${x+7.5} 10v30" stroke="#536477"/>`).join('')
+          const gear = [26,138].map(x =>
+            `<rect x="${x-6}" y="41" width="30" height="7" rx="2" fill="#132638"/>
+             <circle cx="${x}" cy="46" r="5" fill="#182937"/><circle cx="${x+13}" cy="46" r="5" fill="#182937"/>`).join('')
+          const lamp = tail ? '#ff5e49' : '#ffec96'
+          return `<g transform="${tail ? 'translate(174 0) scale(-1 1)' : 'translate(182 0)'}">
+            ${gear}
+            <rect x="48" y="42" width="72" height="5" fill="#24394b"/>
+            <rect x="40" y="1" width="72" height="5" rx="2" fill="#75899a"/>
+            <path d="M3 5H149Q160 5 164 14L173 30V37Q173 43 163 43H3Z" fill="#d5e3e4" stroke="#112936" stroke-width="2"/>
+            <path d="M4 9H148V29H4Z" fill="#203844"/>
+            <path d="M149 9Q157 9 161 16L168 29H150Z" fill="#163342"/>
+            <path d="M154 12L163 27" stroke="#6696a9" stroke-width="3"/>
+            <path d="M4 34H171" stroke="#ce473a" stroke-width="5"/>
+            <path d="M4 40H165" stroke="#718b96" stroke-width="2"/>
+            ${windows}${doors}
+            <path d="M2 10V42" stroke="#354950" stroke-width="4"/>
+            <path d="M4 6H149" stroke="#fffae8" stroke-width="2"/>
+            <circle cx="169" cy="33" r="4" fill="#173041"/>
+            <circle cx="169" cy="33" r="2.7" fill="${lamp}"/>
+            <circle class="beam" cx="169" cy="33" r="6" fill="${lamp}" opacity=".18"/>
+          </g>`
+        }
+        return `<g class="train" visibility="hidden">
+          <rect x="169" y="15" width="18" height="25" rx="2" fill="#273748"/>
+          <path d="M175 15v24m5-24v24" stroke="#6d828e" stroke-width="2"/>
+          ${car(true)}${car(false)}
+        </g>`
       },
       tick(node, t, still, cam, p, v) {
         const tr = node.__t || (node.__t = node.querySelector('.train'))
         const quiet = v?.el?.id === 's6'
-        /* the train runs relative to the camera, so every slide sees it pass once every 24 s (print: mid-frame) */
-        const per = 24, sp = 150, tt = still ? 11.4 : t
-        const ph = (tt % per) * sp - 520
-        const x = cam.x * .8 + ph
-        tr.setAttribute('transform', `translate(${f1(x)} 718)`)
-        tr.setAttribute('opacity', quiet || ph > 2400 ? 0 : (1 - .25 * sstep(.86, 1, p)).toFixed(2))
+        const phase = still ? 1070 : ((t + 10) % 24) * 145 - 540
+        tr.setAttribute('visibility', quiet || phase > 2280 || phase < -470 ? 'hidden' : 'visible')
+        tr.setAttribute('color', isNight(p) ? '#ffe4a0' : '#6696ae')
+        tr.setAttribute('transform', `translate(${f1(cam.x * .8 + phase)} ${trackY - 59})`)
       },
     },
     { /* the street: rain trees lit from below, LED lamps, a covered linkway, the playground */
@@ -435,7 +468,7 @@
         /* rain trees, the street's big umbrellas, undersides lit by the lamps */
         for (let x = -c.m + 120; x < c.w + c.m; x += 700 + R() * 900) {
           if (Math.abs(x - SEESAW_X) < 260) continue
-          const col = mix(gcol(x), '#000000', .1), p = pAt(x, 1), s = .9 + R() * .5, y = G_ST
+          const col = mix(gcol(x), '#000000', .1), p = pAt(x, 1), s = .86 + R() * .27, y = G_ST
           const cr = []
           for (let k = 0; k < 26; k++) { const a = (R() - .5) * 2, rr = (22 + R() * 26) * s; cr.push(`<circle cx="${f1(x + a * 170 * s)}" cy="${f1(y - 196 * s + a * a * 46 * s + (R() - .5) * 40 * s)}" r="${f1(rr)}"/>`) }
           out.push(`<g filter="url(#pt)"><path d="M${f1(x - 9)} ${y}C${f1(x - 6)} ${f1(y - 70 * s)} ${f1(x - 40 * s)} ${f1(y - 120 * s)} ${f1(x - 90 * s)} ${f1(y - 150 * s)}h14C${f1(x - 20 * s)} ${f1(y - 130 * s)} ${f1(x)} ${f1(y - 120 * s)} ${f1(x + 4)} ${f1(y - 110 * s)}C${f1(x + 30 * s)} ${f1(y - 140 * s)} ${f1(x + 60 * s)} ${f1(y - 150 * s)} ${f1(x + 90 * s)} ${f1(y - 160 * s)}h12C${f1(x + 40 * s)} ${f1(y - 130 * s)} ${f1(x + 10)} ${f1(y - 80 * s)} ${f1(x + 9)} ${y}Z" fill="${col}"/>

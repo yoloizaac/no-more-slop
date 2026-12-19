@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <link rel="stylesheet" href="shared/type.css">
-  <link rel="stylesheet" href="library/library.css">
+  <link rel="stylesheet" href="library/library.css?v=2">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="definitions" aria-hidden="true">
@@ -53,13 +53,16 @@
 
   <main class="wrap">
     <section class="feature" aria-labelledby="feature-title">
-      <img id="sky" src="stills/sengkang/00.webp" alt="A lit window in a Singapore housing estate above the train line" fetchpriority="high">
+      <img id="sky" src="stills/sengkang/00.webp?v=2" alt="A lit window in a Singapore housing estate above the train line" fetchpriority="high">
       <div class="shade"></div>
       <div class="feature-copy">
         <p class="eyebrow"><i class="window" aria-hidden="true"></i> Sengkang, Singapore</p>
         <h1 id="feature-title">One <em>light</em> on</h1>
         <p id="story-line">Kai waits for his mum to get home.</p>
-        <a class="feature-play primary" id="story-play" href="pack-gallery/pan-hdb/index.html"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play story</a>
+        <div class="play-options">
+          <a class="feature-play primary" id="story-play" href="pack-gallery/pan-hdb/index.html"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play story</a>
+          <button class="feature-play primary" id="watch-demo" aria-haspopup="dialog" aria-controls="demo">Watch demo <span>0:34</span></button>
+        </div>
       </div>
       <div class="scrubber">
         <label for="walk"><span id="moment">1:14 am</span><span id="stop">01 / 13</span></label>
@@ -113,6 +116,23 @@
     </noscript>
     <footer class="end"><span>No More Slop <span class="divider">/</span> Field edition</span><a href="https://github.com/Collaboration95/no-more-slop" target="_blank" rel="noopener noreferrer">Original repository ↗</a></footer>
   </main>
+
+  <dialog id="demo" aria-labelledby="demo-title">
+    <div class="dialog-head">
+      <h2 id="demo-title">No More Slop <small>34 seconds</small></h2>
+      <button data-close aria-label="Close demo"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="demo-screen">
+      <video id="film" controls playsinline preload="none" aria-label="Motion library demo" poster="social.jpg?v=2"></video>
+      <button id="start-film" type="button" class="primary"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play demo</button>
+    </div>
+    <div class="film-actions">
+      <a href="demo.mp4" target="_blank" rel="noopener">Open MP4</a>
+      <span id="film-notice" role="status"></span>
+      <button id="retry-film" hidden>Retry</button>
+      <button class="copy-link" type="button" aria-label="Copy demo link"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy link</span></button>
+    </div>
+  </dialog>
 
   <dialog id="compare" aria-labelledby="compare-title">
     <div class="dialog-head">
@@ -188,6 +208,6 @@
     <input type="url" readonly aria-label="Link to this view">
   </dialog>
   <script src="library/reviews.js"></script>
-  <script src="library/library.js"></script>
+  <script src="library/library.js?v=2"></script>
 </body>
 </html>
