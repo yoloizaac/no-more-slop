@@ -338,10 +338,11 @@
   const playButton = $('#start-film')
   const retry = $('#retry-film')
   const notice = $('#film-notice')
-  const formats = [
-    ['demo.mp4', 'video/mp4; codecs="avc1.64001F, mp4a.40.2"'],
-    ['demo.webm', 'video/webm; codecs="vp9, opus"']
-  ].filter(([, type]) => video.canPlayType(type))
+  const watch = $('#watch-demo')
+  const formats = [watch.href, 'demo.webm']
+  // Some in-app browsers report no codecs. Let the decoder try both files.
+  if (!video.canPlayType('video/mp4; codecs="avc1.64001F, mp4a.40.2"') &&
+      video.canPlayType('video/webm; codecs="vp9, opus"')) formats.reverse()
   let source = 0, attempt = 0
   function loadFilm(play) {
     notice.textContent = ''
@@ -352,7 +353,7 @@
       retry.hidden = false
       return
     }
-    video.src = formats[source][0]
+    video.src = formats[source]
     playButton.hidden = play
     if (play) playFilm()
   }
@@ -380,7 +381,15 @@
     address()
     loadFilm(play)
   }
-  $('#watch-demo').onclick = () => openFilm(true)
+  if (typeof demo.showModal === 'function') {
+    watch.setAttribute('aria-haspopup', 'dialog')
+    watch.setAttribute('aria-controls', 'demo')
+    watch.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      openFilm(true)
+    }
+  }
   playButton.onclick = playFilm
   retry.onclick = () => { source = 0; loadFilm(true) }
   demo.addEventListener('close', () => {
@@ -394,7 +403,7 @@
 
   render()
   const selectedFromUrl = filtered.find(row => row.id === init.get('compare'))
-  if (init.get('demo') === '1') openFilm(false)
+  if (init.get('demo') === '1' && typeof demo.showModal === 'function') openFilm(false)
   else if (selectedFromUrl) inspect(selectedFromUrl, init.get('frame'))
 })()
 
