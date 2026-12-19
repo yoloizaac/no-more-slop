@@ -130,12 +130,39 @@
     return card
   }
 
+  let cards
   ;(window.MotionStudies ??= Object.create(null)).postcards = function (ctx) {
-    const cards=titles.map((_,i)=>print(i))
+    cards ??= titles.map((_,i)=>print(i))
     const bg=ctx.createLinearGradient(0,0,1720,1080)
     bg.addColorStop(0,'#ddd6c5');bg.addColorStop(1,'#a6af9b')
     const index=[0,-.04,.035,-.022,.02,-.055]
-    function sheet(img,x,y,depth,yaw,tilt,size) {
+    function feather(shade) {
+      for (const [position,alpha] of [[0,.31],[.26,.19],[.5,.08],[.74,.018],[1,0]])
+        shade.addColorStop(position,'rgba(33,24,9,'+alpha+')')
+      return shade
+    }
+    const edge=feather(ctx.createLinearGradient(0,0,0,-55))
+    const corner=feather(ctx.createRadialGradient(0,0,0,0,0,55))
+    function shadeEdges(pts) {
+      // A soft strip along each projected edge and a matching arc at the
+      // corner. Nothing behind the opaque centre needs a blur.
+      ctx.beginPath()
+      for(const [x,y] of pts)ctx.lineTo(x+10,y+21)
+      ctx.closePath();ctx.fillStyle='rgba(33,24,9,.31)';ctx.fill()
+      for (let i=0;i<4;i++) {
+        const [x,y]=pts[i], [u,v]=pts[(i+1)%4], [a,b]=pts[(i+3)%4]
+        const angle=Math.atan2(v-y,u-x)
+        const previous=Math.atan2(y-b,x-a)
+        ctx.save();ctx.translate(x+10,y+21)
+        ctx.beginPath();ctx.moveTo(0,0)
+        ctx.arc(0,0,55,previous-Math.PI/2,angle-Math.PI/2)
+        ctx.fillStyle=corner;ctx.fill()
+        ctx.rotate(angle)
+        ctx.fillStyle=edge;ctx.fillRect(0,-55,Math.hypot(u-x,v-y),55)
+        ctx.restore()
+      }
+    }
+    function sheet(img,x,y,depth,yaw,tilt,size,playing) {
       const f=1660, c=Math.cos(yaw), s=Math.sin(yaw)
       function project(u) {
         const d=(u-.5)*W*size
@@ -143,26 +170,44 @@
         return [d*c*ratio, H*.5*size*ratio]
       }
       const [l,a]=project(0),[r,b]=project(1)
+      if (playing && (x+r+120<0 || x+l-120>1920)) return
       ctx.save();ctx.translate(x,y);ctx.rotate(tilt)
-      ctx.beginPath();ctx.moveTo(l,-a);ctx.lineTo(r,-b);ctx.lineTo(r,b);ctx.lineTo(l,a);ctx.closePath()
-      ctx.shadowColor='rgba(33,24,9,.38)';ctx.shadowOffsetY=20;ctx.shadowOffsetX=7;ctx.shadowBlur=30
-      ctx.fillStyle='#7d6e4e';ctx.fill()
-      ctx.shadowColor='transparent';ctx.lineWidth=5;ctx.strokeStyle='#e1cc9d';ctx.stroke();ctx.clip()
-      const N=Math.max(1,Math.ceil(Math.abs(s)*100))
+      if (playing) shadeEdges([[l,-a],[r,-b],[r,b],[l,a]])
+      const outline = new Path2D()
+      outline.moveTo(l,-a);outline.lineTo(r,-b);outline.lineTo(r,b);outline.lineTo(l,a);outline.closePath()
+      if (!playing) {
+        ctx.shadowColor='rgba(33,24,9,.38)';ctx.shadowOffsetY=20;ctx.shadowOffsetX=7;ctx.shadowBlur=30
+      }
+      ctx.fillStyle=playing?paper:'#7d6e4e';ctx.fill(outline)
+      ctx.shadowColor='transparent';ctx.lineWidth=5;ctx.strokeStyle='#e1cc9d';ctx.stroke(outline)
+      if(!playing)ctx.clip(outline)
+      const N=Math.max(1,Math.ceil(Math.abs(s)*(playing?32:100)))
       for(let j=0;j<N;j++) {
         const [sx,h]=project(j/N), [ex,v]=project((j+1)/N)
         const height=(h+v)/2
-        ctx.drawImage(img,W*j/N,0,W/N+.5,H,sx,-height,ex-sx+.9,2*height)
+        const inset=playing && N>1 ? 10 : 0
+        const edgeHeight=height*(1-inset*2/H)
+        ctx.drawImage(img,W*j/N,inset,W/N+.5,H-inset*2,sx,-edgeHeight,ex-sx+.9,2*edgeHeight)
+      }
+      if(playing && N>1) {
+        for(const dir of [-1,1]) {
+          const rim=dir*(1-43/H)
+          ctx.beginPath();ctx.moveTo(l,dir*a);ctx.lineTo(r,dir*b)
+          ctx.lineTo(r,rim*b);ctx.lineTo(l,rim*a);ctx.closePath()
+          ctx.fillStyle=paper;ctx.fill()
+        }
       }
       if(Math.abs(yaw)>.01) {
         const light=ctx.createLinearGradient(l,0,r,0)
         light.addColorStop(0,'rgba(13,30,32,'+(Math.abs(s)*.38)+')')
         light.addColorStop(1,'rgba(255,245,229,'+(Math.abs(s)*.17)+')')
-        ctx.fillStyle=light;ctx.fillRect(l,-Math.max(a,b),r-l,Math.max(a,b)*2)
+        ctx.fillStyle=light
+        if (playing) ctx.fill(outline)
+        else ctx.fillRect(l,-Math.max(a,b),r-l,Math.max(a,b)*2)
       }
       ctx.restore()
     }
-    return function draw(t,view=0) {
+    return function draw(t,view=0,playing=false) {
       ctx.fillStyle=bg;ctx.fillRect(0,0,1920,1080)
       const pull=smooth(t/.32), spread=smooth((t-.26)/.34), settle=smooth((t-.62)/.32)
       const focus=2-1.48*Math.sin(Math.PI*smooth((t-.3)/.54))+(view<0?2:3)*view
@@ -175,7 +220,7 @@
         return {img,x,y,depth:dist*(9+spread*218),yaw:-angle*spread*.69,
           tilt:(1-spread)*(d*.086-.135)+index[i]*spread-.035*angle*spread,size}
       })
-      for(const p of planes.sort((a,b)=>b.depth-a.depth))sheet(p.img,p.x,p.y,p.depth,p.yaw,p.tilt,p.size)
+      for(const p of planes.sort((a,b)=>b.depth-a.depth))sheet(p.img,p.x,p.y,p.depth,p.yaw,p.tilt,p.size,playing)
     }
   }
 })()

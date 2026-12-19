@@ -140,10 +140,15 @@
     return { sea, land }
   }
 
+  // The coastline is immutable. Preserve the seed reached after the survey
+  // so the texture and water do not change on the next visit.
+  let chartData
   ;(window.MotionStudies ??= Object.create(null)).relief = function (ctx, word) {
     let seed = 61
     const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296)
-    const { sea, land } = survey(random)
+    chartData ??= { ...survey(random), seed }
+    const { sea, land } = chartData
+    seed = chartData.seed
     const paper = document.createElement('canvas')
     paper.width = paper.height = 384
     const texture = paper.getContext('2d')
