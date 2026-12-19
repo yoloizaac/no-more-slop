@@ -1,0 +1,203 @@
+/* The four chapter covers use the same materials as the studies inside. */
+#s0{--paper:#f3efe5;--lead:#1c1b18;--signal:#e73c1c;background:var(--paper);color:var(--lead);padding:60px 80px}
+#s0 .volume,#s0 .gallery-foot{display:flex;align-items:center;justify-content:space-between;font:550 25px/1.2 var(--m)}
+#s0 .volume{border-bottom:3px solid;padding-bottom:24px}
+#s0 .volume span:first-child{font:850 30px/1 var(--f);letter-spacing:-.055em}
+#s0 h1{font:690 186px/.98 var(--f);letter-spacing:-.085em;margin:38px 0 64px}
+#s0 h1 em{margin-left:.05em;font:italic 400 1.11em/.8 Georgia,serif;letter-spacing:-.075em}
+#s0 button{color:inherit;cursor:pointer;border:0;font:650 40px/1 var(--f);letter-spacing:-.04em;background:none;padding:0}
+#s0 .try{position:absolute;top:206px;right:80px;border-radius:60px;background:var(--lead);color:var(--paper);padding:28px 39px}
+#s0 button span{margin-left:22px}
+#s0 .try:hover{background:#c3351b}
+#s0 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#s0 .chapters a{color:inherit;text-decoration:none;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+#s0 .chapters a:hover strong,#s0 .gallery-foot button:hover{color:#b22d11}
+#s0 .chapters small{font:500 25px var(--m)}
+#s0 .chapters strong{font:650 46px/1.15 var(--f);letter-spacing:-.05em}
+#s0 .chapter-art{grid-column:1/-1;position:relative;overflow:hidden;display:grid;place-items:center;height:372px;margin-bottom:24px}
+#s0 .chapter-art:before,#s0 .chapter-art:after{content:"";position:absolute;transition:transform .35s var(--ease)}
+#s0 .chapters a:hover .chapter-art:before{transform:translateY(-12px)}
+#s0 .ch-letters{background:#ec4826;color:#fff2dc;font:800 245px/1 "BS Stencil",var(--f);letter-spacing:-.035em}
+#s0 .ch-letters:before{inset:23px;border-top:2px solid;border-bottom:2px solid}
+#s0 .ch-land{background:linear-gradient(179deg,#303586,#eea3ab 68%,#ffbf96)}
+#s0 .ch-land:before{background:#fff6cd;width:138px;aspect-ratio:1;right:62px;top:48px;border-radius:50%}
+#s0 .ch-land:after{inset:0;background:linear-gradient(123deg,#363676 42%,#f2b196 42% 44%,#51549b 44% 62%,#2a2654 62%);clip-path:polygon(0 67%,14% 59%,32% 30%,59% 69%,79% 48%,100% 74%,100% 100%,0 100%)}
+#s0 .ch-story{background:#f4bf49}
+#s0 .ch-story:before{width:112px;height:112px;top:70px;right:70px;background:#df4925;border:6px solid #23221e;border-radius:50%;box-shadow:-188px -15px 0 -28px #f6f2df,-188px -15px 0 -22px #23221e}
+#s0 .ch-story:after{inset:0;background:#23221e;clip-path:polygon(10% 38%,90% 57%,90% 60%,53% 51%,69% 85%,31% 85%,48% 50%,10% 41%)}
+#s0 .ch-carry{background:radial-gradient(circle,#fffb 1.4px,transparent 1.7px) 1px 2px/28px 28px,#234aca}
+#s0 .ch-carry:before,#s0 .ch-carry:after{inset:50px 58px;background:#fff6da;clip-path:polygon(0 45%,100% 11%,54% 100%,42% 62%)}
+#s0 .ch-carry:after{background:#a4c8f5;clip-path:polygon(42% 62%,100% 11%,49% 69%,54% 100%)}
+#s0 .gallery-foot{position:absolute;bottom:52px;left:80px;right:80px;padding-top:26px;border-top:2px solid}
+#s0 .gallery-foot span{font-size:28px}
+#type-editor{max-width:490px}
+#type-editor label{display:block;color:#cdd0d6;font-size:15px}
+#type-editor input{margin:16px 0;font:650 42px/1.2 var(--ui);letter-spacing:-.045em}
+#type-editor header button{font-size:30px}
+.type-actions{display:flex;justify-content:space-between;align-items:center}
+.type-actions button{font:600 15px/1 var(--ui);min-height:46px;background:none;border:0;border-radius:8px;color:inherit;cursor:pointer;padding:0 16px}
+.type-actions [type=submit]{color:#1a1714;background:#ff8568}
+
+/* Lettering. Keep the drawn glyphs on their own grid. Set the rest in the deck's local faces. */
+#s1{--brand:#ff5c27;--field:linear-gradient(#50baf4,#b0e9fc)}
+#s1 .rv-block-word-pill{border:0;cursor:pointer;letter-spacing:.025em;font-size:48px;pointer-events:auto}
+#s1 .rv-block-word-pill:hover{background:#d74321}
+#s1 .rv-block-word-stage{background-color:#ffdd7b}
+#s2 .rv-const-word{font-family:"Alegreya Sans",var(--f);font-weight:700;letter-spacing:.07em}
+#s2{--const-fs:187px;--const-ink:#fff4df}
+#s3{--field:radial-gradient(ellipse at 50% 88%,#50379d,#221250 75%);--brand:#ffca46;--brand-2:#ff7040}
+#s3 .rv-fill-t{font-weight:860;letter-spacing:-.046em}
+#s3:before,#s12:before,#s18:before,#s20:before{content:"";position:absolute;pointer-events:none}
+#s3:before{left:90px;top:290px;height:500px;width:48px;background:repeating-linear-gradient(#ffe9af80 0 3px,transparent 3px 100px) left/100% 100%,repeating-linear-gradient(#ffe9af55 0 2px,transparent 2px 20px) left/33% 100% no-repeat}
+#s4{--field:linear-gradient(155deg,#2956d4,#193991);--brand:#fc6235}
+#s4 .rv-fold-word{font-family:"Chakra Petch",var(--f);font-weight:700;letter-spacing:-.035em}
+#s5{--field:radial-gradient(ellipse at 50% 68%,#f18f94,#d45474 52%,#9e396e);--rv-gift-font:"Alegreya Sans",var(--f)}
+#s5 .rv-gift-word span{font-weight:900;letter-spacing:-.025em}
+#s6{--field:linear-gradient(#123526,#2a6443 60%,#3c7750);--brand:#e4fb78}
+#s6 .rv-grow-word{font-family:"Alegreya Sans",var(--f);font-weight:800;letter-spacing:-.03em}
+#s7{--f:"Alegreya Sans",Geist,sans-serif;--hl-ink:#fff1cb;--hl-fs:226px}
+#s8{--neon-weight:340;--neon-core:#fff2fa;--neon-word:#ff388e;--neon-mark:#28e7ff}
+#s8 .rv-neon-word{letter-spacing:.028em}
+#s9{--field:linear-gradient(#431251,#bb245e 58%,#ff905d);--rv-tile:#ffce49;--rv-acc:#6bf8b9}
+#s10{--field:radial-gradient(100% 120% at 50% 38%,#ff9954,#d55127 65%)}
+#s10 .rv-plate-word{font-family:"Alegreya Sans",var(--f);letter-spacing:-.04em}
+#s11{--field:radial-gradient(ellipse at center,#364d87,#152753);--brand:#ef582b;--brand-2:#9de0b9}
+#s11 .body:before{content:"ADMIT ONE";position:absolute;left:55px;top:52px;color:#914320;font:700 26px/1 var(--m);letter-spacing:.15em}
+#s11 .stub:after{content:"";position:absolute;right:60px;top:29px;width:170px;height:63px;background:repeating-linear-gradient(90deg,#18343c 0 6px,transparent 6px 10px,#18343c 10px 13px,transparent 13px 18px,#18343c 18px 29px,transparent 29px 34px)}
+#s12{--f:"Chakra Petch",Geist,sans-serif;--brand:#70ffcf;--rv-grid:#35857f}
+#s12:before,#s18:before,#s20:before{
+  inset:92px;background:linear-gradient(currentColor,currentColor) left top,linear-gradient(currentColor,currentColor) left top,
+  linear-gradient(currentColor,currentColor) right top,linear-gradient(currentColor,currentColor) right top,
+  linear-gradient(currentColor,currentColor) left bottom,linear-gradient(currentColor,currentColor) left bottom,
+  linear-gradient(currentColor,currentColor) right bottom,linear-gradient(currentColor,currentColor) right bottom;
+  background-size:56px 3px,3px 56px;background-repeat:no-repeat;color:#70ffcf99;z-index:4
+}
+#s13{--field:linear-gradient(#aa341f,#e45435 75%,#c03824);--flap-ink:#fff7d9;--flap-cw:162px;--f:"Chakra Petch",Geist,sans-serif}
+#s13 .rv-flap-board:after{content:"ARRIVALS";position:absolute;left:50%;bottom:calc(100% + 42px);transform:translateX(-50%);color:#fff7de;font:650 36px/1 var(--m);letter-spacing:.3em}
+#s14{--field:#edba67;--stamp-ink:#33255c;--stamp-wet:#3e295a;--f:"BS Stencil",Geist,sans-serif;--stamp-fs:174px;--stamp-tilt:-4deg}
+#s15{--rv-fs:194px;--field:#a4ece1;--brand:#4ed2d2;--brand-2:#067691}
+#s15 h1{font-family:"Alegreya Sans",var(--f);font-weight:900;color:#073337;letter-spacing:-.02em}
+#s16{--field:radial-gradient(ellipse at center,#2059ba,#101b47 83%);--brand:#ffbf54;--swarm-fs:262px}
+#s17{--f:"Geist Mono",monospace;--term-ink:#aeffca;--term-accent:#f9c95d;--term-fs:184px}
+#s17 .rv-term-word{letter-spacing:-.065em}
+#s18{--field:linear-gradient(135deg,#152e46,#283d75);--brand:#ebff8f}
+#s18:before{inset:252px 245px;color:#ebff8f66}
+#s18 .nameclip{letter-spacing:-.055em}
+#s19{--rv-ink:#25192a;--f:"BS Stencil",Geist,sans-serif;--rv-fs:196px}
+#s20{--field:radial-gradient(ellipse at 74% 20%,#ca914c,#765048 28%,#333747 59%,#171d22 95%)}
+#s20:before{inset:64px;color:#fffc}
+#s20 .rv-vcr-h{left:140px;bottom:125px;font-family:"Courier Prime",var(--m);font-weight:700;letter-spacing:-.06em}
+#s20 .rv-vcr-pic:after{content:"SP    00:00:20";position:absolute;bottom:116px;right:128px;color:#fffce5;letter-spacing:.05em;white-space:pre;font:700 43px/1 "Courier Prime",monospace}
+#s21{--rv-wt-face:"Alegreya Sans",Geist,sans-serif;--rv-wt-ink:#392728}
+#s21 .word{font-weight:900;letter-spacing:.005em;right:68px;left:74px}
+
+/* Three lights for each place. The title sits in the clear part of that sky. */
+.pk-scene{padding:0}
+.scene-title{position:absolute;left:105px;top:98px;z-index:3;max-width:1660px;color:#fff8ea;text-shadow:0 3px 18px #09132b47;pointer-events:none}
+.scene-title p{display:flex;align-items:center;gap:22px;font:570 27px/1.2 var(--m);text-transform:uppercase;letter-spacing:.115em}
+.scene-title p i{height:2px;width:60px;background:currentColor}
+.scene-title h2{font:700 163px/1.03 var(--f);letter-spacing:-.065em;margin-top:22px}
+.pk-scene.play .scene-title h2{animation:caption-in .58s var(--ease) both}
+@keyframes caption-in{from{opacity:0;transform:translateY(16px)}}
+.alpine .scene-title h2{font-size:184px;letter-spacing:-.078em}
+.alpine .scene-title p{letter-spacing:.04em}
+.alpine[data-phase="1"] .scene-title{color:#fffaf0;text-shadow:0 3px 14px #04265b88}
+.alpine[data-phase="2"] .scene-title{color:#fff5dd}
+.city .scene-title{top:102px}
+.city .scene-title p{color:#b2f9ff;text-shadow:0 0 22px #5ff1ff}
+.city .scene-title h2{font:600 171px/1 "Chakra Petch",var(--f);color:#fff4f7;text-shadow:0 0 6px #ff4b8c,0 0 34px #ff2483,0 0 65px #cc2275;letter-spacing:-.06em}
+.desert .scene-title{color:#fff0c4}
+.desert .scene-title h2{font:800 205px/.95 "BS Stencil",var(--f);letter-spacing:.008em;text-transform:uppercase}
+.desert .scene-title p{font-family:"Courier Prime",monospace;font-weight:700}
+.woods .scene-title,.river .scene-title{top:116px;left:50%;text-align:center;transform:translateX(-50%);width:1350px}
+.woods .scene-title h2,.cafe .scene-title h2{font:italic 400 171px/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.05em}
+.woods .scene-title p,.river .scene-title p{justify-content:center}
+.woods .scene-title p{color:#e7ffab;font-size:24px}
+.woods .scene-title p i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 18px 6px #c4fc6c77}
+.port .scene-title h2{font:900 182px/.96 "Alegreya Sans",var(--f);letter-spacing:-.045em}
+.port .scene-title p{letter-spacing:.08em}
+.port[data-phase="2"] .scene-title{color:#fbfaff;text-shadow:0 3px 15px #00245499}
+.space .scene-title h2{font:600 152px/1.12 "Chakra Petch",var(--f);text-transform:uppercase;letter-spacing:.045em}
+.space .scene-title p{color:#aecfff}
+.space .scene-title{top:148px}
+.pixel .scene-title{top:70px;left:88px}
+.pixel .scene-title h2{font:700 136px/.98 var(--m);letter-spacing:-.05em;filter:drop-shadow(7px 8px 0 #32215c)}
+.pixel .scene-title p{color:#fffad0;text-shadow:2px 2px #362c58;font-size:28px}
+.cafe .scene-title{color:#ffe7bb;top:170px}
+.cafe .scene-title h2{font-size:156px;text-shadow:0 2px 15px #0e132aaa}
+.cafe .scene-title p{font:700 30px/1 "Courier Prime",var(--m);color:#fff5e3}
+.river .scene-title h2{font:800 172px/1 "Alegreya Sans",var(--f);letter-spacing:-.046em}
+.river[data-phase="1"] .scene-title{color:#162c51;text-shadow:none}
+.river .scene-title p{letter-spacing:.12em}
+
+/* The diagram owns the lower part of the frame. */
+#s49 h2 em,#s50 h2 em,#s51 h2 em,#s52 h2 em,#s53 h2 em,#s54 h2 em,#s55 h2 em,#s56 h2 em{font-style:normal}
+#s49 .st-balance-h{font-size:115px;line-height:.99}
+#s49 h2 em{color:#8c3018}
+#s50 .st-conveyor-h{font-size:98px;letter-spacing:-.05em}
+#s50 h2 em{color:#ffcd55}
+#s51 .st-crossing-h{font:800 118px/.97 "Alegreya Sans",var(--f);letter-spacing:-.03em}
+#s51 h2 em{color:#94f8dd}
+#s52 .st-magnify-h{font-size:99px}
+#s52 h2 em{color:#ffce5c;font-family:var(--m);font-weight:650;letter-spacing:-.06em}
+#s53 .st-paywall-bump-h{font:700 107px/1 "Chakra Petch",var(--f);letter-spacing:-.04em}
+#s53 h2 em{color:#ffe491}
+#s54 .st-squeeze-h{font-size:110px;line-height:1}
+#s54 h2 em{color:#a0f7d1}
+#s54 .st-squeeze-was{color:#d1ebdc}
+#s55 .st-strike-list-h{font-size:123px;letter-spacing:-.055em}
+#s55 h2 em{color:#fff0ac}
+#s56 .st-two-accounts-h{font-size:112px}
+#s56 h2 em{font-family:var(--m);letter-spacing:-.065em;color:#fff099}
+#s56 .st-two-accounts-row span{font-size:29px;color:#555c74}
+
+/* Recurring objects. */
+#s57 .cy-floor-plan-h{font:650 95px/1.06 "Chakra Petch",var(--f)}
+#s57 .cy-floor-plan-room span{font:500 33px/1.5 var(--m);letter-spacing:.01em;text-align:center}
+#s57 .cy-floor-plan-room b{font:700 74px/1.4 "Chakra Petch",var(--f);letter-spacing:-.04em;color:#fff}
+#s58{--field:radial-gradient(ellipse at 48% 44%,#352554,#18172f)}
+#s58 .wm{letter-spacing:-.035em}
+#s58 .nib{stroke:#dcff5a}
+#s59 h2{font:italic 168px/1 Georgia,serif;letter-spacing:-.06em}
+#s59 .cy-pan-sub{margin-top:20px;color:#ffedd1}
+#s60{--brand:#ff9958;--brand-2:#adefef}
+#s60 .cy-pf-sub{font:500 35px/1.2 var(--m);letter-spacing:.015em;opacity:1}
+#s61 h2{font:600 112px/1.05 "Chakra Petch",var(--f);letter-spacing:-.05em}
+#s61 .cy-powers-of-ten-sub{font-size:37px;color:#ffe5b4;opacity:1}
+#s62{--field:#f2dfbf;--brand:#bb3420;background:repeating-linear-gradient(45deg,#8e5f3811 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,#8e5f3814 0 1px,transparent 1px 5px),var(--field)}
+#s62 h2{font:800 124px/1.1 "Alegreya Sans",var(--f);color:#572c22;letter-spacing:-.04em}
+#s62 .tg{top:421px;width:530px;height:377px;border-radius:16px;border:2px solid #dfc6a1;box-shadow:0 22px 34px -14px #572c2240,inset 0 0 0 11px #fff7e9;outline:3px dashed #c67855;outline-offset:-18px;text-align:center;font:800 86px/1 "Alegreya Sans",var(--f);letter-spacing:-.035em;background:#fff9ea;color:#572c22;padding:130px 20px 20px;transform-origin:50% 38px}
+#s62 .tg:before{content:"";width:34px;height:34px;background:#b34c32;border:8px solid #d9ad72;border-radius:50%;position:absolute;left:calc(50% - 25px);top:16px}
+#s62 .tg small{display:block;font:700 28px/1 var(--m);text-transform:uppercase;letter-spacing:.16em;color:#944529;margin-bottom:20px}
+#s62 .fibre{left:350px;transform:rotate(5deg)}
+#s62 .wash{left:1050px;transform:rotate(-6deg)}
+#s63{background:radial-gradient(ellipse at 50% 70%,#247c70,#113f44)}
+#s63 h2{text-align:center;font:800 140px/1.1 "Alegreya Sans",var(--f);letter-spacing:-.045em}
+#s63 .cy-ruler-beam{top:660px;transform:scale(1.14);transform-origin:50% bottom}
+#s63 .reply{position:absolute;bottom:76px;width:476px;height:170px;padding:50px 0;text-align:center;color:#352435;background:#fff6d5;border-radius:5px 5px 0 0;box-shadow:inset 0 -5px #d8cdaa,0 6px 30px #14132630;font:700 54px/1.2 "Alegreya Sans",var(--f)}
+#s63 .reply.left{left:56px}
+#s63 .reply.right{right:56px;background:#ffc9bf}
+#s64 .sampler{position:absolute;left:102px;top:321px;color:#fff3d9}
+#s64 .sampler p{font:600 32px/1.2 var(--m);text-transform:uppercase;letter-spacing:.14em}
+#s64 .sampler h2{font:700 166px/1 var(--m);letter-spacing:-.09em;margin:36px 0 60px;color:#ffdb76}
+#s64 .sampler h2 span{display:block;font:500 68px/1.2 var(--m);letter-spacing:-.05em;color:#fff3d9}
+#s64 .sampler div{font:500 32px/1.6 var(--f)}
+#s64 .sampler b{font:700 32px var(--m);color:#ffdb76}
+#s64 .sampler b:last-child{color:#ff9baf}
+#s65 .airmail{position:absolute;inset:0;fill:#ffe488;stroke:#fff;stroke-width:3}
+#s65 .airmail path{fill:none;stroke-dasharray:14 13;opacity:.75}
+#s65 h2{font-size:130px;letter-spacing:-.06em}
+#s65 .cy-tr-sub{font-size:44px}
+#s66{--field:linear-gradient(140deg,#191d49,#282759 55%,#38315d);--friend-hi:#ffde92;--you-hi:#ff9f60}
+#s66 .hl{font:800 115px/1 "Alegreya Sans",var(--f);letter-spacing:-.04em}
+#s66 .stat{left:960px;top:330px;width:830px}
+#s66 .num{color:#ffde92;font:700 202px/.95 var(--f);letter-spacing:-.07em}
+#s66 .lab{font-size:41px;line-height:1.17;width:780px;margin-top:30px}
+#s66 .cap{font:500 26px/1.27 var(--m);color:#e5dff7;margin-top:28px}
+#s66 .ans{top:967px;font-size:39px;color:#fff6df}
+#s0 .volume span,#s0 .gallery-foot>span,#s64 .sampler div{white-space:pre}
+
+/* Contain off-stage props when Chromium calculates the width of the printed gallery. */
+@media print{
+  html.print .slide{contain:strict;overflow:clip!important;break-inside:avoid}
+}

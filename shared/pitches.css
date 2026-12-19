@@ -1,0 +1,159 @@
+/* The four talks share the evidence and the controls. Each uses its own stage, ink and scale. */
+[data-kind=pitch] .strap,[data-kind=pitch] .benchmark{position:absolute;z-index:6}
+[data-kind=pitch] .strap{left:0;right:0;text-align:center;font:500 36px/1.25 var(--f);letter-spacing:-.012em}
+[data-kind=pitch] #s0.play .strap{animation:enter .6s var(--ease) 1.25s backwards}
+[data-kind=pitch] .benchmark{font:550 28px/1.2 var(--m);color:#fff;letter-spacing:.04em;text-transform:uppercase}
+[data-kind=pitch] #s5 h2 em{color:var(--lime);font-style:normal}
+[data-kind=pitch] #s8.open>.tiles,[data-kind=pitch] #s8.open>h2,[data-kind=pitch] #s8.open>.dk-title,[data-kind=pitch] #s8.open>.s8-lines{visibility:hidden;pointer-events:none}
+[data-kind=pitch] #s8 .tile-q{transition:filter .16s,box-shadow .16s}
+[data-kind=pitch] #s8 .tile-q:hover{filter:brightness(1.09);box-shadow:0 0 0 5px #ffab60,0 18px 40px #0003}
+[data-kind=pitch] #s8 .tile-q span:not(.k){text-wrap:pretty}
+[data-kind=pitch] #s8 .acard{padding:157px 92px 100px;isolation:isolate}
+[data-kind=pitch] #s8 .acard .card-id{position:absolute;top:67px;left:92px;font:550 26px/1.2 var(--digits);text-transform:uppercase;letter-spacing:.055em}
+.card-id span{border-left:2px solid currentColor;margin-left:23px;padding-left:24px}
+[data-kind=pitch] #s8 .acard .reading-key{position:absolute;bottom:56px;left:92px;right:92px;border-top:2px solid currentColor;font:500 30px/1.35 var(--ui);padding-top:22px;letter-spacing:-.012em}
+[data-kind=pitch] #s8 .acard .back-to-cards{top:46px;right:72px;font-size:27px;line-height:1.1;border-radius:8px}
+[data-kind=pitch] #s8 .acard h3{font-size:76px;line-height:1.04;margin-bottom:60px;max-width:1490px;text-wrap:balance}
+[data-kind=pitch] #s8 .acard a{color:inherit;text-decoration-thickness:2px;text-underline-offset:7px;overflow-wrap:anywhere}
+[data-kind=pitch] #s8 .acard :is(.links,.s8-links) p{max-width:920px;line-height:1.45;text-wrap:pretty}
+[data-kind=pitch] #s8 .acard li{line-height:1.36}
+.script-ticks{display:grid;grid-template-columns:repeat(17,1fr);gap:13px;margin:0 0 45px;height:27px}
+.script-ticks i{background:var(--evidence,#afe588);border-radius:3px}
+.strip-sample{position:relative;width:1440px;height:89px;margin-bottom:58px;color:var(--evidence,#afe588)}
+.strip-sample:before,.strip-sample i{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px)}
+.strip-sample:before{opacity:.28}
+.strip-sample i{width:54px}
+.unknown-sample,.centre-sample{display:flex;align-items:center;gap:28px;margin-bottom:46px;font:650 48px/1.1 var(--ui)}
+.unknown-sample b{display:grid;place-items:center;width:110px;aspect-ratio:1;border:2px solid currentColor;border-radius:14px;font:650 72px/1 var(--m)}
+.unknown-sample b:first-child{background:#ffcf73;color:#201c30;border:0}
+.unknown-sample span,.centre-sample span{padding:0 30px;font:500 74px/1 var(--ui)}
+[data-kind=pitch] #s8 .acard[data-card="10"] h3{margin-bottom:30px}
+
+/* Swarm. The same orange and green cells get the strongest contrast throughout. */
+[data-deck=v5-swarm]{
+ --c0:#064450;--c1:#073642;--c2:#0b3544;--c3:#0b3248;--c4:#112c47;--c5:#142746;--c6:#172345;--c7:#1d2141;--c8:#221f42;--c9:#211c3d;
+ --glow:radial-gradient(1400px 900px at 69% 30%,#51ebca20,transparent 73%);
+ --lime:#ddfa86;--evidence:#91eac1
+}
+[data-deck=v5-swarm] #s0 .strap{top:752px;font:500 30px/1.2 var(--m);text-transform:uppercase;letter-spacing:.135em;color:#cbf1db}
+[data-deck=v5-swarm] .slide h2{font-weight:680;letter-spacing:-.055em;text-shadow:0 3px 20px #00142160}
+[data-deck=v5-swarm] .slide .gc{border-radius:10px;border:1px solid #dcfff632;box-shadow:none;background:#0d263aeb;backdrop-filter:none}
+[data-deck=v5-swarm] .slide .gc:not(.gone){border-left:5px solid rgba(var(--h),.88)}
+[data-deck=v5-swarm] .gc.gone{color:#c5d4da;background:#153d50}
+[data-deck=v5-swarm] #s1 .one{font-size:42px;line-height:1.18;color:#cce9eb}
+[data-deck=v5-swarm] #s1 .qs .gc{background:#143e4d}
+[data-deck=v5-swarm] #s1 .cap{font:550 26px/1 var(--m);color:#e9fdfa}
+[data-deck=v5-swarm] #s2 h2,[data-deck=v5-swarm] #s3 h2{font-size:105px}
+[data-deck=v5-swarm] #s2 .side .to{background:#123a42;border:2px solid #bade71}
+[data-deck=v5-swarm] #s3 .browser{border-radius:14px;box-shadow:0 2px 0 #fff3,0 24px 68px #03111f80}
+[data-deck=v5-swarm] #s3 .gc{background:#0d2739}
+[data-deck=v5-swarm] #s4 h2{font-weight:730;text-shadow:0 3px 18px #071332,0 3px 25px #071332}
+[data-deck=v5-swarm] #s4 .ct{font-variant-numeric:tabular-nums;color:var(--lime)}
+[data-deck=v5-swarm] #s5 .benchmark{left:100px;top:239px;color:#c2dae5}
+[data-deck=v5-swarm] #s5 .was{color:#e5eef9}
+[data-deck=v5-swarm] #s5 .lab{font-size:42px;color:#b5e2ee;font-weight:600}
+[data-deck=v5-swarm] #s5 .now{border:2px solid #d1ea7a}
+[data-deck=v5-swarm] #s6 .flow .gc{padding-inline:20px}
+[data-deck=v5-swarm] #s6 .flow .gc span{font-size:25px}
+[data-deck=v5-swarm] #s6 .gl{font-size:26px}
+[data-deck=v5-swarm] #s7 .items{gap:27px}
+[data-deck=v5-swarm] #s7 .gc.card{border:1px solid #ffffff40;background:#193752}
+[data-deck=v5-swarm] #s8 .tile-q,[data-deck=v5-swarm] #s8 .acard{background:#182948;color:#fff;border:2px solid #a5d7ef55;border-radius:12px;box-shadow:none;backdrop-filter:none}
+[data-deck=v5-swarm] #s8 .tile-q .k{background:#ddfa86;color:#192144;border-radius:4px}
+[data-deck=v5-swarm] #s8 .acard .card-id{color:#c1ecd9}
+[data-deck=v5-swarm] #s8 .acard .reading-key{color:#c8d8e7}
+[data-deck=v5-swarm] #s8 .acard .big .num{font-size:122px}
+[data-deck=v5-swarm] #s8 .acard ul{font-size:40px}
+[data-deck=v5-swarm] #s8 .tile-q b{font-size:43px;letter-spacing:-.03em}
+
+/* Rubber day. Keep the lettering in the sky and the measurements on paper. */
+[data-deck=v6-rubber-day]{--evidence:#226348}
+[data-deck=v6-rubber-day] #s0 .strap{top:636px;color:#ffe1ad;font-size:49px;font-weight:700;letter-spacing:0;text-shadow:0 2px 15px #180c36}
+[data-deck=v6-rubber-day] .slide>h2{font-weight:900;letter-spacing:-.03em;text-shadow:0 4px 9px #170f3052,0 1px 28px #27153977}
+[data-deck=v6-rubber-day] #s1 h2{font-size:107px}
+[data-deck=v6-rubber-day] #s2 h2{font-size:100px}
+[data-deck=v6-rubber-day] #s3 h2{font-size:104px}
+[data-deck=v6-rubber-day] #s4 h2{font-size:96px}
+[data-deck=v6-rubber-day] #s5 h2{font-size:103px}
+[data-deck=v6-rubber-day] #s5 .benchmark{left:104px;top:339px;color:#fff5df;text-shadow:0 2px 15px #261830;letter-spacing:.01em}
+[data-deck=v6-rubber-day] #s6 h2{font-size:109px}
+[data-deck=v6-rubber-day] #s6 .s6-w span{font-size:25px}
+[data-deck=v6-rubber-day] #s8 .acard .back-to-cards{top:73px;right:95px}
+[data-deck=v6-rubber-day] #s8 .acard .card-id{top:85px;font-size:25px;color:#64452c}
+[data-deck=v6-rubber-day] #s8 .acard .reading-key{color:#523824;font-family:var(--f);font-weight:700;font-size:36px}
+[data-deck=v6-rubber-day] #s8 .acard h3{font-weight:900;font-size:83px;letter-spacing:-.03em;margin-bottom:48px}
+[data-deck=v6-rubber-day] #s8 .acard .big .num{font-size:138px}
+[data-deck=v6-rubber-day] #s8 .acard ul{font-size:43px}
+
+/* Customs desk. Keep the working file distinct from the validator's reports. */
+[data-deck=v7-customs-desk]{--evidence:#345947}
+[data-deck=v7-customs-desk] .case-ref,[data-deck=v7-customs-desk] .case-title{position:absolute;left:104px;right:104px;color:#513c2b;font:700 34px/1.15 var(--type);text-transform:uppercase;letter-spacing:.045em}
+[data-deck=v7-customs-desk] .case-ref{top:101px;padding-bottom:10px;border-bottom:3px double #5d483288}
+[data-deck=v7-customs-desk] .case-ref span{float:right}
+[data-deck=v7-customs-desk] .case-title{bottom:59px;letter-spacing:.14em;font-size:29px;text-align:center}
+[data-deck=v7-customs-desk] #s1 .dk-title h2{line-height:1.1}
+[data-deck=v7-customs-desk] .dk-title h2,[data-deck=v7-customs-desk] h2.dk-spray{font-weight:735;letter-spacing:.006em;word-spacing:.025em}
+[data-deck=v7-customs-desk] #s2 h2.dk-spray{font-size:127px}
+[data-deck=v7-customs-desk] #s3 h2.dk-spray{font-size:116px}
+[data-deck=v7-customs-desk] #s4 .dk-title{--hs:98px}
+[data-deck=v7-customs-desk] #s5 .dk-title{--hs:104px}
+[data-deck=v7-customs-desk] #s5 .benchmark{left:100px;top:239px;font:700 31px/1 var(--type);letter-spacing:.02em;text-shadow:0 2px 8px #0006;color:#fff1cb}
+[data-deck=v7-customs-desk] #s6 .s6-codes{font-size:34px;line-height:1.1;text-align:center}
+[data-deck=v7-customs-desk] #s7 .s7-card p{font-size:39px}
+[data-deck=v7-customs-desk] #s8 .acard:before{top:123px}
+[data-deck=v7-customs-desk] #s8 .acard .card-id{font-family:var(--type);font-weight:700;color:#604128}
+[data-deck=v7-customs-desk] #s8 .acard .reading-key{font:700 28px/1.2 var(--type);letter-spacing:-.018em}
+[data-deck=v7-customs-desk] #s8 .acard h3{font-size:83px;margin-bottom:42px;letter-spacing:.008em}
+[data-deck=v7-customs-desk] #s8 .acard .s8-map{width:920px}
+[data-deck=v7-customs-desk] #s8 .acard[data-card="1"] .s8-map{float:left;margin-right:60px}
+[data-deck=v7-customs-desk] #s8 .acard[data-card="1"] ul{display:flow-root}
+[data-deck=v7-customs-desk] #s8 .acard li{font-size:34px}
+[data-deck=v7-customs-desk] #s8 .centre-sample{font-family:var(--type);font-size:43px}
+[data-deck=v7-customs-desk] #s8 .tile-q b{letter-spacing:.018em}
+
+/* Powers of ten. Separate the readout from the map and keep frames off the data. */
+[data-deck=v8-powers-of-ten]{--evidence:#caf075;--ro-bg:#0c1d3cee}
+[data-deck=v8-powers-of-ten] #s0 .strap{top:525px;font:500 30px/1.3 var(--m);text-transform:uppercase;letter-spacing:.14em;color:#FFE0C6}
+[data-deck=v8-powers-of-ten] .slide h2{letter-spacing:-.028em;line-height:1.04}
+[data-deck=v8-powers-of-ten] #s1 .ro,[data-deck=v8-powers-of-ten] #s3 .ro{background:#0c203fe8}
+[data-deck=v8-powers-of-ten] #s1 h2{top:-26px;font-size:82px}
+[data-deck=v8-powers-of-ten] #s3 h2{font-size:99px}
+[data-deck=v8-powers-of-ten] #s4 h2{font-size:94px;text-shadow:0 3px 14px #0d2332,0 2px 34px #071a23}
+[data-deck=v8-powers-of-ten] #s4 h2 .count{color:#dbfc89}
+[data-deck=v8-powers-of-ten] #s5 h2{font-size:98px}
+[data-deck=v8-powers-of-ten] #s5 .benchmark{left:102px;top:216px;color:#d6f4ee}
+[data-deck=v8-powers-of-ten] #s5 .bf{font-size:46px;color:#f2f8fc}
+[data-deck=v8-powers-of-ten] #s6 h2{font-size:114px}
+[data-deck=v8-powers-of-ten] #s7 h2{font-size:100px}
+[data-deck=v8-powers-of-ten] #s8 .acard .card-id{color:#ffe4c6}
+[data-deck=v8-powers-of-ten] #s8 .acard .reading-key{color:#d2d9f5}
+[data-deck=v8-powers-of-ten] #s8 .acard h3{margin-bottom:48px}
+[data-deck=v8-powers-of-ten] #s8 .acard ul{font-size:38px;gap:14px;margin-top:32px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="4"] h3{margin-bottom:35px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="4"] ul{font-size:33px}
+[data-deck=v8-powers-of-ten] #s8 .tile-q b.n{font-size:44px}
+
+/* Leave room for the code tables and the scale drawing in their source formats. */
+[data-deck=v7-customs-desk] #s8 .s8-codes{gap:7px 24px;grid-template-columns:repeat(6,1fr)}
+[data-deck=v7-customs-desk] #s8 .s8-codes i{height:49px}
+[data-deck=v7-customs-desk] #s8 .s8-codes .row{margin-top:5px}
+[data-deck=v7-customs-desk] #s8 .acard[data-card="3"] ul{margin-top:16px}
+[data-deck=v7-customs-desk] #s1 .dk-title{padding-right:76px}
+[data-deck=v7-customs-desk] #s4 .dk-title{padding-right:74px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="3"] h3{margin-bottom:20px}
+[data-deck=v8-powers-of-ten] #s8 .cg{gap:8px 13px}
+[data-deck=v8-powers-of-ten] #s8 .cg i{height:62px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="3"] ul{font-size:33px;margin-top:20px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="5"] .big{font-size:48px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="5"] .big b{font-size:124px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="6"] .big b{font-size:128px}
+[data-deck=v8-powers-of-ten] #s8 .acard[data-card="6"] .strip-sample{margin-bottom:30px}
+[data-deck=v8-powers-of-ten] #s8 .dg{width:930px;height:310px}
+[data-deck=v8-powers-of-ten] #s8 .qrs .qrimg{width:352px;height:352px}
+[data-deck=v8-powers-of-ten] #s8 .links p{font-size:40px}
+[data-kind=pitch] #s8 .acard a{display:inline-block;word-break:normal}
+[data-kind=pitch] #s8 .acard a span{white-space:nowrap}
+[data-deck=v6-rubber-day] #s8 .acard[data-card="1"] .big .num{word-spacing:.09em;font-variant-numeric:tabular-nums;font-size:125px}
+
+#s7 .open-project{display:block;cursor:pointer;pointer-events:auto;width:fit-content;max-width:100%}
+#s7 .open-project:hover{outline:5px solid #ff9e48;outline-offset:8px}

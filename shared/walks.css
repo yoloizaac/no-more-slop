@@ -1,0 +1,44 @@
+/* The sky, not the street, holds the words. */
+[data-kind=walk] .slide{padding:0;background:#172435}
+.sock-pattern{position:absolute;overflow:hidden}
+[data-kind=walk] .line{position:absolute;top:76px;left:108px;z-index:2;color:var(--ink-auto,#fff)}
+[data-kind=walk] .line p{display:flex;align-items:center;gap:18px;font:550 28px/1.2 var(--m);text-transform:uppercase;letter-spacing:.11em;margin:0 0 20px}
+[data-kind=walk] .line :is(h1,h2){display:block;max-width:1690px;font-size:125px;letter-spacing:-.048em;line-height:1.02}
+[data-kind=walk] .play .line{animation:word-arrival .5s .23s var(--ease) both}
+@keyframes word-arrival{from{opacity:0;transform:translateY(13px)}}
+[data-deck=pan-hdb] .line{top:125px;left:124px;color:#fff6e3;text-shadow:0 4px 20px #0f243d4a}
+[data-deck=pan-hdb] .line :is(h1,h2){font:400 124px/1.1 Georgia,serif;letter-spacing:-.042em;max-width:1440px}
+[data-deck=pan-hdb] .line h1{font-size:165px}
+[data-deck=pan-hdb] .quote .line h2{font-style:italic}
+[data-deck=pan-hdb] .line p{font-size:26px;letter-spacing:.16em}
+[data-deck=pan-hdb] .line p:before{content:"";margin:0 9px 14px 0;width:12px;height:13px;color:#ffd28d;background:#f6c07659;box-shadow:15px 0 #f6c07659,0 16px #f6c07659,15px 16px,15px 16px 20px 3px #ffc76677}
+[data-deck=pan-hdb] :is(#s10,#s11,#s12) .line{color:#171533;text-shadow:none}
+[data-deck=pan-hdb] :is(#s10,#s11,#s12) .line p:before{color:#19274a;background:#18234277;box-shadow:15px 0 #18234277,0 16px #18234277,15px 16px}
+[data-deck=pan-laundry] .line{color:#142b53;top:62px}
+[data-deck=pan-laundry] .line p{font-size:26px;letter-spacing:.09em;margin-bottom:7px}
+[data-deck=pan-laundry] .line :is(h1,h2){font:900 126px/1 "Alegreya Sans",var(--f);letter-spacing:-.033em}
+[data-deck=pan-laundry] .line h1{font-size:159px}
+[data-deck=pan-laundry] .quote .line h2{color:#133d72}
+[data-deck=pan-laundry] .blue-pair{position:absolute;top:0;right:52px;width:196px;height:159px;z-index:3;transform-origin:50% 0}
+[data-deck=pan-laundry] :is(#s1,#s2,#s3,#s4,#s5) .blue-pair{right:-26px;top:10px}
+[data-deck=pan-laundry] #s11.quote h2{color:#fff7d6}
+[data-deck=pan-laundry] .play .blue-pair{animation:socks 3.8s ease-in-out infinite alternate}
+@keyframes socks{from{transform:rotate(4deg)}to{transform:rotate(-9deg)}}
+[data-deck=pan-laundry] :is(#s6,#s11,#s12) .line{color:#fff9d8;text-shadow:0 3px 12px #14204d66}
+[data-deck=pan-school] .line{color:#28224c;top:80px}
+[data-deck=pan-school] .line :is(h1,h2){font:800 126px/1.04 var(--f);letter-spacing:-.055em}
+[data-deck=pan-school] .line h1{font-size:158px}
+[data-deck=pan-school] .line p{font:700 30px/1.1 "Courier Prime",var(--m);letter-spacing:.06em;margin-bottom:21px}
+[data-deck=pan-school] .line p:before{content:"";width:20px;height:20px;background:#f3815d;border:4px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px #fff2d5}
+[data-deck=pan-school] .quote .line h2{font-family:"Alegreya Sans",var(--f);font-weight:900;letter-spacing:-.032em;font-size:143px}
+[data-deck=pan-school] .quote .line:after{content:"";display:block;width:300px;height:13px;background:#d55733;border-radius:50%;transform:rotate(-2deg);margin-left:48px}
+[data-deck=pan-school] :is(#s9,#s10) .line{color:#211c47;text-shadow:0 2px 10px #fff5}
+[data-deck=pan-street] .line{top:65px;left:92px;color:#fff3d1;text-shadow:0 4px 12px #54162c55}
+[data-deck=pan-street] .line :is(h1,h2){font:800 128px/1.04 "BS Stencil",var(--f);letter-spacing:.002em;text-transform:uppercase}
+[data-deck=pan-street] .line h1{font-size:143px}
+[data-deck=pan-street] #s0 .line{top:44px}
+[data-deck=pan-street] #s0 .line p{margin-bottom:7px}
+[data-deck=pan-street] #s0:before{content:"";position:absolute;inset:0;background:linear-gradient(#2a08194d,transparent 32%);pointer-events:none}
+[data-deck=pan-street] .line p{margin-bottom:14px;color:#fff1ca;font-size:25px}
+[data-deck=pan-street] .line p:before{content:"";width:44px;height:22px;background:repeating-linear-gradient(115deg,currentColor 0 6px,transparent 6px 10px)}
+[data-deck=pan-street] .quote .line h2{font:800 136px/1 "Alegreya Sans",var(--f);text-transform:none;letter-spacing:-.026em}

@@ -1,0 +1,6 @@
+/* lib/pan.css */
+.cy-pan{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.cy-pan-sky{position:absolute;inset:0}
+.cy-pan-plane{position:absolute;left:0;top:0;transform-origin:0 0}
+.cy-pan-plane>img,.cy-pan-plane>svg{position:absolute;left:0;top:0;display:block;max-width:none}
+.cy-pan-on .cy-pan-plane{will-change:transform}

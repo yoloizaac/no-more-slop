@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en" data-kind="walk" data-deck="pan-street">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasar street · No More Slop</title>
+  <meta name="description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b2430">
+  <link rel="canonical" href="https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-street/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="No More Slop">
+  <meta property="og:title" content="Pasar street · No More Slop">
+  <meta property="og:description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-street/">
+  <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="No More Slop above the windows of a Singapore housing estate at night.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
+<link rel="stylesheet" href="../../shared/type.css">
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="../../shared/pan.css">
+<link rel="stylesheet" href="../../shared/walks.css">
+<link rel="stylesheet" href="../../shared/player.css">
+</head>
+<body data-title="Pasar street" data-home="../../index.html">
+<main id="stage">
+
+<section class="slide" id="s0" data-title="Pasar street">
+  <div class="line"><p>Kuala Lumpur</p><h1>Pasar street</h1></div>
+  <aside class="notes">We agree to walk as far as the station. The evening light is still on the shop signs.</aside>
+</section>
+
+<section class="slide quote" id="s1" data-title="“Just one kopi.”">
+  <div class="line"><p>The five-foot way</p><h2>“Just one kopi.”</h2></div>
+  <aside class="notes">You stop at the corner shop. I find us a table by the pavement.</aside>
+</section>
+
+<section class="slide" id="s2" data-title="We order two.">
+  <div class="line"><p>At the kopitiam</p><h2>We order two.</h2></div>
+  <aside class="notes">The man behind the counter brings a tin of biscuits over with the cups.</aside>
+</section>
+
+<section class="slide" id="s3" data-title="You try on a cap.">
+  <div class="line"><p>Kedai Aiman</p><h2>You try on a cap.</h2></div>
+  <aside class="notes">You ask whether I like the blue one. I point to the yellow one.</aside>
+</section>
+
+<section class="slide" id="s4" data-title="The lights come on.">
+  <div class="line"><p>Under the lanterns</p><h2>The lights come on.</h2></div>
+  <aside class="notes">The shutters come down on one side of the street. On the other, someone is setting up a stall.</aside>
+</section>
+
+<section class="slide quote" id="s5" data-title="“One more stall?”">
+  <div class="line"><p>By the station</p><h2>“One more stall?”</h2></div>
+  <aside class="notes">The train pulls away above us. It’s the one we meant to catch.</aside>
+</section>
+
+<section class="slide" id="s6" data-title="We walk home.">
+  <div class="line"><p>Pasar malam</p><h2>We walk home.</h2></div>
+  <aside class="notes">You’re wearing the yellow cap.</aside>
+</section>
+
+</main>
+<script src="../../shared/deck.js"></script>
+<script src="../../shared/pan.js"></script>
+<script>
+/* lib/street.js */
+;/* Pack "pan-street" (carry, for Pack.pan) · "Pasar street": one evening street of Kuala Lumpur shophouses, declared as the Pack.pan panorama.
+   Each slide is a stop along the street, and the sky goes golden hour → dusk violet → night with lit signs as the
+   camera walks. Planes (back to front): sky furniture (sun, swiftlets, stars, moon) · clouds · the far KL skyline
+   (twin towers and the TV tower, windows light at night) · the LRT viaduct and a train on one clock · the shophouse
+   row (five-foot-way arches, pastel facades, louvred shutters, signboards, a kopitiam, Kedai Aiman, the studio
+   upstairs, the night market) · lights (night veil, windows, lightbox signboards, lanterns, commuters with lit
+   phones, the Playables neon) · the road (a motorbike rider in a yellow raincoat).
+   window.Street = { W, STOPS, neon(uid), NEON } so slide 0 can draw the same sign the street carries.
+   Brand params: window.STREET_CONFIG = { word, hero, kopi, runcit, phone, names: [...], stops: [...] }, set in a lib
+   file that loads first (src/lib/00-street-config.js). word = the neon on the flagship signboard; hero = the seller's
+   shop sign (its shelves hold caps in four colours); stops = the seven camera stops (x of the view's left edge). */
+;(() => {
+  const CFG = Object.assign({ word: 'Brand', hero: 'KEDAI AIMAN', kopi: 'KOPITIAM', runcit: 'KEDAI RUNCIT', phone: 'KEDAI HP',
+    names: ['DOBI', 'KEDAI GUNTING', 'FARMASI', 'KEDAI KASUT', 'BAKERI', 'JAM & KUNCI', 'KEDAI PAYUNG', 'KEDAI KAIN', 'KEDAI HP', 'MAMAK', 'KEDAI BUKU', 'KEDAI BUNGA', 'KEDAI MAINAN', 'KEDAI EMAS', 'KEDAI BASIKAL'],
+    stops: [0, 1500, 2990, 4490, 5980, 7480, 8980] }, window.STREET_CONFIG || {})
+  const W = 10900, STOPS = CFG.stops
+  const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
+  const f1 = v => (+v).toFixed(1)
+  const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
+  const hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16))
+  const mix = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('') }
+  const ramp = (st, p) => { let i = 0; while (i < st.length - 2 && p > st[i + 1][0]) i++; const a = st[i], b = st[i + 1], t = clamp((p - a[0]) / (b[0] - a[0])); return a.slice(1).map((c, j) => mix(c, b[j + 1], t)) }
+  const FONT = 'Geist, system-ui, sans-serif'
+
+  /* ---------- the sky: golden hour → dusk violet → night (indigo, never black) ---------- */
+  const SKY = [
+    [0, '#A23F4D', '#E2794E', '#FFC46A'],
+    [.167, '#963C57', '#D86C52', '#FFB264'],
+    [.333, '#76396E', '#BC5C6C', '#F5936A'],
+    [.5, '#55377F', '#8D527F', '#E0807A'],
+    [.666, '#3D3285', '#63458F', '#B0618B'],
+    [.833, '#2F2B7D', '#48398C', '#7E4F9A'],
+    [1, '#29286F', '#3A3388', '#5C4096'],
+  ]
+  const night = p => sstep(.18, .92, p)          /* how dark the street is */
+  const lit = p => sstep(.3, .78, p)             /* how lit the signs and lanterns are */
+
+  /* ---------- street geometry (depth-1 plane coordinates) ---------- */
+  const G = 960, AR = 790, SB0 = 736, SB1 = 782, FH = 165, PAR = 505
+  const R = rng(20261205)
+  const COLS = ['#E9B04C', '#7CC3AE', '#EA8E74', '#9DC2E6', '#F1D088', '#C6A2DA', '#F0A39C', '#93BC8C', '#F3BE8E', '#8FD0C9']
+  const SHUT = ['#2F6B55', '#1F5E78', '#7A2E3A', '#3E4E8C', '#2E7268', '#8A4B2A']
+  const BOARDS = [['#B8322A', '#FFF3DC'], ['#1F6B4A', '#FFF3DC'], ['#22508F', '#FFF3DC'], ['#F2C230', '#2A1E2E'], ['#7A2E6E', '#FFF3DC'], ['#E8E1D0', '#9E2A22']]
+  const NAMES = CFG.names
+  const SPECIAL = [
+    { x: 240, w: 1440, kind: 'flag' },
+    { x: 1680, w: 450, kind: 'shop', name: CFG.runcit, goods: 1, st: 2 },
+    { x: 3110, w: 470, kind: 'kopi', name: CFG.kopi, st: 2 },
+    { x: 4640, w: 450, kind: 'aiman', name: CFG.hero, st: 2 },
+    { x: 7000, w: 400, kind: 'shop', name: CFG.phone, st: 3 },
+    { x: 8870, w: 430, kind: 'studio', st: 3 },
+  ]
+  const shops = []
+  {
+    let cur = -560, ni = 0
+    const fill = (a, b) => {
+      const n = Math.max(1, Math.round((b - a) / 360)), w0 = (b - a) / n
+      for (let i = 0; i < n; i++) shops.push({ x: a + i * w0, w: w0, kind: 'shop', st: R() < .3 ? 3 : 2, name: NAMES[ni++ % NAMES.length], goods: R() < .35 })
+    }
+    for (const s of SPECIAL) { if (s.x > cur) fill(cur, s.x); shops.push({ ...s }); cur = s.x + s.w }
+    fill(cur, W + 560)
+    shops.forEach((s, i) => {
+      s.i = i
+      s.col = s.kind === 'flag' ? '#EFA45C' : s.kind === 'aiman' ? '#F4D27E' : s.kind === 'kopi' ? '#8FD0B8' : COLS[i % COLS.length]
+      s.shut = SHUT[(i * 5) % SHUT.length]
+      s.trim = '#FBEFD6'
+      s.par = ['gable', 'arch', 'step', 'flat'][i % 4]
+      s.board = s.kind === 'aiman' ? ['#C8362B', '#FFF3DC'] : s.kind === 'kopi' ? ['#1F6B4A', '#FFE9B0'] : BOARDS[(i * 3) % BOARDS.length]
+      s.top = s.kind === 'flag' ? 280 : PAR - ((s.st || 2) - 2) * FH
+      s.lant = s.kind === 'kopi' || s.kind === 'aiman' || (s.kind === 'shop' && R() < .4)
+      s.market = s.x > 9350
+    })
+  }
+
+  /* ---------- the Playables neon on the flagship signboard (also drawn by slide 0, in the same place) ---------- */
+  const NEON = { cx: 960, cy: 465, fs: 176, word: CFG.word, board: [330, 338, 1260, 254] }
+  const glowFilter = (id, color, k = 1) => `<filter id="${id}" x="-30%" y="-90%" width="160%" height="280%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="${3 * k}" result="b1"/><feGaussianBlur in="d" stdDeviation="${11 * k}" result="b2"/><feGaussianBlur in="d" stdDeviation="${30 * k}" result="b3"/>
+      <feMerge result="m"><feMergeNode in="b3"/><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="b1"/></feMerge>
+      <feFlood flood-color="${color}"/><feComposite in2="m" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
+  /* the mark: the Play app icon (a rounded square around a play triangle), bent from one tube */
+  const MARK = (x, y, s) => `<path d="M${x + s * .28} ${y}H${x + s * .72}Q${x + s} ${y} ${x + s} ${y + s * .28}V${y + s * .72}Q${x + s} ${y + s} ${x + s * .72} ${y + s}H${x + s * .28}Q${x} ${y + s} ${x} ${y + s * .72}V${y + s * .28}Q${x} ${y} ${x + s * .28} ${y}Z"/><path d="M${x + s * .4} ${y + s * .3}L${x + s * .72} ${y + s * .5}L${x + s * .4} ${y + s * .7}Z"/>`
+  function neon(uid, on = 1) {
+    const { cx, cy, fs, word } = NEON, ms = fs * .86, gap = fs * .26, wordW = fs * .555 * word.length   /* layout estimate; slide 0 re-centres after fonts load */
+    const x0 = cx - (ms + gap + wordW) / 2, my = cy - ms / 2 + fs * .02, tx = x0 + ms + gap, ty = cy + fs * .35
+    const letters = [...word].map((ch, i) => `<tspan data-i="${i + 1}">${ch}</tspan>`).join('')
+    return `<g class="cy-ps-neon" data-on="${on}">
+      <defs>${glowFilter(`nw-${uid}`, '#FF6A2A')}${glowFilter(`nm-${uid}`, '#FFC83A')}</defs>
+      <g class="cy-ps-neon-glass" fill="none" stroke="rgba(255,240,225,.2)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${MARK(x0, my, ms)}</g>
+      <text class="cy-ps-neon-glasst" x="${f1(tx)}" y="${f1(ty)}" font-family="${FONT}" font-weight="300" font-size="${fs}" letter-spacing="2" fill="rgba(255,240,225,.16)">${word}</text>
+      <g class="cy-ps-neon-mark" fill="none" stroke="#FFF4C8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#nm-${uid})" opacity="${on}">${MARK(x0, my, ms)}</g>
+      <text class="cy-ps-neon-word" x="${f1(tx)}" y="${f1(ty)}" font-family="${FONT}" font-weight="300" font-size="${fs}" letter-spacing="2" fill="#FFE9DA" filter="url(#nw-${uid})">${letters.replace(/<tspan /g, `<tspan fill-opacity="${on}" `)}</text>
+    </g>`
+  }
+  /* the signboard itself (drawn above the night veil so the board stays deep teal at every hour) */
+  function boardSVG() {
+    const [bx, by, bw, bh] = NEON.board
+    let rv = ''; for (let k = 0; k < 14; k++) { const rx = bx + 20 + k * (bw - 40) / 13; rv += `<circle cx="${f1(rx)}" cy="${by - 12}" r="3.5"/><circle cx="${f1(rx)}" cy="${by + bh + 12}" r="3.5"/>` }
+    return `<rect x="${bx - 16}" y="${by - 16}" width="${bw + 32}" height="${bh + 32}" rx="10" fill="#B8862F"/><rect x="${bx - 9}" y="${by - 9}" width="${bw + 18}" height="${bh + 18}" rx="6" fill="#E2B456"/>`
+      + `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#123B39"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh * .45}" rx="4" fill="#fff" opacity=".05"/><g fill="#7A5A1E">${rv}</g>`
+  }
+  /* centre the sign on the board once Geist has loaded (the word's real width) */
+  function centreNeon(g) {
+    const t = g.querySelector('.cy-ps-neon-word'), gt = g.querySelector('.cy-ps-neon-glasst')
+    let w = 0
+    try { w = t.getComputedTextLength() } catch { return false }
+    if (!w) return false
+    const { cx, fs } = NEON, ms = fs * .86, gap = fs * .26, x0 = cx - (ms + gap + w) / 2
+    const cur = parseFloat(g.querySelector('.cy-ps-neon-mark path').getAttribute('d').slice(1))
+    const dx = x0 - (cur - ms * .28)
+    for (const p of g.querySelectorAll('.cy-ps-neon-mark,.cy-ps-neon-glass')) p.setAttribute('transform', `translate(${f1(dx)} 0)`)
+    for (const e of [t, gt]) e.setAttribute('x', f1(x0 + ms + gap))
+    return true
+  }
+
+  /* ---------- static drawing: one shophouse ---------- */
+  function windowSVG(cx, y, ww, wh, s, open, arch) {
+    const x = cx - ww / 2, r = arch ? ww / 2 : 6
+    const shape = arch ? `M${f1(x)} ${f1(y + wh)}V${f1(y + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + ww)} ${f1(y + r)}V${f1(y + wh)}Z` : `M${f1(x)} ${f1(y + wh)}V${f1(y)}H${f1(x + ww)}V${f1(y + wh)}Z`
+    let o = `<path d="${shape}" fill="${s.trim}" transform="translate(0 0)" stroke="${s.trim}" stroke-width="12" stroke-linejoin="round"/>`
+    if (open) {
+      o += `<path d="${shape}" fill="#2B2036"/>`
+      /* shutters folded open against the wall */
+      o += `<rect x="${f1(x - ww * .36 - 7)}" y="${f1(y + (arch ? r * .6 : 0))}" width="${f1(ww * .32)}" height="${f1(wh - (arch ? r * .6 : 0))}" fill="${s.shut}"/><rect x="${f1(x + ww + 7 + ww * .04)}" y="${f1(y + (arch ? r * .6 : 0))}" width="${f1(ww * .32)}" height="${f1(wh - (arch ? r * .6 : 0))}" fill="${s.shut}"/>`
+    } else {
+      o += `<path d="${shape}" fill="${s.shut}"/>`
+      let l = ''
+      for (let yy = y + (arch ? r : 10); yy < y + wh - 6; yy += 9) l += `M${f1(x + 5)} ${f1(yy)}H${f1(x + ww - 5)}`
+      o += `<path d="${l}M${f1(cx)} ${f1(y + (arch ? 4 : 2))}V${f1(y + wh)}" stroke="rgba(0,0,0,.28)" stroke-width="2.4" fill="none"/>`
+    }
+    o += `<rect x="${f1(x - 10)}" y="${f1(y + wh + 4)}" width="${f1(ww + 20)}" height="8" fill="${s.trim}"/><rect x="${f1(x - 10)}" y="${f1(y + wh + 12)}" width="${f1(ww + 20)}" height="4" fill="rgba(40,20,40,.18)"/>`
+    return o
+  }
+  function shopSVG(s) {
+    const { x, w, col, trim } = s, top = s.top, cx = x + w / 2
+    let o = ''
+    o += `<path d="M${f1(x - 4)} ${top + 16}L${f1(x + 22)} ${top - 10}H${f1(x + w - 22)}L${f1(x + w + 4)} ${top + 16}Z" fill="#A24E3A"/>`
+    /* parapet ornament */
+    if (s.kind !== 'flag') {
+      if (s.par === 'gable') o += `<path d="M${f1(cx - 80)} ${top + 6}L${f1(cx)} ${top - 34}L${f1(cx + 80)} ${top + 6}Z" fill="${col}" stroke="${trim}" stroke-width="6" stroke-linejoin="round"/>`
+      if (s.par === 'arch') o += `<path d="M${f1(cx - 60)} ${top + 4}A60 44 0 0 1 ${f1(cx + 60)} ${top + 4}Z" fill="${col}" stroke="${trim}" stroke-width="6"/><circle cx="${f1(cx)}" cy="${top - 10}" r="11" fill="${s.shut}"/>`
+      if (s.par === 'step') o += `<rect x="${f1(cx - 90)}" y="${top - 22}" width="180" height="30" fill="${col}"/><rect x="${f1(cx - 46)}" y="${top - 42}" width="92" height="24" fill="${col}"/><rect x="${f1(cx - 92)}" y="${top - 24}" width="184" height="5" fill="${trim}"/><rect x="${f1(cx - 48)}" y="${top - 44}" width="96" height="5" fill="${trim}"/>`
+    } else {
+      o += `<path d="M${f1(cx - 170)} ${top + 6}A170 70 0 0 1 ${f1(cx + 170)} ${top + 6}Z" fill="${col}" stroke="${trim}" stroke-width="8"/><circle cx="${f1(cx)}" cy="${top - 22}" r="20" fill="#2B2036" stroke="${trim}" stroke-width="6"/>`
+    }
+    o += `<rect x="${f1(x)}" y="${top}" width="${f1(w)}" height="${G - top}" fill="${col}"/>`
+    o += `<rect x="${f1(x)}" y="${top}" width="${f1(w)}" height="${G - top}" fill="url(#shade)"/>`
+    if (s.par === 'flat' && s.kind !== 'flag') { let b = ''; for (let k = x + 24; k < x + w - 20; k += 22) b += `<rect x="${f1(k)}" y="${top + 8}" width="9" height="24" rx="4"/>`; o += `<g fill="${trim}" opacity=".9">${b}</g>` }
+    o += `<rect x="${f1(x - 6)}" y="${top + 36}" width="${f1(w + 12)}" height="10" fill="${trim}"/><rect x="${f1(x)}" y="${top + 46}" width="${f1(w)}" height="6" fill="rgba(40,20,40,.2)"/>`
+    /* pilasters */
+    o += `<rect x="${f1(x + 6)}" y="${top + 46}" width="16" height="${AR - top - 46}" fill="${trim}" opacity=".75"/><rect x="${f1(x + w - 22)}" y="${top + 46}" width="16" height="${AR - top - 46}" fill="${trim}" opacity=".75"/>`
+    if (s.kind === 'flag') {
+      /* the Playables signboard: deep teal with a brass frame and rivets */
+      const [bx, by, bw] = NEON.board
+      o += `<rect x="${bx}" y="${by + NEON.board[3] + 22}" width="${bw}" height="10" fill="rgba(40,20,40,.22)"/>`
+      for (let k = 0; k < 8; k++) o += windowSVG(x + 110 + k * (w - 220) / 7, 618, 70, 96, s, k % 3 === 1, false)
+    } else {
+      const n = w >= 380 ? 3 : 2, gap = (w - 40) / n, ww = Math.min(76, gap * .44)
+      for (let f = 0; f < (s.st || 2) - 1; f++) {
+        const y = 584 - f * FH
+        o += `<rect x="${f1(x)}" y="${y - 22}" width="${f1(w)}" height="6" fill="${trim}" opacity=".7"/>`
+        for (let k = 0; k < n; k++) {
+          const open = s.kind === 'studio' ? f === 1 && k > 0 : ((s.i * 7 + k * 3 + f * 5) % 5) < 2
+          o += windowSVG(x + 20 + gap * (k + .5), y, ww, 116, s, open, (s.i + f) % 3 === 0)
+          ;(s.wins ||= []).push({ cx: x + 20 + gap * (k + .5), y, ww, wh: 116, open, arch: (s.i + f) % 3 === 0, f })
+        }
+      }
+      /* the signboard band */
+      const [bc] = s.board
+      if (s.name) o += `<rect x="${f1(x + 14)}" y="${SB0 - 4}" width="${f1(w - 28)}" height="${SB1 - SB0 + 8}" rx="3" fill="rgba(40,20,40,.35)"/><rect x="${f1(x + 16)}" y="${SB0}" width="${f1(w - 32)}" height="${SB1 - SB0}" rx="2" fill="${bc}"/><rect x="${f1(x + 16)}" y="${SB0}" width="${f1(w - 32)}" height="${SB1 - SB0}" fill="url(#board)"/>`
+    }
+    /* the arcade beam, then the five-foot way: arched openings between pillars */
+    o += `<rect x="${f1(x)}" y="${AR}" width="${f1(w)}" height="12" fill="${trim}"/>`
+    const nOpen = s.kind === 'flag' ? 6 : 2, ow = w / nOpen
+    s.opens = []
+    for (let k = 0; k < nOpen; k++) {
+      const a = x + k * ow + 14, b = x + (k + 1) * ow - 14, m = (a + b) / 2
+      o += `<path d="M${f1(a)} ${G}V${AR + 58}Q${f1(m)} ${AR + 6} ${f1(b)} ${AR + 58}V${G}Z" fill="#3A2840"/>`
+      /* the shopfront at the back of the walkway */
+      const ix = a + 12, iw = b - a - 24, iy = AR + 66
+      if (s.kind === 'kopi') {
+        o += `<rect x="${f1(ix)}" y="${iy}" width="${f1(iw)}" height="${G - iy - 30}" fill="#5B4256"/>`
+        /* marble tables and stools on the five-foot way */
+        for (const dx of [.28, .72]) { const tx = a + (b - a) * dx; o += `<ellipse cx="${f1(tx)}" cy="${G - 46}" rx="30" ry="6" fill="#EDE7E1"/><rect x="${f1(tx - 3)}" y="${G - 44}" width="6" height="40" fill="#2A1E2E"/><rect x="${f1(tx - 16)}" y="${G - 6}" width="32" height="5" fill="#2A1E2E"/><rect x="${f1(tx - 46)}" y="${G - 26}" width="14" height="26" rx="3" fill="#C8362B"/><rect x="${f1(tx + 32)}" y="${G - 26}" width="14" height="26" rx="3" fill="#C8362B"/>` }
+      } else if (s.goods || s.kind === 'aiman') {
+        o += `<rect x="${f1(ix)}" y="${iy}" width="${f1(iw)}" height="${G - iy}" fill="#5B4256"/>`
+        /* shelves of goods (Kedai Aiman: caps in four colours) */
+        const caps = ['#FFFFFF', '#D63A34', '#24356E', '#1B1B2F']
+        for (let r = 0; r < 3; r++) {
+          const sy = iy + 24 + r * 30
+          o += `<rect x="${f1(ix + 4)}" y="${sy + 12}" width="${f1(iw - 8)}" height="4" fill="#C9A27A"/>`
+          for (let q = 0; q < Math.floor((iw - 12) / 22); q++) {
+            const gx = ix + 10 + q * 22
+            o += s.kind === 'aiman' ? `<path d="M${f1(gx)} ${sy + 12}a9 9 0 0 1 18 0h4v1h-22z" fill="${caps[(q + r) % 4]}"/>` : `<rect x="${f1(gx)}" y="${sy + (q % 2 ? 0 : 3)}" width="16" height="${q % 2 ? 12 : 9}" rx="2" fill="${COLS[(q * 3 + r + s.i) % COLS.length]}"/>`
+          }
+        }
+        o += `<rect x="${f1(ix + iw * .3)}" y="${G - 34}" width="${f1(iw * .4)}" height="34" fill="#7A5A4A"/>`
+      } else {
+        /* a roller shutter half up over a lit doorway */
+        const sh = (s.i + k) % 3 === 0 ? .78 : .35
+        o += `<rect x="${f1(ix)}" y="${iy}" width="${f1(iw)}" height="${G - iy}" fill="#5B4256"/>`
+        let l = ''; for (let yy = iy + 4; yy < iy + (G - iy) * sh; yy += 6) l += `M${f1(ix)} ${f1(yy)}H${f1(ix + iw)}`
+        o += `<rect x="${f1(ix)}" y="${iy}" width="${f1(iw)}" height="${f1((G - iy) * sh)}" fill="#8E8597"/><path d="${l}" stroke="rgba(30,20,40,.35)" stroke-width="1.6"/>`
+      }
+      s.opens.push({ a, b, m, iy, ix, iw })
+    }
+    /* pillars */
+    for (let k = 0; k <= nOpen; k++) {
+      const px = x + k * ow
+      o += `<rect x="${f1(px - 14)}" y="${AR + 10}" width="28" height="${G - AR - 10}" fill="${col}"/><rect x="${f1(px - 14)}" y="${AR + 10}" width="28" height="${G - AR - 10}" fill="rgba(40,20,40,.12)"/><rect x="${f1(px - 18)}" y="${AR + 52}" width="36" height="8" fill="${trim}"/><rect x="${f1(px - 17)}" y="${G - 28}" width="34" height="28" fill="rgba(40,20,40,.3)"/>`
+    }
+    return o
+  }
+  /* a shophouse's silhouette (roof, body and parapet ornament), for the night veil */
+  function outline(s) {
+    const { x, w, top } = s, cx = x + w / 2
+    let d = `M${f1(x - 4)} ${G}V${top + 16}L${f1(x + 22)} ${top - 10}H${f1(x + w - 22)}L${f1(x + w + 4)} ${top + 16}V${G}Z`
+    if (s.kind === 'flag') d += `M${f1(cx - 175)} ${top + 6}A175 75 0 0 1 ${f1(cx + 175)} ${top + 6}Z`
+    else if (s.par === 'gable') d += `M${f1(cx - 84)} ${top + 6}L${f1(cx)} ${top - 38}L${f1(cx + 84)} ${top + 6}Z`
+    else if (s.par === 'arch') d += `M${f1(cx - 64)} ${top + 4}A64 48 0 0 1 ${f1(cx + 64)} ${top + 4}Z`
+    else if (s.par === 'step') d += `M${f1(cx - 92)} ${top + 8}V${top - 25}H${f1(cx + 92)}V${top + 8}ZM${f1(cx - 48)} ${top - 18}V${top - 45}H${f1(cx + 48)}V${top - 18}Z`
+    return d
+  }
+  /* the night market: stalls under striped canopies in front of the shophouses at the end of the street */
+  const stalls = []
+  { const Rm = rng(77); for (let x = 9440; x < W + 500; x += 250 + Rm() * 40) stalls.push({ x, w: 220 + Rm() * 20, c: [['#C8362B', '#F6EBDD'], ['#2457A8', '#F2D24A'], ['#E0662E', '#FCEBD6'], ['#1F7A5A', '#F4E6C8']][stalls.length % 4], smoke: stalls.length % 3 === 1 }) }
+  function stallSVG(s) {
+    const { x, w, c } = s, y = 812
+    let o = `<rect x="${f1(x + 10)}" y="${y}" width="5" height="${G + 10 - y}" fill="#2A1E2E"/><rect x="${f1(x + w - 15)}" y="${y}" width="5" height="${G + 10 - y}" fill="#2A1E2E"/>`
+    let stripes = ''
+    for (let k = 0; k < 8; k++) stripes += `<path d="M${f1(x - 14 + k * (w + 28) / 8)} ${y}L${f1(x + 8 + k * (w - 16) / 8)} ${y - 46}H${f1(x + 8 + (k + 1) * (w - 16) / 8)}L${f1(x - 14 + (k + 1) * (w + 28) / 8)} ${y}Z" fill="${k % 2 ? c[1] : c[0]}"/>`
+    o += stripes
+    for (let k = 0; k < 8; k++) o += `<path d="M${f1(x - 14 + k * (w + 28) / 8)} ${y}a${f1((w + 28) / 16)} 12 0 0 0 ${f1((w + 28) / 8)} 0Z" fill="${k % 2 ? c[1] : c[0]}"/>`
+    o += `<rect x="${f1(x - 4)}" y="${G - 70}" width="${f1(w + 8)}" height="14" rx="3" fill="#8A5A3A"/><rect x="${f1(x)}" y="${G - 56}" width="${f1(w)}" height="66" fill="#5E3E36"/>`
+    let goods = ''; const Rg = rng(Math.round(x))
+    for (let k = 0; k < 9; k++) goods += `<rect x="${f1(x + 8 + k * (w - 16) / 9)}" y="${G - 70 - 8 - Rg() * 10}" width="${f1((w - 16) / 9 - 4)}" height="18" rx="4" fill="${['#F2C230', '#E9574A', '#8FD0B8', '#F6EBDD', '#E0662E'][k % 5]}"/>`
+    return o + goods
+  }
+
+  /* ---------- the far city: KL skyline at depth .14 ---------- */
+  const skyline = []
+  { const Rs = rng(31); for (let x = -500; x < 3300; x += 60 + Rs() * 90) skyline.push({ x, w: 50 + Rs() * 70, h: 60 + Rs() * Rs() * 170 }) }
+  const TWIN = 2520, TOWER = 1260
+  function twinTower(cx) {
+    const tw = (x) => { const b = 600; return `M${x - 34} ${b}V340L${x - 28} 330V250L${x - 20} 240V190L${x - 12} 182V150L${x - 4} 140V80H${x + 4}V140L${x + 12} 150V182L${x + 20} 190V240L${x + 28} 250V330L${x + 34} 340V${b}Z` }
+    return `<path d="${tw(cx - 70)}${tw(cx + 70)}"/><rect x="${cx - 40}" y="300" width="80" height="9"/><path d="M${cx - 40} 309L${cx - 20} 345M${cx + 40} 309L${cx + 20} 345" stroke-width="5"/>`
+  }
+  function tvTower(cx) { return `<path d="M${cx - 9} 600L${cx - 5} 340H${cx + 5}L${cx + 9} 600Z"/><ellipse cx="${cx}" cy="330" rx="30" ry="15"/><rect x="${cx - 20}" y="312" width="40" height="10" rx="5"/><rect x="${cx - 2}" y="210" width="4" height="104"/>` }
+
+  /* ---------- walkers: commuters along the five-foot way, heads down in their phones ---------- */
+  const WALK = 12
+  const SHIRTS = ['#D63A34', '#24356E', '#2BA59A', '#F2C230', '#7B4FB0', '#E9824A', '#3E7BD6', '#E9E3D6', '#C8362B', '#1F7A5A', '#F0A39C', '#5C6BC0']
+  function walkerSVG(k, u) {
+    const c = SHIRTS[k % SHIRTS.length], skin = ['#8A5A3A', '#C68B5E', '#5E3A26', '#E2B38A'][k % 4], hair = '#1E1424'
+    /* local origin: feet at (0,0), facing right; legs and arm swing on the clock */
+    return `<g class="wk" data-k="${k}">
+      <g class="lg"><path class="l1" d="M-3 -40L-6 0" stroke="#2A2236" stroke-width="9" stroke-linecap="round"/><path class="l2" d="M3 -40L6 0" stroke="#3A3046" stroke-width="9" stroke-linecap="round"/></g>
+      <rect x="-14" y="-82" width="28" height="46" rx="12" fill="${c}"/>
+      ${k % 3 === 0 ? `<rect x="-20" y="-78" width="10" height="28" rx="4" fill="#5B3B2E"/>` : ''}
+      <circle cx="2" cy="-94" r="11" fill="${skin}"/><path d="M-9 -96a11 11 0 0 1 22 -2l-4 -1z" fill="${hair}"/>
+      <path d="M8 -74L18 -82L16 -92" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="ph" x="12" y="-100" width="8" height="13" rx="2" fill="#CFE9FF"/>
+      <circle class="phg" cx="14" cy="-94" r="16" fill="url(#${u}phg)" opacity="0"/>
+    </g>`
+  }
+
+  /* ---------- the scene ---------- */
+  const DEFS = `<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2A1030" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>`
+
+  Pack.pan.scene({
+    width: W, lift: .05, entry: 0, printT: 14, seed: 5,
+    sky: p => { const [a, b, c] = ramp(SKY, p); return `linear-gradient(180deg,${a} 0%,${b} 50%,${c} 78%,${c} 100%)` },
+    skyTop: p => ramp(SKY, p)[0],
+    planes: [
+      { /* sky furniture: the low sun, a swiftlet flock at golden hour, stars and a crescent moon at night */
+        depth: 0,
+        live: c => {
+          const Rr = rng(91), st = []
+          for (let i = 0; i < 120; i++) st.push(`<circle cx="${f1(Rr() * 1920)}" cy="${f1(Math.pow(Rr(), 1.5) * 560)}" r="${(.7 + Rr() * Rr() * 1.7).toFixed(2)}"${i < 16 ? ` class="tw" data-k="${(Rr() * 6.3).toFixed(2)}"` : ''}/>`)
+          const birds = Array.from({ length: 9 }, (_, i) => `<path class="bd" data-k="${i}" d="M-9 0Q-4 -5 0 0Q4 -5 9 0" fill="none" stroke="#3A1E36" stroke-width="2.2" stroke-linecap="round"/>`).join('')
+          return `<defs><radialGradient id="${c.uid}g"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".9"/><stop offset=".2" stop-color="#FFC36A" stop-opacity=".45"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient></defs>
+            <g class="stars" fill="#FFF6E4" opacity="0">${st.join('')}</g>
+            <g class="sun"><circle r="420" fill="url(#${c.uid}g)"/><circle r="62" fill="#FFE2A0"/><circle r="62" fill="#FFF3D2" opacity=".55" transform="translate(-8 -8) scale(.8)"/></g>
+            <g class="moon" opacity="0"><circle r="34" fill="#FFF4DA"/><circle cx="14" cy="-8" r="30" fill="#2F2B7D" class="bite"/></g>
+            <g class="birds">${birds}</g>`
+        },
+        tick(node, t, still, cam, p) {
+          const S = node.__s || (node.__s = { stars: node.querySelector('.stars'), tw: [...node.querySelectorAll('.tw')], sun: node.querySelector('.sun'), moon: node.querySelector('.moon'), bite: node.querySelector('.bite'), bd: [...node.querySelectorAll('.bd')], birds: node.querySelector('.birds'), p: -1 })
+          if (S.p !== p) {
+            S.p = p
+            S.sun.setAttribute('transform', `translate(1740 ${f1(330 + 520 * sstep(0, .45, p))})`)
+            S.sun.setAttribute('opacity', (1 - sstep(.3, .45, p)).toFixed(3))
+            S.stars.setAttribute('opacity', sstep(.5, .9, p).toFixed(3))
+            S.moon.setAttribute('transform', `translate(1640 ${f1(250 - 60 * sstep(.6, 1, p))})`)
+            S.moon.setAttribute('opacity', sstep(.62, .82, p).toFixed(3))
+            S.bite.setAttribute('fill', ramp(SKY, p)[0])
+            S.birds.setAttribute('opacity', (1 - sstep(.3, .5, p)).toFixed(3))
+          }
+          if (p > .5) for (const s of S.tw) s.setAttribute('opacity', (.3 + .7 * Math.abs(Math.sin(t * 1.1 + +s.dataset.k))).toFixed(2))
+          if (p < .5) {   /* swiftlets wheel home over the rooftops in a loose flock, every 30 s */
+            const ph = still ? 9 : t % 30, u = ph / 14
+            for (const b of S.bd) {
+              const k = +b.dataset.k, x = -60 + u * 2100 + Math.sin(k * 2.3) * 70, y = 420 - u * 90 + Math.cos(k * 1.7 + u * 6) * 26 + k * 6
+              const fl = .55 + .45 * Math.sin(t * 14 + k)
+              b.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(1 ${fl.toFixed(2)})`)
+              b.setAttribute('opacity', u < 1 ? 1 : 0)
+            }
+          }
+        },
+      },
+      { /* clouds lit from below, drifting on the one clock */
+        depth: .06,
+        live: c => {
+          const Rc = rng(17), cl = []
+          for (let i = 0; i < 12; i++) {
+            const x = -c.m + Rc() * (c.w + 2 * c.m), y = 150 + Rc() * 260, s = .7 + Rc() * 1.1, puffs = []
+            for (let j = 0; j < 6; j++) puffs.push(`<ellipse cx="${f1((j - 2.5) * 52 * s + (Rc() - .5) * 26)}" cy="${f1(-Math.sin(j / 5 * Math.PI) * 22 * s + Rc() * 8)}" rx="${f1((62 + Rc() * 40) * s)}" ry="${f1((18 + Rc() * 12) * s)}"/>`)
+            cl.push(`<g data-x="${f1(x)}" data-y="${f1(y)}" data-v="${(2.5 + Rc() * 4).toFixed(2)}" opacity="${(.22 + Rc() * .2).toFixed(2)}">${puffs.join('')}</g>`)
+          }
+          return `<defs><radialGradient id="${c.uid}c"><stop offset="0" stop-color="#FFE6CF" stop-opacity=".95"/><stop offset=".6" stop-color="#FFD9C0" stop-opacity=".5"/><stop offset="1" stop-color="#FFD0B8" stop-opacity="0"/></radialGradient></defs><g class="cl" fill="url(#${c.uid}c)">${cl.join('')}</g>`
+        },
+        tick(node, t, still, cam, p) {
+          const L = node.__c || (node.__c = [...node.querySelectorAll('g[data-x]')].map(g => ({ g, x: +g.dataset.x, y: +g.dataset.y, v: +g.dataset.v })))
+          const span = node.viewBox.baseVal.width, x0 = node.viewBox.baseVal.x
+          for (const k of L) k.g.setAttribute('transform', `translate(${f1(x0 + ((k.x - x0 + t * k.v) % span + span) % span)} ${k.y})`)
+          if (node.__p !== p) { node.__p = p; node.querySelector('.cl').setAttribute('opacity', (1 - .55 * night(p)).toFixed(3)) }
+        },
+      },
+      { /* the far city: high-rises, the twin towers and the TV tower in the haze; windows light at night */
+        depth: .14,
+        draw: () => {
+          let b = ''
+          for (const s of skyline) b += `<rect x="${f1(s.x)}" y="${f1(600 - s.h - 40)}" width="${f1(s.w)}" height="${f1(s.h + 400)}"/>`
+          return `<g fill="#3A1E52" fill-opacity=".2">${b}</g><g fill="#3A1E52" fill-opacity=".3" stroke="#3A1E52" stroke-opacity=".3">${twinTower(TWIN)}${tvTower(TOWER)}</g>`
+        },
+        live: () => {
+          const Rw = rng(55), d = []
+          for (const s of skyline) for (let k = 0; k < 3; k++) if (Rw() < .7) d.push(`<rect x="${f1(s.x + 6 + Rw() * (s.w - 14))}" y="${f1(600 - s.h - 30 + Rw() * (s.h - 10))}" width="4" height="5"/>`)
+          for (let y = 160; y < 590; y += 14) for (const dx of [-70, 70]) if (Rw() < .8) d.push(`<rect x="${TWIN + dx - 2}" y="${y}" width="4" height="7"/>`)
+          return `<g class="cw" fill="#FFD98A" opacity="0">${d.join('')}</g><circle class="tvb" cx="${TOWER}" cy="210" r="4" fill="#FF5A4A" opacity="0"/><circle class="tvb2" cx="${TWIN - 70}" cy="80" r="3.5" fill="#FF5A4A" opacity="0"/><circle class="tvb2" cx="${TWIN + 70}" cy="80" r="3.5" fill="#FF5A4A" opacity="0"/>`
+        },
+        tick(node, t, still, cam, p) {
+          const S = node.__s || (node.__s = { cw: node.querySelector('.cw'), b: [...node.querySelectorAll('.tvb,.tvb2')] })
+          S.cw.setAttribute('opacity', (.85 * sstep(.35, .8, p)).toFixed(3))
+          /* aircraft-warning lights on the tower tops blink, out of step with each other */
+          S.b.forEach((b, i) => b.setAttribute('opacity', (sstep(.3, .6, p) * ((Math.floor((still ? 0 : t) * .7 + i * .4) % 2) ? .25 : 1)).toFixed(2)))
+        },
+      },
+      { /* the LRT viaduct above the rooftops, and a three-car train on one clock */
+        depth: .35,
+        draw: c => {
+          let piers = ''
+          for (let x = -c.m; x < c.w + c.m; x += 280) piers += `<path d="M${x - 12} 640L${x - 9} 486H${x + 9}L${x + 12} 640Z"/><path d="M${x - 30} 486H${x + 30}L${x + 16} 500H${x - 16}Z"/>`
+          return `<g fill="#4A2A5E" fill-opacity=".42">${piers}<rect x="${-c.m}" y="470" width="${c.w + 2 * c.m}" height="16"/></g><rect x="${-c.m}" y="468" width="${c.w + 2 * c.m}" height="2.5" fill="#FFD9B0" fill-opacity=".35"/>`
+        },
+        live: () => {
+          const car = i => `<g transform="translate(${i * 128} 0)"><path d="M0 0H122V-30Q122 -38 114 -38H8Q0 -38 0 -30Z" fill="#E9E1EE"/><rect x="0" y="-12" width="122" height="5" fill="#2E6FB8"/><g class="tw2" fill="#5A4A70">${[0, 1, 2, 3, 4].map(k => `<rect x="${8 + k * 23}" y="-30" width="17" height="12" rx="2"/>`).join('')}</g></g>`
+          return `<g class="lrt" opacity=".88"><path d="M-14 0H0V-38Q-14 -36 -14 -24Z" fill="#E9E1EE"/>${car(0)}${car(1)}${car(2)}<path d="M384 0H398Q398 -24 384 -38Z" fill="#E9E1EE"/></g>`
+        },
+        tick(node, t, still, cam, p) {
+          const S = node.__s || (node.__s = { g: node.querySelector('.lrt'), w: [...node.querySelectorAll('.tw2')], p: -1 })
+          /* crosses the view left to right every 26 s, 15 s on screen; same clock on every slide */
+          const T = still ? 5.5 : t, ph = (T + 3) % 26, sx = -440 + ph * 170
+          S.g.setAttribute('transform', `translate(${f1(cam.x * .35 + sx)} 468)`)
+          if (S.p !== p) { S.p = p; const n = sstep(.35, .7, p); for (const w of S.w) w.setAttribute('fill', mix('#5A4A70', '#FFE3A0', n)) }
+        },
+      },
+      { /* the shophouse row, the pavement, the kerb and the road */
+        depth: 1,
+        draw: c => {
+          let o = `<defs>${DEFS}</defs>`
+          for (const s of shops) o += shopSVG(s)
+          for (const s of stalls) o += stallSVG(s)
+          /* pavement tiles, the black-and-white kerb, the road */
+          let joints = ''; for (let x = -c.m; x < c.w + c.m; x += 46) joints += `M${x} ${G}V990`
+          let kerb = ''; for (let x = -c.m; x < c.w + c.m; x += 120) kerb += `<rect x="${x}" y="990" width="60" height="14"/>`
+          let dash = ''; for (let x = -c.m; x < c.w + c.m; x += 180) dash += `M${x} 1150h90v6h-90Z`
+          o += `<rect x="${-c.m}" y="${G}" width="${c.w + 2 * c.m}" height="30" fill="#C7A29A"/><path d="${joints}" stroke="rgba(60,30,50,.18)" stroke-width="2"/><rect x="${-c.m}" y="${G}" width="${c.w + 2 * c.m}" height="4" fill="rgba(40,20,40,.25)"/>
+            <rect x="${-c.m}" y="990" width="${c.w + 2 * c.m}" height="14" fill="#F1ECE4"/><g fill="#26202E">${kerb}</g>
+            <rect x="${-c.m}" y="1004" width="${c.w + 2 * c.m}" height="${c.h - 1004}" fill="#4C3F58"/><rect x="${-c.m}" y="1004" width="${c.w + 2 * c.m}" height="10" fill="rgba(0,0,0,.25)"/><path d="${dash}" fill="#EDE3D6" fill-opacity=".6"/>`
+          return o
+        },
+      },
+      { /* lights and life on the street: commuters, the night veil, windows, lightbox signs, lanterns, the neon */
+        depth: 1,
+        live: c => {
+          const u = c.uid
+          let veil = ''
+          for (const s of shops) veil += outline(s)
+          veil += `M${-c.m} ${G}H${c.w + c.m}V${c.h}H${-c.m}Z`
+          let wins = '', arc = '', signs = '', lant = '', glowB = ''
+          for (const s of shops) {
+            for (const w of s.wins || []) if (w.open) {
+              const th = s.kind === 'studio' ? .05 : .22 + ((s.i * 13 + w.cx) % 100) / 100 * .62
+              wins += `<rect class="wn" data-th="${th.toFixed(2)}" x="${f1(w.cx - w.ww / 2 + 3)}" y="${f1(w.y + (w.arch ? w.ww * .3 : 3))}" width="${f1(w.ww - 6)}" height="${f1(w.wh - (w.arch ? w.ww * .3 : 6))}" rx="3" fill="${s.kind === 'studio' ? '#FFE2A6' : '#FFD58A'}" opacity="0"/>`
+            }
+            for (const o of s.opens) arc += `<rect x="${f1(o.a)}" y="${AR + 40}" width="${f1(o.b - o.a)}" height="${G - AR - 40}" fill="url(#${u}ag)"/>`
+            if (s.name) {
+              const cx = s.x + s.w / 2, [bc, ink] = s.board, fs = s.kind === 'aiman' || s.kind === 'kopi' ? 32 : 27
+              glowB += `<rect x="${f1(s.x + 6)}" y="${SB0 - 16}" width="${f1(s.w - 12)}" height="${SB1 - SB0 + 32}" rx="18" fill="${bc}" filter="url(#${u}sb)"/>`
+              signs += `<g><rect class="lb" x="${f1(s.x + 16)}" y="${SB0}" width="${f1(s.w - 32)}" height="${SB1 - SB0}" fill="#FFF6DC" opacity="0"/>`
+                + (s.kind === 'aiman' ? `<path d="M${f1(cx - 150)} ${SB1 - 12}a13 13 0 0 1 26 0h7v2h-33z" fill="#FFFFFF"/><circle cx="${f1(cx - 137)}" cy="${SB1 - 19}" r="3" fill="#C8362B"/>` : '')
+                + `<text x="${f1(cx + (s.kind === 'aiman' ? 18 : 0))}" y="${SB1 - 13}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${fs}" letter-spacing="1.5" fill="${ink}">${s.name.replace('&', '&amp;')}</text></g>`
+            }
+            if (s.lant && !s.market) for (const o of s.opens) {
+              const lx = o.m, ly = AR + 14
+              lant += `<g class="ln" data-k="${(lx % 7).toFixed(2)}" transform="translate(${f1(lx)} ${ly})"><path d="M0 0V26" stroke="#2A1E2E" stroke-width="2"/><circle class="lng" cy="48" r="44" fill="url(#${u}lg)" opacity="0"/><rect x="-9" y="24" width="18" height="6" rx="2" fill="#E2B456"/><ellipse cy="48" rx="19" ry="21" fill="#D8322A"/><path d="M-12 34Q0 48 -12 62M12 34Q0 48 12 62M0 27V69" stroke="#9E1E1E" stroke-width="2" fill="none"/><rect x="-9" y="66" width="18" height="6" rx="2" fill="#E2B456"/><path d="M0 72V86" stroke="#E2B456" stroke-width="3"/></g>`
+            }
+          }
+          /* the studio upstairs: a figure at a desk with a phone propped up, in the lit window */
+          const st = shops.find(s => s.kind === 'studio'), sw = st.wins.filter(w => w.open && w.f === 1)
+          const studio = sw.map((w, k) => `<g transform="translate(${f1(w.cx)} ${w.y + w.wh})" opacity=".92"><rect x="${-w.ww / 2 + 4}" y="-26" width="${w.ww - 8}" height="6" fill="#4A2E3A"/>${k === 0 ? `<circle cx="-6" cy="-58" r="10" fill="#3A2436"/><rect x="-18" y="-48" width="24" height="24" rx="8" fill="#3A2436"/><rect class="sp" x="8" y="-52" width="12" height="22" rx="3" fill="#BFE6FF"/>` : `<rect x="-14" y="-50" width="12" height="22" rx="3" fill="#BFE6FF" class="sp"/><rect x="2" y="-46" width="12" height="18" rx="3" fill="#FFD23F" class="sp"/>`}</g>`).join('')
+          /* bulb strings zig-zag over the night market stalls */
+          let bulbs = '', bl = ''
+          for (let k = 0; k < stalls.length - 1; k++) {
+            const a = stalls[k], b = stalls[k + 1], x1 = a.x + a.w / 2, x2 = b.x + b.w / 2
+            bl += `M${f1(x1)} 760Q${f1((x1 + x2) / 2)} 800 ${f1(x2)} 760`
+            for (let q = 0; q < 6; q++) { const tq = (q + .5) / 6, bx = x1 + (x2 - x1) * tq, by = 760 + 80 * tq * (1 - tq); bulbs += `<circle cx="${f1(bx)}" cy="${f1(by + 6)}" r="5" class="bb" data-k="${k * 6 + q}"/>` }
+          }
+          for (const s of stalls) bl += `M${f1(s.x + s.w / 2)} 760V766`
+          let crowd = ''
+          { const Rq = rng(9); for (let x = 9300; x < W + 400; x += 70 + Rq() * 60) { const h = 70 + Rq() * 30, cc = SHIRTS[Math.floor(Rq() * SHIRTS.length)]; crowd += `<g transform="translate(${f1(x)} ${G + 22})"><rect x="-13" y="${f1(-h + 14)}" width="26" height="${f1(h - 34)}" rx="11" fill="${cc}"/><circle cy="${f1(-h + 2)}" r="10" fill="#5E3A26"/><path d="M-5 -22V0M5 -22V0" stroke="#2A2236" stroke-width="8" stroke-linecap="round"/>${Rq() < .4 ? `<rect class="cph" x="8" y="${f1(-h + 4)}" width="7" height="11" rx="2" fill="#CFE9FF"/>` : ''}</g>` } }
+          const smoke = stalls.filter(s => s.smoke).map(s => `<g class="smk" transform="translate(${f1(s.x + s.w * .3)} ${G - 80})">${[0, 1, 2, 3, 4, 5].map(k => `<circle data-k="${k}" r="8"/>`).join('')}</g>`).join('')
+          const walkers = Array.from({ length: WALK }, (_, k) => walkerSVG(k, u)).join('')
+          return `<defs>
+              <radialGradient id="${u}ag" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#FFC66A" stop-opacity=".95"/><stop offset=".55" stop-color="#FFB050" stop-opacity=".45"/><stop offset="1" stop-color="#FF9A40" stop-opacity="0"/></radialGradient>
+              <radialGradient id="${u}lg"><stop offset="0" stop-color="#FF6A4A" stop-opacity=".75"/><stop offset=".4" stop-color="#FF4A3A" stop-opacity=".25"/><stop offset="1" stop-color="#FF3A2A" stop-opacity="0"/></radialGradient>
+              <radialGradient id="${u}phg"><stop offset="0" stop-color="#CFE9FF" stop-opacity=".9"/><stop offset="1" stop-color="#9FD0FF" stop-opacity="0"/></radialGradient>
+              <radialGradient id="${u}ng" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF7A3A" stop-opacity=".5"/><stop offset=".5" stop-color="#FF6A2A" stop-opacity=".16"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+              <radialGradient id="${u}bg"><stop offset="0" stop-color="#FFE08A" stop-opacity=".7"/><stop offset="1" stop-color="#FFC04A" stop-opacity="0"/></radialGradient>
+              <filter id="${u}sb" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="14"/></filter>
+            </defs>
+            <g class="walkers">${walkers}</g>
+            <g class="crowd">${crowd}</g>
+            <path class="warm" d="${veil}" fill="#FFB27A" style="mix-blend-mode:multiply" opacity="0"/>
+            <path class="veil" d="${veil}" fill="#40367E" style="mix-blend-mode:multiply" opacity="0"/>
+            <g class="arc" style="mix-blend-mode:screen" opacity="0">${arc}</g>
+            <g class="wins">${wins}</g>
+            <g class="glowb" opacity="0">${glowB}</g>
+            <g class="signs">${signs}</g>
+            ${studio}
+            <g class="lants">${lant}</g>
+            <g class="mkt"><path d="${bl}" stroke="#2A1E2E" stroke-width="2" fill="none"/><g class="bbs" fill="#FFE6A0">${bulbs}</g><g class="bbg" opacity="0">${stalls.map(s => `<ellipse cx="${f1(s.x + s.w / 2)}" cy="${G - 60}" rx="${f1(s.w * .8)}" ry="90" fill="url(#${u}bg)"/>`).join('')}</g>${smoke}</g>
+            ${boardSVG()}
+            <g class="cy-ps-neon-pano"><ellipse cx="${NEON.cx}" cy="${NEON.cy}" rx="900" ry="330" fill="url(#${u}ng)" opacity=".55"/><ellipse cx="${NEON.cx}" cy="${G + 30}" rx="760" ry="60" fill="url(#${u}ng)" opacity=".8"/>${neon(u, 1)}</g>`
+        },
+        tick(node, t, still, cam, p) {
+          const S = node.__s || (node.__s = {
+            p: -1, wk: [...node.querySelectorAll('.wk')].map(g => ({ g, k: +g.dataset.k, l1: g.querySelector('.l1'), l2: g.querySelector('.l2'), phg: g.querySelector('.phg') })),
+            veil: node.querySelector('.veil'), warm: node.querySelector('.warm'), arc: node.querySelector('.arc'), wn: [...node.querySelectorAll('.wn')], lb: [...node.querySelectorAll('.lb')], glowb: node.querySelector('.glowb'),
+            ln: [...node.querySelectorAll('.ln')].map(g => ({ g, k: +g.dataset.k, tr: g.getAttribute('transform'), lng: g.querySelector('.lng') })), bbg: node.querySelector('.bbg'), bb: [...node.querySelectorAll('.bb')],
+            smk: [...node.querySelectorAll('.smk circle')], neon: node.querySelector('.cy-ps-neon-pano .cy-ps-neon'), centred: false,
+            word: [...node.querySelectorAll('.cy-ps-neon-pano .cy-ps-neon-word tspan')], crowd: node.querySelector('.crowd'),
+          })
+          if (!S.centred && document.fonts?.status === 'loaded') S.centred = centreNeon(S.neon)
+          if (S.p !== p) {
+            S.p = p
+            const n = night(p), L = lit(p)
+            S.veil.setAttribute('opacity', (.74 * n).toFixed(3))
+            S.warm.setAttribute('opacity', (.34 * (1 - sstep(0, .42, p))).toFixed(3))
+            S.arc.setAttribute('opacity', (.3 + .7 * sstep(.15, .65, p)).toFixed(3))
+            for (const w of S.wn) w.setAttribute('opacity', p > +w.dataset.th ? '.95' : '0')
+            for (const b of S.lb) b.setAttribute('opacity', (.2 * L).toFixed(3))
+            S.glowb.setAttribute('opacity', (.85 * L).toFixed(3))
+            S.bbg.setAttribute('opacity', (.9 * sstep(.6, .95, p)).toFixed(3))
+            for (const w of S.wk) w.phg.setAttribute('opacity', (.25 + .75 * n).toFixed(2))
+            S.crowd.setAttribute('opacity', (.2 + .8 * sstep(.75, .95, p)).toFixed(2))
+          }
+          const T = still ? 14 : t
+          /* commuters walk along the five-foot way in screen space (one clock, every slide); more come out at night */
+          const many = 5 + Math.round(7 * sstep(.55, .72, p))
+          for (const w of S.wk) {
+            const k = w.k, dir = k % 3 === 1 ? -1 : 1, v = 38 + (k * 17) % 26, span = 2300
+            const sx = dir > 0 ? ((k * 433 + T * v) % span) - 190 : span - 190 - ((k * 433 + T * v) % span)
+            const ph = T * v / 9 + k
+            const sw = Math.sin(ph) * 17
+            w.g.setAttribute('transform', `translate(${f1(cam.x + sx)} ${G - 4 - (k % 2) * 3}) scale(${dir} 1)`)
+            w.g.setAttribute('opacity', k < many ? 1 : 0)
+            w.l1.setAttribute('transform', `rotate(${f1(sw)} 0 -40)`); w.l2.setAttribute('transform', `rotate(${f1(-sw)} 0 -40)`)
+          }
+          for (const l of S.ln) { l.g.setAttribute('transform', `${l.tr} rotate(${f1(Math.sin(T * 1.3 + l.k) * 2.6)})`); l.lng.setAttribute('opacity', (lit(p) * (.85 + .15 * Math.sin(T * 9 + l.k * 3))).toFixed(2)) }
+          if (p > .6) for (const b of S.bb) b.setAttribute('fill-opacity', (.65 + .35 * Math.abs(Math.sin(T * .9 + +b.dataset.k * .7))).toFixed(2))
+          for (const c of S.smk) {   /* satay smoke: each puff grows, drifts and thins as it rises */
+            const f = ((T * .22 + +c.dataset.k / 6) % 1 + 1) % 1
+            c.setAttribute('cx', f1(f * 50 + Math.sin(f * 5 + +c.dataset.k) * 8)); c.setAttribute('cy', f1(-f * 150)); c.setAttribute('r', f1(8 + f * 26))
+            c.setAttribute('fill', '#F4EEF6'); c.setAttribute('opacity', (.42 * Math.pow(1 - f, 1.4) * Math.min(1, f * 6)).toFixed(3))
+          }
+          /* the neon at rest: a faint buzz; the "b" drops out for a double blink every 17 s */
+          const ph = T % 17
+          S.word.forEach((sp, i) => {
+            let v = 1 - .04 * (.5 + .5 * Math.sin(T * 47 + i * 2.1))
+            if (i === 6 && ((ph > 11 && ph < 11.06) || (ph > 11.14 && ph < 11.19))) v = .08
+            sp.setAttribute('fill-opacity', v.toFixed(2))
+          })
+        },
+      },
+      { /* the road: a motorbike rider in a yellow raincoat passes every 19 s */
+        depth: 1.1,
+        live: () => `<g class="rider">
+            <circle cx="-34" cy="-16" r="16" fill="#1E1826"/><circle cx="-34" cy="-16" r="6" fill="#8A8496"/><circle cx="40" cy="-16" r="16" fill="#1E1826"/><circle cx="40" cy="-16" r="6" fill="#8A8496"/>
+            <path d="M-52 -26Q-40 -50 -10 -48H22L48 -34L52 -24H-50Z" fill="#C8362B"/><path d="M22 -48L44 -70" stroke="#26202E" stroke-width="5" stroke-linecap="round"/><rect x="38" y="-76" width="14" height="6" rx="3" fill="#26202E"/>
+            <circle cx="50" cy="-50" r="5" fill="#FFF2C0" class="hl"/>
+            <path d="M-26 -50Q-30 -96 -4 -104Q18 -104 20 -84L30 -62L8 -54Z" fill="#F7C531"/><path d="M-20 -52Q-22 -78 -6 -88" stroke="#E0A91E" stroke-width="3" fill="none"/>
+            <path d="M8 -86L38 -70" stroke="#F7C531" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="-2" cy="-114" r="15" fill="#F7C531"/><path d="M4 -122a14 14 0 0 1 12 12h-12z" fill="#2A3A5A"/>
+            <path d="M-18 -50L-2 -30L8 -30" stroke="#2A2236" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path class="tail" d="M-26 -90Q-48 -86 -60 -76" stroke="#F7C531" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g><ellipse class="beam" cx="0" cy="0" rx="160" ry="16" fill="#FFF2C0" opacity="0"/>`,
+        tick(node, t, still, cam, p) {
+          const S = node.__s || (node.__s = { g: node.querySelector('.rider'), tail: node.querySelector('.tail'), beam: node.querySelector('.beam') })
+          const T = still ? 9.2 : t, ph = (T + 2) % 19, sx = -220 + ph * 300
+          const bob = Math.sin(T * 11) * 1.2
+          S.g.setAttribute('transform', `translate(${f1(cam.x * 1.1 + sx)} ${f1(1072 + bob)})`)
+          S.tail.setAttribute('d', `M-26 -90Q-48 ${f1(-86 + Math.sin(T * 13) * 4)} -62 ${f1(-74 + Math.sin(T * 17) * 5)}`)
+          S.beam.setAttribute('transform', `translate(${f1(cam.x * 1.1 + sx + 200)} 1074)`)
+          S.beam.setAttribute('opacity', (.35 * sstep(.4, .8, p)).toFixed(2))
+        },
+      },
+    ],
+  })
+
+  /* config after load (before Deck.start, e.g. from a slide script): the word and the special shop names */
+  function config(o = {}) {
+    Object.assign(CFG, o)
+    if (o.word) NEON.word = o.word
+    for (const s of shops) { if (s.kind === 'aiman' && o.hero) s.name = o.hero; if (s.kind === 'kopi' && o.kopi) s.name = o.kopi }
+  }
+  window.Street = (window.Pack ||= {})["pan-street"] = { W, STOPS, NEON, neon, centreNeon, boardSVG, config, sky: p => ramp(SKY, p), night, lit }
+})()
+;
+</script>
+<script>
+Street.config({ word: 'Lumen' })
+document.querySelectorAll('section.slide').forEach((el, i) => Pack.pan.stop(el.id, { x: Street.STOPS[i] }))
+Deck.start()
+</script>
+</body>
+</html>

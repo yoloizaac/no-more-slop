@@ -1,0 +1,13 @@
+@font-face{font-family:Geist;src:url("fonts/geist-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans-500.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans-700.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans-800.woff2") format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans-900.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"BS Stencil";src:url("fonts/bs-stencil-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Courier Prime";src:url("fonts/courier-prime-400.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Courier Prime";src:url("fonts/courier-prime-700.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-500.woff2") format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-600.woff2") format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-700.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-thai-600.woff2") format("woff2");font-weight:600;font-display:block;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
