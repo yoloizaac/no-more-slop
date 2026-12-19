@@ -1,0 +1,49 @@
+/* Keep every overlay outside the art. The ranges also work with arrow keys. */
+.motion-transport{display:flex;align-items:center;gap:14px;min-width:0;flex:1;color:#fffaf1;font:520 14px/1.25 Geist,system-ui,sans-serif}
+.motion-transport label{display:flex;align-items:center;gap:10px;min-width:0}
+.motion-transport .motion-time{flex:1}
+.motion-time output{width:5ch;font:500 12px "Geist Mono",monospace;color:#e2dfda}
+.motion-transport .motion-view{flex:0 1 37%}
+.motion-view span{white-space:nowrap}
+.motion-transport input{accent-color:#ff8568;min-width:25px;width:100%;height:40px;cursor:pointer;margin:0;flex:1;background:none}
+.motion-transport button,#motion-strip .edition-toggle{background:none;border:none;cursor:pointer;display:inline-grid;place-items:center;color:inherit;height:40px;min-width:40px;padding:0 6px;font:inherit;border-radius:100px}
+.motion-transport .motion-play{background:#fff8e8;color:#16171a}
+.motion-transport .motion-play:hover{background:#ff9675}
+.motion-transport .beat-audio{border:1px solid #ffffff50}
+.motion-transport .beat-audio[aria-pressed=true]{color:#ff987c;border-color:currentColor}
+.motion-transport .motion-reset:hover:enabled{background:#ffffff20}
+.motion-transport .motion-reset:disabled{opacity:.32;cursor:default}
+.motion-transport svg{width:21px;height:21px;display:block;fill:currentColor}
+.motion-reset svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px}
+.motion-transport :focus-visible,#motion-strip .edition-toggle:focus-visible{outline:3px solid #ffa07b;outline-offset:1px}
+#motion-strip{position:fixed;bottom:calc(var(--bar) + env(safe-area-inset-bottom));left:0;right:0;z-index:85;height:var(--motion-size);background:#1e2024;color:#fcf9f3;font:550 14px Geist,system-ui,sans-serif;display:flex;gap:24px;align-items:center;justify-content:center;padding:0 max(18px,calc((100vw - 1080px)/2))}
+#motion-strip .edition-toggle{border:1px solid #ffffff65;white-space:nowrap;padding:0 15px}
+#motion-strip .edition-toggle:hover{background:#ffffff20}
+#motion-strip[hidden],#motion-strip [hidden],.motion-transport[hidden]{display:none}
+.study-active{--motion-size:58px}
+.study-active #reader{bottom:calc(var(--bar) + env(safe-area-inset-bottom) + var(--motion-size))}
+.motion-screen{position:absolute;inset:0;width:1920px;height:1080px;z-index:40;display:block;pointer-events:none}
+.slide.motion-revised>:not(.motion-screen,.notes){visibility:hidden!important}
+html:fullscreen #motion-strip{background:#16181cec}
+html:fullscreen body.idle #motion-strip:not(:focus-within):not(:hover){opacity:0;pointer-events:none}
+@media(max-width:780px){
+ .motion-transport{gap:6px;font-size:13px}
+ .motion-transport label{gap:7px}
+ .motion-time output{display:none}
+ #motion-strip{gap:9px;padding:0 10px}
+ #motion-strip .edition-toggle{font-size:12px;padding:0 10px}
+}
+@media(max-width:580px){
+ .study-active{--motion-size:97px}
+ #motion-strip,.motion-transport{gap:4px;row-gap:2px}
+ .motion-transport{display:grid;grid-template-columns:40px 1fr 40px;grid-template-rows:42px 42px}
+ .motion-transport .motion-time{grid-column:2/-1}
+ .motion-transport .motion-view{grid-column:1/3;padding-left:6px}
+ .motion-transport:has(.beat-audio){grid-template-columns:40px 40px 1fr 40px}
+ .motion-transport:has(.beat-audio) .motion-time{grid-column:3/-1}
+ .motion-transport:has(.beat-audio) .motion-view{grid-column:1/4}
+ .motion-time output{display:block}
+ #motion-strip .edition-toggle{align-self:center;min-width:74px;max-width:78px;white-space:normal;border-radius:13px;height:50px;line-height:1.2}
+}
+@media(max-height:500px) and (min-width:581px){.study-active{--motion-size:46px}}
+@media print{#motion-strip,.motion-transport{display:none!important}}

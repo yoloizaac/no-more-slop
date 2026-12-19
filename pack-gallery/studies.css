@@ -9,11 +9,14 @@
 #s0 .try{position:absolute;top:206px;right:80px;border-radius:60px;background:var(--lead);color:var(--paper);padding:28px 39px}
 #s0 button span{margin-left:22px}
 #s0 .try:hover{background:#c3351b}
-#s0 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#s0 .chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 #s0 .chapters a{color:inherit;text-decoration:none;display:grid;grid-template-columns:1fr auto;align-items:baseline}
 #s0 .chapters a:hover strong,#s0 .gallery-foot button:hover{color:#b22d11}
 #s0 .chapters small{font:500 25px var(--m)}
-#s0 .chapters strong{font:650 46px/1.15 var(--f);letter-spacing:-.05em}
+#s0 .chapters strong{font:650 41px/1.15 var(--f);letter-spacing:-.05em}
+#s0 .ch-new{background:#ffcd38}
+#s0 .ch-new:before{width:290px;height:290px;border-radius:50%;background:repeating-radial-gradient(#121322 0 7px,#39323c 8px 10px);transform:rotate(-22deg)}
+#s0 .ch-new:after{width:115px;height:115px;border-radius:50%;background:radial-gradient(circle,#fff2d0 0 8px,transparent 9px),repeating-conic-gradient(#ff3755 0deg 14deg,#161624 15deg 29deg)}
 #s0 .chapter-art{grid-column:1/-1;position:relative;overflow:hidden;display:grid;place-items:center;height:372px;margin-bottom:24px}
 #s0 .chapter-art:before,#s0 .chapter-art:after{content:"";position:absolute;transition:transform .35s var(--ease)}
 #s0 .chapters a:hover .chapter-art:before{transform:translateY(-12px)}

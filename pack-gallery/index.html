@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pack gallery · No More Slop</title>
-  <meta name="description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta name="description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0b2430">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="No More Slop">
   <meta property="og:title" content="Pack gallery · No More Slop">
-  <meta property="og:description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta property="og:description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
   <meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/pack-gallery/">
   <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <meta property="og:image:width" content="1280">
@@ -1583,7 +1583,8 @@ html.print #s16 .rv-swarm-glow{transition:none}
 #s66 .ans b{color:var(--you-hi);font-weight:700}
 </style>
 <link rel="stylesheet" href="../shared/player.css">
-<link rel="stylesheet" href="studies.css">
+<link rel="stylesheet" href="studies.css?v=4">
+<link rel="stylesheet" href="motion/player.css">
 </head>
 <body data-title="Pack gallery" data-home="../index.html">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1608,7 +1609,7 @@ html.print #s16 .rv-swarm-glow{transition:none}
 <div id="stage">
 
 <section class="slide" id="s0" aria-label="Motion studies">
-  <div class="volume"><span>NO MORE SLOP</span> <span>PACK GALLERY   /   01–66</span></div>
+  <div class="volume"><span>NO MORE SLOP</span> <span>PACK GALLERY   /   01–72</span></div>
   <h1>Motion <em>studies</em></h1>
   <button class="try" type="button" data-try>Try your word <span>↗</span></button>
   <div class="chapters">
@@ -1616,8 +1617,9 @@ html.print #s16 .rv-swarm-glow{transition:none}
     <a href="#22"><i class="chapter-art ch-land" aria-hidden="true"></i><strong>Scenes</strong><small>22–48</small></a>
     <a href="#49"><i class="chapter-art ch-story" aria-hidden="true"></i><strong>Stories</strong><small>49–56</small></a>
     <a href="#57"><i class="chapter-art ch-carry" aria-hidden="true"></i><strong>Motifs</strong><small>57–66</small></a>
+    <a href="#67"><i class="chapter-art ch-new" aria-hidden="true"></i><strong>New work</strong><small>67–72</small></a>
   </div>
-  <div class="gallery-foot"><button type="button" data-browse>Browse all 66 <span>↗</span></button><span>R   Replay     N   Notes     →   Next</span></div>
+  <div class="gallery-foot"><button type="button" data-browse>Browse all 72 <span>↗</span></button><span>R   Replay     N   Notes     →   Next</span></div>
   <aside class="notes">Pick a chapter or open the index to jump to a design. Try your word in all 21 reveals. Each landscape has three views at different times of day.</aside>
 </section>
 
@@ -3194,6 +3196,24 @@ html.print #s16 .rv-swarm-glow{transition:none}
   <aside class="notes">A survey of 940 Singapore students aged 14 to 18 asked how they thought friends would react to mental illness. The example pairs a student at a doorway with a friend. The original slide cites Pang et al. (2017).</aside>
 </section>
 
+<section class="slide" id="s67" data-title="Kingfisher">
+  <aside class="notes">A kingfisher dives as three ink plates align. Slide the plates apart to see the separate dots in its feathers.</aside>
+</section>
+<section class="slide" id="s68" data-title="Shadow clock">
+  <aside class="notes">Watch the silhouette on the wall. Move the light to see how the turning pieces share a shadow.</aside>
+</section>
+<section class="slide" id="s69" data-title="Island mail">
+  <aside class="notes">The lighthouse belongs to one of six prints. Pull back from the paper, then slide through the rack to choose another island.</aside>
+</section>
+<section class="slide" id="s70" data-title="Afterbeat">
+  <aside class="notes">The white letters lead. Turn on the speaker, then move Echo to hear the coloured strokes follow on a delay.</aside>
+</section>
+<section class="slide" id="s71" data-title="Night service">
+  <aside class="notes">Read time across the page and stations down the side. Each train takes 36 minutes. Moving the blue departure by one minute shifts the meeting by 30 seconds. The route is fictional.</aside>
+</section>
+<section class="slide" id="s72" data-title="Paper moon">
+  <aside class="notes">Fly through the bamboo with the crane. Shift your sightline to see how the nearest leaves move against the distant hills.</aside>
+</section>
 </div>
 <dialog id="type-editor" class="player-dialog" aria-labelledby="type-title">
   <form>
@@ -3203,7 +3223,7 @@ html.print #s16 .rv-swarm-glow{transition:none}
     <div class="type-actions"><button type="button" data-reset>Reset</button><button type="submit">Play word →</button></div>
   </form>
 </dialog>
-<script src="../shared/deck.js"></script>
+<script src="../shared/deck.js?v=4"></script>
 <script src="lettering.js"></script>
 <script>
 /* lib/alpine.js */
@@ -12696,6 +12716,18 @@ TD.slide('s66', {
 })
 })() } catch (e) { setTimeout(() => { throw e }) }
 </script>
+<script src="motion/program.js"></script>
+<script src="motion/player.js"></script>
+<script src="motion/fold.js"></script>
+<script src="motion/studio.js"></script>
+<script src="motion/relief.js"></script>
+<script src="motion/print.js"></script>
+<script src="motion/orrery.js"></script>
+<script src="motion/postcards.js"></script>
+<script src="motion/afterbeat.js"></script>
+<script src="motion/crossing.js"></script>
+<script src="motion/moon.js"></script>
+<script src="motion/gallery.js"></script>
 <script>Deck.start()</script>
 </body>
 </html>

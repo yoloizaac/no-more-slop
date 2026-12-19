@@ -3,13 +3,20 @@
   const $ = selector => document.querySelector(selector)
   const $$ = selector => [...document.querySelectorAll(selector)]
   const init = new URLSearchParams(location.search)
-  const home = ['All', ...groups]
+  const home = ['All', 'New work', ...groups]
+  const additions = motionProgram.filter(s => s.id > 66).map(s => ({
+    id:'study-' + s.id, title:s.name, slide:s.id, cover:s.id, path:'pack-gallery',
+    group:'New work', face:s.technique, headline:s.note, study:s
+  }))
+  const collectionRows = [...rows, ...additions]
+  const recent = motionProgram.map(s => collectionRows.find(r => r.path === 'pack-gallery' && r.slide === s.id))
   let group = home.includes(init.get('group')) ? init.get('group') : 'All'
   let review = init.get('view') === 'review'
+  let motion = init.get('view') === 'motion'
   let filtered = [], selected, picked = 8
   const embedded = document.documentElement.hasAttribute('data-portable')
   const icon = key => '<svg class="icon" aria-hidden="true"><use href="#' + key + '"/></svg>'
-  const art = path => window.stillImages?.[path] || path
+  const art = path => path.includes('?') ? path : path + '?v=4'
   const frame = $('#frame')
   const compare = $('#compare')
   const demo = $('#demo')
@@ -17,6 +24,7 @@
   const search = $('#filter')
   const walk = $('#walk')
   search.value = init.get('q') || ''
+  const workshop = motionWorkshop({initial:init.get('study'), art, player, changed:address})
 
   function player(row, slide = row.slide, word = '') {
     const params = new URLSearchParams()
@@ -29,6 +37,10 @@
     const url = new URL(location.href)
     const params = new URLSearchParams()
     if (review) params.set('view', 'review')
+    if (motion) {
+      params.set('view','motion')
+      params.set('study',workshop.id)
+    }
     if (group !== 'All') params.set('group', group)
     if (search.value) params.set('q', search.value)
     if (walk.value !== '0') params.set('stop', walk.value)
@@ -68,7 +80,8 @@
   feature()
 
   function caption(row) {
-    if (row.id === 'pack-gallery') return 'Gallery · 66 studies'
+    if (row.study) return row.study.technique + ' · ' + pad(row.slide)
+    if (row.id === 'pack-gallery') return 'Gallery · 72 studies'
     if (row.group === 'Decks') return 'Deck · 9 slides'
     if (row.group === 'Panoramas') return 'Panorama · ' + row.count + ' stops'
     return row.group.slice(0, -1) + ' · ' + pad(row.slide)
@@ -105,7 +118,13 @@
         '" title="Compare original and updated">' + icon('split') + 'Compare</button></div>'
     }
     el.querySelector('img').src = thumb
-    el.querySelector('button').onclick = () => inspect(row)
+    const action = el.querySelector('button')
+    if (row.study) {
+      action.textContent = 'Try it ↗'
+      action.setAttribute('aria-label', 'Try ' + row.title + ' in Motion lab')
+      action.title = 'Motion lab'
+      action.onclick = () => switchView('motion',row.slide)
+    } else action.onclick = () => inspect(row)
     return el
   }
 
@@ -117,19 +136,27 @@
     button.onclick = () => { group = name; render(); address() }
     $('#categories').append(button)
   }
-  function render() {
+  function render(study) {
     const q = search.value.trim().toLowerCase().split(/\s+/)
-    filtered = rows.filter(row => {
-      if (group !== 'All' && group !== row.group) return false
-      const words = [row.title, row.group, row.face, row.id, caption(row), row.path, row.headline || '', row.id === 'pan-hdb' ? 'one light on sengkang' : ''].join(' ').toLowerCase()
+    const pool = group === 'New work' ? recent : review ? rows : collectionRows
+    filtered = pool.filter(row => {
+      if (review && row.study) return false
+      if (group !== 'All' && group !== 'New work' && group !== row.group) return false
+      const current = recent.indexOf(row)
+      const extra = current < 0 ? '' : motionProgram[current].technique + ' motion lab new work ' +
+        ([4,57,61,68,69,72].includes(row.slide) ? '3d' : '')
+      const words = [row.title, row.group, row.face, row.id, caption(row), row.path, extra, row.headline || '', row.id === 'pan-hdb' ? 'one light on sengkang' : ''].join(' ').toLowerCase()
       return q.every(w => words.includes(w))
     })
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
-    $('.feature').hidden = review
+    $('.feature').hidden = review || motion
+    $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {
-      button.setAttribute('aria-pressed', (button.dataset.view === 'review') === review)
+      button.setAttribute('aria-pressed', button.dataset.view === (motion ? 'motion' : review ? 'review' : 'collection'))
     }
+    if (motion) { workshop.open(study); return }
+    if (!$('#workshop').hidden) workshop.close()
     for (const button of $$('[data-group]')) {
       button.setAttribute('aria-pressed', group === button.dataset.group)
     }
@@ -141,18 +168,23 @@
     $('#blind-open').disabled = !filtered.length
     $('#entries').replaceChildren(...filtered.map(makeCard))
   }
+  function switchView(view, study) {
+    review = view === 'review'
+    motion = view === 'motion'
+    render(study)
+    address()
+    window.scrollTo(0, 0)
+  }
   for (const button of $$('[data-view]')) {
-    button.onclick = () => {
-      review = button.dataset.view === 'review'
-      render()
-      address()
-      window.scrollTo(0, 0)
-    }
+    button.onclick = () => switchView(button.dataset.view)
   }
   search.oninput = () => { render(); address() }
   $('#clear').onclick = () => { group = 'All'; search.value = ''; render(); address(); search.focus() }
   $('#shuffle').onclick = () => {
-    if (filtered.length) inspect(filtered[Math.floor(Math.random() * filtered.length)])
+    if (!filtered.length) return
+    const row = filtered[Math.floor(Math.random() * filtered.length)]
+    if (row.study) switchView('motion',row.slide)
+    else inspect(row)
   }
 
   function framesFor(row) {
@@ -186,7 +218,8 @@
 
   function inspect(row, key) {
     selected = row
-    const i = filtered.indexOf(row)
+    const pairs = filtered.filter(item => !item.study)
+    const i = pairs.indexOf(row)
     $('#compare-group').textContent = caption(row)
     $('#compare-title').textContent = row.title
     $('.grade-line').innerHTML = '<div class="pair">' + pair(row) + '</div><span>out of 100</span>'
@@ -198,8 +231,8 @@
     frame.replaceChildren(...choices.map(([n,label]) => new Option(label, n)))
     if (choices.some(([n]) => String(n) === key)) frame.value = key
     frame.hidden = choices.length === 1
-    $('#position').textContent = pad(i + 1) + ' / ' + pad(filtered.length)
-    $('#previous').disabled = $('#next').disabled = filtered.length < 2
+    $('#position').textContent = pad(i + 1) + ' / ' + pad(pairs.length)
+    $('#previous').disabled = $('#next').disabled = pairs.length < 2
     setAmount(50)
     if (!compare.open) compare.showModal()
     compare.scrollTop = 0
@@ -209,8 +242,9 @@
   $('#compare-range').oninput = event => setAmount(event.target.value)
   for (const option of $$('[data-amount]')) option.onclick = () => setAmount(option.dataset.amount)
   function step(delta) {
-    const i = filtered.indexOf(selected)
-    if (i >= 0) inspect(filtered[(i + delta + filtered.length) % filtered.length])
+    const pairs = filtered.filter(row => !row.study)
+    const i = pairs.indexOf(selected)
+    if (i >= 0) inspect(pairs[(i + delta + pairs.length) % pairs.length])
   }
   $('#previous').onclick = () => step(-1)
   $('#next').onclick = () => step(1)
@@ -231,6 +265,7 @@
     $('#choices').append(option)
   }
   $('.type-open').onclick = () => {
+    if (motion && workshop.id === 4) picked = 4
     choose(rows.find(row => row.slide === picked))
     lab.showModal()
     $('#choices [aria-pressed="true"]').scrollIntoView({ block: 'center' })
@@ -326,7 +361,7 @@
     if (compare.open && ['ArrowLeft','ArrowRight'].includes(e.key)) {
       e.preventDefault()
       step(e.key === 'ArrowLeft' ? -1 : 1)
-    } else if (!document.querySelector('dialog[open]') && e.key === '/') {
+    } else if (!motion && !document.querySelector('dialog[open]') && e.key === '/') {
       e.preventDefault()
       search.focus()
     }
@@ -339,9 +374,10 @@
   const retry = $('#retry-film')
   const notice = $('#film-notice')
   const watch = $('#watch-demo')
-  const formats = [watch.href, 'demo.webm']
+  const compact = matchMedia('(max-width: 650px)').matches || navigator.connection?.saveData
+  const formats = [(compact ? 'demo-mobile.mp4' : watch.href) + '?v=4', 'demo.webm?v=4']
   // Some in-app browsers report no codecs. Let the decoder try both files.
-  if (!video.canPlayType('video/mp4; codecs="avc1.64001F, mp4a.40.2"') &&
+  if (!video.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"') &&
       video.canPlayType('video/webm; codecs="vp9, opus"')) formats.reverse()
   let source = 0, attempt = 0
   function loadFilm(play) {
@@ -402,7 +438,7 @@
   })
 
   render()
-  const selectedFromUrl = filtered.find(row => row.id === init.get('compare'))
+  const selectedFromUrl = !motion && filtered.find(row => !row.study && row.id === init.get('compare'))
   if (init.get('demo') === '1' && typeof demo.showModal === 'function') openFilm(false)
   else if (selectedFromUrl) inspect(selectedFromUrl, init.get('frame'))
 })()

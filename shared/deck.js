@@ -288,6 +288,7 @@
     if (!el.classList.contains('active')) return
     remember(numberOf(el))
     update()
+    if (kind === 'gallery') fit()
     if (focus) el.querySelector('.tile-q[data-card="' + card.dataset.card + '"]').focus({ preventScroll: true })
   }
 
@@ -441,7 +442,8 @@
   function fit() {
     if (PRINT) return
     const width = page.clientWidth
-    const height = page.clientHeight - (document.fullscreenElement ? 0 : nav.offsetHeight)
+    const stripHeight = document.getElementById('motion-strip')?.offsetHeight || 0
+    const height = page.clientHeight - (document.fullscreenElement ? 0 : nav.offsetHeight + stripHeight)
     const scale = Math.max(.01, Math.min(width / 1920, height / 1080))
     const reading = !document.fullscreenElement && height - scale * 1080 > 165 && width <= 960
     document.body.classList.toggle('reading', reading)

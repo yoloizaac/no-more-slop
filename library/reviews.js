@@ -6,7 +6,7 @@ const collection = (() => {
   const groups = ['Decks', 'Panoramas', 'Reveals', 'Scenes', 'Stories', 'Motifs']
   const dimensions = ['Typography', 'Composition', 'Clarity', 'Motion', 'Navigation']
   const top = [
-    ['pack-gallery', 'Motion studies', 'Geist · Georgia', '22122', '55445', 'The contents page advertised 54 examples. It actually listed 66, with the panorama links squeezed into the last column.', 'Four illustrated chapter covers lead to the original slide numbers. The index searches every example and the library lists all four walks.'],
+    ['pack-gallery', 'Motion studies', 'Geist · Georgia', '22122', '55445', 'The contents page advertised 54 examples. It actually listed 66, with the panorama links squeezed into the last column.', 'Five chapter covers lead to 72 studies. Earlier links keep their numbers. The index searches every example and the library lists all four walks.'],
     ['v6-rubber-day', 'Rubber day', 'Alegreya Sans', '44443', '45455', 'The truck and train already carry the argument, but the opening gives no location and the appendix leaves other tags peeking round the selected card.', 'A place line anchors the dawn scene. Shorter headings leave the canopy clear. The train now assigns one of 20 codes per cell, and a selected tag has the stage to itself.'],
     ['v7-customs-desk', 'Customs desk', 'BS Stencil · Courier Prime', '45443', '45455', 'The evidence feels like real paperwork, yet the cover could belong to any case. In the appendix the map and findings compete for vertical space.', 'The file now carries P-0001 and Surat Thani. Its header uses tighter stencil lines, the validator map sits beside its findings, and the code key fits on the sheet.'],
     ['v5-swarm', 'Swarm', 'Geist · Geist Mono', '34323', '45455', 'With reduced motion, the field never formed the name. Glowing panel edges also competed with the two tiny orange cells.', 'A settled wordmark and a location line give the first frame a subject. Darker water tones, flat edges and brighter figures leave the map in front.'],
@@ -20,7 +20,7 @@ const collection = (() => {
     [1, 'Block word', 'Seven-row block alphabet', '44432', '45445', 'The apparent play button advanced the deck once the blocks had landed.', 'Replay now rebuilds the word. A warm floor gives the blocks a landing line and the button works from the keyboard.'],
     [2, 'Constellation', 'Alegreya Sans', '44342', '45454', 'The wide gap between mark and word made a short name feel slight against the star field.', 'A taller humanist face and more room between letters give the name a distinct silhouette. The navigation stays below the horizon.'],
     [3, 'Fill', 'Geist', '34342', '45445', 'A thin outline lost definition where the liquid approached the top of the letters.', 'Heavier strokes hold the liquid. A scale on the left makes the rise visible without a paragraph over the artwork.'],
-    [4, 'Fold', 'Chakra Petch', '44442', '55445', 'The square paper folds finished next to a rounded default wordmark.', 'Cut corners in the type echo the crease. The existing fold geometry still sizes itself from the word.'],
+    [4, 'Fold', 'Geist', '44442', '55545', 'The square paper folds finished next to a rounded default wordmark.', 'The name is printed across the entire sheet. The same strokes follow the hinges from the first close-up to the open fold.'],
     [5, 'Gift box', 'Alegreya Sans', '33332', '44445', 'The shared navy fallback swallowed the edges of the gift and the lowest confetti.', 'A warmer field separates the lid from the rays. The wider letterforms carry the same weight as the drawn outlines.'],
     [6, 'Grow', 'Alegreya Sans', '34342', '45445', 'The diagram used its bottom margin for an explanation that covered the soil texture.', 'The cutaway is visible to the edge. Softer letterforms sit on the same ground line as the stem.'],
     [7, 'Headlamp', 'Alegreya Sans', '44442', '45455', 'The caption covered the foot of the trees. The lettering felt separate from the rubber plantation pitch.', 'The lamp now reveals the same family as Rubber day. Cream letters stand apart from the cool mist.'],
@@ -73,11 +73,11 @@ const collection = (() => {
     [54, 'Squeeze', 'Geist', '43442', '45445', 'The old caption covered the feet of the press. The starting file size was faint.', 'The starting 48 MB is brighter and the 3 MB result gets the largest type. The press has its full base.'],
     [55, 'Strike list', 'Geist', '43442', '45445', 'The four list items were described as tools even though some were activities.', 'The title counts jobs and highlights the shared board. Removing the caption reveals the last crossed-out item.'],
     [56, 'Two accounts', 'Geist · Geist Mono', '43442', '55455', 'The records flagged a mismatch but made the audience subtract the totals.', 'The $180 difference is in the heading. Larger field labels keep the reference and account readable on both slips.'],
-    [57, 'Floor plan', 'Chakra Petch · Geist Mono', '33342', '45445', 'A room labelled “a room on the drawing” gave the walking dot no destination.', 'Studio 02 anchors the plan. Square display type and a smaller room label echo architectural lettering.'],
+    [57, 'Floor plan', 'Geist · Geist Mono', '33342', '55455', 'A room labelled “a room on the drawing” gave the walking dot no destination.', 'The lines of Studio 02 become walls and acoustic panels. The desk and microphone keep their positions as the camera tilts.'],
     [58, 'Glyph swarm', 'Geist · Geist Mono', '11222', '45445', 'An undefined font variable left a minute, nearly invisible mark at the centre of the still.', 'The word uses a loaded face at a fixed design size. A lime underline clears the baselines and the pen finishes on the right.'],
     [59, 'Panorama camera', 'Georgia Italic · Geist', '34342', '45444', 'The caption hid the foreground road, removing a useful cue to depth.', 'A concise dawn heading and a route line leave the road visible. The four long walks show how this camera carries a whole sequence.'],
     [60, 'Point field', 'Point drawing · Geist Mono', '34342', '44445', 'The explanation competed with the subtitle about what a point represents.', 'The subtitle gives a single unit per point. The diagram now has a clear lower margin.'],
-    [61, 'Powers of ten', 'Chakra Petch', '33322', '45445', 'The original said to look at everything and left a tiny targeting frame unexplained.', 'The line directs attention to the cove and its white frame. Cloud shadows are painted once as a layer.'],
+    [61, 'Powers of ten', 'Georgia', '33322', '45455', 'The original said to look at everything and left a tiny targeting frame unexplained.', 'A red survey pin marks the inlet. The flat contours rise into cliffs around the same bay as the camera moves closer.'],
     [62, 'Red thread', 'Alegreya Sans · Geist Mono', '22232', '45445', 'Two small floating labels said little about why they were connected.', 'A cotton tag and its wash instruction hang from the same thread. Dashed seams and eyelets put the type on fabric.'],
     [63, 'Ruler beam', 'Alegreya Sans · Courier Prime', '22332', '45445', 'The ruler sat on the lower edge behind a caption. One centred tag had nothing to balance against.', 'Two replies sit on opposite sides of the ruler. Raising the pivot leaves the eraser and the swing visible.'],
     [64, 'Stitch field', 'Geist Mono · stitch drawing', '32332', '55445', 'The old ratio block used at most 600 marks for a caption about 1,000. The wordmark used another part of the pool.', 'Twenty rows of fifty positions make the denominator countable. Exactly 941 are crosses and 59 show one diagonal.'],
@@ -135,7 +135,7 @@ const collection = (() => {
   const rows = top.map(([id, title, face, before, after, finding, change]) => {
     const walk = id.startsWith('pan-')
     const group = walk ? 'Panoramas' : 'Decks'
-    const count = totals[id] || (id === 'pack-gallery' ? 67 : 9)
+    const count = totals[id] || (id === 'pack-gallery' ? 73 : 9)
     return { id, title, face, before, after, finding, change, group, count,
       path: walk ? 'pack-gallery/' + id : id, slide: 0, cover: 0 }
   })

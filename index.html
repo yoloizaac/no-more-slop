@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>No More Slop · Motion library</title>
-  <meta name="description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta name="description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0b2430">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="No More Slop">
   <meta property="og:title" content="No More Slop · Motion library">
-  <meta property="og:description" content="Explore nine animated decks and 66 motion studies. Try your own word in 21 reveals and compare the original and revised designs.">
+  <meta property="og:description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
   <meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/">
   <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <meta property="og:image:width" content="1280">
@@ -24,6 +24,8 @@
   <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <link rel="stylesheet" href="shared/type.css">
   <link rel="stylesheet" href="library/library.css?v=2">
+  <link rel="stylesheet" href="pack-gallery/motion/player.css">
+  <link rel="stylesheet" href="library/motion.css">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="definitions" aria-hidden="true">
@@ -46,12 +48,57 @@
     </a>
     <nav aria-label="Library views">
       <button data-view="collection" aria-pressed="true">Collection</button>
+      <button data-view="motion" aria-pressed="false">Motion lab</button>
       <button data-view="review" aria-pressed="false">Design review</button>
     </nav>
     <button class="type-open primary"><span>Aa</span> Try your word <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
   </header>
 
   <main class="wrap">
+    <section id="workshop" aria-label="Motion lab" hidden>
+      <div class="lab-layout">
+        <div class="lab-stage">
+          <div class="lab-picture">
+            <canvas width="1280" height="720" role="img" aria-describedby="lab-note"></canvas>
+            <img id="field-edition" hidden alt="Earlier edition">
+          </div>
+          <div class="motion-transport"></div>
+        </div>
+        <div class="lab-description">
+          <div class="lab-step">
+            <span id="lab-position"></span>
+            <div>
+              <button id="lab-prev" aria-label="Previous study"><svg class="icon flip" aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="lab-next" aria-label="Next study"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="lab-type" id="lab-method"></div>
+          <h1 id="lab-title" aria-live="polite"></h1>
+          <p id="lab-note"></p>
+          <div class="lab-actions">
+            <a class="primary" id="lab-open">Open slide <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+            <button id="lab-earlier" aria-pressed="false" hidden>Earlier version</button>
+            <button id="lab-copy" title="Copy a link to this frame" aria-label="Copy a link to this frame">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+            </button>
+            <span id="lab-status" role="status"></span>
+          </div>
+          <details id="lab-review">
+            <summary>Design notes <span id="lab-grade"></span></summary>
+            <p id="lab-critique"></p>
+            <dl id="lab-breakdown"></dl>
+          </details>
+        </div>
+      </div>
+      <div class="lab-program">
+        <div class="lab-heading">
+          <h2>Motion <em>lab</em></h2>
+          <span>Six new studies and three 3D revisions</span>
+          <a id="lab-film" href="demo.mp4" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Watch demo</a>
+        </div>
+        <div id="lab-studies" role="group" aria-label="Choose a study"></div>
+      </div>
+    </section>
     <section class="feature" aria-labelledby="feature-title">
       <img id="sky" src="stills/sengkang/00.webp?v=2" alt="A lit window in a Singapore housing estate above the train line" fetchpriority="high">
       <div class="shade"></div>
@@ -61,7 +108,7 @@
         <p id="story-line">Kai waits for his mum to get home.</p>
         <div class="play-options">
           <a class="feature-play primary" id="story-play" href="pack-gallery/pan-hdb/index.html"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play story</a>
-          <a class="feature-play primary" id="watch-demo" href="demo.mp4">Watch demo <span>0:34</span></a>
+          <a class="feature-play primary" id="watch-demo" href="demo.mp4">Watch demo <span>0:50</span></a>
         </div>
       </div>
       <div class="scrubber">
@@ -94,7 +141,7 @@
 
     <section id="catalogue" aria-labelledby="collection-title">
       <div class="toolbar">
-        <h2 id="collection-title">Collection <sup id="total">75</sup></h2>
+        <h2 id="collection-title">Collection <sup id="total">81</sup></h2>
         <div class="tools">
           <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>
             <input type="search" id="filter" placeholder="Search designs or type" aria-label="Search designs or typefaces" autocomplete="off">
@@ -119,11 +166,11 @@
 
   <dialog id="demo" aria-labelledby="demo-title">
     <div class="dialog-head">
-      <h2 id="demo-title">No More Slop <small>34 seconds</small></h2>
+      <h2 id="demo-title">No More Slop <small>50 seconds</small></h2>
       <button data-close aria-label="Close demo"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="demo-screen">
-      <video id="film" controls playsinline preload="none" aria-label="Motion library demo" poster="social.jpg?v=2"></video>
+      <video id="film" controls playsinline preload="none" aria-label="Motion library demo" poster="social.jpg?v=4"></video>
       <button id="start-film" type="button" class="primary"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play demo</button>
     </div>
     <div class="film-actions">
@@ -134,6 +181,10 @@
     </div>
   </dialog>
 
+  <dialog id="frame-link" aria-labelledby="frame-link-title">
+    <div class="dialog-head"><h2 id="frame-link-title">Copy frame link</h2><button type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+    <input type="url" readonly aria-label="Link to this frame">
+  </dialog>
   <dialog id="compare" aria-labelledby="compare-title">
     <div class="dialog-head">
       <div><p class="eyebrow" id="compare-group"></p><h2 id="compare-title"></h2></div>
@@ -207,7 +258,19 @@
     <div class="dialog-head"><h2 id="manual-heading">Copy link</h2><button type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
     <input type="url" readonly aria-label="Link to this view">
   </dialog>
-  <script src="library/reviews.js"></script>
-  <script src="library/library.js?v=3"></script>
+  <script src="library/reviews.js?v=4"></script>
+  <script src="pack-gallery/motion/program.js"></script>
+  <script src="pack-gallery/motion/player.js"></script>
+  <script src="pack-gallery/motion/fold.js"></script>
+  <script src="pack-gallery/motion/studio.js"></script>
+  <script src="pack-gallery/motion/relief.js"></script>
+  <script src="pack-gallery/motion/print.js"></script>
+  <script src="pack-gallery/motion/orrery.js"></script>
+  <script src="pack-gallery/motion/postcards.js"></script>
+  <script src="pack-gallery/motion/afterbeat.js"></script>
+  <script src="pack-gallery/motion/crossing.js"></script>
+  <script src="pack-gallery/motion/moon.js"></script>
+  <script src="library/motion.js"></script>
+  <script src="library/library.js?v=4"></script>
 </body>
 </html>
