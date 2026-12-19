@@ -90,3 +90,9 @@
  #lab-review summary{min-height:50px}
 }
 @media(prefers-reduced-motion:reduce){#lab-studies button:hover img{transform:none}}
+.short-film{display:flex;align-items:center;gap:clamp(14px,3vw,38px);margin-top:42px;padding:20px 0;border-block:1px solid var(--rule)}
+.short-film img{width:clamp(92px,17vw,220px);aspect-ratio:16/9;object-fit:cover}
+.short-film small{font:500 clamp(10px,1vw,12px) var(--mono);color:var(--muted);text-transform:uppercase}
+.short-film em{display:block;font:italic clamp(24px,4vw,58px)/1.15 var(--serif);letter-spacing:-.055em}
+.short-film svg{margin-left:auto;flex:none}
+.short-film:hover em{color:#ac321b}

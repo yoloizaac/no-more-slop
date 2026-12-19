@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The last light · No More Slop</title>
+<meta name="description" content="A 24-second film about the last train home to Sengkang.">
+<meta property="og:title" content="The last light"><meta property="og:description" content="Sengkang, 1:14 am. A short film in six shots.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/last-light/window.jpg">
+<meta name="theme-color" content="#111211"><link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#111211;color:#f1eee4;font:16px Arial,sans-serif}body{max-width:1190px;width:91%;margin:0 auto;padding-bottom:36px}
+header,footer,section,nav{display:flex;align-items:center;justify-content:space-between}
+header{height:66px;border-bottom:1px solid #383936}
+a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ffb354}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #ffb354;outline-offset:4px}
+header a{font-size:18px;font-weight:700;letter-spacing:-.055em}header i{display:inline-block;background:repeating-linear-gradient(90deg,#f86035 0 6px,transparent 6px 9px);transform:skew(-20deg);width:24px;height:15px;margin:0 9px -1px 3px}
+small,nav span{font:12px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.09em;color:#b7b8ae}
+section{align-items:baseline;gap:16px;margin:22px 0 19px}
+h1{font:italic 400 clamp(48px,6.2vw,86px)/1 Georgia,serif;letter-spacing:-.068em;margin:0}
+main{max-width:min(100%,max(720px,calc((100dvh - 334px)*16/9)));margin:auto}
+figure{margin:0;position:relative;background:#070807;isolation:isolate}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+#play{position:absolute;left:4%;bottom:7%;border-radius:50%;height:72px;width:72px;background:#fff6e4ed;color:#181915;font-size:28px;padding-left:5px;box-shadow:0 2px 24px #1115}
+video:not([controls]){cursor:pointer}
+#play:hover{background:#ffb454}
+nav{border-top:1px solid #67695f;gap:5px;align-items:stretch}
+nav button{flex:1;min-width:0;position:relative;text-align:left;padding:15px 0;font-size:14px;letter-spacing:-.02em}
+nav span{display:block;font-size:11px;margin-bottom:6px}
+nav button[aria-current=true]{color:#ffb454}
+nav button[aria-current=true]:before{content:"";background:#ffb454;height:3px;position:absolute;inset:-2px 0 auto 0}
+footer{border-top:1px solid #383936;margin-top:14px;padding-top:18px;font-size:14px;gap:19px;flex-wrap:wrap}
+footer a:first-child{margin-right:auto}footer a,footer button{min-height:32px;display:flex;align-items:center}
+#url{width:100%;padding:10px}details{font-size:14px;color:#c6c5bd;line-height:1.55;margin:17px 0 0;max-width:66ch}summary{cursor:pointer}
+@media(max-width:670px){body{width:92%}header{height:56px}header a{font-size:16px}small{font-size:10px}section{display:block;margin:26px 0 17px}h1{margin-bottom:10px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}nav button{border-top:1px solid #383936;padding:13px 0}footer{gap:5px 16px;font-size:13px}#play{width:52px;height:52px;font-size:19px}}
+@media(max-height:500px) and (orientation:landscape){header,section{display:none}main{max-width:calc(100dvh * 16/9)}}
+</style></head>
+<body>
+<header><a href="../?view=motion"><i></i>No More Slop</a><small>Short film / 00:24</small></header>
+<main>
+<section><h1>The last light</h1><small>Sengkang · 1:14 am</small></section>
+<figure>
+<video controls playsinline preload="none" poster="window.jpg" aria-label="The last light, a short film with music and no spoken dialogue" src="film.mp4"><a href="film.mp4">Open the film</a></video>
+<button id="play" aria-label="Play film" hidden>▶</button>
+</figure>
+<nav aria-label="Choose a shot"></nav>
+<footer><a href="../?view=motion">← Motion lab</a><button id="share">Copy scene link</button><a href="film.mp4" download="The last light.mp4">Save MP4 ↓</a></footer>
+<input id="url" type="url" aria-label="Scene link" hidden readonly>
+<details><summary>Read the film</summary><p>“Don’t wait up.” A clock reads 1:14. A train crosses Sengkang beneath a red sky. A brass key turns. In a wall of dark apartments one square of light comes on. A bowl of rice sits beside a note that reads “I saved you the crispy bits. Mum.”</p><p>The soundtrack moves from the ticking clock to wheels on rails, the turn of a key and a quiet piano chord.</p></details>
+</main>
+<script>
+const q=s=>document.querySelector(s), film=q('video'), play=q('#play'),share=q('#share')
+const cues=[0,3.5,8,11.5,16.7,22]
+const sections=['The hour','Last train','The key','One window','The note','Coda']
+let selected=0
+function highlight(index){selected=index;buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))}
+function start(){play.hidden=true;film.controls=true;film.play().catch(()=>{play.hidden=!!film.error})}
+const buttons=sections.map((s,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>00:'+cues[i].toFixed(1).padStart(4,'0')+'</span>'+s
+ b.onclick=()=>{film.currentTime=cues[i];highlight(i);start()}
+ q('nav').append(b)
+ return b
+})
+const scene=Number(new URLSearchParams(location.search).get('shot'))-1
+if(Number.isInteger(scene)&&scene>0&&scene<cues.length){
+ film.preload='metadata';film.currentTime=cues[scene];highlight(scene)
+}else highlight(0)
+film.controls=false
+film.onclick=()=>{if(!film.controls)start()}
+play.hidden=false
+play.onclick=start
+film.onplay=()=>{play.hidden=true}
+film.onended=()=>{film.controls=false;play.hidden=false}
+film.onerror=()=>{film.controls=true;play.hidden=true}
+film.ontimeupdate=()=>highlight(Math.max(0,cues.filter(t=>t<=film.currentTime+.002).length-1))
+let timer
+share.onclick=async()=>{
+ const link='https://yoloizaac.github.io/no-more-slop/last-light/?shot='+(selected+1)
+ try{await navigator.clipboard.writeText(link);share.textContent='Link copied';clearTimeout(timer);timer=setTimeout(()=>share.textContent='Copy scene link',1700)}
+ catch{q('#url').hidden=false;q('#url').value=link;q('#url').select()}
+}
+</script></body></html>
