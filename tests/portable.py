@@ -30,6 +30,12 @@ def verify(browser, target):
     }""") == 130
     page.locator('#sequences').click()
     page.locator('a[href*="ref=aphelion"]').click()
+    page.locator('#compare-frame').click()
+    page.locator('#beats button').nth(8).click()
+    page.locator('#division').fill('62')
+    page.locator('#deep-link').click()
+    assert page.evaluate('window.clip').endswith('?ref=aphelion&shot=9')
+    page.locator('#return-film').click()
     page.locator('#brief-box summary').click()
     page.locator('#brief').fill('Make a workshop demo for a local team.')
     page.locator('#runtime').select_option('45')

@@ -285,6 +285,45 @@ const desk=(()=>{
   }
   listen('pair-film',()=>switchFilm('pair',video.currentTime))
   listen('clean-film',()=>switchFilm('clean',video.currentTime))
+  let comparison=-1
+  function compareShot(index,writeAddress=true){
+    if(!active?.film||!current)return
+    stop()
+    const {beats}=current
+    comparison=index<0?-1:clamp(index,0,beats.length-1)
+    const viewing=comparison>=0
+    $('player').hidden=viewing
+    $('wipe').hidden=!viewing
+    $('compare-frame').setAttribute('aria-pressed',String(viewing))
+    $('link-text').textContent=viewing?'Copy shot link':'Copy reference link'
+    if(viewing){
+      const b=beats[comparison]
+      $('compared').textContent=String(comparison+1).padStart(2,'0')+' / '+b.title
+      $('final-picture').src=guide.visual(b.art).image
+      $('pencil-picture').src=guide.visual(b.second).image
+      $('previous').disabled=!comparison
+      $('next').disabled=comparison===beats.length-1
+      const at=stage.duration(beats.slice(0,comparison+1))-b.seconds/2
+      if(video.hidden)frame(at)
+      else video.currentTime=at
+      for(const [i,btn] of [...$('beats').children].entries())btn.setAttribute('aria-current',String(i===comparison))
+    }
+    if(writeAddress){
+      const params=query()
+      if(viewing)params.set('shot',comparison+1)
+      else params.delete('shot')
+      route(params,true)
+    }
+  }
+  $('division').oninput=()=>$('wipe-stage').style.setProperty('--divide',$('division').value+'%')
+  listen('previous',()=>compareShot(comparison-1))
+  listen('next',()=>compareShot(comparison+1))
+  listen('return-film',()=>{compareShot(-1);$('compare-frame').focus({preventScroll:true})})
+  listen('compare-frame',()=>{
+    if(comparison>=0){compareShot(-1);return}
+    compareShot(stage.at(current.beats,video.hidden?cursor:video.currentTime).index)
+    $('division').focus({preventScroll:true})
+  })
   function setPlayer(data,editing=false,seconds=0){
     stop()
     current=data
@@ -318,7 +357,13 @@ const desk=(()=>{
     if(onlineFilm)$('original').href=base+'?ref='+ref.id
     $('original').textContent=onlineFilm?'Watch full film online ↗':ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
     bookmark(ref.id,original,$('save-ref'))
-    $('deep-link').onclick=()=>copy(base+'?'+(original?'ref=':'visual=')+encodeURIComponent(ref.id),'Reference link copied')
+    $('compare-frame').hidden=!ref.film
+    $('compare-frame').setAttribute('aria-pressed','false')
+    $('link-text').textContent='Copy reference link'
+    $('return-film').textContent=onlineFilm?'Back to sequence':'Back to film'
+    $('division').value=60;$('division').oninput()
+    $('deep-link').onclick=()=>copy(base+'?'+(original?'ref=':'visual=')+encodeURIComponent(ref.id)+
+      (comparison>=0?'&shot='+(comparison+1):''),comparison>=0?'Shot link copied':'Reference link copied')
     $('film-note').hidden=!ref.film
     $('film-note').textContent=onlineFilm?'This offline edition includes the paired stills and timing. Open the online film for animation and sound.':
       'The editor starts with paired stills and shot timings. Save the MP4 for the full animation and score.'
@@ -352,17 +397,21 @@ const desk=(()=>{
       btn.append(box,node('small','',tc+' / '+b.seconds+' s'),node('strong','',b.role+' · '+b.title),node('p','',b.cue))
       btn.onclick=()=>{
         stop()
-        if(ref.film&&!video.hidden)video.currentTime=at
+        if(comparison>=0)compareShot(i)
+        else if(ref.film&&!video.hidden)video.currentTime=at
         else frame(at)
-        $('player').scrollIntoView({block:'nearest'})
+        $(comparison>=0?'wipe':'player').scrollIntoView({block:'nearest'})
       }
       $('beats').append(btn)
       offset+=b.seconds
     }
     setPlayer(data)
+    const shot=Number(query().get('shot'))
+    if(ref.film&&Number.isInteger(shot)&&shot>=1&&shot<=data.beats.length)compareShot(shot-1,false)
   }
   async function show(){
     stop();hover++
+    comparison=-1;$('wipe').hidden=true
     clearTimeout(toastTimer);$('toast').textContent=''
     const token=++stamp
     video.onloadedmetadata=video.ontimeupdate=null

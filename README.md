@@ -29,6 +29,8 @@ Studio renders each frame at 30 fps when the browser supports H.264 encoding thr
 
 These two original films include a widescreen cut and a portrait cut with the finished shot above its drawing. Switch cuts to compare the same instant. The editor starts with paired stills and timings. Download the MP4 for the full animation and sound. The [film source](films/source.zip) includes the renderers, drawing code, scores and build instructions.
 
+Choose **Compare** to drag between a pencil panel and the finished frame. **Copy shot link** opens that particular pair for someone else. Try [the orbital wheel](https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion&shot=9) or [the first jellyfish](https://yoloizaac.github.io/no-more-slop/make/?ref=soundings&shot=7).
+
 ### Change
 
 - [Change · Reference @jordans.archivess](https://yoloizaac.github.io/no-more-slop/change/) — Watch the orbit, switch to the [laptop cut](https://yoloizaac.github.io/no-more-slop/change/?cut=laptop) or [download the source](change/source.zip).

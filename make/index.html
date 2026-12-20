@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=2">
+<link rel="stylesheet" href="make.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -52,9 +52,25 @@
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
   </section>
   <section id="inspect" hidden>
-    <div class="utility"><button class="back">← References</button><button id="deep-link"><svg><use href="#copy-icon"/></svg>Copy reference link</button></div>
+    <div class="utility"><button class="back">← References</button><button id="compare-frame" hidden aria-pressed="false">Compare</button><button id="deep-link"><svg><use href="#copy-icon"/></svg><span id="link-text">Copy reference link</span></button></div>
     <div class="workspace">
-      <div id="view-holder"></div>
+      <div id="view-holder">
+        <figure id="wipe" hidden>
+          <div id="wipe-stage">
+            <img id="final-picture" alt="Finished frame">
+            <img id="pencil-picture" alt="Storyboard drawing">
+            <span aria-hidden="true">↔</span>
+            <input type="range" id="division" min="0" max="100" value="60" aria-label="Reveal the finished frame over the storyboard drawing">
+          </div>
+          <figcaption>
+            <button id="previous" aria-label="Previous shot">←</button>
+            <strong id="compared" aria-live="polite"></strong>
+            <button id="next" aria-label="Next shot">→</button>
+            <button id="return-film">Back to film</button>
+          </figcaption>
+          <p>Drag across the picture to compare the film and drawing.</p>
+        </figure>
+      </div>
       <div class="about">
         <div class="eyebrow" id="ref-format"></div>
         <h1 id="ref-name"></h1>
@@ -191,7 +207,7 @@
 <script src="sheet.js"></script>
 <script src="capture.js"></script>
 <script src="files.js?v=2"></script>
-<script src="library.js?v=2"></script>
+<script src="library.js?v=3"></script>
 <script src="project.js?v=2"></script>
 </body>
 </html>
