@@ -3,12 +3,21 @@
   const $ = selector => document.querySelector(selector)
   const $$ = selector => [...document.querySelectorAll(selector)]
   const init = new URLSearchParams(location.search)
-  const home = ['All', 'New work', ...groups]
+  const home = ['All', 'New work', 'Saved', ...groups]
   const additions = motionProgram.filter(s => s.id > 66).map(s => ({
     id:'study-' + s.id, title:s.name, slide:s.id, cover:s.id, path:'pack-gallery',
     group:'New work', face:s.technique, headline:s.note, study:s
   }))
   const collectionRows = [...rows, ...additions]
+  const picks = designSelection(collectionRows,init,row=>{
+    if(group==='Saved'){
+      const at = filtered.indexOf(row)
+      render()
+      const next=$$('#entries .save-design input')
+      ;(next[Math.min(at,next.length-1)]||$('[data-group="Saved"]')).focus({preventScroll:true})
+    } else picks.update(group)
+  })
+  if(picks.shared.size)home.splice(3,0,'Shared')
   const recent = motionProgram.map(s => collectionRows.find(r => r.path === 'pack-gallery' && r.slide === s.id))
   let group = home.includes(init.get('group')) ? init.get('group') : 'All'
   let review = init.get('view') === 'review'
@@ -42,6 +51,7 @@
       params.set('study',workshop.id)
     }
     if (group !== 'All') params.set('group', group)
+    if (group === 'Shared') params.set('ids',[...picks.shared].join(','))
     if (search.value) params.set('q', search.value)
     if (walk.value !== '0') params.set('stop', walk.value)
     if (demo.open) params.set('demo','1')
@@ -125,6 +135,7 @@
       action.title = 'Motion lab'
       action.onclick = () => switchView('motion',row.slide)
     } else action.onclick = () => inspect(row)
+    if (!review) picks.mount(el,row)
     return el
   }
 
@@ -138,10 +149,11 @@
   }
   function render(study) {
     const q = search.value.trim().toLowerCase().split(/\s+/)
-    const pool = group === 'New work' ? recent : review ? rows : collectionRows
+    const pool = group === 'New work' ? recent : group === 'Saved' ? picks.mine :
+      group === 'Shared' ? picks.theirs : review ? rows : collectionRows
     filtered = pool.filter(row => {
       if (review && row.study) return false
-      if (group !== 'All' && group !== 'New work' && group !== row.group) return false
+      if (groups.includes(group) && group !== row.group) return false
       const current = recent.indexOf(row)
       const extra = current < 0 ? '' : motionProgram[current].technique + ' motion lab new work ' +
         ([4,57,61,68,69,72].includes(row.slide) ? '3d' : '')
@@ -157,6 +169,7 @@
     }
     if (motion) { workshop.open(study); return }
     if (!$('#workshop').hidden) workshop.close()
+    picks.update(group)
     for (const button of $$('[data-group]')) {
       button.setAttribute('aria-pressed', group === button.dataset.group)
     }
@@ -164,6 +177,13 @@
     $('#total').textContent = filtered.length
     $('#results').textContent = filtered.length + (filtered.length === 1 ? ' design' : ' designs')
     $('#empty').hidden = !!filtered.length
+    const noPicks=group==='Saved' && !picks.mine.length
+    $('#empty h3').textContent=noPicks?'Nothing saved yet':'No matches'
+    $('#empty p').textContent=noPicks?'Use the bookmark on a design to keep it here.':'Try another title or typeface.'
+    $('#clear').textContent=noPicks?'Browse all designs':'Clear filters'
+    const selection=$('.tools .copy-link')
+    selection.disabled=group==='Saved' && !filtered.length
+    selection.dataset.ids=group==='Saved'?filtered.map(row=>row.id).join(','):''
     $('#shuffle').disabled = !filtered.length
     $('#blind-open').disabled = !filtered.length
     $('#entries').replaceChildren(...filtered.map(makeCard))
@@ -453,7 +473,13 @@
     const name = button.getAttribute('aria-label')
     let timer
     button.addEventListener('click', async () => {
-      const link = location.href
+      const url = new URL(location.href)
+      if(button.dataset.ids){
+        url.search='';url.hash=''
+        url.searchParams.set('group','Shared')
+        url.searchParams.set('ids',button.dataset.ids)
+      }
+      const link = url.href
       try {
         await navigator.clipboard.writeText(link)
         clearTimeout(timer)

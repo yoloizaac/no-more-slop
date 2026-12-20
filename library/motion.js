@@ -21,6 +21,13 @@ function motionWorkshop({initial, art, player, changed}) {
   const transport = root.querySelector('.motion-transport')
   const old = document.getElementById('field-edition')
   const toggle = get('earlier')
+  const stops = {
+    fold:['First crease','Unfold','Rest'], studio:['Plan','Raise walls','Cutaway'],
+    relief:['Map','Zoom','Cove'], print:['Dots','Colour','Print'],
+    postcards:['Close-up','Spread','Rack'], afterbeat:['Needle','Lettering','Echo'],
+    crossing:['The line','Crossing','Timetable'], orrery:['Parts','Turn','Eye'],
+    moon:['Bamboo','Flight','Moon']
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let index = Math.max(0, motionProgram.findIndex(s => s.id === Number(initial)))
   let session, generation = 0
@@ -61,9 +68,39 @@ function motionWorkshop({initial, art, player, changed}) {
     old.hidden = !earlier
     canvas.setAttribute('aria-hidden', String(earlier))
     transport.inert = earlier
+    get('create').hidden = earlier
+    get('cues').hidden = earlier
     transport.classList.toggle('muted',earlier)
   }
   toggle.onclick = () => compare(old.hidden)
+  get('create').onclick=()=>{
+    if(!session || !old.hidden) return
+    session.pause()
+    const {time,angle}=session.frame()
+    const query=new URLSearchParams({art:motionProgram[index].key,layout:'art',time,view:angle})
+    location.assign('studio/index.html?'+query)
+  }
+  let grip
+  canvas.onpointerdown=e=>{
+    if(!session || !e.isPrimary || e.button!==0 || !old.hidden)return
+    grip={id:e.pointerId,x:e.clientX,start:session.frame().angle,active:false}
+    canvas.setPointerCapture(e.pointerId)
+  }
+  canvas.onpointermove=e=>{
+    if(!grip || e.pointerId!==grip.id)return
+    const d=e.clientX-grip.x
+    if(!grip.active && Math.abs(d)<7)return
+    if(!grip.active)session.pause()
+    grip.active=true
+    const knob=transport.querySelector('.motion-view input')
+    knob.value=Math.round(grip.start+d/canvas.clientWidth*220)
+    knob.dispatchEvent(new Event('input'))
+  }
+  canvas.onpointerup=e=>{
+    if(grip?.id===e.pointerId && !grip.active)transport.querySelector('.motion-play')?.click()
+    grip=null
+  }
+  canvas.onpointercancel=canvas.onlostpointercapture=()=>{grip=null}
   const thumbs = motionProgram.map((s,i) => {
     const b = document.createElement('button')
     const img = new Image()
@@ -87,6 +124,21 @@ function motionWorkshop({initial, art, player, changed}) {
     const [mark, before, critique] = motionNotes[s.key]
     get('position').textContent = pad(index+1) + ' / ' + pad(motionProgram.length)
     get('title').textContent = s.name
+    grip=null
+    get('create').disabled=true
+    get('cues').replaceChildren(...stops[s.key].map((name,i)=>{
+      const cue=document.createElement('button')
+      const position=[0,s.key==='crossing'?510:500,1000][i]
+      cue.textContent=name
+      cue.title=(s.duration*position/1000).toFixed(2)+' seconds'
+      cue.onclick=()=>{
+        const clock=transport.querySelector('.motion-time input')
+        if(!clock)return
+        clock.value=position
+        clock.dispatchEvent(new Event('input'))
+      }
+      return cue
+    }))
     get('method').textContent = s.technique
     get('note').textContent = s.note
     get('open').href = player({path:'pack-gallery',slide:s.id})
@@ -120,6 +172,7 @@ function motionWorkshop({initial, art, player, changed}) {
       session = playStudy(transport,canvas,s,{initial:initialFrame,autoplay:old.hidden && !reduced.matches &&
         !new URLSearchParams(location.search).has('still') && !document.querySelector('dialog[open]')})
       get('copy').disabled = false
+      get('create').disabled = false
     })
   }
   function select(i) {
@@ -155,6 +208,7 @@ function motionWorkshop({initial, art, player, changed}) {
       drawStudy()
     },
     close() {
+      grip=null
       root.hidden = true
       generation++
       session?.destroy()

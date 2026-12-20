@@ -4,6 +4,23 @@
 
 [![Watch the demo. A two-car train crosses Sengkang at night.](social.jpg)](https://yoloizaac.github.io/no-more-slop/?demo=1)
 
+## Make a slide or a short film
+
+[Open Studio](https://yoloizaac.github.io/no-more-slop/studio/). Pick one of 14 drawings and motion studies. Drag to change the scene, choose a frame, then set the type and colours. Export a PNG or a silent clip in widescreen, 4:3, square or vertical format. **Copy link** keeps the settings and your text in the link.
+
+Studio renders each frame at 30 fps when the browser supports H.264 encoding through WebCodecs. Otherwise, it offers real-time recording in MP4 or WebM where available. Keep the tab open while exporting. The recorder can skip frames on slower devices.
+
+## Watch the films
+
+- [Change · Reference @jordans.archivess](https://yoloizaac.github.io/no-more-slop/change/) — Watch the orbit, switch to the [laptop cut](https://yoloizaac.github.io/no-more-slop/change/?cut=laptop) or [download the source](change/source.zip).
+- [Change II · Reference @mind.of.vighnesh](https://yoloizaac.github.io/no-more-slop/change/ii/) — Follow the 27 blocks, try the [widescreen cut](https://yoloizaac.github.io/no-more-slop/change/ii/?cut=slide) or [download the source](change/ii/source.zip).
+
+Choose a cut to keep watching from the same moment. **Scroll through** lets you study eight shots at your own pace. Each film page includes an offline player. The projects use audio and imagery from the supplied recordings. Check permissions before reusing that material.
+
+## Find and share references
+
+Bookmark designs in the [library](https://yoloizaac.github.io/no-more-slop/), then open **Saved** and copy a link to the visible selection. Opening that link leaves the recipient’s bookmarks intact. [Where the eye goes](https://yoloizaac.github.io/no-more-slop/references/) explains five design decisions with examples you can try.
+
 In [Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion), try sliding the colours apart in **Kingfisher** or turning the [recording studio](https://yoloizaac.github.io/no-more-slop/?view=motion&study=57). Use the chain icon to share a particular frame.
 
 For slower connections, [play the smaller MP4](https://yoloizaac.github.io/no-more-slop/demo-mobile.mp4) (8.73 MB). The [design notes](MOTION.md) explain how the pieces work.
@@ -15,3 +32,7 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 [Follow the train from night to sunrise](https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-hdb/index.html) or [watch a freight train deliver the letters](https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#19). Select **Try your word** in the library to change the lettering.
 
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
+
+## Check a local copy
+
+Run `python tests/release.py` with Playwright for Python and Google Chrome to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.

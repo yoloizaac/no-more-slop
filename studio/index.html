@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · No More Slop</title>
+<meta name="description" content="Turn a motion study into a slide, cover or short clip. Choose a drawing, set the type and export it in your browser.">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f8f7f2">
+<meta property="og:title" content="Studio · No More Slop">
+<meta property="og:description" content="Make a title slide or motion loop from a drawing.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/studio/cover.jpg">
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../shared/type.css"><link rel="stylesheet" href="studio.css">
+</head><body>
+<header><a href="../" class="brand">No More Slop</a><span class="slash">/</span><h1>Studio</h1>
+<a class="lab" href="../?view=motion">Motion lab</a><button id="share" class="outline">Copy link</button><button id="export" class="primary">Export <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button></header>
+<main>
+<div id="workspace">
+ <section class="proof" aria-label="Live artwork">
+  <div id="surface"><canvas id="picture" width="1280" height="720" aria-label="Slide preview" role="img"></canvas></div>
+  <div class="transport">
+   <button id="play" aria-label="Play animation" title="Play (Space)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg></button>
+   <output id="elapsed" for="time">0.00</output>
+   <input type="range" aria-label="Time in the animation" min="0" max="1000" value="700" id="time">
+   <select id="duration" aria-label="Clip duration"><option value="3">3 s</option><option value="6" selected>6 s</option><option value="10">10 s</option></select>
+   <button id="expand" title="Expand preview" aria-label="Expand preview"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <div id="poses" role="group" aria-label="Choose a frame"></div>
+ </section>
+ <section id="controls" aria-label="Design controls">
+  <div class="section-head"><h2>Composition</h2><button id="reset">Reset</button></div>
+  <fieldset id="edit">
+   <label class="stack">Artwork<select id="art"></select></label>
+   <div class="pair">
+    <label class="stack">Format<select id="format"><option value="wide">Slide · 16:9</option><option value="vertical">Story · 9:16</option><option value="square">Square · 1:1</option><option value="classic">Classic · 4:3</option></select></label>
+    <label class="stack">Layout<select id="layout"><option value="cover">Cover</option><option value="print">Print</option><option value="rail">Title strip</option><option value="art">Art only</option></select></label>
+   </div>
+   <label class="adjust"><span id="view-name">Rotation</span><input type="range" id="view" min="-100" max="100" value="0"><output for="view" id="amount">0</output></label>
+   <label class="stack" id="fold-wrap" hidden>Word on paper<input id="word" autocomplete="off" maxlength="8" value="Lumen"></label>
+   <div id="lettering">
+    <div class="pair"><label class="stack">Title<input id="title" maxlength="50" autocomplete="off" spellcheck="false"></label>
+    <label class="stack">Typeface<select id="font"><option value="grotesk">Geist</option><option value="serif">Georgia Italic</option><option value="stencil">BS Stencil</option><option value="mono">Geist Mono</option><option value="warm">Alegreya Sans</option></select></label></div>
+    <label class="stack">Caption<input id="caption" maxlength="72" autocomplete="off" spellcheck="false"></label>
+   </div>
+   <div id="colour-head" class="section-head"><h2>Colour</h2><span id="palette-name"></span></div>
+   <div id="palettes" role="group" aria-label="Choose a palette"></div>
+   <div id="inks">
+    <label><input type="color" id="paper">Paper</label>
+    <label><input type="color" id="ink">Type</label>
+    <label><input type="color" id="accent">Accent</label>
+   </div>
+   <div id="proof-note"><span id="ratio"></span><button id="fix" hidden>Fix contrast</button></div>
+  </fieldset>
+   <p class="tip">Drag across the artwork to adjust the scene. Tap a frame to hold it.</p>
+ </section>
+</div>
+<section class="specimens">
+ <div class="section-head"><h2>Pick a <em>starting point</em></h2><span>Change &nbsp; / &nbsp; Motion lab</span></div>
+ <div id="starters"></div>
+</section>
+<footer><a href="../change/">Change ↗</a><a href="../change/ii/">Change II ↗</a><a href="../references/">Design references ↗</a></footer>
+</main>
+<dialog id="delivery" aria-labelledby="delivery-title">
+ <div class="section-head"><h2 id="delivery-title">Export</h2><button id="close" aria-label="Close export">×</button></div>
+ <div id="options">
+  <button id="png"><strong>Save frame</strong><small></small></button>
+  <button id="clip"><strong>Save motion</strong><small></small></button>
+  <button id="tokens"><strong>Copy colours and font</strong><small>CSS variables for this design</small></button>
+ </div>
+ <div id="recording" hidden><p id="working">Rendering in this tab…</p><progress id="meter" aria-label="Video progress" max="1" value="0"></progress><button id="cancel">Cancel</button></div>
+ <p id="export-status" role="status"></p><a id="download" download hidden>Save again ↓</a>
+</dialog>
+<dialog id="fallback" aria-labelledby="fallback-title"><h2 id="fallback-title">Copy this text</h2><textarea readonly></textarea><button>Close</button></dialog>
+<div id="toast" role="status"></div>
+<noscript>Studio needs JavaScript. <a href="../change/screen.mp4">Watch Change as an MP4.</a></noscript>
+<script src="../change/objects.js"></script>
+<script src="../change/optics.js"></script>
+<script src="cube.js"></script>
+<script src="../pack-gallery/motion/program.js"></script>
+<script src="../pack-gallery/motion/player.js"></script>
+<script src="../pack-gallery/motion/fold.js"></script>
+<script src="../pack-gallery/motion/studio.js"></script>
+<script src="../pack-gallery/motion/relief.js"></script>
+<script src="../pack-gallery/motion/print.js"></script>
+<script src="../pack-gallery/motion/orrery.js"></script>
+<script src="../pack-gallery/motion/postcards.js"></script>
+<script src="../pack-gallery/motion/afterbeat.js"></script>
+<script src="../pack-gallery/motion/crossing.js"></script>
+<script src="../pack-gallery/motion/moon.js"></script>
+<script src="art.js"></script>
+<script src="editor.js"></script>
+<script src="mp4.js"></script>
+<script src="export.js"></script>
+</body></html>
