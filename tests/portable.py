@@ -47,6 +47,13 @@ def verify(browser, target):
         page.locator('#sheet').click()
     sheet.value.save_as(target / 'sheet.png')
     assert (target / 'sheet.png').read_bytes().startswith(b'\x89PNG')
+    # Some mobile playback policies provide metadata without the loadeddata event.
+    page.evaluate("""()=>{
+        const add = HTMLMediaElement.prototype.addEventListener
+        HTMLMediaElement.prototype.addEventListener = function(type,...args){
+            if(type!=='loadeddata')return add.call(this,type,...args)
+        }
+    }""")
     page.locator('#capture').click()
     page.locator('#capture-file').set_input_files(ROOT/'films/soundings/clean.mp4')
     page.locator('#capture-start').click()

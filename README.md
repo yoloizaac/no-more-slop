@@ -4,11 +4,15 @@
 
 Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.
 
+To swap one picture, select a shot in the editor and return to **References**. Choose a visual and apply it to that shot. To restyle a sequence, pick another sequence and choose **Keep my words and visuals**. The editor changes the colours, orientation and compatible layouts, keeping your text, pictures and timing.
+
 **Tailor the prompt to my project** takes your brief and a target duration. Copy the result and attach the PNG from **Reference sheet** to show a collaborator the framing and timing. A shared reference link contains the reference ID and leaves your draft private.
 
 **Use stills from my video** samples your recording at the midpoint of each shot, scaled to the reference timeline. Keep the stills, pair them with automatic outlines or place them on slides. Your browser reads the video locally. The editable project includes the extracted pictures and leaves out the original recording and audio.
 
 Export a PowerPoint with editable headings and speaker notes, a slide PNG, a silent video, subtitles, a standalone HTML storyboard or a project file. The artwork in PowerPoint is a picture. A full-image layout keeps your copy in the shot plan. Save the project JSON to continue on another device.
+
+The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
 [Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the interactive editor, all 16 plans and 130 visuals. Open the website for the full films with their soundtracks and links to the original collection.
 

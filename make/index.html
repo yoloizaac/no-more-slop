@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=3">
+<link rel="stylesheet" href="make.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -30,6 +30,11 @@
   <button id="open-project" class="pill">Open project</button>
   <input type="file" accept=".json,application/json" id="open-file" hidden>
 </header>
+<aside id="recovery" hidden aria-label="Draft recovery">
+  <p id="save-notice" role="alert"></p>
+  <button id="save-copy" class="pill dark">Save project file</button>
+  <button id="retry-save">Retry</button>
+</aside>
 <main class="wrap">
   <section id="browse">
     <div class="intro">
@@ -205,9 +210,10 @@
 <script src="artwork.js"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js"></script>
-<script src="capture.js"></script>
-<script src="files.js?v=2"></script>
-<script src="library.js?v=3"></script>
-<script src="project.js?v=2"></script>
+<script src="capture.js?v=4"></script>
+<script src="files.js?v=4"></script>
+<script src="library.js?v=4"></script>
+<script src="draft.js"></script>
+<script src="project.js?v=4"></script>
 </body>
 </html>

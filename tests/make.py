@@ -11,6 +11,116 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://library.invalid/'
 
+def check_gallery(page):
+    cards = page.locator('#gallery .card')
+    assert cards.count() == 16
+    labels = cards.locator('.purpose').all_text_contents()
+    assert len(labels) == 16
+    assert set(labels) == {'PowerPoint', 'Hackathon demo', 'Explainer', 'Product launch', 'Short video'}
+    link = cards.nth(8).locator('a')
+    link.scroll_into_view_if_needed()
+    y = page.evaluate('scrollY')
+    link.click()
+    page.wait_for_selector('#beats button')
+    length = page.evaluate('history.length')
+    page.locator('#inspect .back').click()
+    page.wait_for_selector('#gallery .card')
+    page.wait_for_function('y=>Math.abs(scrollY-y)<50', arg=y)
+    assert page.evaluate('history.length') == length
+    page.evaluate('window.scrollTo(0,0)')
+
+
+def check_format(page):
+    for value, ratio in [('vertical','9:16'), ('wide','16:9')]:
+        page.locator('#format').select_option(value)
+        assert page.locator('#timeline canvas').evaluate_all(
+            '(items,vertical)=>items.length>0 && items.every(c=>(c.width<c.height)===vertical)', value=='vertical')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('#export').click()
+        page.wait_for_selector('#files[open]')
+        for option in ('pptx','png','video'):
+            assert ratio in page.locator('#'+option).inner_text()
+        page.locator('#files [data-dismiss]').click()
+
+
+def check_reuse(page, output):
+    # Replacing a single image must not restyle the rest of the presentation.
+    page.locator('#timeline button').first.click()
+    original = page.evaluate('project.draft.beats')
+    page.locator('#edit .back').click()
+    page.locator('#visuals').click()
+    page.locator('a[href*="visual=camera"]').first.click()
+    page.locator('#start').click()
+    page.locator('#restyle').click()
+    page.wait_for_selector('#timeline button')
+    updated = page.evaluate('project.draft.beats')
+    assert updated[0]['art'] == 'camera'
+    assert updated[1:] == original[1:]
+    assert updated[0]['title'] == original[0]['title']
+    page.locator('#export').click()
+    with page.expect_download() as download:
+        page.locator('#pptx').click()
+    download.value.save_as(output / 'reused.pptx')
+    with ZipFile(output / 'reused.pptx') as deck:
+        words = ElementTree.fromstring(deck.read('ppt/slides/slide1.xml')).itertext()
+        assert 'A Friday rehearsal' in ' '.join(words)
+    page.locator('#files [data-dismiss]').click()
+    page.goto(HOST+'make/?ref=field')
+    page.locator('#start').click()
+    page.locator('#restyle').click()
+    page.wait_for_function("project.draft.ref==='field'")
+    assert page.evaluate("project.draft.beats[0].art==='camera'")
+    assert page.evaluate("project.draft.beats[0].voice") == original[0]['voice']
+
+
+def check_storage(page, output):
+    page.add_init_script("""{
+        const set = Storage.prototype.setItem
+        Storage.prototype.setItem = function(key,value) {
+            if(key === 'no-more-slop.draft.v1' && value.length > 50000)
+                throw new DOMException('Test storage limit','QuotaExceededError')
+            return set.call(this,key,value)
+        }
+    }""")
+    page.goto(HOST+'make/?edit=1')
+    page.wait_for_selector('#timeline button')
+    page.locator('#photo-file').set_input_files(ROOT/'change/ii/portrait.jpg')
+    page.wait_for_function("""()=>{
+        const saved = JSON.parse(localStorage.getItem('no-more-slop.draft.v1'))
+        return saved.record && project.draft.beats[0].photo && document.querySelector('#storage').textContent.includes('Saved')
+    }""")
+    photo = page.evaluate('project.draft.beats[0].photo')
+    page.reload()
+    page.wait_for_selector('#timeline button')
+    assert page.evaluate('project.draft.beats[0].photo') == photo
+    page.locator('#title').fill('First tab')
+    page.wait_for_function("document.querySelector('#storage').textContent.includes('Saved')")
+    other = page.context.new_page()
+    other.goto(HOST+'make/?edit=1')
+    other.wait_for_selector('#timeline button')
+    other.locator('#title').fill('Latest version')
+    other.wait_for_function("document.querySelector('#storage').textContent.includes('Saved')")
+    page.goto(HOST)
+    other.reload()
+    other.wait_for_selector('#timeline button')
+    assert other.locator('#title').input_value() == 'Latest version'
+    other.close()
+    page.goto(HOST+'make/?edit=1')
+    page.wait_for_selector('#timeline button')
+    page.evaluate("Object.defineProperty(window,'indexedDB',{value:null})")
+    page.locator('#title').fill('Only in this tab')
+    page.wait_for_selector('#recovery')
+    closing = "dispatchEvent(new Event('beforeunload',{cancelable:true}))"
+    assert not page.evaluate(closing)
+    with page.expect_download() as dl:
+        page.locator('#save-copy').click()
+    dl.value.save_as(output / 'backup.json')
+    backup = json.loads((output/'backup.json').read_bytes())
+    assert backup['beats'][0]['title'] == 'Only in this tab'
+    assert backup['beats'][0]['photo'] == photo
+    assert page.evaluate(closing)
+    print('Quota fallback, stale tab and emergency download passed', flush=True)
+
 
 def check(browser, width, output):
     errors = []
@@ -44,7 +154,7 @@ def check(browser, width, output):
     page.wait_for_selector('#timeline button')
     assert page.locator('#timeline button').count() == 3
     page.goto(HOST+'make/')
-    assert page.locator('.card').count() >= 14
+    check_gallery(page)
     for category in ('slides','launch','hackathon','explainer','video'):
         page.locator(f'[data-mode={category}]').click()
         assert page.locator('.card').count() >= 2, category
@@ -58,7 +168,16 @@ def check(browser, width, output):
     page.locator('#start').click()
     page.locator('#new').click()
     page.wait_for_function("project.draft.ref==='fix'")
+    page.wait_for_selector('#timeline button')
+    check_format(page)
     page.locator('#title').fill('A Friday rehearsal')
+    if mobile:
+        page.locator('#title').focus()
+        page.wait_for_function("""()=>{
+            const preview=document.querySelector('#preview').getBoundingClientRect()
+            const input=document.querySelector('#title').getBoundingClientRect()
+            return preview.top>=0 && preview.bottom<=input.top && input.bottom<=innerHeight
+        }""")
     page.locator('#voice').fill('Does Room 02 have a booking?')
     page.locator('#seconds').fill('4.5')
     page.locator('#timeline button').nth(1).click()
@@ -83,16 +202,15 @@ def check(browser, width, output):
         assert b'A Friday rehearsal' in deck.read('ppt/slides/slide1.xml')
         assert b'Does Room 02' in deck.read('ppt/notesSlides/notesSlide1.xml')
     page.locator('#files [data-dismiss]').click()
-    page.goto(HOST+'make/?ref=field')
-    page.locator('#start').click()
-    page.locator('#restyle').click()
-    page.wait_for_function("project.draft.ref==='field'")
+    check_reuse(page,output)
     page.reload()
     page.wait_for_selector('#timeline button')
     assert page.locator('#title').input_value() == 'A Friday rehearsal'
     page.locator('#open-file').set_input_files(output / 'project.json')
     page.locator('#new').click()
     page.wait_for_function("project.draft.ref==='fix'")
+    if not mobile:
+        check_storage(page, output)
     assert not errors, errors
     print(width, 'filters, shortlist, order, reuse, downloads and import passed', flush=True)
     context.close()

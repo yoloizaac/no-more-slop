@@ -109,6 +109,14 @@ const files=(()=>{
     const css='*{box-sizing:border-box}html{font:17px/1.5 Arial,sans-serif;background:#f8f7f2;color:#1c2019}body{max-width:1120px;width:91%;margin:5vw auto}h1,h2,p{margin:0}h1{font:italic clamp(46px,7vw,100px)/1 Georgia;letter-spacing:-.06em}h2{font-size:32px;line-height:1.1;letter-spacing:-.04em}header{margin:22px 0 36px}article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4vw;border-top:1px solid #aaa;padding:32px 0;break-inside:avoid}img{width:100%;max-height:480px;object-fit:contain;display:block}small{font:14px monospace;color:#aa361b;display:block;margin-bottom:18px}blockquote{font:italic 23px/1.3 Georgia;margin:20px 0}p{margin-top:16px}.note{color:#52554d}div{overflow-wrap:anywhere}@media(max-width:680px){article{display:block}img{margin-bottom:22px}}@media print{body{margin:auto}h1{font-size:42px}h2{font-size:21px}p,blockquote{font-size:14px}img{max-height:265px}article{padding:15px 0}}'
     return new Blob(['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><header><h1>'+title+'</h1><p>'+pages.length+' shots · '+fraction(time)+' seconds</p></header>'+pages.join('')+'</body></html>'],{type:'text/html;charset=utf-8'})
   }
+  const projectFile=d=>new Blob([JSON.stringify(d,null,2)],{type:'application/json'})
+  function backup(d){
+    const a=document.createElement('a')
+    const href=URL.createObjectURL(projectFile(d))
+    a.href=href;a.download=label(d)+'.json'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(href),60000)
+  }
   let active,url,config,draft,shot
   const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&
     ['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8'].find(m=>MediaRecorder.isTypeSupported(m))
@@ -167,8 +175,12 @@ const files=(()=>{
   }
   function videoHint(){
     $('video').disabled=!config&&!mime
-    $('video-spec').textContent=config?'MP4 · 1080p · 30 fps · silent':mime?
-      (mime.includes('mp4')?'MP4':'WebM')+' · real time · silent':'Unavailable in this browser'
+    const ratio=draft.format==='vertical'?'9:16 portrait':'16:9 landscape'
+    const n=draft.beats.length
+    $('pptx').querySelector('span').textContent=ratio+' · '+n+(n===1?' slide':' slides')+' with speaker notes'
+    $('png').querySelector('span').textContent=ratio+' · PNG · '+frames[draft.format].join(' × ')
+    $('video-spec').textContent=config?ratio+' · MP4 · 1080p · 30 fps · silent':mime?
+      ratio+' · '+(mime.includes('mp4')?'MP4':'WebM')+' · real time · silent':'Unavailable in this browser'
   }
   function progress(n,total){
     $('meter').value=n/total
@@ -181,7 +193,7 @@ const files=(()=>{
     const {signal}=active
     $('progress').hidden=false;$('downloads').hidden=true;$('meter').value=0
     try{
-      if(type==='save')return save(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),'json')
+      if(type==='save')return save(projectFile(draft),'json')
       if(type==='script')return save(subtitles(draft),'srt')
       await stage.prepare(draft.beats)
       if(signal.aborted)throw signal.reason
@@ -234,5 +246,5 @@ const files=(()=>{
   $('files').onclose=()=>active?.abort()
   $('files').oncancel=e=>{if(active){e.preventDefault();active.abort()}}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.abort()})
-  return {open,prompt,adapt}
+  return {open,prompt,adapt,backup}
 })()

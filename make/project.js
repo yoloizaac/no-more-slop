@@ -1,7 +1,6 @@
 // Only the draft and bookmark IDs persist locally. Share links never include the draft.
 const project=(()=>{
-  const {$,listen,read,write,flash,node,thumb,stop,route}=desk
-  const storage='no-more-slop.draft.v1'
+  const {$,listen,flash,node,thumb,stop,openEditor}=desk
   const history=[]
   const saved=desk.saved
   const text=(x,max)=>String(x??'').replace(/[\u0000-\u0008\u000B-\u001F]/g,' ').slice(0,max)
@@ -34,15 +33,52 @@ const project=(()=>{
     })
     return draft
   }
-  let draft=null,index=0,revision=0,lastField=null,slot='art',saveTimer
-  try{const input=read(storage,null);if(input)draft=validate(input)}catch{flash('The saved project could not be read. You can open a project file.')}
+  let draft=null,index=0,revision=0,lastField=null,slot='art',saveTimer=null,saveVersion=0
+  async function open(){
+    let failed=false
+    try{
+      const input=await draftStore.load()
+      if(input)draft=validate(input)
+    }catch{failed=true}
+    await desk.show()
+    if(failed)flash('The saved project could not be read. You can open a project file.')
+  }
   const current=()=>draft.beats[index]
   const startTime=()=>stage.duration(draft.beats.slice(0,index))
-  function persist(){
-    clearTimeout(saveTimer)
-    const ok=write(storage,draft)
-    $('storage').textContent=ok?'Saved on this device':'Save a project file. Browser storage is full or unavailable.'
+  function guard(event){
+    event.preventDefault()
+    event.returnValue=true
   }
+  function pending(){
+    clearTimeout(saveTimer)
+    saveVersion++
+    $('storage').textContent='Saving…'
+    window.addEventListener('beforeunload',guard)
+  }
+  async function persist(){
+    pending()
+    saveTimer=null
+    const version=saveVersion
+    const result=await draftStore.save(draft)
+    if(version!==saveVersion||result==='stale')return
+    const ok=result==='saved',other=result==='conflict'
+    $('storage').textContent=ok?'Saved on this device':'Changes only in this tab'
+    $('recovery').hidden=ok
+    if(ok){
+      window.removeEventListener('beforeunload',guard)
+      return
+    }
+    $('save-notice').textContent=other?
+      'Another tab saved a different draft. Save this version as a file before reloading.':
+      'This browser couldn’t save your draft. Download a copy before leaving.'
+    $('retry-save').hidden=other
+  }
+  listen('retry-save',persist)
+  listen('save-copy',()=>{
+    files.backup(draft)
+    window.removeEventListener('beforeunload',guard)
+    $('save-notice').textContent='Download requested. Keep the JSON file to reopen this version.'
+  })
   function remember(input){
     if(input&&lastField===input)return
     lastField=input||null
@@ -54,24 +90,38 @@ const project=(()=>{
     if(next.beats.length>150){flash('This project holds up to 150 shots. Save it and start a new one.');return}
     remember();draft=next;index=at
     persist()
-    route({edit:1})
+    openEditor()
   }
   function start(template,imported=false){
     const next=validate(template)
     if(!draft)return apply(next)
     const modal=$('replace-dialog')
+    const oneVisual=!imported&&!next.ref&&next.beats.length===1
     $('match').textContent='Your draft “'+(draft.name||'Untitled')+'” has '+draft.beats.length+(draft.beats.length===1?' shot.':' shots.')
     $('restyle').hidden=imported
+    $('restyle').querySelector('strong').textContent=oneVisual?'Use on shot '+(index+1):'Keep my words and visuals'
+    $('restyle').querySelector('span').textContent=oneVisual?
+      'Replace only the selected picture. Keep the text and timing.':
+      'Apply the new colours, canvas and compatible layouts to this draft.'
+    $('append').querySelector('span').textContent=next.beats.length===1?
+      'Add one shot at the end of the sequence.':'Put these shots at the end of the sequence.'
     $('restyle').onclick=()=>{
       const updated=structuredClone(draft)
-      updated.theme=next.theme;updated.ref=next.ref
-      updated.format=next.format
-      updated.beats=updated.beats.map((b,i)=>{
-        const model=next.beats[i%next.beats.length]
-        return {...model,role:b.role,title:b.title,body:b.body,voice:b.voice,cue:b.cue||model.cue,seconds:b.seconds,
-          photo:b.photo,sketch:b.sketch,art:imported?b.art:model.art}
-      })
-      modal.close();apply(updated,Math.min(index,updated.beats.length-1))
+      if(oneVisual){
+        replaceVisual(updated.beats[index],'art',next.beats[0].art)
+      }else{
+        updated.theme=next.theme;updated.ref=next.ref
+        updated.format=next.format
+        updated.beats.forEach((b,i)=>{
+          const layout=next.beats[i%next.beats.length].layout
+          // Don't hide the user's copy or remove one side of an existing pair.
+          if(b.layout==='compare'||b.layout==='type')return
+          if(layout==='compare'&&!b.second&&!b.sketch)return
+          if(layout==='type'||(['poster','compare'].includes(layout)&&b.layout!=='poster'))return
+          b.layout=layout
+        })
+      }
+      modal.close();apply(updated,index)
     }
     $('append').onclick=()=>{
       modal.close()
@@ -89,12 +139,12 @@ const project=(()=>{
   }
   function marker(updatePlayer=true){
     const b=current()
+    $('timeline').dataset.format=draft.format
     if(updatePlayer)desk.setPlayer(draft,true,startTime()+(b.pose??.82)*(b.seconds-1/30))
     $('shot-id').textContent='Shot '+(index+1)+' of '+draft.beats.length+' / '+stage.time(stage.duration(draft.beats))
     $('remove').disabled=draft.beats.length===1
     $('left').disabled=!index;$('right').disabled=index===draft.beats.length-1
     $('cue').textContent=b.cue
-    $('sub-field').hidden=$('offstage').hidden=false
     const silentText=['compare','poster'].includes(b.layout)
     $('sub-field').hidden=silentText;$('offstage').hidden=!silentText
     $('main-pic').hidden=b.layout==='type'
@@ -119,8 +169,10 @@ const project=(()=>{
     const b=draft.beats[i],button=$('timeline').children[i]
     if(!button)return
     const canvas=button.firstChild
-    const mini={...draft,format:'wide'}
-    stage.paint(canvas,b,b.pose,mini)
+    const portrait=draft.format==='vertical'
+    const width=portrait?171:304,height=portrait?304:171
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    stage.paint(canvas,b,b.pose,draft)
     button.querySelector('small').textContent=String(i+1).padStart(2,'0')+' / '+b.seconds+' s'
     button.querySelector('span').textContent=b.title||b.role||'Shot '+(i+1)
     button.setAttribute('aria-pressed',String(index===i))
@@ -141,7 +193,6 @@ const project=(()=>{
     $('timeline').replaceChildren()
     for(const [i,b] of draft.beats.entries()){
       const btn=node('button'),thumb=node('canvas')
-      thumb.width=304;thumb.height=171
       btn.append(thumb,node('small'),node('span'));btn.onclick=()=>moveTo(i,true)
       $('timeline').append(btn);drawThumb(i)
     }
@@ -159,10 +210,10 @@ const project=(()=>{
         current()[fields[id]]=value
       }
       marker()
-      if(['theme','project'].includes(id))draft.beats.forEach((b,i)=>drawThumb(i))
+      if(['theme','project','format'].includes(id))draft.beats.forEach((b,i)=>drawThumb(i))
       else drawThumb(index)
-      $('storage').textContent='Saving…'
-      clearTimeout(saveTimer);saveTimer=setTimeout(persist,260)
+      pending()
+      saveTimer=setTimeout(persist,260)
     }
     field.onblur=()=>{lastField=null;if(id==='seconds')field.value=current().seconds}
   }
@@ -176,6 +227,27 @@ const project=(()=>{
     remember();fn();persist()
     render().catch(e=>flash(e.message))
   }
+  // A phone keyboard can shrink the visible window without changing the layout viewport.
+  const mobile=matchMedia('(max-width:830px)')
+  function revealField(){
+    const field=document.activeElement
+    if(!mobile.matches||!field?.closest('#edit .workbench')||!field.matches('input:not([type=range]),textarea'))return
+    const viewport=window.visualViewport
+    const height=viewport?.height||innerHeight
+    const top=viewport?.offsetTop||0
+    const preview=$('edit-holder')
+    preview.style.setProperty('--keyboard-space',Math.round(height*.30)+'px')
+    const box=field.getBoundingClientRect()
+    const first=top+preview.offsetHeight+23
+    const last=top+height-20-$('recovery').offsetHeight
+    if(box.top<first||box.bottom>last){
+      const y=first+Math.max(0,(last-first-box.height)/2)
+      window.scrollBy(0,box.top-y)
+    }
+  }
+  $('edit').addEventListener('focusin',()=>requestAnimationFrame(revealField))
+  $('edit').addEventListener('focusout',()=>$('edit-holder').style.removeProperty('--keyboard-space'))
+  window.visualViewport?.addEventListener('resize',revealField)
   for(const [key,step] of [['left',-1],['right',1]])listen(key,()=>change(()=>{
     const i=index+step
     draft.beats.splice(i,0,...draft.beats.splice(index,1));index=i
@@ -188,6 +260,15 @@ const project=(()=>{
     change(()=>draft.beats.splice(++index,0,{role:'New shot',title:'',body:'',cue:'',voice:'',art:'camera',second:'',seconds:5,layout:'feature',pose:.82}))
   })
 
+  function replaceVisual(beat,field,id){
+    beat[field]=id
+    beat[field==='art'?'photo':'sketch']=''
+    if(field==='art'){
+      delete beat.range
+      beat.angle=beat.view=0
+      if(beat.layout==='type')beat.layout='feature'
+    }
+  }
   function picker(){
     const query=$('asset-search').value.toLowerCase().trim()
     const group=$('asset-group').value
@@ -200,15 +281,7 @@ const project=(()=>{
       b.onclick=async()=>{
         try{await stage.load(id)}catch(e){flash(e.message);return}
         $('choose-dialog').close()
-        change(()=>{
-          const currentShot=current()
-          currentShot[slot]=id
-          currentShot[slot==='art'?'photo':'sketch']=''
-          if(slot==='art'){
-            delete currentShot.range
-            currentShot.angle=currentShot.view=0
-          }
-        })
+        change(()=>replaceVisual(current(),slot,id))
       }
       $('picker').append(b)
     }
@@ -235,11 +308,11 @@ const project=(()=>{
     try{
       if(file.size>32*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
       const bitmap=await createImageBitmap(file)
-      const c=node('canvas'),ratio=Math.min(1,1920/Math.max(bitmap.width,bitmap.height))
+      const c=node('canvas'),ratio=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
       c.width=Math.max(1,Math.round(bitmap.width*ratio));c.height=Math.max(1,Math.round(bitmap.height*ratio))
       const ctx=c.getContext('2d')
       ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close()
-      const url=picture(c.toDataURL('image/jpeg',.9))
+      const url=picture(c.toDataURL('image/jpeg',.82))
       await stage.load(url)
       if(target===current())change(()=>target[field]=url)
     }catch{flash('Choose a JPG, PNG or WebP under 32 MB.')}
@@ -256,7 +329,9 @@ const project=(()=>{
       start(next,true)
     }catch{flash('Choose a valid project JSON exported by this library.')}
   }
-  window.addEventListener('pagehide',()=>{if(draft&&saveTimer)persist()})
+  const flush=()=>{if(draft&&saveTimer!==null)persist()}
+  window.addEventListener('pagehide',flush)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
   function selectPlaying(i){
     if(index===i||!draft?.beats[i])return
     index=i;lastField=null
@@ -264,6 +339,6 @@ const project=(()=>{
     sync(false)
   }
   listen('export',()=>{stop();files.open(draft,index)})
-  return {get draft(){return draft},start,fromSaved,render,selectPlaying}
+  return {get draft(){return draft},open,start,fromSaved,render,selectPlaying}
 })()
-desk.show()
+project.open()

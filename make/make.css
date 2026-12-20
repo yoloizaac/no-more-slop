@@ -66,6 +66,8 @@ sup{font:var(--mono);font-size:11px;align-self:flex-start;margin-top:5px}
 .bookmark:not(:disabled):hover{background:#ffdfcd;color:#742204}
 .card h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;font-size:clamp(20px,1.55vw,26px)}
 .card h3 svg{width:18px;height:18px}
+.card .purpose{display:block;margin-top:14px;font-size:11px;letter-spacing:.055em}
+.card .purpose+h3{margin-top:4px}
 .card p{margin-top:6px;max-width:45ch;font-size:15px;color:var(--muted);text-wrap:pretty}
 .card .source,#ref-name small{display:block;color:var(--muted);font:480 13px/1.4 Geist,sans-serif;margin-top:6px;letter-spacing:-.015em}
 #shortlist{margin-bottom:26px;flex-wrap:wrap;gap:12px}
@@ -92,6 +94,7 @@ footer.wrap{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0 38px
 #capture{margin-top:7px}
 #capture-dialog label{display:grid;gap:6px;font-size:14px;font-weight:560;margin:18px 0}
 #capture-dialog progress{width:100%;margin-top:15px;accent-color:var(--red)}
+#capture-dialog video{height:124px;object-fit:contain;background:#121413;margin-top:12px;border-radius:6px}
 #capture-message{font-size:14px;color:var(--red);margin:10px 0 16px}
 #capture-dialog :is(input,select){font-weight:450}
 .rule{padding-top:20px;border-top:1px solid var(--rule);margin-top:29px}
@@ -152,6 +155,11 @@ canvas#preview,video{display:block;width:100%;max-height:68dvh;object-fit:contai
 .editor details textarea{margin-top:8px}
 details summary{display:list-item;cursor:pointer}
 .help,#storage,.privacy{font-size:13px;color:var(--muted)}
+#recovery{position:fixed;z-index:15;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,720px);display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid #b46c40;border-radius:12px;background:#fff3d8;box-shadow:0 5px 24px #191b1726}
+#save-notice{flex:1;font-size:15px;line-height:1.35}
+#retry-save{font-weight:600;min-height:42px;padding:0 4px}
+body:has(#recovery:not([hidden])){padding-bottom:155px}
+@media(max-width:640px){#recovery{flex-wrap:wrap;gap:9px 19px;padding:12px 15px}#save-notice{flex-basis:100%;font-size:14px}#save-copy{min-height:40px}}
 #pace{margin-top:-10px}
 #pace.tight{color:#a33818}
 .privacy{margin-top:29px}
@@ -166,6 +174,8 @@ details summary{display:list-item;cursor:pointer}
 #timeline small{margin:10px 0 3px}
 #timeline span{font-size:14px;font-weight:550;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #timeline button canvas{background:#111}
+#timeline[data-format=vertical] button{flex-basis:clamp(84px,13%,108px)}
+#timeline[data-format=vertical] canvas{aspect-ratio:9/16}
 dialog{color:inherit;border:none;border-radius:13px;background:var(--paper);width:min(92%,510px);padding:26px;max-height:88dvh}
 dialog::backdrop{background:#171916ad;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
@@ -208,6 +218,15 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:830px){
  .workspace,.workbench{display:flex;flex-direction:column;gap:24px}
  .workspace>div{width:100%}
+ .workbench{gap:0;align-items:stretch}
+ .workbench>div:first-child{display:contents}
+ .workbench :is(.project-controls,.subtitle,#timeline){width:100%;min-width:0}
+ #edit-holder{position:sticky;top:0;z-index:4;background:var(--paper);padding:5px 0 9px}
+ #edit-holder .screen{min-height:0}
+ #edit-holder #preview{max-height:min(30dvh,256px,var(--keyboard-space,256px))}
+ #edit-holder #transport{padding-block:5px}
+ .workbench :is(input,select,button,textarea){scroll-margin-block:min(39dvh,324px) 24px}
+ .workbench .editor{margin-top:8px}
  .workbench .editor{display:grid;grid-template-columns:1fr}
  #formats{gap:0 19px}
  .toolbar{gap:10px}
@@ -245,7 +264,6 @@ body:has(dialog[open]){overflow:hidden}
  footer a{font-size:13px}
  .project-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:13px;gap:9px}
  .project-controls label:first-child{grid-column:1/-1}
- .workbench #preview{max-height:46dvh}
  #beats strong{font-size:16px}
  #beats p{font-size:14px}
  #beats small{font-size:11px}
@@ -275,4 +293,8 @@ body:has(dialog[open]){overflow:hidden}
  .views button{font-size:13px}
  #beats{gap:23px 12px}
  .subtitle{flex-wrap:wrap;gap:10px}
+}
+@media(max-height:440px) and (max-width:830px){
+ #edit-holder #preview{max-height:min(26dvh,var(--keyboard-space,26dvh))}
+ .workbench :is(input,select,button,textarea){scroll-margin-top:calc(26dvh + 64px)}
 }

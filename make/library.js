@@ -38,16 +38,31 @@ const desk=(()=>{
       $('manual').value=text;$('copy-dialog').showModal();$('manual').select()
     }
   }
-  function route(params,replace=false){
+  history.scrollRestoration='manual'
+  function route(params,replace=false,state=replace?history.state:null){
     const suffix=new URLSearchParams(params).toString()
     const url=guide.bundle?'#'+suffix:location.pathname+(suffix?'?'+suffix:'')
-    try{history[replace?'replaceState':'pushState'](null,'',url)}catch{location.search=suffix;return}
+    try{history[replace?'replaceState':'pushState'](state,'',url)}catch{location.search=suffix;return}
     if(!replace)show()
   }
+  function leaveGallery(params,focus=null){
+    history.replaceState({y:scrollY,focus},'',location.href)
+    route(params,false,{gallerySteps:1})
+  }
+  function openEditor(){
+    if(!$('browse').hidden)return leaveGallery({edit:1})
+    if(!$('edit').hidden)return show()
+    const steps=history.state?.gallerySteps
+    route({edit:1},false,steps?{gallerySteps:steps+1}:null)
+  }
   function goHome(){
+    const steps=history.state?.gallerySteps
+    if(steps){history.go(-steps);return}
+    // A shared link has no previous library entry. Replace it in place.
     const params=query()
     for(const k of ['edit','ref','visual','shot','from'])params.delete(k)
-    route(params)
+    route(params,true,null)
+    show()
   }
   function thumb(id,alt='',lazy=true){
     const info=guide.visual(id)
@@ -143,10 +158,13 @@ const desk=(()=>{
       title.replaceChildren(text)
     }
     title.append(svg('out'))
-    a.append(fig,title,node('p','',ref&&d.film?d.project+' · '+d.why:d.why))
+    a.append(fig)
+    if(ref&&mode==='all')a.append(node('span','eyebrow purpose',guide.formats[d.format]))
+    a.append(title,node('p','',ref&&d.film?d.project+' · '+d.why:d.why))
     a.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-      e.preventDefault();history.replaceState({y:scrollY},'',location.href);route(params)
+      e.preventDefault()
+      leaveGallery(params,e.detail===0?a.href:null)
     }
     animate(a,d.hero,ref?d:null)
     const mark=node('button','bookmark')
@@ -240,7 +258,11 @@ const desk=(()=>{
     if(!$('edit').hidden&&moving)project.selectPlaying(index)
     if(list.children[index]?.getAttribute('aria-current')!=='true'){
       for(const [n,child] of [...list.children].entries())child.setAttribute('aria-current',String(n===index))
-      if(moving&&list===$('timeline'))list.children[index]?.scrollIntoView({block:'nearest',inline:'nearest'})
+      // Advance the strip without moving the page away from the active field.
+      if(moving&&list===$('timeline')&&list.children[index]){
+        const item=list.children[index].getBoundingClientRect(),bounds=list.getBoundingClientRect()
+        if(item.right>bounds.right||item.left<bounds.left)list.scrollLeft+=item.left-bounds.left-5
+      }
     }
   }
   function toggle(){
@@ -442,7 +464,10 @@ const desk=(()=>{
         $('search').value=params.get('q')||''
         gallery()
       }
-      if(stamp===token)window.scrollTo(0,!ref&&!editing?history.state?.y||0:0)
+      if(stamp!==token)return
+      const back=!ref&&!editing?history.state:null
+      if(back?.focus)[...$('gallery').querySelectorAll('a')].find(a=>a.href===back.focus)?.focus({preventScroll:true})
+      window.scrollTo(0,back?.y||0)
     }catch(e){
       console.error(e)
       if(stamp!==token)return
@@ -452,7 +477,7 @@ const desk=(()=>{
   }
   document.querySelectorAll('.back').forEach(el=>el.onclick=goHome)
   document.querySelectorAll('[data-dismiss]').forEach(el=>el.onclick=()=>el.closest('dialog').close())
-  listen('resume',()=>route({edit:1}))
+  listen('resume',openEditor)
   window.addEventListener('popstate',show)
-  return {show,flash,copy,stop,setPlayer,frame,route,thumb,node,svg,listen,$,read,write,saved}
+  return {show,flash,copy,stop,setPlayer,frame,openEditor,thumb,node,svg,listen,$,saved}
 })()
