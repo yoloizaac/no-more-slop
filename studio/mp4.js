@@ -50,9 +50,9 @@ const studioMP4 = (() => {
     try{return (await VideoEncoder.isConfigSupported(config)).supported?config:null}
     catch{return null}
   }
-  async function encode(config,state,signal,progress){
-    const {width,height}=config, count=state.duration*fps
-    const canvas=document.createElement('canvas'), paint=makePainter()
+  async function encode(config,state,signal,progress,paint=makePainter()){
+    const {width,height}=config, count=Math.round(state.duration*fps)
+    const canvas=document.createElement('canvas')
     canvas.width=width;canvas.height=height
     const samples=[],keys=[]
     let description, failure
@@ -86,7 +86,7 @@ const studioMP4 = (() => {
       encoder.configure(config)
       for(let i=0;i<count;i++){
         if(signal.aborted || failure)throw failure||signal.reason
-        paint(canvas,state,i/(count-1))
+        paint(canvas,state,i/(count-1),false,i)
         const frame=new VideoFrame(canvas,{timestamp:stamp(i),duration:stamp(i+1)-stamp(i)})
         try{encoder.encode(frame,{keyFrame:i%fps===0})}finally{frame.close()}
         progress(i+1,count)

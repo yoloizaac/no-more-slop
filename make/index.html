@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference library · No More Slop</title>
+<meta name="description" content="Pick a reference for a talk, demo or film. Study the timing, borrow the structure and make a version with your own material.">
+<meta property="og:title" content="Reference library · No More Slop">
+<meta property="og:description" content="Slide and video examples with editable storyboards, presenter notes and downloadable files.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/make/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../shared/type.css">
+<link rel="stylesheet" href="make.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="save-icon" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4Z"/></symbol>
+  <symbol id="find-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="out-icon" viewBox="0 0 24 24"><path d="M7 5h12v12M5 19 19 5"/></symbol>
+  <symbol id="down-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="../">No More Slop</a>
+  <nav aria-label="Workspaces"><a href="./" id="home">References</a><a href="../">Collection</a><a href="../studio/">Studio ↗</a></nav>
+  <button id="resume" class="pill dark" hidden>My project</button>
+  <button id="open-project" class="pill">Open project</button>
+  <input type="file" accept=".json,application/json" id="open-file" hidden>
+</header>
+<main class="wrap">
+  <section id="browse">
+    <div class="intro">
+      <h1>What are you <em>making?</em></h1>
+      <p>Choose a starting point. See the shots, copy the prompt or build your own version.</p>
+    </div>
+    <div id="formats" role="group" aria-label="What are you making?"></div>
+    <div class="toolbar">
+      <div role="group" class="views" aria-label="Browse">
+        <button id="sequences" aria-pressed="true">Sequences <sup></sup></button>
+        <button id="visuals" aria-pressed="false">Visuals <sup></sup></button>
+        <button id="saved" aria-pressed="false"><svg><use href="#save-icon"/></svg>Saved <sup></sup></button>
+      </div>
+      <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Search by name or technique"></label>
+    </div>
+    <div id="shortlist" hidden>
+      <p id="selection-count"></p><button id="use-saved" class="pill dark">Start with saved visuals</button><button id="share-saved" class="pill">Copy selection link</button>
+    </div>
+    <div id="gallery"></div>
+    <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
+  </section>
+  <section id="inspect" hidden>
+    <div class="utility"><button class="back">← References</button><button id="deep-link"><svg><use href="#copy-icon"/></svg>Copy reference link</button></div>
+    <div class="workspace">
+      <div id="view-holder"></div>
+      <div class="about">
+        <div class="eyebrow" id="ref-format"></div>
+        <h1 id="ref-name"></h1>
+        <p id="ref-why"></p>
+        <div class="buttons"><button class="pill dark" id="start">Use this reference</button><button class="pill" id="prompt">Copy prompt</button></div>
+        <div class="rule"><h3>What to borrow</h3><p id="ref-method"></p></div>
+        <div class="buttons"><a id="original" class="text-link" hidden>See original ↗</a><button id="save-ref"></button></div>
+      </div>
+    </div>
+    <div class="subtitle"><h2>Shot <em>plan</em></h2><p id="ref-count"></p></div>
+    <div id="beats"></div>
+  </section>
+  <section id="edit" hidden>
+    <div class="utility"><button class="back">← References</button><span id="storage" role="status"></span><button id="undo" disabled>Undo</button><button class="pill dark" id="export">Export <svg><use href="#down-icon"/></svg></button></div>
+    <div class="workspace workbench">
+      <div>
+        <div id="edit-holder"></div>
+        <div class="project-controls">
+          <label>Project name<input id="project" maxlength="56" autocomplete="off"></label>
+          <label>Canvas<select id="format"><option value="wide">16:9</option><option value="vertical">9:16</option></select></label>
+          <label>Look<select id="theme"></select></label>
+        </div>
+        <div class="subtitle"><h2>Sequence</h2><button class="pill" id="add">+ Add shot</button></div>
+        <div id="timeline" role="group" aria-label="Choose a shot"></div>
+      </div>
+      <div class="editor">
+        <div class="shot-header">
+          <div class="eyebrow" id="shot-id"></div>
+          <button id="left" aria-label="Move shot earlier">←</button><button id="right" aria-label="Move shot later">→</button>
+          <button id="remove">Remove</button>
+        </div>
+        <div id="cue"></div>
+        <div class="properties">
+          <div class="pair"><label>Layout<select id="layout"></select></label><label>Seconds<input type="number" min="1" max="30" step=".1" id="seconds"></label></div>
+          <label>Headline<input id="title" maxlength="72" autocomplete="off"></label>
+          <label id="sub-field">Supporting line<textarea id="body-copy" rows="2" maxlength="150"></textarea></label>
+          <p class="help" id="offstage" hidden>This layout keeps text off the picture. Your headline stays in the shot plan.</p>
+          <div class="replace" id="main-pic"><span id="visual-title">Visual</span><button id="choose">Browse</button><button id="upload">Add image</button></div>
+          <div class="replace" id="second-pic" hidden><span id="board-title">Sketch</span><button id="choose-board">Browse</button><button id="upload-board">Add image</button></div>
+          <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-file" hidden>
+          <label id="pose-field">Slide frame<input type="range" id="pose" min="0" max="100" step="1"></label>
+          <label>Speaker notes or voiceover<textarea id="voice" rows="3" maxlength="720"></textarea></label>
+          <div class="help" id="pace" role="status"></div>
+          <details><summary>Shot direction</summary><textarea id="direction" aria-label="Shot direction" maxlength="380" rows="3"></textarea></details>
+        </div>
+      </div>
+    </div>
+    <p class="privacy">Your draft stays in this browser. Save a project file to move it to another device.</p>
+  </section>
+  <div id="player" hidden>
+    <div class="screen">
+      <canvas id="preview" width="1280" height="720" role="img" aria-label="Sequence preview"></canvas>
+      <video id="watch" controls playsinline preload="metadata" hidden></video>
+    </div>
+    <div id="transport"><button id="play" aria-label="Play sequence"><svg><use href="#play-icon"/></svg></button><output id="elapsed"></output><input id="scrub" aria-label="Sequence time" type="range" min="0" max="1000" step="1"><output id="end"></output></div>
+    <div class="choices" id="film-controls" hidden><button id="pair-film">Storyboard pair</button><button id="clean-film">Finished film</button><a id="get-film" download>Save MP4 ↓</a></div>
+  </div>
+</main>
+<footer class="wrap"><a href="../references/">Design notes ↗</a><a href="../?view=motion#films">Films ↗</a><a href="https://github.com/yoloizaac/no-more-slop">Source code ↗</a></footer>
+<dialog id="replace-dialog">
+  <div class="dialog-top"><h2>Use this reference</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p id="match"></p>
+  <div id="actions">
+    <button id="restyle"><strong>Keep my words</strong><span>Try this layout and look on the current draft.</span></button>
+    <button id="append"><strong>Add to my project</strong><span>Put these shots at the end of the sequence.</span></button>
+    <button id="new"><strong>Start a new draft</strong><span>Replace the current draft. You can undo this change.</span></button>
+  </div>
+</dialog>
+<dialog id="choose-dialog">
+  <div class="dialog-top"><h2>Choose a visual</h2><button data-dismiss aria-label="Close">×</button></div>
+  <div class="toolbar"><input type="search" id="asset-search" placeholder="Find a visual" aria-label="Find a visual"><select id="asset-group" aria-label="Visual type"></select></div>
+  <div id="picker"></div>
+</dialog>
+<dialog id="files">
+  <div class="dialog-top"><h2>Export</h2><button data-dismiss aria-label="Close">×</button></div>
+  <div id="downloads">
+    <button id="pptx"><strong>PowerPoint</strong><span>Editable text, images and native speaker notes</span></button>
+    <button id="video"><strong>Video</strong><span id="video-spec"></span></button>
+    <button id="plan"><strong>Storyboard</strong><span>Self-contained HTML with pictures, timing and direction</span></button>
+    <button id="outline"><strong>Copy production prompt</strong><span>Give the shot plan to a designer or AI tool</span></button>
+    <button id="script"><strong>Subtitles</strong><span>Timed SRT file from your voiceover</span></button>
+    <button id="save"><strong>Editable project</strong><span>Open this JSON file here to resume your work</span></button>
+  </div>
+  <div id="progress" hidden><progress id="meter" max="1" aria-label="Export progress"></progress><button id="cancel" class="pill">Cancel</button></div>
+  <p id="result" role="status"></p><a id="download" download hidden>Save file again ↓</a>
+</dialog>
+<dialog id="copy-dialog"><div class="dialog-top"><h2>Copy this text</h2><button data-dismiss aria-label="Close">×</button></div><textarea readonly id="manual" rows="10" aria-label="Text to copy"></textarea></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to choose and edit a reference. <a href="../references/">Read the design notes.</a></noscript>
+<script src="../library/reviews.js"></script>
+<script src="../change/objects.js"></script>
+<script src="../change/optics.js"></script>
+<script src="../studio/cube.js"></script>
+<script src="../pack-gallery/motion/program.js"></script>
+<script src="../pack-gallery/motion/player.js"></script>
+<script src="../pack-gallery/motion/fold.js"></script>
+<script src="../pack-gallery/motion/studio.js"></script>
+<script src="../pack-gallery/motion/relief.js"></script>
+<script src="../pack-gallery/motion/print.js"></script>
+<script src="../pack-gallery/motion/orrery.js"></script>
+<script src="../pack-gallery/motion/postcards.js"></script>
+<script src="../pack-gallery/motion/afterbeat.js"></script>
+<script src="../pack-gallery/motion/crossing.js"></script>
+<script src="../pack-gallery/motion/moon.js"></script>
+<script src="../studio/art.js"></script>
+<script src="../studio/mp4.js"></script>
+<script src="catalog.js"></script>
+<script src="artwork.js"></script>
+<script src="powerpoint.js"></script>
+<script src="files.js"></script>
+<script src="library.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

@@ -219,7 +219,8 @@
       const el = PI/2 - (1.01 + .035*view)*turn
       const ca = cos(az), sa = sin(az), se = sin(el), ce = cos(el)
       const scale = 1.64 - .12*turn - .18*sin(PI*turn) - .055*turn*Math.max(0,-view)
-      const cx = 1261, cy = 519 + 110*ce*scale*walls
+      const artworkOnly = ctx.canvas.dataset.artworkOnly === 'true'
+      const cx = artworkOnly ? 960 : 1261, cy = 519 + 110*ce*scale*walls
       function project(x,y,z=0) {
         x -= 300
         y -= 210
@@ -604,6 +605,7 @@
       dimension(project(612,420,base),project(612,0,base),48,'4 200')
 
       // The revision cloud and the route marker carry over from the plan.
+      if (artworkOnly) { ctx.restore(); return }
       ctx.letterSpacing = '-8px'
       label(ctx,'Just',76,306,132,ink,675,'Geist')
       label(ctx,'one',384,306,136,ink,675,'Geist')

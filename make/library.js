@@ -1,0 +1,386 @@
+const desk=(()=>{
+  const $=id=>document.getElementById(id)
+  const node=(tag,cls,text)=>{
+    const el=document.createElement(tag)
+    if(cls)el.className=cls
+    if(text)el.textContent=text
+    return el
+  }
+  const svg=id=>{
+    const el=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    const use=document.createElementNS(el.namespaceURI,'use')
+    use.setAttribute('href','#'+id+'-icon')
+    el.setAttribute('aria-hidden','true');el.append(use)
+    return el
+  }
+  const listen=(id,fn)=>$(id).addEventListener('click',fn)
+  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+  const write=(key,object)=>{try{localStorage.setItem(key,JSON.stringify(object));return true}catch{return false}}
+  const savedKey='no-more-slop.saved.v1', plansKey='no-more-slop.sequences.v1'
+  const readSet=(key,check)=>{
+    const list=read(key,[])
+    return new Set(Array.isArray(list)?list.filter(check):[])
+  }
+  const saved=readSet(savedKey,id=>guide.art.has(id))
+  const plans=readSet(plansKey,id=>guide.refs.has(id))
+  const modes={all:'All',...guide.formats}
+  const video=$('watch'),canvas=$('preview')
+  const query=()=>new URLSearchParams(location.search)
+  const base='https://yoloizaac.github.io/no-more-slop/make/'
+  const searchText=value=>value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s]/g,' ')
+  let toastTimer, active, current, tab, mode, refs, cursor,playing=false,first,run,stamp=0,hover=0
+  function flash(s){
+    $('toast').textContent=s
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3500)
+  }
+  async function copy(text,message='Copied'){
+    try{await navigator.clipboard.writeText(text);flash(message)}catch{
+      $('manual').value=text;$('copy-dialog').showModal();$('manual').select()
+    }
+  }
+  function route(params,replace=false){
+    const suffix=new URLSearchParams(params).toString()
+    const url=location.pathname+(suffix?'?'+suffix:'')
+    try{history[replace?'replaceState':'pushState'](null,'',url)}catch{location.search=suffix;return}
+    if(!replace)show()
+  }
+  function goHome(){
+    const params=query()
+    for(const k of ['edit','ref','visual','shot','from'])params.delete(k)
+    route(params)
+  }
+  function thumb(id,alt='',lazy=true){
+    const info=guide.visual(id)
+    const img=node('img')
+    img.alt=alt
+    if(lazy)img.loading='lazy'
+    img.src=info.custom?'posters/'+info.custom+'.webp':info.image
+    return img
+  }
+  function activeIDs(){
+    const params=query()
+    const select=(key,check)=>[...new Set((params.get(key)||'').split(',').filter(check))]
+    const images=select('ids',id=>guide.art.has(id))
+    const recipes=select('plans',id=>guide.refs.has(id))
+    const shared=images.length+recipes.length>0
+    return {shared,images:shared?images:[...saved],recipes:shared?recipes:[...plans]}
+  }
+  function bookmark(id,ref,button){
+    const picks=ref?plans:saved
+    const update=()=>{
+      const on=picks.has(id)
+      button.setAttribute('aria-pressed',String(on))
+      const name=ref?guide.refs.get(id).name:guide.visual(id).name
+      button.setAttribute('aria-label',(on?'Remove from Saved, ':'Save ')+name)
+      button.title=on?'Remove from Saved':'Save for later'
+      if(button.id==='save-ref')button.replaceChildren(svg('save'),on?'Saved':'Save reference')
+    }
+    button.onclick=()=>{
+      const keep=!picks.has(id)
+      if(keep)picks.add(id);else picks.delete(id)
+      const local=write(ref?plansKey:savedKey,[...picks])
+      flash(local?(keep?'Saved in this browser':'Removed from Saved'):'Available during this visit')
+      update()
+      if(!$('browse').hidden){
+        if(tab==='saved'&&!activeIDs().shared){
+          const at=[...$('gallery').querySelectorAll('.bookmark')].indexOf(button)
+          gallery()
+          const buttons=$('gallery').querySelectorAll('.bookmark')
+          ;(buttons[Math.min(at,buttons.length-1)]||$('saved')).focus({preventScroll:true})
+        }else updateCounts()
+      }
+    }
+    update()
+  }
+  function item(id){
+    const asset=guide.visual(id)
+    return {id,name:asset.name,hero:id,why:asset.group+' · '+(asset.motion?'Animated artwork':'Visual reference'),format:'',project:asset.name,
+      method:asset.tip||'Keep the focal point clear. Use the image in a slide or pair it with a storyboard.',
+      theme:asset.film?'cinema':'linen',source:asset.href,
+      beats:[{title:asset.name,role:'Visual',art:id,body:'',layout:'poster',seconds:5,voice:'',cue:asset.tip||'Use the full frame.'}]}
+  }
+  const motionQuery=matchMedia('(prefers-reduced-motion: reduce)')
+  function animate(a,art,ref){
+    const draft=ref?stage.copy(ref):{name:'Lumen',theme:artById.get(guide.visual(art).motion)?.theme===1?'night':'linen',format:'wide'}
+    const frame=ref?draft.beats[['ink','moon'].includes(ref.id)?1:0]:{art,layout:'poster',seconds:4,body:'',title:''}
+    const chosen=guide.visual(frame.art)
+    if(!chosen?.motion&&!chosen?.custom)return
+    let running=false
+    const c=node('canvas');c.width=512;c.height=288
+    function start(){
+      if(running||motionQuery.matches||document.hidden)return
+      running=true;const start=performance.now()
+      const token=++hover
+      const draw=now=>{
+        if(token!==hover||!a.isConnected||$('browse').hidden||!running||now-start>4600){running=false;c.remove();return}
+        stage.paint(c,frame,(now-start)/4600,draft)
+        requestAnimationFrame(draw)
+      }
+      a.firstChild.append(c)
+      requestAnimationFrame(draw)
+    }
+    const stop=()=>{running=false;c.remove()}
+    a.onpointerenter=e=>{if(e.pointerType==='mouse')start()}
+    a.onpointerleave=stop;a.onfocus=start;a.onblur=stop
+  }
+  function card(d,ref){
+    const article=node('article','card'),a=node('a'),fig=node('div','poster')
+    const params=query();params.set(ref?'ref':'visual',d.id)
+    a.href='?'+params
+    const image=ref&&!d.film?node('img'):thumb(d.hero)
+    if(ref&&!d.film){image.alt='';image.loading='lazy';image.src='posters/'+d.id+'.webp'}
+    fig.append(image)
+    if(ref){
+      const badge=node('div','duration')
+      badge.append(svg('play'),d.format==='slides'?d.beats.length+' slides':stage.time(stage.duration(d.beats)))
+      fig.append(badge)
+    }
+    const title=node('h3','',d.name)
+    if(d.credit){
+      const text=node('span','',d.name)
+      text.append(node('span','source',d.credit))
+      title.replaceChildren(text)
+    }
+    title.append(svg('out'))
+    a.append(fig,title,node('p','',ref&&d.film?d.project+' · '+d.why:d.why))
+    a.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+      e.preventDefault();history.replaceState({y:scrollY},'',location.href);route(params)
+    }
+    animate(a,d.hero,ref?d:null)
+    const mark=node('button','bookmark')
+    mark.append(svg('save'));bookmark(d.id,ref,mark)
+    article.append(a,mark)
+    return article
+  }
+  function updateCounts(){
+    const s=activeIDs()
+    $('saved').querySelector('sup').textContent=s.images.length+s.recipes.length
+    $('sequences').querySelector('sup').textContent=refs.length
+    $('visuals').querySelector('sup').textContent=guide.art.size
+  }
+  function gallery(){
+    hover++
+    const pick=activeIDs()
+    const q=searchText($('search').value).trim().split(/\s+/)
+    const test=s=>q.every(word=>searchText(s).includes(word))
+    refs=guide.library.filter(d=>(mode==='all'||d.format===mode) && test([d.name,d.why,d.tags,d.theme,d.project,d.method,guide.formats[d.format],
+      ...d.beats.flatMap(b=>[b.title,b.body,b.role])].join(' ')))
+    const matches=[]
+    const showPlan=d=>matches.push(card(d,true))
+    const showArt=id=>{
+      const v=guide.visual(id)
+      if(test([v.name,v.group,v.tip||'',id].join(' ')))matches.push(card(item(id),false))
+    }
+    if(tab==='sequences')refs.forEach(showPlan)
+    if(tab==='visuals')for(const id of guide.art.keys())showArt(id)
+    if(tab==='saved'){
+      for(const id of pick.recipes)if(refs.includes(guide.refs.get(id)))showPlan(guide.refs.get(id))
+      for(const id of pick.images)showArt(id)
+    }
+    updateCounts()
+    $('formats').hidden=tab!=='sequences'
+    for(const b of $('formats').children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+    for(const t of ['sequences','visuals','saved'])$(t).setAttribute('aria-pressed',String(tab===t))
+    $('gallery').replaceChildren(...matches)
+    $('shortlist').hidden=tab!=='saved'||(!pick.images.length&&!pick.recipes.length)
+    $('use-saved').hidden=!pick.images.length
+    $('share-saved').hidden=pick.shared
+    $('selection-count').textContent=pick.shared?'Shared selection. Save a reference to keep it in this browser.':'Your bookmarks from the collection and this library.'
+    $('empty').hidden=matches.length>0
+    const none=tab==='saved'&&!pick.images.length&&!pick.recipes.length
+    $('empty-heading').textContent=none?'Nothing saved yet':'No matches'
+    $('empty-copy').textContent=none?'Use the bookmark on a reference to keep it here.':'Try a different technique or a shorter search.'
+  }
+  for(const [id,name] of Object.entries(modes)){
+    const b=node('button','',name)
+    b.dataset.mode=id
+    b.onclick=()=>{
+      const params=query()
+      if(id==='all')params.delete('for');else params.set('for',id)
+      mode=id;route(params,true);gallery()
+    }
+    $('formats').append(b)
+  }
+  for(const t of ['sequences','visuals','saved'])listen(t,()=>{
+    const params=query();params.set('tab',t)
+    if(t!=='sequences')params.delete('for')
+    if(t!=='saved'){params.delete('ids');params.delete('plans')}
+    params.delete('q');route(params,true)
+    tab=t;mode=params.get('for')||'all';$('search').value='';gallery()
+  })
+  $('search').oninput=()=>{
+    const params=query()
+    if($('search').value)params.set('q',$('search').value);else params.delete('q')
+    route(params,true);gallery()
+  }
+  listen('clear',()=>route({}))
+  listen('share-saved',()=>{
+    const s=activeIDs(),params=new URLSearchParams({tab:'saved'})
+    if(s.images.length)params.set('ids',s.images.join(','))
+    if(s.recipes.length)params.set('plans',s.recipes.join(','))
+    copy(base+'?'+params,'Selection link copied')
+  })
+  listen('use-saved',()=>project.fromSaved(activeIDs().images))
+
+  function stop(){
+    playing=false;cancelAnimationFrame(run);video.pause()
+    $('play').replaceChildren(svg('play'));$('play').setAttribute('aria-label','Play sequence')
+  }
+  function frame(seconds,moving=false){
+    if(!current)return
+    const len=stage.duration(current.beats)
+    cursor=clamp(seconds,0,len)
+    const {index,t}=stage.at(current.beats,cursor)
+    canvas.setAttribute('aria-label',current.beats[index].title||'Shot '+(index+1))
+    stage.paint(canvas,current.beats[index],t,current)
+    $('elapsed').value=stage.time(cursor);$('scrub').value=Math.round(cursor*30)
+    const list=$('inspect').hidden?$('timeline'):$('beats')
+    if(list.children[index]?.getAttribute('aria-current')!=='true'){
+      for(const [n,child] of [...list.children].entries())child.setAttribute('aria-current',String(n===index))
+      if(moving&&list===$('timeline'))list.children[index]?.scrollIntoView({block:'nearest',inline:'nearest'})
+    }
+  }
+  function toggle(){
+    if(playing){stop();return}
+    if(!current)return
+    if(cursor>=stage.duration(current.beats)-.04)cursor=0
+    playing=true
+    first=performance.now()-cursor*1000
+    $('play').replaceChildren(svg('pause'));$('play').setAttribute('aria-label','Pause sequence')
+    const step=now=>{
+      if(!playing)return
+      frame((now-first)/1000,true)
+      if(cursor>=stage.duration(current.beats)){stop();return}
+      run=requestAnimationFrame(step)
+    }
+    run=requestAnimationFrame(step)
+  }
+  listen('play',toggle)
+  canvas.onclick=toggle
+  $('scrub').oninput=()=>{stop();frame(+$('scrub').value/30)}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+  function switchFilm(which,at=0){
+    const paired=which==='pair',d=active
+    if(!d?.film)return
+    const play=!video.paused
+    video.pause()
+    const path='../films/'+d.film+'/'+which+'.mp4'
+    video.poster='../films/'+d.film+'/'+which+'.jpg'
+    video.setAttribute('aria-label',d.project+(paired?', with storyboard':', finished film'))
+    video.src=path
+    $('get-film').href=path;$('get-film').download=d.project+' - '+which+'.mp4'
+    $('pair-film').setAttribute('aria-pressed',String(paired))
+    $('clean-film').setAttribute('aria-pressed',String(!paired))
+    video.onloadedmetadata=()=>{
+      if(at>0)video.currentTime=Math.min(at,video.duration-.05)
+      if(play)video.play().catch(()=>{})
+    }
+    video.ontimeupdate=()=>{
+      const {index}=stage.at(d.beats,video.currentTime)
+      for(const [i,b] of [...$('beats').children].entries())b.setAttribute('aria-current',String(i===index))
+    }
+  }
+  listen('pair-film',()=>switchFilm('pair',video.currentTime))
+  listen('clean-film',()=>switchFilm('clean',video.currentTime))
+  function setPlayer(data,editing=false,seconds=0){
+    stop()
+    current=data
+    const isFilm=!editing&&!!active?.film
+    $(editing?'edit-holder':'view-holder').append($('player'))
+    $('player').hidden=false
+    video.hidden=$('film-controls').hidden=!isFilm
+    $('transport').hidden=canvas.hidden=isFilm
+    if(isFilm){switchFilm('pair',seconds);return}
+    const vertical=data.format==='vertical',w=vertical?720:1280,h=vertical?1280:720
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    const length=stage.duration(data.beats)
+    $('scrub').max=Math.round(length*30)
+    $('end').value=stage.time(length)
+    frame(seconds)
+  }
+  function inspect(ref){
+    active=ref
+    const data=stage.copy(ref)
+    const original=guide.refs.has(ref.id)
+    document.title=ref.name+' · No More Slop'
+    $('ref-name').textContent=ref.name
+    if(ref.credit)$('ref-name').append(node('small','',ref.credit))
+    $('ref-format').textContent=ref.film?ref.project+' / Film study':original?guide.formats[ref.format]:'Single visual'
+    $('ref-why').textContent=ref.why
+    $('ref-method').textContent=ref.method
+    $('ref-count').textContent=data.beats.length+(data.beats.length===1?' shot':' shots')+' · '+stage.time(stage.duration(data.beats))
+    $('original').hidden=!ref.source
+    if(ref.source)$('original').href=ref.source
+    $('original').textContent=ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
+    bookmark(ref.id,original,$('save-ref'))
+    $('deep-link').onclick=()=>copy(base+'?'+(original?'ref=':'visual=')+encodeURIComponent(ref.id),'Reference link copied')
+    $('start').onclick=()=>project.start(data)
+    $('prompt').onclick=()=>copy(files.prompt(data,ref),'Reference prompt copied')
+    $('beats').replaceChildren()
+    let offset=0
+    for(const [i,b] of data.beats.entries()){
+      const btn=node('button'),at=offset
+      const tc=stage.time(at)
+      const box=ref.film?thumb(b.art):node('canvas')
+      if(!ref.film){
+        box.width=448;box.height=252
+        stage.paint(box,b,b.pose??.82,data)
+      }
+      btn.append(box,node('small','',tc+' / '+b.seconds+' s'),node('strong','',b.role+' · '+b.title),node('p','',b.cue))
+      btn.onclick=()=>{
+        stop()
+        if(ref.film)video.currentTime=at
+        else frame(at)
+        $('player').scrollIntoView({block:'nearest'})
+      }
+      $('beats').append(btn)
+      offset+=b.seconds
+    }
+    setPlayer(data)
+  }
+  async function show(){
+    stop();hover++
+    const token=++stamp
+    video.onloadedmetadata=video.ontimeupdate=null
+    if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}
+    const params=query()
+    active=null;current=null
+    const r=guide.refs.get(params.get('ref')),id=params.get('visual')
+    const ref=r||(guide.art.has(id)?item(id):null)
+    const editing=params.has('edit')&&project.draft
+    $('resume').hidden=!project.draft||!!editing
+    $('browse').hidden=!!(ref||editing)
+    $('inspect').hidden=!!editing||!ref
+    $('edit').hidden=!editing
+    $('open-project').title='Open an editable project file'
+    document.title='Reference library · No More Slop'
+    try{
+      if(editing){
+        document.title='My project · No More Slop'
+        await project.render()
+      }else if(ref){
+        await stage.prepare(ref.beats)
+        if(stamp!==token)return
+        inspect(ref)
+      }else{
+        mode=Object.hasOwn(modes,params.get('for'))?params.get('for'):'all'
+        tab=['saved','visuals'].includes(params.get('tab'))?params.get('tab'):'sequences'
+        if(tab!=='sequences')mode='all'
+        $('search').value=params.get('q')||''
+        gallery()
+      }
+      if(stamp===token)window.scrollTo(0,!ref&&!editing?history.state?.y||0:0)
+    }catch(e){
+      console.error(e)
+      if(stamp!==token)return
+      if(ref||editing)route({})
+      flash('Could not open this reference. Check the media and try again.')
+    }
+  }
+  document.querySelectorAll('.back').forEach(el=>el.onclick=goHome)
+  document.querySelectorAll('[data-dismiss]').forEach(el=>el.onclick=()=>el.closest('dialog').close())
+  listen('resume',()=>route({edit:1}))
+  window.addEventListener('popstate',show)
+  return {show,flash,copy,stop,setPlayer,frame,route,thumb,node,svg,listen,$,read,write,saved}
+})()

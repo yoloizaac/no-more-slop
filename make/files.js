@@ -1,0 +1,200 @@
+const files=(()=>{
+  const $=id=>document.getElementById(id)
+  const label=d=>(d.name||'My project').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,60)||'My project'
+  const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const fraction=n=>Number(n.toFixed(1))
+  function prompt(d,ref=guide.refs.get(d.ref)){
+    const [,paper,ink,accent,font]=guide.themes[d.theme]
+    const length=stage.duration(d.beats)
+    const isDeck=ref?.format==='slides'
+    const type=isDeck?'PowerPoint presentation':(guide.formats[ref?.format]?.toLowerCase()||'sequence')
+    const lines=[
+      'Create a '+(d.format==='vertical'?'9:16':'16:9')+' '+type+' for “'+(d.name||'my project')+'”.',
+      ref?.why||'Use the following shot plan.',
+      ref?.method||'Keep each frame legible at the intended viewing size.',
+      'Use '+font+' for type. Use '+paper+' for the background, '+ink+' for type and '+accent+' as the accent.',
+      'Keep the sequence to '+d.beats.length+(isDeck?' slides.':' shots in '+fraction(length)+' seconds.'),
+      isDeck?'Keep headings and notes editable. Use the spoken lines as presenter notes.':
+        'Use the quoted words as voiceover. Keep the production directions off screen.',
+      'Replace the example with the supplied project facts. If proof or a screenshot is missing, mark it for capture. Do not invent results.'
+    ]
+    if(ref?.id&&guide.refs.has(ref.id))lines.push('Visual reference at https://yoloizaac.github.io/no-more-slop/make/?ref='+ref.id)
+    let cursor=0
+    d.beats.forEach((b,i)=>{
+      lines.push('',(i+1)+'. '+b.role+' ('+fraction(cursor)+'–'+fraction(cursor+b.seconds)+' s)')
+      const art=b.photo?'supplied image':guide.visual(b.art)?.name||'project visual'
+      if(b.layout==='compare')lines.push('Pair '+art+' with '+(b.sketch?'the supplied sketch':guide.visual(b.second)?.name||'a matching storyboard')+'. Match framing and motion.')
+      else if(b.layout!=='type')lines.push('Visual direction — '+art+'. '+guide.kinds[b.layout]+'.')
+      if(!['compare','poster'].includes(b.layout)){
+        if(b.title)lines.push('Headline — “'+b.title+'”')
+        if(b.body)lines.push('Supporting line — “'+b.body+'”')
+      }
+      if(b.cue)lines.push(b.cue)
+      if(b.voice)lines.push((isDeck?'Presenter':'Voiceover')+' — “'+b.voice+'”')
+      cursor+=b.seconds
+    })
+    return lines.join('\n')
+  }
+  function subtitles(d){
+    const stamp=t=>{
+      const n=Math.round(t*1000),pad=k=>String(k).padStart(2,'0')
+      return pad(Math.floor(n/3600000))+':'+pad(Math.floor(n/60000)%60)+':'+pad(Math.floor(n/1000)%60)+','+String(n%1000).padStart(3,'0')
+    }
+    let out=[],index=0,start=0
+    for(const b of d.beats){
+      if(b.voice.trim()){
+        const words=b.voice.trim().split(/\s+/),lines=['']
+        for(const word of words){
+          const s=(lines.at(-1)+' '+word).trim()
+          if(s.length>42&&lines.at(-1))lines.push(word)
+          else lines[lines.length-1]=s
+        }
+        const parts=Math.ceil(lines.length/2)
+        for(let j=0;j<parts;j++){
+          const clip=lines.slice(j*2,j*2+2).join('\n')
+          out.push(++index+'\n'+stamp(start+b.seconds*j/parts)+' --> '+stamp(start+b.seconds*(j+1)/parts)+'\n'+clip)
+        }
+      }
+      start+=b.seconds
+    }
+    return new Blob([out.join('\n\n')+'\n'],{type:'application/x-subrip;charset=utf-8'})
+  }
+  async function storyboard(d,signal,progress){
+    const renderer=stage.renderer()
+    const c=document.createElement('canvas')
+    c.width=d.format==='vertical'?540:960;c.height=d.format==='vertical'?960:540
+    const pages=[]
+    let time=0
+    for(const [i,b] of d.beats.entries()){
+      if(signal.aborted)throw signal.reason
+      renderer.paint(c,b,b.pose??.82,d)
+      pages.push('<article><img alt="Shot '+(i+1)+'" src="'+c.toDataURL('image/jpeg',.88)+'"><div><small>'+
+        String(i+1).padStart(2,'0')+' / '+fraction(time)+'–'+fraction(time+b.seconds)+' s</small><h2>'+esc(b.title||b.role)+'</h2>'+
+        (b.body?'<p>'+esc(b.body)+'</p>':'')+(b.voice?'<blockquote>“'+esc(b.voice)+'”</blockquote>':'')+
+        (b.cue?'<p class="note">'+esc(b.cue)+'</p>':'')+'</div></article>')
+      time+=b.seconds
+      progress(i+1,d.beats.length)
+      await new Promise(r=>setTimeout(r,0))
+    }
+    const title=esc(d.name||'Storyboard')
+    const css='*{box-sizing:border-box}html{font:17px/1.5 Arial,sans-serif;background:#f8f7f2;color:#1c2019}body{max-width:1120px;width:91%;margin:5vw auto}h1,h2,p{margin:0}h1{font:italic clamp(46px,7vw,100px)/1 Georgia;letter-spacing:-.06em}h2{font-size:32px;line-height:1.1;letter-spacing:-.04em}header{margin:22px 0 36px}article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4vw;border-top:1px solid #aaa;padding:32px 0;break-inside:avoid}img{width:100%;max-height:480px;object-fit:contain;display:block}small{font:14px monospace;color:#aa361b;display:block;margin-bottom:18px}blockquote{font:italic 23px/1.3 Georgia;margin:20px 0}p{margin-top:16px}.note{color:#52554d}div{overflow-wrap:anywhere}@media(max-width:680px){article{display:block}img{margin-bottom:22px}}@media print{body{margin:auto}h1{font-size:42px}h2{font-size:21px}p,blockquote{font-size:14px}img{max-height:265px}article{padding:15px 0}}'
+    return new Blob(['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><header><h1>'+title+'</h1><p>'+pages.length+' shots · '+fraction(time)+' seconds</p></header>'+pages.join('')+'</body></html>'],{type:'text/html;charset=utf-8'})
+  }
+  let active,url,config,draft
+  const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&
+    ['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8'].find(m=>MediaRecorder.isTypeSupported(m))
+  function liveRecord(d,signal,progress){
+    const painter=stage.renderer(),canvas=document.createElement('canvas')
+    const portrait=d.format==='vertical'
+    canvas.width=portrait?720:1280;canvas.height=portrait?1280:720
+    const duration=stage.duration(d.beats)
+    return new Promise((resolve,reject)=>{
+      let stream,recorder,frame,first
+      const chunks=[]
+      const end=()=>{
+        cancelAnimationFrame(frame)
+        if(recorder?.state==='recording')recorder.stop()
+        stream?.getTracks().forEach(t=>t.stop())
+      }
+      const fail=e=>{end();reject(e)}
+      const tick=now=>{
+        if(signal.aborted){fail(signal.reason);return}
+        try{
+          first??=now
+          const time=Math.min(duration,(now-first)/1000)
+          const {index,t}=stage.at(d.beats,time)
+          painter.paint(canvas,d.beats[index],t,d)
+          progress(Math.round(time*30),Math.round(duration*30))
+          if(time<duration)frame=requestAnimationFrame(tick)
+          else setTimeout(end,60)
+        }catch(e){fail(e)}
+      }
+      try{
+        painter.paint(canvas,d.beats[0],0,d)
+        stream=canvas.captureStream(30)
+        recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000})
+        recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+        recorder.onerror=()=>fail(Error('Recording failed. Try a shorter sequence.'))
+        recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mime}))
+        signal.addEventListener('abort',()=>fail(signal.reason),{once:true})
+        recorder.start();frame=requestAnimationFrame(tick)
+      }catch(e){fail(e)}
+    })
+  }
+
+  function clear(){
+    $('result').textContent=''
+    if(url)URL.revokeObjectURL(url)
+    url=null
+    $('download').hidden=true
+    $('download').removeAttribute('href')
+  }
+  function save(blob,ext){
+    if(!blob?.size)throw Error('The export is empty. Please try again.')
+    url=URL.createObjectURL(blob)
+    $('download').href=url;$('download').download=label(draft)+'.'+ext
+    $('download').hidden=false;$('download').click()
+    $('result').textContent='Ready · '+$('download').download
+  }
+  function videoHint(){
+    $('video').disabled=!config&&!mime
+    $('video-spec').textContent=config?'MP4 · 1080p · 30 fps · silent':mime?
+      (mime.includes('mp4')?'MP4':'WebM')+' · real time · silent':'Unavailable in this browser'
+  }
+  function progress(n,total){
+    $('meter').value=n/total
+    $('result').textContent='Rendering '+n+' of '+total+'. Keep this tab open.'
+  }
+  async function exportFile(type){
+    if(active)return
+    clear()
+    active=new AbortController()
+    const {signal}=active
+    $('progress').hidden=false;$('downloads').hidden=true;$('meter').value=0
+    try{
+      if(type==='save')return save(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),'json')
+      if(type==='script')return save(subtitles(draft),'srt')
+      await stage.prepare(draft.beats)
+      if(signal.aborted)throw signal.reason
+      if(type==='pptx'||type==='plan'){
+        const file=await (type==='pptx'?deckFile.build:storyboard)(draft,signal,progress)
+        if(signal.aborted)throw signal.reason
+        save(file,type==='pptx'?'pptx':'html')
+      }else if(type==='video'){
+        const painter=stage.renderer(),duration=stage.duration(draft.beats)
+        let file
+        if(config){
+          file=await studioMP4.encode(config,{duration},signal,progress,(c,_,u,moving,f)=>{
+            const {index,t}=stage.at(draft.beats,f/30)
+            painter.paint(c,draft.beats[index],t,draft)
+          })
+        }else file=await liveRecord(draft,signal,progress)
+        if(signal.aborted)throw signal.reason
+        save(file,file.type.includes('mp4')?'mp4':'webm')
+      }
+    }catch(err){
+      if(signal.aborted)$('result').textContent='Export cancelled.'
+      else if(type==='video'&&config&&mime){
+        config=null;videoHint()
+        $('result').textContent='The encoder could not finish. Choose Video again to record in real time.'
+      }else $('result').textContent='Could not export. '+err.message
+    }finally{
+      active=null;$('progress').hidden=true;$('downloads').hidden=false
+    }
+  }
+  async function open(d){
+    draft=d;clear()
+    config=await studioMP4.supported(draft.format)
+    videoHint()
+    $('script').disabled=!d.beats.some(b=>b.voice.trim())
+    $('script').querySelector('span').textContent=$('script').disabled?'Add a voiceover line in the editor first.':'Timed SRT file from your voiceover'
+    $('files').showModal()
+  }
+  for(const id of ['video','pptx','plan','save','script'])$(id).onclick=()=>exportFile(id)
+  $('outline').onclick=()=>{$('files').close();desk.copy(prompt(draft),'Production prompt copied')}
+  $('cancel').onclick=()=>active?.abort()
+  $('files').onclose=()=>active?.abort()
+  $('files').oncancel=e=>{if(active){e.preventDefault();active.abort()}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.abort()})
+  return {open,prompt}
+})()

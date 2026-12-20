@@ -20,7 +20,8 @@ def verify_movie(path, resolution, seconds, exact):
         assert raw.index(b'moov') < raw.index(b'mdat')
     else:
         assert int(video['nb_read_frames']) > 1
-    subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', str(path), '-f', 'null', '-'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-xerror', '-i', str(path), '-fps_mode', 'passthrough',
+                    '-enc_time_base', 'demux', '-f', 'null', '-'], check=True)
     print(path.name, resolution, video['nb_read_frames'], 'frames decoded', flush=True)
 
 

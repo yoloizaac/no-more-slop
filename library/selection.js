@@ -31,7 +31,12 @@ function designSelection(rows, query, onChange) {
       const keep=input.checked
       if(keep)saved.add(row.id)
       else saved.delete(row.id)
-      try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{local=false}
+      try{
+        // The reference picker also stores visuals which are outside this collection.
+        const all=JSON.parse(localStorage.getItem(storageKey)||'[]')
+        const extra=Array.isArray(all)?all.filter(id=>typeof id==='string'&&!byId.has(id)):[]
+        localStorage.setItem(storageKey,JSON.stringify([...saved,...extra]))
+      }catch{local=false}
       mark.title=keep?'Remove from Saved':'Save this design'
       clearTimeout(timer)
       feedback.textContent=keep?(local?'Design saved':'Saved for this visit'):'Removed from Saved'

@@ -428,7 +428,7 @@
       ctx.fillStyle = lift < .5 ? '#103949' : '#fff4d9'
       ctx.textAlign = 'left'
       const end = ease(.71, .9, t)
-      ctx.globalAlpha = max(1 - ease(.18, .39, t), end)
+      ctx.globalAlpha = ctx.canvas.dataset.artworkOnly === 'true' ? 0 : max(1 - ease(.18, .39, t), end)
       ctx.translate(101, end ? 982 : 211)
       ctx.letterSpacing = end ? '-4px' : '-6px'
       ctx.font = end ? '97px Georgia' : '132px Georgia'

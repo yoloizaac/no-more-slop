@@ -1,5 +1,11 @@
 # No More Slop
 
+**[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
+
+Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.
+
+Export a PowerPoint with editable headings and speaker notes, a silent video, subtitles, a standalone HTML storyboard or a project file. The artwork in PowerPoint is a picture. A full-image layout keeps your copy in the shot plan. Your draft stays in the current browser. Save the project JSON to continue on another device. A shared reference link contains the reference ID and leaves your draft private.
+
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
 [![Watch the demo. A two-car train crosses Sengkang at night.](social.jpg)](https://yoloizaac.github.io/no-more-slop/?demo=1)
@@ -35,4 +41,4 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 
 ## Check a local copy
 
-Run `python tests/release.py` with Playwright for Python and Google Chrome to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.
+Run `python tests/make.py` with Playwright for Python and Google Chrome to test the reference picker, project files and PowerPoint packages. Run `python tests/release.py` to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.

@@ -162,6 +162,7 @@
     })
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
+    $('#find-refs').hidden = review || motion
     $('.feature').hidden = review || motion
     $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {
@@ -184,11 +185,16 @@
     const selection=$('.tools .copy-link')
     selection.disabled=group==='Saved' && !filtered.length
     selection.dataset.ids=group==='Saved'?filtered.map(row=>row.id).join(','):''
+    const build=$('#build-from-saved')
+    build.hidden=review||!filtered.length||!['Saved','Shared'].includes(group)
+    if(!build.hidden)build.href=group==='Saved'&&filtered.length===picks.mine.length?'make/?tab=saved':
+      'make/?'+new URLSearchParams({tab:'saved',ids:filtered.map(row=>row.id).join(',')})
     $('#shuffle').disabled = !filtered.length
     $('#blind-open').disabled = !filtered.length
     $('#entries').replaceChildren(...filtered.map(makeCard))
   }
   function switchView(view, study) {
+    if(location.hash==='#films')history.replaceState(null,'',location.pathname+location.search)
     review = view === 'review'
     motion = view === 'motion'
     render(study)
