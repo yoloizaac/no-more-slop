@@ -34,6 +34,7 @@ const files=(()=>{
   }
   function prompt(d,ref=guide.refs.get(d.ref)){
     const [,paper,ink,accent,font]=guide.themes[d.theme]
+    const site=siteKit.sites.find(s=>d.theme==='web-'+s.id)
     const length=stage.duration(d.beats)
     const isDeck=ref?.format==='slides'
     const type=isDeck?'PowerPoint presentation':ref?.site?'website walkthrough':(guide.formats[ref?.format]?.toLowerCase()||'sequence')
@@ -41,7 +42,8 @@ const files=(()=>{
       'Create a '+(d.format==='vertical'?'9:16':'16:9')+' '+type+' for “'+(d.name||'my project')+'”.',
       ref?.why||'Use the following shot plan.',
       ref?.method||'Keep each frame legible at the intended viewing size.',
-      'Use '+font+' for type. Use '+paper+' for the background, '+ink+' for type and '+accent+' as the accent.',
+      site?'Use '+site.type+' with '+site.palette.join(', ')+'. Preserve the supplied screenshots.':
+        'Use '+font+' for type. Use '+paper+' for the background, '+ink+' for type and '+accent+' as the accent.',
       'Keep the sequence to '+d.beats.length+(isDeck?' slides.':' shots in '+fraction(length)+' seconds.'),
       isDeck?'Keep headings and notes editable. Use the spoken lines as presenter notes.':
         'Use the quoted words as voiceover. Keep the production directions off screen.',
@@ -54,7 +56,9 @@ const files=(()=>{
       const art=b.photo?'supplied image':guide.visual(b.art)?.name||'project visual'
       if(b.layout==='compare')lines.push('Pair '+art+' with '+(b.sketch?'the supplied sketch':guide.visual(b.second)?.name||'a matching storyboard')+'. Match framing and motion.')
       else if(b.layout!=='type')lines.push('Visual direction — '+art+'. '+guide.kinds[b.layout]+'.')
-      if(!['compare','poster'].includes(b.layout)){
+      if(stage.isSitePair(b)){
+        lines.push('Label the two examples “'+b.title+'” and “'+b.body+'”. Keep both screenshots intact.')
+      }else if(!['compare','poster'].includes(b.layout)){
         if(b.title)lines.push('Headline — “'+b.title+'”')
         if(b.body)lines.push('Supporting line — “'+b.body+'”')
       }

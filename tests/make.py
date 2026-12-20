@@ -165,6 +165,8 @@ def check(browser, width, output):
         page.locator(f'[data-mode={category}]').click()
         assert page.locator('.card').count() >= 2, category
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    if mobile:
+        page.locator('#more-formats').click()
     page.locator('[data-mode=hackathon]').click()
     page.locator('#search').fill('booking')
     assert page.locator('.card').count() == 1

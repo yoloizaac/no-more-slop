@@ -42,6 +42,18 @@ def verify(browser, target):
         page.locator('#web-download').click()
     starter.value.save_as(target / 'example.html')
     assert 'data:image/webp;base64,' in (target / 'example.html').read_text('utf8')
+    page.locator('#compare-site').click()
+    page.locator('#pair-options [data-site=pip]').click()
+    page.wait_for_selector('#comparison')
+    assert '#for=website&compare=forma%2Cpip&screen=2' in page.url
+    assert page.locator('#pair-panels img').evaluate_all("""async imgs=>{
+        await Promise.all(imgs.map(img=>img.decode()))
+        return imgs.length===2 && imgs.every(img=>img.src.startsWith('data:image/'))
+    }""")
+    page.locator('#copy-pair').click()
+    assert page.evaluate('window.clip').startswith('https://yoloizaac.github.io/no-more-slop/make/?for=website&compare=forma%2Cpip')
+    page.locator('#comparison .back').click()
+    page.wait_for_selector('#website')
     page.locator('#website .back').click()
     page.locator('[data-mode=all]').click()
     page.locator('a[href*="ref=aphelion"]').click()

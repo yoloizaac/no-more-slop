@@ -8,7 +8,17 @@
 
 Choose **Try live site** to [mix a six-pack](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=pip&screen=2&device=phone), [compare two Hokusai prints](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=wave&screen=2&device=desktop) or [trace a checkout delay](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=trace&screen=3&device=desktop). The examples run locally with sample content. **Download HTML** gives you a single editable page with its styles, fonts, images and controls. Photo credits and artwork sources appear under **Image sources** and in the HTML.
 
-**Reference sheet** puts the desktop and phone screens side by side. **Use screens in project** turns the three screens into a slide deck or a video storyboard. To bring your own examples, choose **Use my screenshots**. Select images or a single screen recording with a pause of about one second on each page. Review the frames and deselect any you want to skip. Your files stay in your browser.
+**Compare sites** lets you [see Pip Soda and Side Room Radio together](https://yoloizaac.github.io/no-more-slop/make/?for=website&compare=pip,groove). On a phone, swipe the image to switch sites without changing the screen number. **Copy comparison link** preserves the pair, screen and layout. **Make comparison slide** sends that pair to the editor. **Use all three pairs** creates a three-shot storyboard.
+
+See the same comparison as a [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/examples/pip-and-side-room.pptx), an [18-second silent video](https://yoloizaac.github.io/no-more-slop/make/examples/pip-and-side-room.mp4) or an [HTML storyboard](https://yoloizaac.github.io/no-more-slop/make/examples/pip-and-side-room.html). To edit the sequence, save the [project JSON](https://yoloizaac.github.io/no-more-slop/make/examples/pip-and-side-room.json) and choose **Open project** in the library.
+
+To follow an example with your own images, open a site and choose **Use my screenshots**. Select images, reuse pictures from your current project or choose one recording with a pause of about a second on each page. Tap a thumbnail to skip it. The preview pairs each reference with your image. Move the pictures into place and edit the titles. The first selected image sets the orientation. Extra images follow the three example shots.
+
+**Make my project** keeps your pictures, the reference palette and the directions for each matched shot. PowerPoint puts the directions in speaker notes. Your original files stay on your device. Shared reference links contain no uploaded images. Exported projects include the pictures you chose.
+
+Use **Save site** for the whole sequence and **Save screen** for just the current view. In **Saved**, choose screens from several websites or compare two saved sites. **Show all saved** brings back your slide and film bookmarks. In any project, **Look** includes the 12 website palettes.
+
+For a ready-made overview, **Reference sheet** puts all three desktop and phone views side by side. **Use all 3 screens** starts a project with the example images.
 
 [Download all 12 websites and 72 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
 
@@ -71,6 +81,8 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
 
 ## Check a local copy
+
+Run `python tests/reuse.py` with Python Playwright and Chrome to check screenshot mapping, draft recovery, saved selections, paired links and PowerPoint exports on phone and desktop layouts.
 
 Run `python tests/websites.py` to check gallery filters, sharing, downloaded HTML, live controls and all 72 image dimensions. Add `--capture` to rebuild the snapshots and website ZIP after a design change. Use `--build` to refresh the ZIP alone or `--sheets DIR` to save the 12 PNG reference sheets. Rebuild the offline library after changes.
 

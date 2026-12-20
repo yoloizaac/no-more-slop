@@ -4,7 +4,7 @@ siteKit.add({
   method:'Build the page around a single object. A selection should update the can and its label together. Put the pack builder one step away and keep its count visible as the order changes.',
   tags:'drink packaging beverage soda colorful playful product brand commerce can pink interaction configurator fruit',
   views:[
-    ['Flavour selector','Place an oversized word behind the can. Let the flavour buttons change both the product and the backdrop.'],
+    ['Flavour selector','Set an oversized word beside the can. Let the flavour buttons change both the product and the backdrop.'],
     ['Mix a pack','Give three flavours independent counters, a six-can limit and an immediate running total.'],
     ['Ingredients','Give the selected fruit a large illustration. Stack the ingredient list below it on phones.']
   ],
@@ -46,9 +46,9 @@ nav button{font-weight:650;font-size:clamp(14px,1.25vw,20px)}
 .bubble{display:inline-flex;gap:10px;align-items:center;justify-content:center;font-weight:660;background:var(--char);color:var(--soda);border-radius:50px;padding:12px 22px}
 #bag-count{border:1px solid;border-radius:50%;width:1.45em}
 .hero{display:grid;place-items:center;position:relative;min-height:calc(100svh - max(8vw,80px));isolation:isolate;overflow:hidden}
-.hero h1{position:absolute;top:32%;left:47%;transform:translate(-50%,-50%);font-size:min(45vw,81svh);font-weight:880;line-height:.88;letter-spacing:-.125em}
+.hero h1{position:absolute;top:33%;left:30%;transform:translate(-50%,-50%);font-size:min(31vw,58svh);font-weight:880;line-height:.88;letter-spacing:-.07em}
 .hero h1 span{color:var(--juice)}
-.tilt{position:absolute;top:42%;left:50%;width:min(18.6vw,32svh);aspect-ratio:.47;transform:translate(-47%,-49%) rotate(13deg);filter:drop-shadow(2.8vw 2.4vw 1.5vw #41151a42)}
+.tilt{position:absolute;top:42%;left:70%;width:min(19vw,31svh);aspect-ratio:.47;transform:translate(-47%,-49%) rotate(13deg);filter:drop-shadow(2.8vw 2.4vw 1.5vw #41151a42)}
 .can{height:100%;position:relative;container-type:inline-size;background:var(--juice);color:var(--char);border-radius:12% 12% 13% 13% / 9% 9% 8% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
 .can:before,.can:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit}
 .can:before{background:linear-gradient(90deg,#19090052,transparent 6%,#fff7 19%,#fff2 30%,transparent 54%,#2b060049 82%,#0005 95%,#ffa4 99%),linear-gradient(#0003,transparent 5%,#fff4 8%,transparent 10%,transparent 89%,#fff2 92%,#23090144 95%,transparent)}
@@ -60,7 +60,7 @@ nav button{font-weight:650;font-size:clamp(14px,1.25vw,20px)}
 .citrus:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,var(--pulp) 0 10%,transparent 11% 54%,var(--pulp) 55%),repeating-conic-gradient(var(--juice) 0deg 32deg,var(--pulp) 33deg 36deg);border:1px solid var(--char)}
 .citrus:after{content:"";position:absolute;inset:17%;border-radius:50%;background:repeating-conic-gradient(#ffffff47 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(transparent 16%,black 22%)}
 .can .citrus{transform:rotate(-23deg) scaleY(.89)}
-.seal{position:absolute;right:12%;top:4%;background:var(--peel);color:var(--char);font-size:clamp(19px,2.4vw,40px);font-weight:760;width:4.3em;aspect-ratio:1;text-align:center;line-height:.98;border:2px solid;border-radius:100%;padding-top:.58em;transform:rotate(12deg)}
+.seal{position:absolute;left:76%;top:46%;background:var(--peel);color:var(--char);font-size:clamp(19px,2.4vw,40px);font-weight:760;width:4.3em;aspect-ratio:1;text-align:center;line-height:.98;border:2px solid;border-radius:100%;padding-top:.58em;transform:rotate(12deg)}
 i{font-family:Georgia;font-weight:400;letter-spacing:-.06em}
 .flavours{position:absolute;left:var(--edge);right:var(--edge);bottom:6%;display:flex;align-items:flex-end;justify-content:space-between}
 #choice{font-size:clamp(32px,4.5vw,68px);letter-spacing:-.08em;margin:15px 0 6px}
@@ -81,17 +81,28 @@ i{font-family:Georgia;font-weight:400;letter-spacing:-.06em}
 .fruit .citrus{width:87%;margin:auto;box-shadow:1.2vw 1.2vw 0 var(--char)}
 #choice,.logo{letter-spacing:-.067em;word-spacing:.08em}
 ul{padding:0;margin:3vw 0;list-style:none}li{border-top:1px solid;padding:9px 0;font-size:clamp(17px,1.7vw,25px);font-weight:590}
+@media(min-width:741px) and (max-height:640px){
+ .hero{--available:max(300px,calc(100svh - max(8vw,80px)));min-height:var(--available)}
+ .tilt{width:min(19vw,calc(var(--available)*.34 - 18px));top:40%}
+ .hero h1{font-size:min(31vw,calc(var(--available)*.61))}
+ .seal{font-size:min(2.4vw,calc(var(--available)*.054));top:42%}
+ #choice{font-size:min(4.5vw,calc(var(--available)*.11))}
+ #swatches button{padding:10px 17px}
+}
 @media(max-width:740px){
  body{--edge:5vw}header{padding-block:18px}nav{gap:13px}.bubble{padding:7px 12px;font-size:13px;gap:5px}nav button{font-size:13px}
- .hero{min-height:max(625px,calc(100svh - 80px))}.hero h1{top:24%;font-size:55vw;left:45%}
- .tilt{width:min(46vw,25svh);top:42%}.seal{top:4%;right:4%;font-size:5.5vw}
+ .hero{min-height:max(700px,calc(100svh - 80px))}.hero h1{top:10%;font-size:min(44vw,20svh);left:47%}
+ .tilt{width:min(40vw,19svh);top:48%;left:57%}.seal{top:49%;left:14%;font-size:min(5.5vw,2.8svh);transform:rotate(-13deg)}
  .flavours{display:grid;justify-items:center;justify-content:center;text-align:center;gap:23px;bottom:5%}
- #choice{font-size:11vw}#swatches button{padding:11px 18px}
+ #choice{font-size:min(11vw,6.4svh)}#swatches button{padding:11px 18px}
  .packs{display:flex;flex-direction:column;gap:10px;margin:26px 0 17px}
  .packs article{display:grid;grid-template-columns:23% 1fr;place-items:center;padding:17px;border-radius:18px}
  .packs .citrus{grid-row:1/3;width:100%;margin:0}.packs .row{font-size:19px;margin-top:9px}
  .end{font-size:14px}.inside{grid-template-columns:1fr;gap:42px;padding-top:25px}
  .fruit .citrus{width:min(72vw,35svh)}.inside h2{font-size:13vw}ul{margin:25px 0}
+}
+@media(min-width:500px) and (max-width:740px){
+ .seal{left:calc(57% - min(20vw,9.5svh) - 10svh)}
 }
 @media(max-width:360px){nav{gap:7px}nav button{font-size:12px}.bubble{font-size:12px}.logo{font-size:34px}}`,
   setup:({$,all})=>{

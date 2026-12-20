@@ -41,6 +41,20 @@ def interact(page, key):
         assert el('#projectName').inner_text() == 'Narrow Light'
     elif key == 'pip':
         show(page, 0)
+        original = page.viewport_size
+        for size in (original, {'width': 844, 'height': 390}, {'width': 820, 'height': 420},
+                     {'width': 740, 'height': 750}, {'width': 600, 'height': 800},
+                     {'width': 430, 'height': 720}):
+            page.set_viewport_size(size)
+            assert page.evaluate("""()=>{
+                const box = sel=>document.querySelector(sel).getBoundingClientRect()
+                const can = box('.tilt'), word = box('.hero h1')
+                return box('.seal').top >= box('nav').bottom+24 &&
+                    can.bottom <= box(innerWidth<=740 ? '.flavours' : '#swatches').top &&
+                    can.top >= box('.hero').top &&
+                    (can.top >= word.bottom || can.left >= word.right)
+            }"""), size
+        page.set_viewport_size(original)
         el('#swatches button').nth(1).click()
         assert el('#choice').text_content() == 'Yuzu lime'
         show(page, 1)
@@ -241,7 +255,7 @@ def check_gallery(page):
     page.locator('#web-adapt').click()
     assert 'rehearsal calendar' in page.evaluate('window.clip')
     page.locator('#web-copy').click()
-    assert page.evaluate('window.clip').endswith('?for=website&ref=pip&screen=2&device=phone')
+    assert page.evaluate('window.clip').endswith('?for=website&ref=pip&screen=2&device=phone&tab=visuals')
     page.keyboard.press('ArrowRight')
     assert 'screen=3' in page.url
     page.locator('#pin-screen').click()

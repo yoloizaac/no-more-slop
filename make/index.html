@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=5">
+<link rel="stylesheet" href="make.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -43,6 +43,7 @@
     </div>
     <div class="intro" id="website-intro" hidden>
       <h1>Website <em>design</em></h1>
+      <button id="more-formats" aria-controls="formats" aria-expanded="false">All formats</button>
       <p>12 working sites. 72 desktop and phone snapshots. Download the HTML to make your own.</p>
     </div>
     <div id="formats" role="group" aria-label="What are you making?"></div>
@@ -57,17 +58,41 @@
     <div id="website-tools" hidden>
       <select id="web-style" aria-label="Filter website examples by purpose"><option value="">All website types</option></select>
       <div class="switcher" id="cover-size" role="group" aria-label="Gallery layout"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div>
-      <button class="text-link" id="import-shots">Use my screenshots ↗</button>
+      <button class="text-link" id="compare-start">Compare sites</button>
+      <button class="text-link" id="import-shots">Use my screenshots</button>
       <a class="text-link" id="web-pack" href="web/starters.zip" download="Website starters.zip" title="All 12 HTML files and 72 snapshots">Download all ↓</a>
     </div>
     <div id="shortlist" hidden>
-      <p id="selection-count"></p><button id="use-saved" class="pill dark">Start with saved visuals</button><button id="share-saved" class="pill">Copy selection link</button>
+      <p id="selection-count"></p>
+      <button id="all-saved" class="text-link" hidden>Show all saved</button>
+      <button id="compare-saved" class="pill" hidden>Compare sites</button>
+      <button id="pick-saved" class="pill dark" hidden>Choose screens</button>
+      <button id="use-saved" class="pill dark">Start with saved visuals</button>
+      <button id="share-saved" class="pill">Copy selection link</button>
     </div>
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
   </section>
+  <section id="comparison" hidden>
+    <div class="utility"><button class="back">← Back</button><button id="copy-pair"><svg><use href="#copy-icon"/></svg>Copy comparison link</button></div>
+    <div class="pair-heading">
+      <h1>Compare <em>sites</em></h1>
+      <div class="switcher" id="pair-size" role="group" aria-label="Screen size"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div>
+    </div>
+    <div id="pair-controls">
+      <div id="pair-tabs" class="switcher" role="group" aria-label="Visible website"></div>
+      <div class="pair-steps"><span>Screen</span><div id="pair-step" class="switcher" role="group" aria-label="Compare screen"><button>01</button><button>02</button><button>03</button></div></div>
+      <p class="help">Choose a screen to change both views.</p>
+    </div>
+    <div id="pair-panels"></div>
+    <div class="pair-export">
+      <p class="help">Compare the two designs on one slide or use all three pairs in a storyboard.</p>
+      <button class="pill dark" id="pair-project">Make comparison slide</button>
+      <button class="text-link" id="pair-all">Use all three pairs</button>
+    </div>
+  </section>
   <section id="website" hidden>
-    <div class="utility"><button class="back">← References</button><button id="web-copy"><svg><use href="#copy-icon"/></svg>Copy screen link</button></div>
+    <div class="utility"><button class="back">← References</button><button id="compare-site">Compare with…</button><button id="web-copy"><svg><use href="#copy-icon"/></svg>Copy screen link</button></div>
     <div class="workspace site-layout">
       <div id="example">
         <div class="example-bar">
@@ -80,34 +105,46 @@
           <button id="web-prev" aria-label="Previous screen" aria-keyshortcuts="ArrowLeft">←</button>
           <strong id="web-position" aria-live="polite"></strong>
           <button id="web-next" aria-label="Next screen" aria-keyshortcuts="ArrowRight">→</button>
-          <button id="pin-screen" class="bookmark"></button>
-          <button id="get-screen" aria-label="Download this screen as a PNG">PNG ↓</button>
+          <button id="pin-screen" class="text-link"></button>
         </div>
         <p class="help" id="web-tip"></p>
       </div>
       <div class="about">
         <div class="eyebrow" id="web-kind"></div>
         <h1 id="web-name"></h1><p id="web-why"></p>
-        <div class="buttons">
-          <a class="pill dark" id="web-download" download>Download HTML ↓</a>
-          <button class="pill" id="web-prompt">Copy prompt</button>
+        <div class="web-build">
+          <h3>Build the site</h3>
+          <div class="buttons">
+            <a class="pill dark" id="web-download" download>Download HTML ↓</a>
+            <button class="pill" id="web-prompt">Copy prompt</button>
+          </div>
+          <p class="help" id="web-status" role="status"></p>
+          <details id="web-custom">
+            <summary>Tailor the prompt to my website</summary>
+            <label>Project brief<textarea maxlength="1200" rows="4" id="web-brief" placeholder="What is the site for? What should someone be able to do?"></textarea></label>
+            <button class="pill" id="web-adapt">Copy tailored prompt</button>
+            <p class="help">Your brief stays out of shared links.</p>
+          </details>
         </div>
-        <p class="help" id="web-status" role="status"></p>
+        <div class="web-reuse">
+          <h3>Use in a deck or video</h3>
+          <div class="buttons">
+            <button class="pill" id="map-site">Use my screenshots</button>
+            <button class="text-link" id="web-project">Use all 3 screens</button>
+            <button class="text-link" id="web-single">Use this screen</button>
+          </div>
+        </div>
+        <div class="web-keep">
+          <h3>Keep and share</h3>
+          <div class="buttons">
+            <button class="text-link" id="pin-site">Save site</button>
+            <button class="text-link" id="get-screen">Screen PNG ↓</button>
+            <button class="text-link" id="web-sheet">Reference sheet ↓</button>
+          </div>
+        </div>
+        <div class="rule"><h3>What to borrow</h3><p id="web-method"></p></div>
         <div id="palette" role="group" aria-label="Copy a colour"></div>
         <p id="type-note"></p>
-        <details id="web-custom">
-          <summary>Tailor the prompt to my website</summary>
-          <label>Project brief<textarea maxlength="1200" rows="4" id="web-brief" placeholder="What is the site for? What should someone be able to do?"></textarea></label>
-          <button class="pill" id="web-adapt">Copy tailored prompt</button>
-          <p class="help">Your brief stays out of shared links.</p>
-        </details>
-        <div class="rule"><h3>What to borrow</h3><p id="web-method"></p></div>
-        <div class="buttons">
-          <button class="text-link" id="pin-site">Save site</button>
-          <button class="text-link" id="web-sheet">Reference sheet ↓</button>
-          <button class="text-link" id="web-single">Use this screen ↗</button>
-          <button class="text-link" id="web-project">Use screens in project ↗</button>
-        </div>
         <details id="web-credits" hidden><summary>Image sources</summary><div></div></details>
       </div>
     </div>
@@ -140,7 +177,7 @@
         <p id="ref-why"></p>
         <div class="buttons"><button class="pill dark" id="start">Use this reference</button><button class="pill" id="prompt">Copy prompt</button></div>
         <p class="help" id="film-note" hidden>The editor starts with paired stills and shot timings. Save the MP4 for the full animation and score.</p>
-        <button id="capture" class="text-link">Use stills from my video ↗</button>
+        <button id="capture" class="text-link">Use stills from my video</button>
         <details id="brief-box">
           <summary>Tailor the prompt to my project</summary>
           <label>Your brief<textarea id="brief" rows="3" maxlength="1200" placeholder="What are you making, who is it for and what can you show?"></textarea></label>
@@ -202,14 +239,28 @@
   </div>
 </main>
 <footer class="wrap"><a href="../references/">Design notes ↗</a><a id="portable" href="offline.zip" download="No More Slop - Offline library.zip">Offline library ↓</a><a href="../?view=motion#films">Films ↗</a><a href="https://github.com/yoloizaac/no-more-slop">Source code ↗</a></footer>
-<dialog id="shots-dialog">
-  <div class="dialog-top"><h2>Use my screenshots</h2><button data-dismiss aria-label="Close">×</button></div>
-  <p>Choose screenshots or a single screen recording. For a carousel, pause on each page for about a second as you record.</p>
+<dialog id="pair-dialog" aria-labelledby="pair-label">
+  <div class="dialog-top"><h2 id="pair-label">Compare sites</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p class="help" id="pair-instructions"></p>
+  <div id="pair-options"></div>
+</dialog>
+<dialog id="saved-dialog" aria-labelledby="saved-title">
+  <div class="dialog-top"><h2 id="saved-title">Choose screens</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p class="help">Your saved screens come first, followed by the sites you saved. Each screen appears once.</p>
+  <div id="saved-options"></div>
+  <div class="dialog-bottom"><button id="toggle-saved" class="text-link">Clear all</button><button id="add-saved" class="pill dark">Use selected</button></div>
+</dialog>
+<dialog id="shots-dialog" aria-labelledby="shots-title">
+  <div class="dialog-top"><h2 id="shots-title">Use my screenshots</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p>Choose images or one recording. Pause on each screen for about a second as you record.</p>
+  <label>Follow a sequence<select id="shot-template"><option value="">Use my own order and titles</option></select></label>
   <input type="file" id="shots-input" multiple accept="image/jpeg,image/png,image/webp,video/*" aria-label="Choose screenshots or a recording">
+  <button id="draft-pictures" class="text-link" hidden>Use images from my current project</button>
   <progress id="scan-progress" max="1" hidden aria-label="Finding still screens"></progress>
   <div id="chosen-shots"></div>
   <p class="help" id="shots-note" role="status">Your images stay on this device.</p>
-  <button id="use-shots" class="pill dark" disabled>Make my project</button>
+  <div id="shot-map"></div>
+  <div class="dialog-bottom"><button class="text-link" data-dismiss>Cancel</button><span class="help">Files stay on this device.</span><button id="use-shots" class="pill dark" disabled>Make my project</button></div>
 </dialog>
 <dialog id="capture-dialog">
   <div class="dialog-top"><h2>Use your recording</h2><button data-dismiss aria-label="Close">×</button></div>
@@ -275,7 +326,7 @@
 <script src="../studio/mp4.js"></script>
 <script src="web/kit.js"></script>
 <script src="web/forma.js"></script>
-<script src="web/pip.js"></script>
+<script src="web/pip.js?v=6"></script>
 <script src="web/tide.js"></script>
 <script src="web/trace.js"></script>
 <script src="web/north.js"></script>
@@ -286,16 +337,17 @@
 <script src="web/hour.js"></script>
 <script src="web/wave.js"></script>
 <script src="web/groove.js"></script>
-<script src="catalog.js?v=5"></script>
-<script src="artwork.js?v=5"></script>
+<script src="catalog.js?v=6"></script>
+<script src="artwork.js?v=6"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js"></script>
 <script src="capture.js?v=5"></script>
-<script src="files.js?v=5"></script>
-<script src="library.js?v=5"></script>
+<script src="files.js?v=6"></script>
+<script src="library.js?v=6"></script>
 <script src="web/recording.js"></script>
-<script src="web/view.js"></script>
+<script src="web/view.js?v=6"></script>
+<script src="web/compare.js"></script>
 <script src="draft.js"></script>
-<script src="project.js?v=5"></script>
+<script src="project.js?v=6"></script>
 </body>
 </html>

@@ -10,7 +10,13 @@ const project=(()=>{
     for(const [key,label] of Object.entries(options))element.add(new Option(label,key))
   }
   select(guide.kinds,$('layout'))
-  select(Object.fromEntries(Object.entries(guide.themes).map(([k,v])=>[k,v[0]])),$('theme'))
+  const websiteThemes=node('optgroup')
+  websiteThemes.label='Website palettes'
+  for(const [key,[label]] of Object.entries(guide.themes)){
+    const group=key.startsWith('web-')?websiteThemes:$('theme')
+    group.append(new Option(label,key))
+  }
+  $('theme').append(websiteThemes)
   function picture(data){
     if(!data)return ''
     if(typeof data!=='string'||data.length>4200000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data))throw Error('Unsupported picture')
@@ -96,7 +102,7 @@ const project=(()=>{
     const next=validate(template)
     if(!draft)return apply(next)
     const modal=$('replace-dialog')
-    const oneVisual=!imported&&!next.ref&&next.beats.length===1
+    const oneVisual=!imported&&!next.ref&&next.beats.length===1&&!next.beats[0].second
     $('match').textContent='Your draft “'+(draft.name||'Untitled')+'” has '+draft.beats.length+(draft.beats.length===1?' shot.':' shots.')
     $('restyle').hidden=imported
     $('restyle').querySelector('strong').textContent=oneVisual?'Use on shot '+(index+1):'Keep my words and visuals'
@@ -147,7 +153,7 @@ const project=(()=>{
     $('remove').disabled=draft.beats.length===1
     $('left').disabled=!index;$('right').disabled=index===draft.beats.length-1
     $('cue').textContent=b.cue
-    const silentText=['compare','poster'].includes(b.layout)
+    const silentText=['compare','poster'].includes(b.layout)&&!stage.isSitePair(b)
     $('sub-field').hidden=silentText;$('offstage').hidden=!silentText
     $('main-pic').hidden=b.layout==='type'
     $('second-pic').hidden=b.layout!=='compare'

@@ -46,13 +46,17 @@ const stage=(()=>{
     const height=1.12*size*lines.length
     return {role,text,lines,x,y:y+(h-height)*.5,w,h:height,size,family,colour,bold}
   }
+  const isSitePair=b=>b.layout==='compare'&&!b.photo&&!b.sketch&&!!guide.visual(b.art)?.site&&!!guide.visual(b.second)?.site
   function slide(b,project){
     const tall=project.format==='vertical', w=tall?720:1280,h=tall?1280:720
     const [,base,ink,accent,font]=guide.themes[project.theme]
     // A phone screen is narrower than a portrait slide. Keep the entire screen
     // and extend its own background unless the author chose another theme.
-    const match=b.layout==='poster'&&!b.photo&&project.theme==='linen'
-    const paper=match?guide.visual(b.art)?.backdrop||base:base
+    const visual=guide.visual(b.art)
+    const match=b.layout==='poster'&&visual?.site&&(
+      project.theme==='web-'+visual.site.id||project.theme==='linen'&&!b.photo&&!project.ref
+    )
+    const paper=match?visual?.backdrop||base:base
     const pictures=[],text=[]
     function pic(id,x,y,w,h,fit='contain',shade=0){
       pictures.push({id,x,y,w,h,fit,shade})
@@ -65,7 +69,35 @@ const stage=(()=>{
     if(shape==='compare'){
       const other=b.sketch||b.second||id
       const img=imageOf(id)
-      if(!tall&&img&&img.naturalHeight>img.naturalWidth){
+      if(isSitePair(b)){
+        const portrait=visual.phone&&guide.visual(other).phone
+        const label=(role,value,x,y,width,size)=>text.push(textBox(value,role,x,y,width,54,font,ink,size,2,font!=='Georgia'))
+        function caption(art,x,y,width){
+          const {site,index}=guide.visual(art)
+          const name=pad(index+1)+'   /   '+site.views[index][0]
+          text.push(textBox(name,'Screen',x,y,width,36,'Arial',ink,portrait?17:21,1,true))
+          if(width>400)text.push(textBox(site.type,'Typeface',x,y+35,width,28,'Arial',ink,18,1))
+        }
+        if(tall&&!portrait){
+          pic(id,22,166,676,380)
+          pic(other,22,750,676,380)
+          label('Title',b.title,22,104,676,32)
+          label('Subtitle',b.body,22,688,676,32)
+          caption(id,22,561,676)
+          caption(other,22,1145,676)
+        }else{
+          const width=portrait?(tall?320:266):602
+          const height=portrait?Math.round(width*844/390):339
+          const top=tall?316:portrait?68:172,gap=tall?24:portrait?68:24
+          const left=(w-gap)/2-width,right=(w+gap)/2
+          pic(id,left,top,width,height)
+          pic(other,right,top,width,height)
+          label('Title',b.title,left,top-62,width,portrait?23:31)
+          label('Subtitle',b.body,right,top-62,width,portrait?23:31)
+          caption(id,left,top+height+13,width)
+          caption(other,right,top+height+13,width)
+        }
+      }else if(!tall&&img&&img.naturalHeight>img.naturalWidth){
         pic(id,0,0,632,h)
         pic(other,648,0,632,h)
       }else if(tall){
@@ -271,5 +303,5 @@ const stage=(()=>{
     }
     return {version:1,ref:ref.id,name:ref.project,format:ref.film?'vertical':'wide',theme:ref.theme,beats}
   }
-  return {prepare,load,imageOf,paint:renderer().paint,renderer,slide,copy,at,time,duration}
+  return {prepare,load,imageOf,paint:renderer().paint,renderer,slide,copy,at,time,duration,isSitePair}
 })()

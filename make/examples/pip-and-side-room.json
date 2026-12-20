@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "Pip Soda vs Side Room Radio",
+  "theme": "linen",
+  "format": "wide",
+  "ref": null,
+  "beats": [
+    {
+      "role": "Comparison 1",
+      "title": "Pip Soda",
+      "body": "Side Room Radio",
+      "cue": "Pip Soda / Flavour selector. Set an oversized word beside the can. Let the flavour buttons change both the product and the backdrop.\nSide Room Radio / Listening room. Build the turntable from concentric grooves with a contrasting centre label. Start audio only when requested.",
+      "voice": "",
+      "seconds": 6,
+      "art": "web-pip-1",
+      "layout": "compare",
+      "second": "web-groove-1",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "Comparison 2",
+      "title": "Pip Soda",
+      "body": "Side Room Radio",
+      "cue": "Pip Soda / Mix a pack. Give three flavours independent counters, a six-can limit and an immediate running total.\nSide Room Radio / Tracklist. Present the releases as an ordered list. Select a record to change the active cover and its sound.",
+      "voice": "",
+      "seconds": 6,
+      "art": "web-pip-2",
+      "layout": "compare",
+      "second": "web-groove-2",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "Comparison 3",
+      "title": "Pip Soda",
+      "body": "Side Room Radio",
+      "cue": "Pip Soda / Ingredients. Give the selected fruit a large illustration. Stack the ingredient list below it on phones.\nSide Room Radio / Liner notes. Pair the selected sleeve with a short production note and an explicit play control.",
+      "voice": "",
+      "seconds": 6,
+      "art": "web-pip-3",
+      "layout": "compare",
+      "second": "web-groove-3",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    }
+  ]
+}

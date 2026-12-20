@@ -18,6 +18,10 @@ const webView=(()=>{
     route(params,true);desk.gallery()
   }
   style.onchange=()=>setFilter('kind',style.value)
+  listen('more-formats',()=>{
+    const toggle=$('more-formats')
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
+  })
   for(const b of $('cover-size').children)b.onclick=()=>setFilter('device',b.dataset.size)
   function filter(web){
     const params=query()
@@ -28,7 +32,8 @@ const webView=(()=>{
     $('general-intro').hidden=web
     $('sequences').querySelector('span').textContent=web?'Sites':'Sequences'
     $('visuals').querySelector('span').textContent=web?'Snapshots':'Visuals'
-    $('search').placeholder=web?'Search design, industry or style':'Search by name or technique'
+    $('search').placeholder=web?'Search typeface, site or style':'Search by name or technique'
+    if(!web)$('more-formats').setAttribute('aria-expanded','false')
     $('gallery').classList.toggle('phone-gallery',covers)
     select('cover-size',covers)
     document.title=(web?'Website design':'Reference library')+' · No More Slop'
@@ -73,7 +78,8 @@ const webView=(()=>{
     if(!active)return
     const viewport=$('viewport'),fit=$('fit')
     const width=phone?390:1440,height=phone?844:810
-    const scale=Math.min(viewport.clientWidth/width,phone?Math.min(690,innerHeight*.74)/height:1.25)
+    const limit=phone?Math.min(690,innerHeight*(small() ? .55 : .74))/height:1.25
+    const scale=Math.min(viewport.clientWidth/width,limit)
     if(scale<=0)return
     viewport.style.height=Math.round(height*scale)+'px'
     fit.style.width=width+'px';fit.style.height=height+'px'
@@ -206,7 +212,16 @@ const webView=(()=>{
     }
   })
   listen('interact',()=>setLive(!live))
-  listen('web-copy',()=>copy(viewURL(active,index,phone),'Screen link copied'))
+  listen('web-copy',()=>{
+    const link=new URL(viewURL(active,index,phone))
+    const params=query()
+    // Preserve the public snapshot filter, but never copy user text or private IDs.
+    if(params.get('for')==='website'&&params.get('tab')==='visuals'){
+      link.searchParams.set('tab','visuals')
+      if(params.get('kind')===active.category)link.searchParams.set('kind',active.category)
+    }
+    copy(link.href,'Screen link copied')
+  })
   listen('web-prompt',()=>copy(brief(active,''),'Website prompt copied'))
   listen('web-adapt',()=>{
     const words=$('web-brief').value.trim()
@@ -220,6 +235,7 @@ const webView=(()=>{
   })
   function open(ref,params){
     const site=active=ref.site,token=++serial
+    $('website').querySelector('.back').textContent=history.state?.fromPair?'← Comparison':'← References'
     const n=Number(params.get('screen'))-1
     index=Number.isInteger(n)&&site.views[n]?n:0
     phone=sizeFor(params)
@@ -326,28 +342,142 @@ const webView=(()=>{
   }
   listen('web-project',()=>useScreens(false))
   listen('web-single',()=>useScreens(true))
+  listen('compare-site',()=>webCompare.pick(active,index,phone))
+
+  function pickSaved(images,plans){
+    const choices=new Set(images)
+    for(const id of plans){
+      const site=guide.refs.get(id).site
+      site.views.forEach((_,i)=>choices.add(key(site,i,covers)))
+    }
+    const list=$('saved-options'),button=$('add-saved'),toggle=$('toggle-saved')
+    const selected=()=>Array.from(list.querySelectorAll('input:checked'),el=>el.value)
+    function count(){
+      const n=selected().length
+      toggle.textContent=n?'Clear all':'Select all'
+      button.disabled=n===0
+      button.textContent='Use '+n+(n===1?' screen':' screens')
+    }
+    list.replaceChildren(...Array.from(choices,id=>{
+      const choice=node('label'),box=node('input')
+      box.type='checkbox';box.checked=true;box.value=id;box.onchange=count
+      choice.append(box,desk.thumb(id),node('span','',guide.visual(id).name))
+      return choice
+    }))
+    toggle.onclick=()=>{
+      const all=!selected().length
+      for(const box of list.querySelectorAll('input'))box.checked=all
+      count()
+    }
+    button.onclick=()=>{
+      const ids=selected()
+      if(!ids.length)return
+      $('saved-dialog').close()
+      project.fromSaved(ids)
+    }
+    count()
+    $('saved-dialog').showModal()
+  }
 
   // Files selected in this dialog are never attached to a gallery card or URL.
   const upload=$('shots-input'),dialog=$('shots-dialog'),note=$('shots-note'),make=$('use-shots')
   const progress=$('scan-progress')
-  let pictures=[],selection=0,scan
-  listen('import-shots',()=>{
+  const template=$('shot-template'),mapping=$('shot-map')
+  for(const site of sites)template.add(new Option(site.name,site.id))
+  let pictures=[],selection=0,scan,titles=[]
+  function openImport(id){
+    template.value=id;titles=[];mapping.replaceChildren()
+    $('draft-pictures').hidden=!project.draft?.beats.some(b=>b.photo)
     upload.value='';pictures=[];make.disabled=true
     $('chosen-shots').replaceChildren()
     note.textContent='Files stay on this device. Choose JPG, PNG or WebP images up to 32 MB each, or a video your browser can play.'
     dialog.showModal()
-  })
-  dialog.onclose=()=>{selection++;scan?.abort();pictures=[];upload.value='';progress.hidden=true;$('chosen-shots').replaceChildren()}
-  function updateCount(){
-    const n=pictures.filter(p=>p.keep).length
-    make.disabled=!n
-    note.textContent=n+' of '+pictures.length+' selected. Tap an image to include or skip it. The first selected image sets the orientation.'
+    dialog.scrollTop=0
   }
-  upload.onchange=async()=>{
-    const ticket=++selection,files=Array.from(upload.files)
+  listen('import-shots',()=>openImport(''))
+  listen('map-site',()=>openImport(active.id))
+  dialog.onclose=()=>{
+    selection++;scan?.abort();pictures=[];titles=[];upload.value='';progress.hidden=true
+    $('chosen-shots').replaceChildren();mapping.replaceChildren()
+  }
+  template.onchange=()=>{
+    titles=[]
+    if(pictures.length&&!$('chosen-shots').firstChild.disabled)updateCount(true)
+  }
+  function mappedShots(){
+    const ref=guide.refs.get(template.value)
+    const chosen=pictures.filter(p=>p.keep)
+    const portrait=!!chosen[0]?.portrait
+    return chosen.map((pic,i)=>{
+      const beat=ref?.beats[i]
+      const fallback=ref?'Screen '+(i+1):pic.name
+      return {
+        ...beat,role:beat?.role||'Screen '+(i+1),title:titles[i]?.trim()||beat?.title||fallback,
+        cue:[beat?.cue,pic.cue].filter(Boolean).join(' '),
+        art:beat?key(ref.site,i,portrait):'camera',photo:pic.url,layout:'poster',seconds:beat?.seconds||4
+      }
+    })
+  }
+  function updateCount(reveal=false){
+    const chosen=pictures.filter(p=>p.keep),n=chosen.length
+    make.disabled=!n
+    note.textContent=n+' of '+pictures.length+' selected. Tap a thumbnail to skip it. '+(n?(chosen[0].portrait?'Portrait':'Widescreen')+' project.':'')
+    mapping.replaceChildren()
+    if(!template.value||!n)return
+    const head=node('div','map-head')
+    const review=node('button','text-link','Review selection')
+    review.onclick=()=>{dialog.scrollTop=0;upload.focus({preventScroll:true})}
+    head.append(node('h3','','Match your screens'),review)
+    mapping.append(head,node('p','help','Reference on the left, your image on the right. Move the images or edit the titles.'))
+    mappedShots().forEach((beat,i)=>{
+      const row=node('div','map-row'),img=node('img'),fields=node('div'),title=node('input')
+      const frames=node('div','map-frames')
+      img.src=beat.photo;img.alt=chosen[i].name
+      const original=guide.visual(beat.art)
+      if(original?.site)frames.append(desk.thumb(beat.art,original.name,false))
+      frames.append(img)
+      title.value=beat.title;title.maxLength=72
+      title.setAttribute('aria-label','Title for screen '+(i+1))
+      title.oninput=()=>{titles[i]=title.value}
+      fields.append(node('small','',beat.role),title,node('p','help',beat.cue||'Extra screen'))
+      const controls=node('div','move-shot')
+      for(const step of [-1,1]){
+        const b=node('button','',step<0?'↑':'↓')
+        b.dataset.move=step
+        b.setAttribute('aria-label','Move image '+(i+1)+(step<0?' up':' down'))
+        b.disabled=!chosen[i+step]
+        b.onclick=()=>{
+          const a=pictures.indexOf(chosen[i]),z=pictures.indexOf(chosen[i+step])
+          ;[pictures[a],pictures[z]]=[pictures[z],pictures[a]]
+          for(const [j,pic] of pictures.entries()){
+            pic.choice.lastChild.textContent=j+1
+            $('chosen-shots').append(pic.choice)
+          }
+          updateCount()
+          const target=mapping.querySelectorAll('.map-row')[i+step]
+          target.querySelector('button:not(:disabled)')?.focus()
+        }
+        controls.append(b)
+      }
+      row.append(frames,fields,controls)
+      mapping.append(row)
+    })
+    if(reveal){
+      review.focus({preventScroll:true})
+      dialog.scrollTop+=note.getBoundingClientRect().top-dialog.getBoundingClientRect().top-12
+    }
+  }
+  listen('draft-pictures',()=>{
+    upload.value=''
+    readFiles(project.draft.beats.filter(b=>b.photo),true)
+  })
+  upload.onchange=()=>readFiles(Array.from(upload.files),false)
+  async function readFiles(files,fromDraft){
+    const ticket=++selection
     scan?.abort()
+    dialog.scrollTop=0
     progress.hidden=true
-    make.disabled=true;pictures=[];$('chosen-shots').replaceChildren()
+    make.disabled=true;pictures=[];titles=[];mapping.replaceChildren();$('chosen-shots').replaceChildren()
     if(!files.length){note.textContent='Choose a screenshot to continue.';return}
     if(files.length>150){note.textContent='A project can hold up to 150 images. Choose a smaller group.';return}
     let bytes=0
@@ -356,6 +486,7 @@ const webView=(()=>{
       if(bytes>120*1024*1024)throw Error('This batch is too large. Choose fewer images or a shorter recording.')
       pic.keep=true
       const choice=node('button'),preview=node('img')
+      pic.choice=choice
       choice.disabled=true
       choice.setAttribute('aria-pressed','true')
       preview.src=pic.url;preview.alt=pic.name
@@ -365,7 +496,19 @@ const webView=(()=>{
       pictures.push(pic)
     }
     const isVideo=f=>f.type.startsWith('video/')||/\.(mp4|mov|webm|m4v)$/i.test(f.name)
-    if(files.some(isVideo)){
+    if(fromDraft){
+      try{
+        for(const b of files){
+          await stage.load(b.photo)
+          if(ticket!==selection)return
+          const img=stage.imageOf(b.photo)
+          append({url:b.photo,name:b.title||b.role,portrait:img.naturalHeight>img.naturalWidth})
+        }
+      }catch{
+        if(ticket===selection)note.textContent='Could not read the draft images. Choose the original files instead.'
+        return
+      }
+    }else if(files.some(isVideo)){
       if(files.length!==1){note.textContent='Choose one recording on its own, or select images together.';return}
       scan=new AbortController()
       progress.hidden=false;progress.value=0;note.textContent='Finding pauses in your recording…'
@@ -390,15 +533,16 @@ const webView=(()=>{
     }
     if(ticket!==selection)return
     for(const choice of $('chosen-shots').children)choice.disabled=false
-    updateCount()
+    updateCount(true)
   }
   make.onclick=()=>{
     const chosen=pictures.filter(pic=>pic.keep)
     if(!chosen.length)return
-    const data={version:1,name:'Website references',format:chosen[0].portrait?'vertical':'wide',theme:'linen',
-      beats:chosen.map(({name,url,cue},i)=>({title:name,role:'Screen '+(i+1),body:'',voice:'',cue:cue||'',seconds:4,art:'camera',photo:url,layout:'poster'}))}
+    const ref=guide.refs.get(template.value)
+    const data={version:1,name:ref?.name||'Website references',ref:ref?.id,
+      format:chosen[0].portrait?'vertical':'wide',theme:ref?.theme||'linen',beats:mappedShots()}
     dialog.close()
     project.start(data,true)
   }
-  return {filter,includes,open,close,get screens(){return screens()},get phone(){return covers}}
+  return {filter,includes,open,close,pickSaved,get screens(){return screens()},get phone(){return covers}}
 })()

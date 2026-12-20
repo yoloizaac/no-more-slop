@@ -67,12 +67,14 @@ const desk=(()=>{
     route({edit:1},false,steps?{gallerySteps:steps+1}:null)
   }
   function goHome(){
+    if(!$('website').hidden&&history.state?.fromPair){history.back();return}
+    if(!$('comparison').hidden&&history.state?.fromSite){history.back();return}
     const steps=history.state?.gallerySteps
     if(steps){history.go(-steps);return}
     // A shared link has no previous library entry. Replace it in place.
     const params=query()
-    if($('website').hidden===false&&!params.has('tab'))params.set('for','website')
-    for(const k of ['edit','ref','visual','shot','from','screen'])params.delete(k)
+    if((!$('website').hidden||!$('comparison').hidden)&&!params.has('tab'))params.set('for','website')
+    for(const k of ['edit','ref','visual','shot','from','screen','compare','side'])params.delete(k)
     route(params,true,null)
     show()
   }
@@ -90,7 +92,9 @@ const desk=(()=>{
     const images=select('ids',id=>guide.art.has(id))
     const recipes=select('plans',id=>guide.refs.has(id))
     const shared=images.length+recipes.length>0
-    return {shared,images:shared?images:[...saved],recipes:shared?recipes:[...plans]}
+    const art=shared?images:[...saved],refs=shared?recipes:[...plans]
+    if(mode!=='website')return {shared,images:art,recipes:refs}
+    return {shared,images:art.filter(id=>guide.visual(id)?.site),recipes:refs.filter(id=>guide.refs.get(id)?.site)}
   }
   function bookmark(id,ref,button){
     const picks=ref?plans:saved
@@ -102,7 +106,10 @@ const desk=(()=>{
       button.title=on?'Remove from Saved':'Save for later'
       if(button.id==='save-ref')button.replaceChildren(svg('save'),on?'Saved':'Save reference')
       if(button.id==='pin-site')button.replaceChildren(svg('save'),on?'Site saved':'Save site')
-      if(button.id==='pin-screen')button.replaceChildren(svg('save'))
+      if(button.id==='pin-screen')button.replaceChildren(svg('save'),on?'Screen saved':'Save screen')
+      if(button.closest('.phone-cover')){
+        button.replaceChildren(node('span','save-label',on?'Saved':'Save'),svg('save'))
+      }
     }
     button.onclick=()=>{
       const keep=!picks.has(id)
@@ -152,6 +159,17 @@ const desk=(()=>{
     a.onpointerenter=e=>{if(e.pointerType==='mouse')start()}
     a.onpointerleave=stop;a.onfocus=start;a.onblur=stop
   }
+  function swatches(site){
+    const box=node('span','swatches')
+    box.setAttribute('role','img')
+    box.setAttribute('aria-label','Palette '+site.palette.join(', '))
+    for(const colour of site.palette){
+      const chip=node('i')
+      chip.title=colour;chip.style.backgroundColor=colour
+      box.append(chip)
+    }
+    return box
+  }
   function card(d,ref){
     const article=node('article','card'),a=node('a'),fig=node('div','poster')
     const params=query();params.set(ref?'ref':'visual',d.id)
@@ -186,11 +204,14 @@ const desk=(()=>{
     a.append(fig)
     if(site){
       const category=mode==='website'?site.category:'Website design'
-      const caption=ref?(mode==='website'?category+' / '+site.views.length+' screens':category):
-        site.name+' / '+(phone?'Phone':'Desktop')
-      a.append(node('span','eyebrow purpose',caption))
+      const caption=ref?category:site.name+' / '+(phone?'Phone':'Desktop')
+      const meta=node('span','eyebrow purpose',caption)
+      if(ref)meta.append(swatches(site))
+      a.append(meta)
     }else if(ref&&mode==='all')a.append(node('span','eyebrow purpose',guide.formats[d.format]))
-    a.append(title,node('p','',site&&!ref?imageRef.tip:ref&&d.film?d.project+' · '+d.why:d.why))
+    a.append(title)
+    if(site&&ref)a.append(node('span','site-type',site.type))
+    a.append(node('p','',site&&!ref?imageRef.tip:ref&&d.film?d.project+' · '+d.why:d.why))
     a.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
       e.preventDefault()
@@ -198,8 +219,9 @@ const desk=(()=>{
     }
     if(!site)animate(a,d.hero,ref?d:null)
     const mark=node('button','bookmark')
-    mark.append(svg('save'));bookmark(d.id,ref,mark)
+    mark.append(svg('save'))
     article.append(a,mark)
+    bookmark(d.id,ref,mark)
     return article
   }
   function updateCounts(){
@@ -208,6 +230,7 @@ const desk=(()=>{
     $('sequences').querySelector('sup').textContent=refs.length
     $('visuals').querySelector('sup').textContent=mode==='website'?webView.screens.length:guide.art.size
   }
+  let selection
   function gallery(){
     hover++
     const pick=activeIDs()
@@ -226,18 +249,31 @@ const desk=(()=>{
       images.forEach(showArt)
     }
     if(tab==='saved'){
-      for(const id of pick.recipes)if(refs.includes(guide.refs.get(id)))showPlan(guide.refs.get(id))
-      pick.images.filter(matchedVisual).forEach(showArt)
+      const recipes=pick.recipes.filter(id=>refs.includes(guide.refs.get(id)))
+      const images=pick.images.filter(id=>matchedVisual(id)&&(!web||webView.includes(guide.visual(id).site)))
+      selection=web?{recipes,images}:pick
+      for(const id of recipes)showPlan(guide.refs.get(id))
+      images.forEach(showArt)
     }
     updateCounts()
     $('formats').hidden=tab!=='sequences'&&!web
     for(const b of $('formats').children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
     for(const t of ['sequences','visuals','saved'])$(t).setAttribute('aria-pressed',String(tab===t))
     $('gallery').replaceChildren(...matches)
-    $('shortlist').hidden=tab!=='saved'||(!pick.images.length&&!pick.recipes.length)
-    $('use-saved').hidden=!pick.images.length
-    $('share-saved').hidden=pick.shared
-    $('selection-count').textContent=pick.shared?'Shared selection. Save a reference to keep it in this browser.':'Your bookmarks from the collection and this library.'
+    $('shortlist').hidden=tab!=='saved'||(!web&&!pick.images.length&&!pick.recipes.length)
+    if(tab==='saved'){
+      const {images,recipes}=selection
+      $('use-saved').hidden=!images.length
+      $('use-saved').textContent=web?'Use '+images.length+' saved screen'+(images.length===1?'':'s'):'Start with saved visuals'
+      $('share-saved').hidden=pick.shared||!(images.length+recipes.length)
+      $('pick-saved').hidden=!web||!recipes.length
+      $('compare-saved').hidden=!web||recipes.length<2
+      $('all-saved').hidden=!web
+      $('all-saved').textContent=pick.shared?'My saved items':'Show all saved'
+      $('selection-count').textContent=web?(pick.shared?'Shared · ':'')+recipes.length+' site'+(recipes.length===1?'':'s')+' · '+images.length+' screen'+(images.length===1?'':'s'):
+        pick.shared?'Shared selection. Save a reference to keep it in this browser.':'Your bookmarks from the collection and this library.'
+    }
+    $('compare-start').hidden=web&&tab==='saved'&&selection.recipes.length>=2
     $('empty').hidden=matches.length>0
     const none=tab==='saved'&&!pick.images.length&&!pick.recipes.length
     $('empty-heading').textContent=none?'Nothing saved yet':'No matches'
@@ -253,6 +289,7 @@ const desk=(()=>{
       if(id==='all')params.delete('for');else params.set('for',id)
       if(id!=='website'){
         for(const key of ['device','kind','tab'])params.delete(key)
+        params.delete('ids');params.delete('plans')
         tab='sequences'
       }
       mode=id;route(params,true);gallery()
@@ -261,7 +298,7 @@ const desk=(()=>{
   }
   for(const t of ['sequences','visuals','saved'])listen(t,()=>{
     const params=query();params.set('tab',t)
-    if(t==='saved'||(t!=='sequences'&&mode!=='website')){
+    if(t!=='sequences'&&mode!=='website'){
       for(const key of ['for','kind','device'])params.delete(key)
     }
     if(t!=='saved'){params.delete('ids');params.delete('plans')}
@@ -274,14 +311,28 @@ const desk=(()=>{
     if($('search').value)params.set('q',$('search').value);else params.delete('q')
     route(params,true);gallery()
   }
-  listen('clear',()=>route(mode==='website'?{for:'website',tab}:{}))
+  listen('clear',()=>{
+    if(mode!=='website')return route({})
+    const params=query()
+    params.delete('q');params.delete('kind')
+    if(tab==='saved'&&!activeIDs().shared&&!activeIDs().recipes.length&&!activeIDs().images.length)params.delete('tab')
+    route(params)
+  })
+  listen('all-saved',()=>route({tab:'saved'}))
+  listen('compare-start',()=>webCompare.pick(null,0,webView.phone))
+  listen('compare-saved',()=>webCompare.saved(selection.recipes,webView.phone))
+  listen('pick-saved',()=>webView.pickSaved(selection.images,selection.recipes))
   listen('share-saved',()=>{
-    const s=activeIDs(),params=new URLSearchParams({tab:'saved'})
+    const s=selection,params=new URLSearchParams({tab:'saved'})
+    if(mode==='website'){
+      params.set('for','website')
+      params.set('device',webView.phone?'phone':'desktop')
+    }
     if(s.images.length)params.set('ids',s.images.join(','))
     if(s.recipes.length)params.set('plans',s.recipes.join(','))
     copy(base+'?'+params,'Selection link copied')
   })
-  listen('use-saved',()=>project.fromSaved(activeIDs().images))
+  listen('use-saved',()=>project.fromSaved(selection.images))
 
   function stop(){
     playing=false;cancelAnimationFrame(run);video.pause()
@@ -473,6 +524,7 @@ const desk=(()=>{
     if(ref.film&&Number.isInteger(shot)&&shot>=1&&shot<=data.beats.length)compareShot(shot-1,false)
   }
   async function show(){
+    for(const id of ['shots-dialog','pair-dialog','saved-dialog'])if($(id).open)$(id).close()
     stop();hover++
     webView.close()
     comparison=-1;$('wipe').hidden=true
@@ -485,8 +537,10 @@ const desk=(()=>{
     const r=guide.refs.get(params.get('ref')),id=params.get('visual')
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
+    const pair=!editing&&!ref&&webCompare.parse(params)
     $('resume').hidden=!project.draft||!!editing
-    $('browse').hidden=!!(ref||editing)
+    $('browse').hidden=!!(ref||editing||pair)
+    $('comparison').hidden=!pair
     $('website').hidden=!!editing||!ref?.site
     $('inspect').hidden=!!editing||!ref||!!ref.site
     $('edit').hidden=!editing
@@ -496,6 +550,8 @@ const desk=(()=>{
       if(editing){
         document.title='My project · No More Slop'
         await project.render()
+      }else if(pair){
+        webCompare.open(pair,params)
       }else if(ref?.site){
         webView.open(ref,params)
       }else if(ref){
@@ -505,12 +561,12 @@ const desk=(()=>{
       }else{
         mode=Object.hasOwn(modes,params.get('for'))?params.get('for'):'all'
         tab=['saved','visuals'].includes(params.get('tab'))?params.get('tab'):'sequences'
-        if(tab==='saved'||tab!=='sequences'&&mode!=='website')mode='all'
+        if(tab!=='sequences'&&mode!=='website')mode='all'
         $('search').value=params.get('q')||''
         gallery()
       }
       if(stamp!==token)return
-      const back=!ref&&!editing?history.state:null
+      const back=!ref&&!editing&&!pair?history.state:null
       if(back?.focus)[...$('gallery').querySelectorAll('a')].find(a=>a.href===back.focus)?.focus({preventScroll:true})
       window.scrollTo(0,back?.y||0)
     }catch(e){
@@ -524,5 +580,5 @@ const desk=(()=>{
   document.querySelectorAll('[data-dismiss]').forEach(el=>el.onclick=()=>el.closest('dialog').close())
   listen('resume',openEditor)
   window.addEventListener('popstate',show)
-  return {show,flash,copy,stop,setPlayer,frame,openEditor,thumb,node,svg,listen,$,saved,query,route,gallery,bookmark,visualFilter}
+  return {show,flash,copy,stop,setPlayer,frame,openEditor,thumb,node,svg,listen,$,saved,query,route,gallery,bookmark,visualFilter,swatches,leaveGallery}
 })()

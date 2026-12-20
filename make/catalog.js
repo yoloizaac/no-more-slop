@@ -174,8 +174,12 @@ const guide=(()=>{
   library.splice(7,0,library.splice(library.findIndex(d=>d.id==='soundings'),1)[0])
   const originals=library.splice(0)
   for(const site of siteKit.sites){
+    const theme='web-'+site.id
+    // Match the website palette. Stick to the deck's supported type families
+    // for native, editable headings rather than requiring a font installation.
+    themes[theme]=[site.name,...site.palette,site.type.startsWith('Georgia')?'Georgia':'Arial']
     const screens=site.views.map(([title,cue],i)=>[4,'Page '+(i+1),title,'',siteKit.key(site,i),'poster',cue])
-    add(site.id,'website',site.name,'linen',siteKit.key(site,0),site.why,site.method,screens,
+    add(site.id,'website',site.name,theme,siteKit.key(site,0),site.why,site.method,screens,
       {site,project:site.name,tags:['website',site.category,site.type,site.tags].join(' ')})
   }
   // Interleave site covers with the existing library while retaining each order.
