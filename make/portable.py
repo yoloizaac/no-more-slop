@@ -28,11 +28,16 @@ def uri(path, mime):
 
 def images():
     files = [*HERE.glob('posters/*.webp'), *WEB.glob('studio/previews/*.webp'),
+             *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
              *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
              *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
     for path in sorted(set(files)):
         relative = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../'+path.relative_to(WEB).as_posix()
         yield relative, uri(path, 'image/jpeg' if path.suffix == '.jpg' else 'image/webp')
+    # Website downloads embed their own fonts and licence so they work on their own.
+    yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
+    for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800']:
+        yield '../shared/fonts/'+name+'.woff2', uri(FONTS/(name+'.woff2'), 'font/woff2')
 
 
 def pack(full=False):
@@ -46,6 +51,8 @@ def pack(full=False):
     html = html.replace('href="../favicon.svg"','href="'+uri(WEB/'favicon.svg','image/svg+xml')+'"')
     html = html.replace('href="./" id="home"','href="#" id="home"')
     html = re.sub(r'<a id="portable"[^>]*>[^<]+</a>', '<a href="'+BASE+'">Online library ↗</a>',html)
+    # All individual website files already work offline. Avoid a second copy of the ZIP.
+    html = re.sub(r'<a [^>]*id="web-pack"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'href="(\.\./[^"]*)"',lambda m:'href="'+urljoin(BASE,m[1])+'"',html)
     html = html.replace('</body>', '<!--\n'+escape(read(FONTS/'OFL.txt')).replace('--','- -')+'\n--></body>')
 

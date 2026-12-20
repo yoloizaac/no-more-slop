@@ -82,7 +82,8 @@
 #find-refs .lead{margin-right:auto;color:#a33418;font-weight:620}
 #find-refs a:hover{text-decoration:underline;text-underline-offset:5px}
 #build-from-saved{margin:-6px 0 23px}
-@media(max-width:815px){
+@media(max-width:950px){
  #find-refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0 10px;gap:2px 7px;margin-bottom:7px}
+ #find-refs .lead{grid-column:1/-1}
  #find-refs a{min-height:36px;font-size:clamp(12px,3.16vw,15px);line-height:1.16}
 }

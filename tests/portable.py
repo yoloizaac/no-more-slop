@@ -20,15 +20,30 @@ def verify(browser, target):
             if request.url.startswith(('http:', 'https:')) else None)
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.clip=v}})")
     page.goto(html.as_uri())
-    assert page.locator('.card').count() == 16
+    assert page.locator('.card').count() == 28
     page.locator('#visuals').click()
     assert page.evaluate("""async()=>{
         const imgs = Array.from(document.querySelectorAll('.card img'))
         for(const img of imgs)img.loading='eager'
         await Promise.all(imgs.map(img=>img.decode()))
         return imgs.length
-    }""") == 130
+    }""") == 202
     page.locator('#sequences').click()
+    page.locator('[data-mode=website]').click()
+    assert page.locator('.site-card').count() == 12
+    assert not page.locator('#web-pack').count()
+    page.locator('.site-card a[href*="ref=forma"]').click()
+    page.locator('#web-next').click()
+    page.locator('#interact').click()
+    frame = page.frame_locator('#fit iframe')
+    frame.locator('body[data-screen="1"]').wait_for()
+    assert frame.locator('#works img').first.evaluate('async i=>{await i.decode();return i.naturalWidth>500}')
+    with page.expect_download() as starter:
+        page.locator('#web-download').click()
+    starter.value.save_as(target / 'example.html')
+    assert 'data:image/webp;base64,' in (target / 'example.html').read_text('utf8')
+    page.locator('#website .back').click()
+    page.locator('[data-mode=all]').click()
     page.locator('a[href*="ref=aphelion"]').click()
     page.locator('#compare-frame').click()
     page.locator('#beats button').nth(8).click()
@@ -75,7 +90,7 @@ def verify(browser, target):
         assert package.testzip() is None
         assert len([name for name in package.namelist() if name.startswith('ppt/media/')]) == 22
     assert not errors, errors
-    print('Portable gallery, 130 images, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
+    print('Portable gallery, 202 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
     page.close()
 
 

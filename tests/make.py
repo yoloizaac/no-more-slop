@@ -13,11 +13,11 @@ HOST = 'https://library.invalid/'
 
 def check_gallery(page):
     cards = page.locator('#gallery .card')
-    assert cards.count() == 16
+    assert cards.count() == 28
     labels = cards.locator('.purpose').all_text_contents()
-    assert len(labels) == 16
-    assert set(labels) == {'PowerPoint', 'Hackathon demo', 'Explainer', 'Product launch', 'Short video'}
-    link = cards.nth(8).locator('a')
+    assert len(labels) == 28
+    assert set(labels) == {'PowerPoint', 'Hackathon demo', 'Explainer', 'Product launch', 'Short video', 'Website design'}
+    link = page.locator('.card a[href*="ref=night"]').first
     link.scroll_into_view_if_needed()
     y = page.evaluate('scrollY')
     link.click()
@@ -122,7 +122,7 @@ def check_storage(page, output):
     print('Quota fallback, stale tab and emergency download passed', flush=True)
 
 
-def check(browser, width, output):
+def local_page(browser, width):
     errors = []
     mobile = width < 500
     context = browser.new_context(viewport={'width':width, 'height':860}, has_touch=mobile,
@@ -143,6 +143,12 @@ def check(browser, width, output):
     context.route('**/*', route)
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.clip=s}})")
     page.set_default_timeout(15000)
+    return page, errors
+
+
+def check(browser, width, output):
+    page, errors = local_page(browser, width)
+    context, mobile = page.context, width < 500
     page.goto(HOST)
     for i in (1, 5, 78):
         page.locator('.save-design input').nth(i).check()
@@ -155,7 +161,7 @@ def check(browser, width, output):
     assert page.locator('#timeline button').count() == 3
     page.goto(HOST+'make/')
     check_gallery(page)
-    for category in ('slides','launch','hackathon','explainer','video'):
+    for category in ('slides','launch','hackathon','explainer','video','website'):
         page.locator(f'[data-mode={category}]').click()
         assert page.locator('.card').count() >= 2, category
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

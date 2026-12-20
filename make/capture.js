@@ -51,11 +51,11 @@ const captureFrames=(()=>{
     ctx.putImageData(data,0,0)
     return c.toDataURL('image/jpeg',.86)
   }
-  async function take(source,ref,mode,signal){
+  async function withVideo(source,anchor,signal,read){
     const url=URL.createObjectURL(source),v=document.createElement('video')
     v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='metadata'
     v.setAttribute('aria-label','Preview of the local recording')
-    dialog.insertBefore(v,meter)
+    anchor.before(v)
     try{
       // Start from the button gesture. Mobile browsers can omit loadeddata
       // when saving bandwidth, even when the file can be decoded and sought.
@@ -65,6 +65,19 @@ const captureFrames=(()=>{
       await ready
       v.pause()
       if(!Number.isFinite(v.duration)||v.duration<=0||!v.videoWidth)throw Error('Choose a video with a known duration.')
+      async function seek(point){
+        if(signal.aborted)throw signal.reason
+        const pending=wait(v,'seeked',signal)
+        v.currentTime=point
+        await pending
+        if(v.readyState<2)await wait(v,'canplay',signal)
+        if(signal.aborted)throw signal.reason
+      }
+      return await read(v,seek)
+    }finally{v.pause();v.removeAttribute('src');v.load();v.remove();URL.revokeObjectURL(url)}
+  }
+  function take(source,ref,mode,signal){
+    return withVideo(source,meter,signal,async(v,seek)=>{
       const portrait=v.videoHeight>v.videoWidth,compare=mode==='compare'
       const c=document.createElement('canvas')
       const ratio=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight))
@@ -77,11 +90,7 @@ const captureFrames=(()=>{
       for(const [i,b] of ref.beats.entries()){
         if(signal.aborted)throw signal.reason
         const point=(cursor+.5*b.seconds)/total*v.duration
-        const seek=wait(v,'seeked',signal)
-        v.currentTime=point
-        await seek
-        if(v.readyState<2)await wait(v,'canplay',signal)
-        if(signal.aborted)throw signal.reason
+        await seek(point)
         ctx.drawImage(v,0,0,c.width,c.height)
         const photo=c.toDataURL('image/jpeg',.88)
         const sketch=compare?outline(c):''
@@ -94,7 +103,7 @@ const captureFrames=(()=>{
       }
       await stage.prepare(draft.beats)
       return draft
-    }finally{v.pause();v.removeAttribute('src');v.load();v.remove();URL.revokeObjectURL(url)}
+    })
   }
   function open(data){
     template=data
@@ -129,5 +138,5 @@ const captureFrames=(()=>{
       }
     }
   }
-  return {open}
+  return {open,withVideo}
 })()

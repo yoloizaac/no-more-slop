@@ -36,7 +36,7 @@ const files=(()=>{
     const [,paper,ink,accent,font]=guide.themes[d.theme]
     const length=stage.duration(d.beats)
     const isDeck=ref?.format==='slides'
-    const type=isDeck?'PowerPoint presentation':(guide.formats[ref?.format]?.toLowerCase()||'sequence')
+    const type=isDeck?'PowerPoint presentation':ref?.site?'website walkthrough':(guide.formats[ref?.format]?.toLowerCase()||'sequence')
     const lines=[
       'Create a '+(d.format==='vertical'?'9:16':'16:9')+' '+type+' for “'+(d.name||'my project')+'”.',
       ref?.why||'Use the following shot plan.',

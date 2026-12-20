@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reference library · No More Slop</title>
-<meta name="description" content="Pick a reference for a talk, demo or film. Study the timing, borrow the structure and make a version with your own material.">
+<meta name="description" content="Find a reference for a website, slide deck, demo or film. Try a live page, compare phone and desktop layouts or build a storyboard.">
 <meta property="og:title" content="Reference library · No More Slop">
-<meta property="og:description" content="Slide and video examples with editable storyboards, presenter notes and downloadable files.">
+<meta property="og:description" content="Try responsive websites, save snapshots and adapt slide decks or videos with an editable storyboard.">
 <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/make/cover.jpg">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=4">
+<link rel="stylesheet" href="make.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -37,24 +37,82 @@
 </aside>
 <main class="wrap">
   <section id="browse">
-    <div class="intro">
+    <div class="intro" id="general-intro">
       <h1>What are you <em>making?</em></h1>
       <p>Choose a starting point. See the shots, copy the prompt or build your own version.</p>
+    </div>
+    <div class="intro" id="website-intro" hidden>
+      <h1>Website <em>design</em></h1>
+      <p>12 working sites. 72 desktop and phone snapshots. Download the HTML to make your own.</p>
     </div>
     <div id="formats" role="group" aria-label="What are you making?"></div>
     <div class="toolbar">
       <div role="group" class="views" aria-label="Browse">
-        <button id="sequences" aria-pressed="true">Sequences <sup></sup></button>
-        <button id="visuals" aria-pressed="false">Visuals <sup></sup></button>
+        <button id="sequences" aria-pressed="true"><span>Sequences</span> <sup></sup></button>
+        <button id="visuals" aria-pressed="false"><span>Visuals</span> <sup></sup></button>
         <button id="saved" aria-pressed="false"><svg><use href="#save-icon"/></svg>Saved <sup></sup></button>
       </div>
       <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Search by name or technique"></label>
+    </div>
+    <div id="website-tools" hidden>
+      <select id="web-style" aria-label="Filter website examples by purpose"><option value="">All website types</option></select>
+      <div class="switcher" id="cover-size" role="group" aria-label="Gallery layout"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div>
+      <button class="text-link" id="import-shots">Use my screenshots ↗</button>
+      <a class="text-link" id="web-pack" href="web/starters.zip" download="Website starters.zip" title="All 12 HTML files and 72 snapshots">Download all ↓</a>
     </div>
     <div id="shortlist" hidden>
       <p id="selection-count"></p><button id="use-saved" class="pill dark">Start with saved visuals</button><button id="share-saved" class="pill">Copy selection link</button>
     </div>
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
+  </section>
+  <section id="website" hidden>
+    <div class="utility"><button class="back">← References</button><button id="web-copy"><svg><use href="#copy-icon"/></svg>Copy screen link</button></div>
+    <div class="workspace site-layout">
+      <div id="example">
+        <div class="example-bar">
+          <div class="switcher" id="web-size" role="group" aria-label="Site preview size"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div>
+          <button id="interact" aria-pressed="false">Try live site</button>
+          <a id="full-site" target="_blank" rel="noopener" hidden>Full size ↗</a>
+        </div>
+        <div id="viewport"><img id="still" alt="" tabindex="0" aria-describedby="web-tip" draggable="false"><div id="fit" hidden></div></div>
+        <div class="example-bar screen-position">
+          <button id="web-prev" aria-label="Previous screen" aria-keyshortcuts="ArrowLeft">←</button>
+          <strong id="web-position" aria-live="polite"></strong>
+          <button id="web-next" aria-label="Next screen" aria-keyshortcuts="ArrowRight">→</button>
+          <button id="pin-screen" class="bookmark"></button>
+          <button id="get-screen" aria-label="Download this screen as a PNG">PNG ↓</button>
+        </div>
+        <p class="help" id="web-tip"></p>
+      </div>
+      <div class="about">
+        <div class="eyebrow" id="web-kind"></div>
+        <h1 id="web-name"></h1><p id="web-why"></p>
+        <div class="buttons">
+          <a class="pill dark" id="web-download" download>Download HTML ↓</a>
+          <button class="pill" id="web-prompt">Copy prompt</button>
+        </div>
+        <p class="help" id="web-status" role="status"></p>
+        <div id="palette" role="group" aria-label="Copy a colour"></div>
+        <p id="type-note"></p>
+        <details id="web-custom">
+          <summary>Tailor the prompt to my website</summary>
+          <label>Project brief<textarea maxlength="1200" rows="4" id="web-brief" placeholder="What is the site for? What should someone be able to do?"></textarea></label>
+          <button class="pill" id="web-adapt">Copy tailored prompt</button>
+          <p class="help">Your brief stays out of shared links.</p>
+        </details>
+        <div class="rule"><h3>What to borrow</h3><p id="web-method"></p></div>
+        <div class="buttons">
+          <button class="text-link" id="pin-site">Save site</button>
+          <button class="text-link" id="web-sheet">Reference sheet ↓</button>
+          <button class="text-link" id="web-single">Use this screen ↗</button>
+          <button class="text-link" id="web-project">Use screens in project ↗</button>
+        </div>
+        <details id="web-credits" hidden><summary>Image sources</summary><div></div></details>
+      </div>
+    </div>
+    <div class="subtitle"><h2>Page <em>snapshots</em></h2><p id="web-count"></p></div>
+    <div id="web-screens"></div>
   </section>
   <section id="inspect" hidden>
     <div class="utility"><button class="back">← References</button><button id="compare-frame" hidden aria-pressed="false">Compare</button><button id="deep-link"><svg><use href="#copy-icon"/></svg><span id="link-text">Copy reference link</span></button></div>
@@ -144,6 +202,15 @@
   </div>
 </main>
 <footer class="wrap"><a href="../references/">Design notes ↗</a><a id="portable" href="offline.zip" download="No More Slop - Offline library.zip">Offline library ↓</a><a href="../?view=motion#films">Films ↗</a><a href="https://github.com/yoloizaac/no-more-slop">Source code ↗</a></footer>
+<dialog id="shots-dialog">
+  <div class="dialog-top"><h2>Use my screenshots</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p>Choose screenshots or a single screen recording. For a carousel, pause on each page for about a second as you record.</p>
+  <input type="file" id="shots-input" multiple accept="image/jpeg,image/png,image/webp,video/*" aria-label="Choose screenshots or a recording">
+  <progress id="scan-progress" max="1" hidden aria-label="Finding still screens"></progress>
+  <div id="chosen-shots"></div>
+  <p class="help" id="shots-note" role="status">Your images stay on this device.</p>
+  <button id="use-shots" class="pill dark" disabled>Make my project</button>
+</dialog>
 <dialog id="capture-dialog">
   <div class="dialog-top"><h2>Use your recording</h2><button data-dismiss aria-label="Close">×</button></div>
   <p id="capture-info"></p>
@@ -206,14 +273,29 @@
 <script src="../pack-gallery/motion/moon.js"></script>
 <script src="../studio/art.js"></script>
 <script src="../studio/mp4.js"></script>
-<script src="catalog.js?v=2"></script>
-<script src="artwork.js"></script>
+<script src="web/kit.js"></script>
+<script src="web/forma.js"></script>
+<script src="web/pip.js"></script>
+<script src="web/tide.js"></script>
+<script src="web/trace.js"></script>
+<script src="web/north.js"></script>
+<script src="web/ridge.js"></script>
+<script src="web/glyph.js"></script>
+<script src="web/silt.js"></script>
+<script src="web/offset.js"></script>
+<script src="web/hour.js"></script>
+<script src="web/wave.js"></script>
+<script src="web/groove.js"></script>
+<script src="catalog.js?v=5"></script>
+<script src="artwork.js?v=5"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js"></script>
-<script src="capture.js?v=4"></script>
-<script src="files.js?v=4"></script>
-<script src="library.js?v=4"></script>
+<script src="capture.js?v=5"></script>
+<script src="files.js?v=5"></script>
+<script src="library.js?v=5"></script>
+<script src="web/recording.js"></script>
+<script src="web/view.js"></script>
 <script src="draft.js"></script>
-<script src="project.js?v=4"></script>
+<script src="project.js?v=5"></script>
 </body>
 </html>

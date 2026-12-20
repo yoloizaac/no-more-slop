@@ -1,6 +1,6 @@
 // Each reference is a sequence, with an editable example and a separate direction for each shot.
 const guide=(()=>{
-  const formats={slides:'PowerPoint',hackathon:'Hackathon demo',explainer:'Explainer',launch:'Product launch',video:'Short video'}
+  const formats={slides:'PowerPoint',website:'Website design',hackathon:'Hackathon demo',explainer:'Explainer',launch:'Product launch',video:'Short video'}
   const kinds={feature:'Split page',spread:'Editorial cover',frame:'Caption below',poster:'Full image',type:'Type only',compare:'Storyboard pair',film:'Title over image'}
   const themes={
     linen:['Linen','#f5f0e3','#191e1b','#bb3826','Georgia'],
@@ -172,6 +172,19 @@ const guide=(()=>{
   ])
   library.splice(1,0,library.splice(library.findIndex(d=>d.id==='aphelion'),1)[0])
   library.splice(7,0,library.splice(library.findIndex(d=>d.id==='soundings'),1)[0])
+  const originals=library.splice(0)
+  for(const site of siteKit.sites){
+    const screens=site.views.map(([title,cue],i)=>[4,'Page '+(i+1),title,'',siteKit.key(site,i),'poster',cue])
+    add(site.id,'website',site.name,'linen',siteKit.key(site,0),site.why,site.method,screens,
+      {site,project:site.name,tags:['website',site.category,site.type,site.tags].join(' ')})
+  }
+  // Interleave site covers with the existing library while retaining each order.
+  const websites=library.splice(0)
+  originals.forEach((ref,i)=>{
+    library.push(ref)
+    if(i>0&&websites.length)library.push(websites.shift())
+  })
+  library.push(...websites)
   const refs=new Map(library.map(d=>[d.id,d]))
   const art=new Map()
   const live=new Map(motionProgram.map(m=>[m.id,m]))
@@ -193,6 +206,14 @@ const guide=(()=>{
     for(const id of [b.art,b.second])art.set(id,{name:d.project+' / '+b.title+(id===b.second?' sketch':''),group:'Film',
       film:d.film,board:id===b.second,image:'../films/'+d.film+'/'+(id===b.second?'board':'shot')+'-'+(i+1)+'.webp'})
   }
+  for(const site of siteKit.sites)site.views.forEach(([title,cue],index)=>{
+    for(const phone of [false,true]){
+      const id=siteKit.key(site,index,phone)
+      art.set(id,{name:site.name+' / '+title+' / '+(phone?'Phone':'Desktop'),
+        group:'Website design',site,index,phone,image:siteKit.url(site,index,phone),tip:cue,
+        backdrop:site.palette[site.inverse?.includes(index)?1:0]})
+    }
+  })
   // A portable copy resolves only the bundled artwork locally. Original links stay online.
   const bundle=window.referenceBundle
   const asset=url=>bundle?.assets[url]||url

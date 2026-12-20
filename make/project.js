@@ -131,11 +131,13 @@ const project=(()=>{
     modal.showModal()
   }
   function fromSaved(ids){
+    if(ids.length>150){flash('Choose up to 150 visuals for one project.');return}
     const beats=ids.map(id=>{
       const v=guide.visual(id)
       return {seconds:5,title:v.name,art:id,layout:'poster',cue:v.tip||'Hold this frame and introduce the next shot.'}
     })
-    start({name:'Saved visuals',theme:'linen',format:'wide',version:1,beats})
+    const format=guide.visual(ids[0])?.phone?'vertical':'wide'
+    start({name:'Saved visuals',theme:'linen',format,version:1,beats})
   }
   function marker(updatePlayer=true){
     const b=current()
@@ -301,18 +303,23 @@ const project=(()=>{
       $('photo-file').click()
     })
   }
+  async function readImage(file){
+    if(file.size>32*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Unsupported image')
+    const bitmap=await createImageBitmap(file)
+    try{
+      const c=node('canvas'),ratio=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
+      c.width=Math.max(1,Math.round(bitmap.width*ratio));c.height=Math.max(1,Math.round(bitmap.height*ratio))
+      const ctx=c.getContext('2d')
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height)
+      return {url:picture(c.toDataURL('image/jpeg',.82)),portrait:c.height>c.width}
+    }finally{bitmap.close()}
+  }
   $('photo-file').onchange=async e=>{
     const file=e.target.files[0],target=current(),field=slot==='art'?'photo':'sketch'
     if(!file)return
     e.target.value=''
     try{
-      if(file.size>32*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
-      const bitmap=await createImageBitmap(file)
-      const c=node('canvas'),ratio=Math.min(1,1600/Math.max(bitmap.width,bitmap.height))
-      c.width=Math.max(1,Math.round(bitmap.width*ratio));c.height=Math.max(1,Math.round(bitmap.height*ratio))
-      const ctx=c.getContext('2d')
-      ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close()
-      const url=picture(c.toDataURL('image/jpeg',.82))
+      const {url}=await readImage(file)
       await stage.load(url)
       if(target===current())change(()=>target[field]=url)
     }catch{flash('Choose a JPG, PNG or WebP under 32 MB.')}
@@ -339,6 +346,6 @@ const project=(()=>{
     sync(false)
   }
   listen('export',()=>{stop();files.open(draft,index)})
-  return {get draft(){return draft},open,start,fromSaved,render,selectPlaying}
+  return {get draft(){return draft},open,start,fromSaved,render,selectPlaying,readImage}
 })()
 project.open()

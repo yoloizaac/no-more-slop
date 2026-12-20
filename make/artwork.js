@@ -48,7 +48,11 @@ const stage=(()=>{
   }
   function slide(b,project){
     const tall=project.format==='vertical', w=tall?720:1280,h=tall?1280:720
-    const [,paper,ink,accent,font]=guide.themes[project.theme]
+    const [,base,ink,accent,font]=guide.themes[project.theme]
+    // A phone screen is narrower than a portrait slide. Keep the entire screen
+    // and extend its own background unless the author chose another theme.
+    const match=b.layout==='poster'&&!b.photo&&project.theme==='linen'
+    const paper=match?guide.visual(b.art)?.backdrop||base:base
     const pictures=[],text=[]
     function pic(id,x,y,w,h,fit='contain',shade=0){
       pictures.push({id,x,y,w,h,fit,shade})
