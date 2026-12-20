@@ -4,7 +4,13 @@
 
 Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.
 
-Export a PowerPoint with editable headings and speaker notes, a silent video, subtitles, a standalone HTML storyboard or a project file. The artwork in PowerPoint is a picture. A full-image layout keeps your copy in the shot plan. Your draft stays in the current browser. Save the project JSON to continue on another device. A shared reference link contains the reference ID and leaves your draft private.
+**Tailor the prompt to my project** takes your brief and a target duration. Copy the result and attach the PNG from **Reference sheet** to show a collaborator the framing and timing. A shared reference link contains the reference ID and leaves your draft private.
+
+**Use stills from my video** samples your recording at the midpoint of each shot, scaled to the reference timeline. Keep the stills, pair them with automatic outlines or place them on slides. Your browser reads the video locally. The editable project includes the extracted pictures and leaves out the original recording and audio.
+
+Export a PowerPoint with editable headings and speaker notes, a slide PNG, a silent video, subtitles, a standalone HTML storyboard or a project file. The artwork in PowerPoint is a picture. A full-image layout keeps your copy in the shot plan. Save the project JSON to continue on another device.
+
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the interactive editor, all 16 plans and 130 visuals. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -17,6 +23,13 @@ Export a PowerPoint with editable headings and speaker notes, a silent video, su
 Studio renders each frame at 30 fps when the browser supports H.264 encoding through WebCodecs. Otherwise, it offers real-time recording in MP4 or WebM where available. Keep the tab open while exporting. The recorder can skip frames on slower devices.
 
 ## Watch the films
+
+- [Aphelion · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion) — Eleven shots connect the second hand of a watch to a wheel in orbit.
+- [Soundings · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=soundings) — Nine shots follow a lighthouse beam below the water.
+
+These two original films include a widescreen cut and a portrait cut with the finished shot above its drawing. Switch cuts to compare the same instant. The editor starts with paired stills and timings. Download the MP4 for the full animation and sound. The [film source](films/source.zip) includes the renderers, drawing code, scores and build instructions.
+
+### Change
 
 - [Change · Reference @jordans.archivess](https://yoloizaac.github.io/no-more-slop/change/) — Watch the orbit, switch to the [laptop cut](https://yoloizaac.github.io/no-more-slop/change/?cut=laptop) or [download the source](change/source.zip).
 - [Change II · Reference @mind.of.vighnesh](https://yoloizaac.github.io/no-more-slop/change/ii/) — Follow the 27 blocks, try the [widescreen cut](https://yoloizaac.github.io/no-more-slop/change/ii/?cut=slide) or [download the source](change/ii/source.zip).
@@ -42,3 +55,5 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 ## Check a local copy
 
 Run `python tests/make.py` with Playwright for Python and Google Chrome to test the reference picker, project files and PowerPoint packages. Run `python tests/release.py` to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.
+
+Run `python make/portable.py` to rebuild the offline ZIP from the live code. To include the four film files and source archive in a separate package, add `--complete reference-library-with-films.zip`. Extract the full folder before opening the page. Run `python tests/portable.py` to test the download with networking disabled.

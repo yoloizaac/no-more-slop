@@ -23,7 +23,11 @@
 #lab-cues button:hover{color:#b53819;border-color:currentColor}
 .mast nav .films-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:560;letter-spacing:-.025em}
 .films-link:hover{color:#a43216}
-.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw;scroll-margin-top:30px}
+.films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 2.5vw;scroll-margin-top:30px}
+.films .short-film{grid-column:span 2}
+.films .paired{grid-column:span 3}
+.films .paired img{aspect-ratio:16/9;width:38%}
+@media(min-width:801px){.films .short-film:not(.paired){border-top:0;margin-top:0}}
 .films .short-film{gap:clamp(12px,1.5vw,24px)}
 .films img{width:30%;aspect-ratio:4/3}
 .films .change img{object-fit:contain;background:#eeefeb}
@@ -33,7 +37,7 @@
 .end>span{margin-right:auto}
 @media(min-width:801px) and (max-width:1130px){
  .films .short-film{display:grid;grid-template-columns:1fr auto;align-items:start}
- .films img{width:100%;aspect-ratio:16/9;grid-column:1/-1}
+ .films img,.films .paired img{width:100%;aspect-ratio:16/9;grid-column:1/-1}
  .films .change img{background:#eeede7}
  .films svg{margin-top:7px}
  .mast nav{gap:17px}
@@ -53,7 +57,9 @@
  .mast nav button,.mast nav .studio-link,.mast nav .films-link{min-height:37px;font-size:14px}
  .films{grid-template-columns:1fr;gap:0}
  .films .short-film+.short-film{margin-top:0;border-top:0}
- .films .short-film{padding:15px 0}
+ .films .short-film{padding:15px 0;grid-column:1/-1}
+ .films .paired img{width:30%;aspect-ratio:4/3}
+ .films .paired small{font-size:clamp(8px,2.25vw,11px)}
  .films em{font-size:clamp(26px,7vw,39px)}
 }
 @media(max-width:520px){

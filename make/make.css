@@ -53,6 +53,11 @@ sup{font:var(--mono);font-size:11px;align-self:flex-start;margin-top:5px}
 .poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:#eaeae1;border-radius:7px}
 .poster>img,.poster>canvas{display:block;width:100%;height:100%;object-fit:cover}
 .poster>canvas{position:absolute;inset:0}
+.poster>img+img{position:absolute;inset:0;clip-path:polygon(65% 0,100% 0,100% 100%,40% 100%)}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .poster>img+img{transition:clip-path .5s ease}
+ .card>a:is(:hover,:focus-visible) .poster>img+img{clip-path:polygon(102% 0,100% 0,100% 100%,92% 100%)}
+}
 .duration{position:absolute;bottom:12px;right:12px;font:var(--mono);color:white;background:#101114d9;border-radius:4px;padding:3px 7px;display:flex;gap:3px;align-items:center}
 .duration svg{width:13px;height:13px}
 .bookmark{position:absolute;right:12px;top:12px;border:1px solid #0001;border-radius:50%;display:grid;place-items:center;width:38px;height:38px;background:#fffef7f5;color:#12140e;box-shadow:0 2px 9px #0001}
@@ -67,7 +72,7 @@ sup{font:var(--mono);font-size:11px;align-self:flex-start;margin-top:5px}
 #shortlist p{color:var(--muted);margin-right:auto}
 #empty{min-height:270px;text-align:center;padding-top:44px}
 #empty p{margin:14px 0 22px;color:var(--muted)}
-footer.wrap{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0 38px;color:var(--muted);justify-content:space-between}
+footer.wrap{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0 38px;color:var(--muted);justify-content:space-between;flex-wrap:wrap}
 .utility{min-height:79px;flex-wrap:wrap;gap:14px}
 .utility .back{margin-right:auto}
 .utility button{min-height:42px}
@@ -78,6 +83,17 @@ footer.wrap{margin-top:80px;border-top:1px solid var(--rule);padding:26px 0 38px
 .eyebrow{font:var(--mono);text-transform:uppercase;color:var(--red);letter-spacing:.025em}
 #ref-why{font-size:clamp(19px,1.53vw,25px);line-height:1.32;letter-spacing:-.038em}
 .buttons{flex-wrap:wrap;gap:10px 18px;margin:23px 0}
+#brief-box{margin-top:17px}
+#brief-box summary{font-size:15px;font-weight:550}
+#brief-box label{display:grid;gap:5px;margin:14px 0;font-size:14px;font-weight:570}
+#brief-box textarea,#brief-box select{font-weight:450}
+#brief-box .help{margin-top:10px}
+#film-note{margin-top:-10px;max-width:49ch}
+#capture{margin-top:7px}
+#capture-dialog label{display:grid;gap:6px;font-size:14px;font-weight:560;margin:18px 0}
+#capture-dialog progress{width:100%;margin-top:15px;accent-color:var(--red)}
+#capture-message{font-size:14px;color:var(--red);margin:10px 0 16px}
+#capture-dialog :is(input,select){font-weight:450}
 .rule{padding-top:20px;border-top:1px solid var(--rule);margin-top:29px}
 .rule h3{font-size:17px}
 .rule p{margin-top:10px;color:#4c4e47;text-wrap:pretty}

@@ -60,7 +60,11 @@ const stage=(()=>{
     const m=tall?48:64
     if(shape==='compare'){
       const other=b.sketch||b.second||id
-      if(tall){
+      const img=imageOf(id)
+      if(!tall&&img&&img.naturalHeight>img.naturalWidth){
+        pic(id,0,0,632,h)
+        pic(other,648,0,632,h)
+      }else if(tall){
         pic(id,0,218,w,405)
         pic(other,0,657,w,405)
       }else{

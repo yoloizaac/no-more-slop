@@ -25,7 +25,7 @@ const desk=(()=>{
   const plans=readSet(plansKey,id=>guide.refs.has(id))
   const modes={all:'All',...guide.formats}
   const video=$('watch'),canvas=$('preview')
-  const query=()=>new URLSearchParams(location.search)
+  const query=()=>new URLSearchParams(guide.bundle?location.hash.slice(1):location.search)
   const base='https://yoloizaac.github.io/no-more-slop/make/'
   const searchText=value=>value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s]/g,' ')
   let toastTimer, active, current, tab, mode, refs, cursor,playing=false,first,run,stamp=0,hover=0
@@ -40,7 +40,7 @@ const desk=(()=>{
   }
   function route(params,replace=false){
     const suffix=new URLSearchParams(params).toString()
-    const url=location.pathname+(suffix?'?'+suffix:'')
+    const url=guide.bundle?'#'+suffix:location.pathname+(suffix?'?'+suffix:'')
     try{history[replace?'replaceState':'pushState'](null,'',url)}catch{location.search=suffix;return}
     if(!replace)show()
   }
@@ -54,7 +54,7 @@ const desk=(()=>{
     const img=node('img')
     img.alt=alt
     if(lazy)img.loading='lazy'
-    img.src=info.custom?'posters/'+info.custom+'.webp':info.image
+    img.src=info.custom?guide.asset('posters/'+info.custom+'.webp'):info.image
     return img
   }
   function activeIDs(){
@@ -126,10 +126,11 @@ const desk=(()=>{
   function card(d,ref){
     const article=node('article','card'),a=node('a'),fig=node('div','poster')
     const params=query();params.set(ref?'ref':'visual',d.id)
-    a.href='?'+params
+    a.href=(guide.bundle?'#':'?')+params
     const image=ref&&!d.film?node('img'):thumb(d.hero)
-    if(ref&&!d.film){image.alt='';image.loading='lazy';image.src='posters/'+d.id+'.webp'}
+    if(ref&&!d.film){image.alt='';image.loading='lazy';image.src=guide.asset('posters/'+d.id+'.webp')}
     fig.append(image)
+    if(d.film)fig.append(thumb(d.film+'-board-'+(d.film==='aphelion'?9:7)))
     if(ref){
       const badge=node('div','duration')
       badge.append(svg('play'),d.format==='slides'?d.beats.length+' slides':stage.time(stage.duration(d.beats)))
@@ -236,6 +237,7 @@ const desk=(()=>{
     stage.paint(canvas,current.beats[index],t,current)
     $('elapsed').value=stage.time(cursor);$('scrub').value=Math.round(cursor*30)
     const list=$('inspect').hidden?$('timeline'):$('beats')
+    if(!$('edit').hidden&&moving)project.selectPlaying(index)
     if(list.children[index]?.getAttribute('aria-current')!=='true'){
       for(const [n,child] of [...list.children].entries())child.setAttribute('aria-current',String(n===index))
       if(moving&&list===$('timeline'))list.children[index]?.scrollIntoView({block:'nearest',inline:'nearest'})
@@ -258,15 +260,15 @@ const desk=(()=>{
   }
   listen('play',toggle)
   canvas.onclick=toggle
-  $('scrub').oninput=()=>{stop();frame(+$('scrub').value/30)}
+  $('scrub').oninput=()=>{stop();frame(+$('scrub').value/30,true)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
   function switchFilm(which,at=0){
     const paired=which==='pair',d=active
     if(!d?.film)return
     const play=!video.paused
     video.pause()
-    const path='../films/'+d.film+'/'+which+'.mp4'
-    video.poster='../films/'+d.film+'/'+which+'.jpg'
+    const path=(guide.bundle?'films/':'../films/')+d.film+'/'+which+'.mp4'
+    video.poster=guide.asset('../films/'+d.film+'/'+which+'.jpg')
     video.setAttribute('aria-label',d.project+(paired?', with storyboard':', finished film'))
     video.src=path
     $('get-film').href=path;$('get-film').download=d.project+' - '+which+'.mp4'
@@ -286,7 +288,7 @@ const desk=(()=>{
   function setPlayer(data,editing=false,seconds=0){
     stop()
     current=data
-    const isFilm=!editing&&!!active?.film
+    const isFilm=!editing&&!!active?.film&&(!guide.bundle||guide.bundle.motion)
     $(editing?'edit-holder':'view-holder').append($('player'))
     $('player').hidden=false
     video.hidden=$('film-controls').hidden=!isFilm
@@ -310,18 +312,38 @@ const desk=(()=>{
     $('ref-why').textContent=ref.why
     $('ref-method').textContent=ref.method
     $('ref-count').textContent=data.beats.length+(data.beats.length===1?' shot':' shots')+' · '+stage.time(stage.duration(data.beats))
-    $('original').hidden=!ref.source
-    if(ref.source)$('original').href=ref.source
-    $('original').textContent=ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
+    const onlineFilm=ref.film&&guide.bundle&&!guide.bundle.motion
+    $('original').hidden=!ref.source&&!onlineFilm
+    if(ref.source)$('original').href=guide.link(ref.source)
+    if(onlineFilm)$('original').href=base+'?ref='+ref.id
+    $('original').textContent=onlineFilm?'Watch full film online ↗':ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
     bookmark(ref.id,original,$('save-ref'))
     $('deep-link').onclick=()=>copy(base+'?'+(original?'ref=':'visual=')+encodeURIComponent(ref.id),'Reference link copied')
+    $('film-note').hidden=!ref.film
+    $('film-note').textContent=onlineFilm?'This offline edition includes the paired stills and timing. Open the online film for animation and sound.':
+      'The editor starts with paired stills and shot timings. Save the MP4 for the full animation and score.'
+    $('source-project').hidden=!ref.film||!!guide.bundle
     $('start').onclick=()=>project.start(data)
+    $('capture').onclick=()=>{stop();captureFrames.open(data)}
     $('prompt').onclick=()=>copy(files.prompt(data,ref),'Reference prompt copied')
+    $('sheet').onclick=async()=>{
+      stop()
+      $('sheet').disabled=true
+      try{await referenceSheet(ref,data);flash('Reference sheet saved')}
+      catch{flash('Could not save the sheet. Wait for the pictures and try again.')}
+      finally{$('sheet').disabled=false}
+    }
+    $('brief-box').open=false
+    $('runtime').value='0'
+    $('copy-brief').onclick=()=>{
+      if(!$('brief').value.trim()){$('brief').focus();return}
+      copy(files.adapt(data,ref,$('brief').value.trim(),+$('runtime').value),'Tailored prompt copied')
+    }
     $('beats').replaceChildren()
     let offset=0
     for(const [i,b] of data.beats.entries()){
       const btn=node('button'),at=offset
-      const tc=stage.time(at)
+      const tc=stage.time(Math.round(at*10)/10)+'.'+(Math.round(at*10)%10)
       const box=ref.film?thumb(b.art):node('canvas')
       if(!ref.film){
         box.width=448;box.height=252
@@ -330,7 +352,7 @@ const desk=(()=>{
       btn.append(box,node('small','',tc+' / '+b.seconds+' s'),node('strong','',b.role+' · '+b.title),node('p','',b.cue))
       btn.onclick=()=>{
         stop()
-        if(ref.film)video.currentTime=at
+        if(ref.film&&!video.hidden)video.currentTime=at
         else frame(at)
         $('player').scrollIntoView({block:'nearest'})
       }
@@ -341,6 +363,7 @@ const desk=(()=>{
   }
   async function show(){
     stop();hover++
+    clearTimeout(toastTimer);$('toast').textContent=''
     const token=++stamp
     video.onloadedmetadata=video.ontimeupdate=null
     if(video.hasAttribute('src')){video.removeAttribute('src');video.load()}

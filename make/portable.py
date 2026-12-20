@@ -1,0 +1,100 @@
+"""Build an offline copy from the same HTML and JS as the public reference picker.
+
+Run with Python 3.11+. The optional --complete path includes the original MP4s.
+"""
+import argparse
+import base64
+from html import escape
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
+
+HERE = Path(__file__).resolve().parent
+WEB = HERE.parent
+BASE = 'https://yoloizaac.github.io/no-more-slop/make/'
+FONTS = WEB/'shared/fonts'
+NAME = 'Reference library.html'
+
+
+def read(path):
+    return path.read_text(encoding='utf8')
+
+
+def uri(path, mime):
+    return 'data:' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+
+
+def images():
+    files = [*HERE.glob('posters/*.webp'), *WEB.glob('studio/previews/*.webp'),
+             *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
+             *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
+    for path in sorted(set(files)):
+        relative = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../'+path.relative_to(WEB).as_posix()
+        yield relative, uri(path, 'image/jpeg' if path.suffix == '.jpg' else 'image/webp')
+
+
+def pack(full=False):
+    html = read(HERE/'index.html')
+    assets = dict(images())
+    data = json.dumps({'motion':full, 'assets':assets}, separators=(',',':'))
+    fonts = re.sub(r'url\("fonts/([^"]+)"\)', lambda m: 'url("'+uri(FONTS/m[1],'font/woff2')+'")',read(WEB/'shared/type.css'))
+    style = '<style>'+fonts+'\n'+read(HERE/'make.css')+'</style>'
+    html = re.sub(r'<link rel="stylesheet" href="[^"]+">', '', html)
+    html = html.replace('</head>',style+'\n<script>window.referenceBundle='+data+'</script></head>')
+    html = html.replace('href="../favicon.svg"','href="'+uri(WEB/'favicon.svg','image/svg+xml')+'"')
+    html = html.replace('href="./" id="home"','href="#" id="home"')
+    html = re.sub(r'<a id="portable"[^>]*>[^<]+</a>', '<a href="'+BASE+'">Online library ↗</a>',html)
+    html = re.sub(r'href="(\.\./[^"]*)"',lambda m:'href="'+urljoin(BASE,m[1])+'"',html)
+    html = html.replace('</body>', '<!--\n'+escape(read(FONTS/'OFL.txt')).replace('--','- -')+'\n--></body>')
+
+    def inline(match):
+        path = (HERE/match[1].split('?')[0]).resolve()
+        assert path.is_relative_to(WEB) and path.suffix == '.js'
+        source = read(path)
+        assert '</script' not in source.lower()
+        return '<script>\n'+source+'\n</script>'
+
+    html = re.sub(r'<script src="([^"]+)"></script>',inline,html)
+    assert '<script src=' not in html and 'rel="stylesheet"' not in html
+    assert 'file:///' not in html.lower() and 'C:\\Users\\' not in html
+    return html.encode('utf8')
+
+
+def output(path, full=False):
+    html = pack(full)
+    if path.suffix.lower()=='.html':
+        if full:
+            raise ValueError('A full edition needs a ZIP so the player can find the MP4s.')
+        path.write_bytes(html)
+    else:
+        with ZipFile(path,'w') as bundle:
+            def entry(name,data,method=ZIP_DEFLATED):
+                item = ZipInfo(name, (2026,1,1,0,0,0))
+                item.external_attr = 0o100644 << 16
+                bundle.writestr(item, data, compress_type=method)
+            entry(NAME, html)
+            entry('Font licences.txt', (FONTS/'OFL.txt').read_bytes())
+            if full:
+                for film in ['aphelion','soundings']:
+                    for cut in ['pair','clean']:
+                        file = WEB/'films'/film/(cut+'.mp4')
+                        entry(file.relative_to(WEB).as_posix(),file.read_bytes(),ZIP_STORED)
+                entry('Film source.zip',(WEB/'films/source.zip').read_bytes(),ZIP_STORED)
+                entry('Read me.txt',b'Extract the whole folder first, then open Reference library.html in Chrome or Edge. Keep films beside the HTML file. The reference editor, shot plans, slides, original films and drawings work offline. Links to the main collection and the online editor open the website. Save your draft as a project file to move it to another browser.\n')
+        with ZipFile(path) as z:
+            assert z.testzip() is None and z.read(NAME)==html
+    print(path.name, path.stat().st_size, 'bytes')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--complete',type=Path,help='Path for the full offline ZIP with MP4s')
+    parser.add_argument('--html',type=Path,help='Optional stand-alone page without the MP4s')
+    args=parser.parse_args()
+    output(HERE/'offline.zip')
+    if args.html:
+        output(args.html)
+    if args.complete:
+        output(args.complete,True)

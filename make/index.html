@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css">
+<link rel="stylesheet" href="make.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -60,8 +60,17 @@
         <h1 id="ref-name"></h1>
         <p id="ref-why"></p>
         <div class="buttons"><button class="pill dark" id="start">Use this reference</button><button class="pill" id="prompt">Copy prompt</button></div>
+        <p class="help" id="film-note" hidden>The editor starts with paired stills and shot timings. Save the MP4 for the full animation and score.</p>
+        <button id="capture" class="text-link">Use stills from my video ↗</button>
+        <details id="brief-box">
+          <summary>Tailor the prompt to my project</summary>
+          <label>Your brief<textarea id="brief" rows="3" maxlength="1200" placeholder="What are you making, who is it for and what can you show?"></textarea></label>
+          <label>Target length<select id="runtime"><option value="0">Reference length</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></label>
+          <button class="pill" id="copy-brief"><svg><use href="#copy-icon"/></svg>Copy tailored prompt</button>
+          <p class="help">Your brief stays in this tab until you copy it. The reference and the shared link stay unchanged.</p>
+        </details>
         <div class="rule"><h3>What to borrow</h3><p id="ref-method"></p></div>
-        <div class="buttons"><a id="original" class="text-link" hidden>See original ↗</a><button id="save-ref"></button></div>
+        <div class="buttons"><button class="text-link" id="sheet">Reference sheet ↓</button><button id="save-ref"></button><a id="original" class="text-link" hidden>See original ↗</a><a class="text-link" id="source-project" href="../films/source.zip" download="Storyboard films - source.zip" hidden>Film source ↓</a></div>
       </div>
     </div>
     <div class="subtitle"><h2>Shot <em>plan</em></h2><p id="ref-count"></p></div>
@@ -113,7 +122,21 @@
     <div class="choices" id="film-controls" hidden><button id="pair-film">Storyboard pair</button><button id="clean-film">Finished film</button><a id="get-film" download>Save MP4 ↓</a></div>
   </div>
 </main>
-<footer class="wrap"><a href="../references/">Design notes ↗</a><a href="../?view=motion#films">Films ↗</a><a href="https://github.com/yoloizaac/no-more-slop">Source code ↗</a></footer>
+<footer class="wrap"><a href="../references/">Design notes ↗</a><a id="portable" href="offline.zip" download="No More Slop - Offline library.zip">Offline library ↓</a><a href="../?view=motion#films">Films ↗</a><a href="https://github.com/yoloizaac/no-more-slop">Source code ↗</a></footer>
+<dialog id="capture-dialog">
+  <div class="dialog-top"><h2>Use your recording</h2><button data-dismiss aria-label="Close">×</button></div>
+  <p id="capture-info"></p>
+  <label>Video on this device<input id="capture-file" type="file" accept="video/*"></label>
+  <label>Picture layout<select id="capture-mode">
+    <option value="compare">Frame and line drawing</option>
+    <option value="frame">Slide with a headline</option>
+    <option value="poster">Full frame</option>
+  </select></label>
+  <p class="help">Only the stills go into your draft. Your video and audio stay on this device. You can replace the outlines with your own drawings.</p>
+  <progress id="capture-meter" hidden max="1" aria-label="Reading video"></progress>
+  <p id="capture-message" role="status"></p>
+  <button class="pill dark" id="capture-start" disabled>Make my sequence</button>
+</dialog>
 <dialog id="replace-dialog">
   <div class="dialog-top"><h2>Use this reference</h2><button data-dismiss aria-label="Close">×</button></div>
   <p id="match"></p>
@@ -132,6 +155,7 @@
   <div class="dialog-top"><h2>Export</h2><button data-dismiss aria-label="Close">×</button></div>
   <div id="downloads">
     <button id="pptx"><strong>PowerPoint</strong><span>Editable text, images and native speaker notes</span></button>
+    <button id="png"><strong>Current slide</strong><span>Full-size PNG of the selected shot</span></button>
     <button id="video"><strong>Video</strong><span id="video-spec"></span></button>
     <button id="plan"><strong>Storyboard</strong><span>Self-contained HTML with pictures, timing and direction</span></button>
     <button id="outline"><strong>Copy production prompt</strong><span>Give the shot plan to a designer or AI tool</span></button>
@@ -151,8 +175,8 @@
 <script src="../pack-gallery/motion/program.js"></script>
 <script src="../pack-gallery/motion/player.js"></script>
 <script src="../pack-gallery/motion/fold.js"></script>
-<script src="../pack-gallery/motion/studio.js"></script>
-<script src="../pack-gallery/motion/relief.js"></script>
+<script src="../pack-gallery/motion/studio.js?v=10"></script>
+<script src="../pack-gallery/motion/relief.js?v=10"></script>
 <script src="../pack-gallery/motion/print.js"></script>
 <script src="../pack-gallery/motion/orrery.js"></script>
 <script src="../pack-gallery/motion/postcards.js"></script>
@@ -161,11 +185,13 @@
 <script src="../pack-gallery/motion/moon.js"></script>
 <script src="../studio/art.js"></script>
 <script src="../studio/mp4.js"></script>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=2"></script>
 <script src="artwork.js"></script>
 <script src="powerpoint.js"></script>
-<script src="files.js"></script>
-<script src="library.js"></script>
-<script src="project.js"></script>
+<script src="sheet.js"></script>
+<script src="capture.js"></script>
+<script src="files.js?v=2"></script>
+<script src="library.js?v=2"></script>
+<script src="project.js?v=2"></script>
 </body>
 </html>

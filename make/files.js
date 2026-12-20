@@ -3,6 +3,35 @@ const files=(()=>{
   const label=d=>(d.name||'My project').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,60)||'My project'
   const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   const fraction=n=>Number(n.toFixed(1))
+  function adapt(d,ref,brief,seconds){
+    const duration=stage.duration(d.beats),target=seconds||duration
+    const [,paper,ink,accent,font]=guide.themes[d.theme]
+    const slides=ref.format==='slides'
+    const link='https://yoloizaac.github.io/no-more-slop/make/?'+
+      (guide.refs.has(ref.id)?'ref=':'visual=')+encodeURIComponent(ref.id)
+    const lines=[
+      'Develop a '+(slides?'PowerPoint presentation':(guide.formats[ref.format]?.toLowerCase()||'visual sequence'))+
+        ' for this brief. Allow '+fraction(target)+' seconds for '+d.beats.length+(slides?' slides.':' shots.'),
+      '',brief,'','Reference — '+ref.name,link,
+      'Borrow the composition, pacing and transition logic. Keep the subject, examples and factual claims specific to the brief. Mark missing evidence for capture.',
+      ref.method,
+      'Starting palette — paper '+paper+', type '+ink+', accent '+accent+'. Start with '+font+'.',
+      slides?'For each slide give the editable headline, the main exhibit and a short speaking cue.':
+        'For each shot give the framing, subject action, transition, on-screen words, proposed voiceover and sound cue.',
+      'Stay within the time windows below. Interpret each direction as a reference technique and substitute the corresponding object or action from the brief.',
+      ''
+    ]
+    let cursor=0
+    d.beats.forEach((b,i)=>{
+      const a=fraction(cursor/duration*target)
+      cursor+=b.seconds
+      const next=fraction(cursor/duration*target)
+      lines.push((i+1)+'. '+a+'–'+next+' s — '+b.role+' / '+guide.kinds[b.layout]+'. '+b.cue)
+    })
+    if(ref.format==='hackathon')lines.push('Keep a real input and its visible result in the demo. Flag simulated data, dependencies and any fallback recording.')
+    if(ref.film)lines.push('Show the same instant in the storyboard and finished shot. Deliver a portrait comparison and a clean widescreen version.')
+    return lines.join('\n')
+  }
   function prompt(d,ref=guide.refs.get(d.ref)){
     const [,paper,ink,accent,font]=guide.themes[d.theme]
     const length=stage.duration(d.beats)
@@ -80,7 +109,7 @@ const files=(()=>{
     const css='*{box-sizing:border-box}html{font:17px/1.5 Arial,sans-serif;background:#f8f7f2;color:#1c2019}body{max-width:1120px;width:91%;margin:5vw auto}h1,h2,p{margin:0}h1{font:italic clamp(46px,7vw,100px)/1 Georgia;letter-spacing:-.06em}h2{font-size:32px;line-height:1.1;letter-spacing:-.04em}header{margin:22px 0 36px}article{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4vw;border-top:1px solid #aaa;padding:32px 0;break-inside:avoid}img{width:100%;max-height:480px;object-fit:contain;display:block}small{font:14px monospace;color:#aa361b;display:block;margin-bottom:18px}blockquote{font:italic 23px/1.3 Georgia;margin:20px 0}p{margin-top:16px}.note{color:#52554d}div{overflow-wrap:anywhere}@media(max-width:680px){article{display:block}img{margin-bottom:22px}}@media print{body{margin:auto}h1{font-size:42px}h2{font-size:21px}p,blockquote{font-size:14px}img{max-height:265px}article{padding:15px 0}}'
     return new Blob(['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style></head><body><header><h1>'+title+'</h1><p>'+pages.length+' shots · '+fraction(time)+' seconds</p></header>'+pages.join('')+'</body></html>'],{type:'text/html;charset=utf-8'})
   }
-  let active,url,config,draft
+  let active,url,config,draft,shot
   const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&
     ['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8'].find(m=>MediaRecorder.isTypeSupported(m))
   function liveRecord(d,signal,progress){
@@ -156,7 +185,16 @@ const files=(()=>{
       if(type==='script')return save(subtitles(draft),'srt')
       await stage.prepare(draft.beats)
       if(signal.aborted)throw signal.reason
-      if(type==='pptx'||type==='plan'){
+      if(type==='png'){
+        const canvas=document.createElement('canvas')
+        const [w,h]=frames[draft.format]
+        canvas.width=w;canvas.height=h
+        const b=draft.beats[shot]
+        stage.renderer().paint(canvas,b,b.pose??.82,draft)
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve))
+        if(signal.aborted)throw signal.reason
+        save(blob,'png')
+      }else if(type==='pptx'||type==='plan'){
         const file=await (type==='pptx'?deckFile.build:storyboard)(draft,signal,progress)
         if(signal.aborted)throw signal.reason
         save(file,type==='pptx'?'pptx':'html')
@@ -182,19 +220,19 @@ const files=(()=>{
       active=null;$('progress').hidden=true;$('downloads').hidden=false
     }
   }
-  async function open(d){
-    draft=d;clear()
+  async function open(d,index=0){
+    draft=d;shot=index;clear()
     config=await studioMP4.supported(draft.format)
     videoHint()
     $('script').disabled=!d.beats.some(b=>b.voice.trim())
     $('script').querySelector('span').textContent=$('script').disabled?'Add a voiceover line in the editor first.':'Timed SRT file from your voiceover'
     $('files').showModal()
   }
-  for(const id of ['video','pptx','plan','save','script'])$(id).onclick=()=>exportFile(id)
+  for(const id of ['video','pptx','png','plan','save','script'])$(id).onclick=()=>exportFile(id)
   $('outline').onclick=()=>{$('files').close();desk.copy(prompt(draft),'Production prompt copied')}
   $('cancel').onclick=()=>active?.abort()
   $('files').onclose=()=>active?.abort()
   $('files').oncancel=e=>{if(active){e.preventDefault();active.abort()}}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.abort()})
-  return {open,prompt}
+  return {open,prompt,adapt}
 })()

@@ -1,0 +1,72 @@
+"""Open the downloadable file offline and exercise the recording-to-board workflow."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+from json import loads
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def verify(browser, target):
+    with ZipFile(ROOT / 'make/offline.zip') as bundle:
+        assert bundle.testzip() is None
+        html = target / 'Reference library.html'
+        html.write_bytes(bundle.read(html.name))
+    page = browser.new_page(offline=True, accept_downloads=True)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('request', lambda request: errors.append(request.url[:120])
+            if request.url.startswith(('http:', 'https:')) else None)
+    page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.clip=v}})")
+    page.goto(html.as_uri())
+    assert page.locator('.card').count() == 16
+    page.locator('#visuals').click()
+    assert page.evaluate("""async()=>{
+        const imgs = Array.from(document.querySelectorAll('.card img'))
+        for(const img of imgs)img.loading='eager'
+        await Promise.all(imgs.map(img=>img.decode()))
+        return imgs.length
+    }""") == 130
+    page.locator('#sequences').click()
+    page.locator('a[href*="ref=aphelion"]').click()
+    page.locator('#brief-box summary').click()
+    page.locator('#brief').fill('Make a workshop demo for a local team.')
+    page.locator('#runtime').select_option('45')
+    page.locator('#copy-brief').click()
+    assert 'workshop demo' in page.evaluate('window.clip') and '–45 s' in page.evaluate('window.clip')
+    page.locator('#deep-link').click()
+    assert 'workshop demo' not in page.evaluate('window.clip')
+    with page.expect_download() as sheet:
+        page.locator('#sheet').click()
+    sheet.value.save_as(target / 'sheet.png')
+    assert (target / 'sheet.png').read_bytes().startswith(b'\x89PNG')
+    page.locator('#capture').click()
+    page.locator('#capture-file').set_input_files(ROOT/'films/soundings/clean.mp4')
+    page.locator('#capture-start').click()
+    page.wait_for_selector('#timeline button', timeout=60000)
+    assert page.locator('#timeline button').count() == 11
+    page.locator('#export').click()
+    with page.expect_download() as project:
+        page.locator('#save').click()
+    project.value.save_as(target / 'demo.json')
+    data = loads((target / 'demo.json').read_bytes())
+    assert len({b['photo'] for b in data['beats']}) == 11
+    for shot in data['beats']:
+        assert shot['sketch'].startswith('data:image/jpeg;base64,')
+        assert shot['photo'] != shot['sketch'] and shot['cue'].startswith('Frame at ')
+    with page.expect_download() as deck:
+        page.locator('#pptx').click()
+    deck.value.save_as(target / 'recording.pptx')
+    with ZipFile(target / 'recording.pptx') as package:
+        assert package.testzip() is None
+        assert len([name for name in package.namelist() if name.startswith('ppt/media/')]) == 22
+    assert not errors, errors
+    print('Portable gallery, 130 images, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
+    page.close()
+
+
+if __name__ == '__main__':
+    with TemporaryDirectory() as td, sync_playwright() as pw:
+        with pw.chromium.launch(channel='chrome', headless=True, args=['--mute-audio','--disable-gpu']) as browser:
+            verify(browser, Path(td))

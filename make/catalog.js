@@ -137,6 +137,41 @@ const guide=(()=>{
   ],{project:'Paper theatre',tags:'illustration parallax narrative landscape hand drawn multiplane'})
 
 
+  function reel(id,project,hero,name,why,method,shots){
+    add(id,'video',name,'cinema',id+'-'+hero,why,method,shots.map(([n,title,cue],i)=>
+      [n/30,'Shot '+(i+1),title,'',id+'-'+(i+1),'compare',cue,'',id+'-board-'+(i+1)]),
+      {project,film:id,credit:'Storyboard format @3dsense',tags:'cinematic storyboard process sound design shot list sketch before after final split screen short film reel'})
+  }
+  reel('aphelion','Aphelion',9,'Storyboard to screen',
+    'Pair the finished image with the sketch that planned it.',
+    'Keep the finished shot and the drawing on the same clock. Match the direction of travel across the cut. A small circular detail in the opening becomes the shape of the final reveal.',[
+    [84,'The timepiece','Move towards one object. Use a narrow strip of light to locate it.'],
+    [108,'Second hand','Cut closer on the tick. Shift focus across the marked surface.'],
+    [105,'The last wire','Repeat the angle of the hand with the cables. Pass the nearest pole.'],
+    [87,'The aperture','Let a thin opening carry the change from amber into blue.'],
+    [96,'Cold skin','Tilt up the body of the vehicle. Keep the brightest edge on one side.'],
+    [81,'Ignition','Let the light reach the edge of the frame before the cut.'],
+    [93,'First stage','Pull back until the trail describes the movement.'],
+    [108,'The arc','Carry the bright point over the curve of the horizon.'],
+    [126,'The wheel','Return to the opening circle at a different scale.'],
+    [108,'First light','Let the sun rise over the edge of the planet.'],
+    [120,'Aphelion','Let the score fall away before the title disappears.']
+  ])
+  reel('soundings','Soundings',7,'Follow a light',
+    'Carry one source of light through a change of setting.',
+    'Let the beam lead the eye from shot to shot. Draw the path on the board. Let the light move first and the camera follow.',[
+    [90,'The lens','Start close on the working part. Time the movement to the pulse.'],
+    [111,'The headland','Reveal the source of the beam against a wide horizon.'],
+    [81,'At the surface','Let the nearest wave hide the horizon.'],
+    [99,'Below','Look up. Keep the bright surface in view as it recedes.'],
+    [108,'The search','Follow two beams as the vessel approaches.'],
+    [87,'A return','Mark the first sign of a reply on the circular display.'],
+    [117,'The visitor','Follow one translucent shape into the light.'],
+    [102,'The bloom','Pull back and repeat the shape across the water.'],
+    [105,'Soundings','Return to the horizon and let the image settle under the title.']
+  ])
+  library.splice(1,0,library.splice(library.findIndex(d=>d.id==='aphelion'),1)[0])
+  library.splice(7,0,library.splice(library.findIndex(d=>d.id==='soundings'),1)[0])
   const refs=new Map(library.map(d=>[d.id,d]))
   const art=new Map()
   const live=new Map(motionProgram.map(m=>[m.id,m]))
@@ -158,5 +193,10 @@ const guide=(()=>{
     for(const id of [b.art,b.second])art.set(id,{name:d.project+' / '+b.title+(id===b.second?' sketch':''),group:'Film',
       film:d.film,board:id===b.second,image:'../films/'+d.film+'/'+(id===b.second?'board':'shot')+'-'+(i+1)+'.webp'})
   }
-  return {formats,kinds,themes,library,refs,art,visual,keyOf}
+  // A portable copy resolves only the bundled artwork locally. Original links stay online.
+  const bundle=window.referenceBundle
+  const asset=url=>bundle?.assets[url]||url
+  const link=url=>bundle?new URL(url,'https://yoloizaac.github.io/no-more-slop/make/').href:url
+  for(const a of art.values())if(a.image)a.image=asset(a.image)
+  return {formats,kinds,themes,library,refs,art,visual,keyOf,asset,link,bundle}
 })()

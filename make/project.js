@@ -87,10 +87,9 @@ const project=(()=>{
     })
     start({name:'Saved visuals',theme:'linen',format:'wide',version:1,beats})
   }
-  function marker(){
+  function marker(updatePlayer=true){
     const b=current()
-    desk.stop()
-    desk.setPlayer(draft,true,startTime()+(b.pose??.82)*(b.seconds-1/30))
+    if(updatePlayer)desk.setPlayer(draft,true,startTime()+(b.pose??.82)*(b.seconds-1/30))
     $('shot-id').textContent='Shot '+(index+1)+' of '+draft.beats.length+' / '+stage.time(stage.duration(draft.beats))
     $('remove').disabled=draft.beats.length===1
     $('left').disabled=!index;$('right').disabled=index===draft.beats.length-1
@@ -109,12 +108,12 @@ const project=(()=>{
     $('pace').classList.toggle('tight',speaking>b.seconds)
   }
   const fields={title:'title','body-copy':'body',voice:'voice',seconds:'seconds',direction:'cue',pose:'pose',layout:'layout'}
-  function sync(){
+  function sync(updatePlayer=true){
     const b=current()
     for(const [id,key] of Object.entries(fields))$(id).value=key==='pose'?Math.round(b.pose*100):b[key]
     $('project').value=draft.name;$('format').value=draft.format;$('theme').value=draft.theme
     $('undo').disabled=!history.length
-    marker()
+    marker(updatePlayer)
   }
   function drawThumb(i){
     const b=draft.beats[i],button=$('timeline').children[i]
@@ -258,7 +257,13 @@ const project=(()=>{
     }catch{flash('Choose a valid project JSON exported by this library.')}
   }
   window.addEventListener('pagehide',()=>{if(draft&&saveTimer)persist()})
-  listen('export',()=>{stop();files.open(draft)})
-  return {get draft(){return draft},start,fromSaved,render}
+  function selectPlaying(i){
+    if(index===i||!draft?.beats[i])return
+    index=i;lastField=null
+    for(const [pos,b] of [...$('timeline').children].entries())b.setAttribute('aria-pressed',String(pos===i))
+    sync(false)
+  }
+  listen('export',()=>{stop();files.open(draft,index)})
+  return {get draft(){return draft},start,fromSaved,render,selectPlaying}
 })()
 desk.show()
