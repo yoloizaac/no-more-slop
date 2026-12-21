@@ -67,6 +67,12 @@ const desk=(()=>{
     route({edit:1},false,steps?{gallerySteps:steps+1}:null)
   }
   function goHome(){
+    if(!$('reel-study').hidden){
+      if(history.state?.fromPrints){history.back();return}
+      const params=query()
+      if(params.has('poster')&&!history.state?.gallerySteps){route({for:'poster'},true,null);show();return}
+      if(params.get('for')==='poster'&&!history.state?.gallerySteps){route({},true,null);show();return}
+    }
     if(!$('website').hidden&&history.state?.fromPair){history.back();return}
     if(!$('comparison').hidden&&history.state?.fromSite){history.back();return}
     const steps=history.state?.gallerySteps
@@ -107,6 +113,7 @@ const desk=(()=>{
       if(button.id==='save-ref')button.replaceChildren(svg('save'),on?'Saved':'Save reference')
       if(button.id==='pin-site')button.replaceChildren(svg('save'),on?'Site saved':'Save site')
       if(button.id==='pin-screen')button.replaceChildren(svg('save'),on?'Screen saved':'Save screen')
+      if(button.id==='print-save')button.replaceChildren(svg('save'),on?'Reference saved':'Save reference')
       if(button.closest('.phone-cover')){
         button.replaceChildren(node('span','save-label',on?'Saved':'Save'),svg('save'))
       }
@@ -174,6 +181,10 @@ const desk=(()=>{
     const article=node('article','card'),a=node('a'),fig=node('div','poster')
     const params=query();params.set(ref?'ref':'visual',d.id)
     const imageRef=!ref&&guide.visual(d.id)
+    if(imageRef?.poster){
+      article.classList.add('print-card')
+      params.delete('visual');params.set('poster',imageRef.poster.id)
+    }
     const site=d.site||imageRef?.site
     const phone=ref?mode==='website'&&webView.phone:imageRef?.phone
     if(site){
@@ -297,6 +308,10 @@ const desk=(()=>{
     }
     $('formats').append(b)
   }
+  const prints=node('button','','Posters')
+  prints.dataset.mode='poster'
+  prints.onclick=()=>leaveGallery({for:'poster'})
+  $('formats').append(prints)
   for(const t of ['sequences','visuals','saved'])listen(t,()=>{
     const params=query();params.set('tab',t)
     if(t!=='sequences'&&mode!=='website'){
@@ -529,6 +544,7 @@ const desk=(()=>{
     for(const id of ['shots-dialog','pair-dialog','saved-dialog'])if($(id).open)$(id).close()
     stop();hover++
     webView.close()
+    printStudio.close()
     comparison=-1;$('wipe').hidden=true
     clearTimeout(toastTimer);$('toast').textContent=''
     const token=++stamp
@@ -540,7 +556,8 @@ const desk=(()=>{
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
     const pair=!editing&&!ref&&webCompare.parse(params)
-    const reel=!editing&&!ref&&!pair&&params.get('reel')===reelStudy.id
+    const reel=!editing&&!ref&&!pair&&(params.get('reel')===reelStudy.id||
+      params.get('for')==='poster'||posterKit.designs.some(d=>d.id===params.get('poster')))
     $('reel-study').hidden=!reel
     if(!reel)reelStudy.pause()
     $('resume').hidden=!project.draft||!!editing

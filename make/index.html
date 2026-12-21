@@ -11,7 +11,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=7">
+<link rel="stylesheet" href="make.css?v=8">
+<link rel="stylesheet" href="prints/studio.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -51,7 +52,7 @@
       <div role="group" class="views" aria-label="Browse">
         <button id="sequences" aria-pressed="true"><span>Sequences</span> <sup></sup></button>
         <button id="visuals" aria-pressed="false"><span>Visuals</span> <sup></sup></button>
-        <button id="open-reel" hidden><svg><use href="#play-icon"/></svg>Reel study</button>
+        <button id="open-reel" hidden><svg><use href="#play-icon"/></svg>Posters</button>
         <button id="saved" aria-pressed="false"><svg><use href="#save-icon"/></svg>Saved <sup></sup></button>
       </div>
       <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Search by name or technique"></label>
@@ -80,13 +81,67 @@
       <button id="reel-share"><svg><use href="#copy-icon"/></svg>Copy reference link</button>
     </div>
     <div class="reel-heading">
-      <div><p class="eyebrow">Design references / Instagram</p><h1>Reel <em>study</em></h1></div>
+      <div><p class="eyebrow">Design references / 01–05</p><h1>Poster <em>studies</em></h1></div>
       <div class="reel-source">
-        <a class="pill" id="reel-source" href="https://www.instagram.com/reel/DfGIrRLS1vb/" rel="noopener noreferrer" target="_blank">Open original on Instagram ↗</a>
-        <p class="help">External source · Instagram may require sign-in.</p>
+        <a class="text-link" id="reel-source" href="https://www.instagram.com/reel/DfGIrRLS1vb/" rel="noopener noreferrer" target="_blank">Original reel by @composedbyyou ↗</a>
+        <p class="help">Five editable interpretations with new photography.</p>
       </div>
     </div>
-    <div class="reel-work">
+    <section id="print-collection" aria-label="Poster designs">
+      <div id="print-grid"></div>
+      <div class="print-commands">
+        <p>Choose a poster to see how it’s built and make your own version.</p>
+        <button class="text-link" id="print-play"><svg><use href="#play-icon"/></svg> Watch all · 15s</button>
+        <button class="pill dark" id="print-deck">Make a five-slide deck</button>
+        <a id="print-pack" class="text-link" href="prints/poster-studies.zip" download>Download set ↓</a>
+      </div>
+    </section>
+    <section id="print-editor" aria-label="Poster editor" hidden>
+      <div id="print-stage">
+        <div class="print-bar">
+          <button id="print-prev" aria-label="Previous poster">←</button>
+          <div class="switcher" id="print-steps" role="group" aria-label="Composition stage"><button>Source</button><button>Layout</button><button>Poster</button></div>
+          <button id="print-next" aria-label="Next poster">→</button>
+        </div>
+        <div id="print-mat"><canvas id="print-canvas" width="1000" height="1500" role="img"></canvas></div>
+        <div class="print-bar"><p id="print-instruction" aria-live="polite"></p><button id="print-replay" class="text-link">Replay build</button></div>
+      </div>
+      <div id="print-inspector">
+        <p class="eyebrow" id="print-position"></p>
+        <h2 id="print-name"></h2>
+        <p id="print-why"></p>
+        <div class="print-buttons">
+          <button class="pill dark" id="print-png">Save PNG ↓</button>
+          <button class="pill" id="print-use">Use in project</button>
+          <button class="text-link" id="print-clip" hidden>Save MP4 ↓</button>
+          <button class="text-link" id="print-prompt">Copy prompt</button>
+        </div>
+        <button id="print-jump" hidden aria-label="Return to poster preview"><canvas width="144" height="216"></canvas><span>Back to full preview ↑</span></button>
+        <div id="print-image">
+          <div class="print-buttons">
+            <button class="text-link" id="print-upload">Change photo</button>
+            <input type="file" id="print-file" accept="image/jpeg,image/webp,image/png" hidden>
+            <a class="help" id="print-credit" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="print-crop">
+            <label>Horizontal<input type="range" min="0" max="100"></label>
+            <label>Vertical<input type="range" min="0" max="100"></label>
+            <label>Zoom<input type="range" min="100" max="500"></label>
+          </div>
+        </div>
+        <div id="print-fields"></div>
+        <div class="print-inks">
+          <label>Paper<input type="color"></label><label>Ink<input type="color"></label><label>Accent<input type="color"></label>
+          <label>Grain<input type="range" min="0" max="100" id="print-grain"></label>
+        </div>
+        <div class="print-bar">
+          <button class="text-link" id="print-save">Save reference</button>
+          <button class="text-link" id="print-reset">Reset poster</button>
+        </div>
+        <p class="help" id="print-status" role="status"></p>
+      </div>
+    </section>
+    <div class="reel-work" id="reel-tools">
       <div>
         <div id="reel-intro">
           <h2>Collect the <em>frames.</em></h2>
@@ -114,13 +169,13 @@
         <p id="reel-note" role="status" class="help"></p>
       </div>
       <div id="reel-sample">
-        <div class="reel-bar"><span class="eyebrow">Library demo</span><span class="mono">00:18</span></div>
-        <button id="reel-demo" aria-label="Try the library demo with Pip Soda and Side Room Radio">
+        <div class="reel-bar"><span class="eyebrow">Poster studies / Motion</span><span class="mono">00:15</span></div>
+        <button id="reel-demo" aria-label="Watch the five poster builds">
           <span id="sample-covers"></span>
-          <span class="demo-start"><svg><use href="#play-icon"/></svg>Try the demo</span>
+          <span class="demo-start"><svg><use href="#play-icon"/></svg>Play the builds</span>
         </button>
-        <h3>Pip Soda &amp; Side Room Radio</h3>
-        <p class="help">Practise with a separate example made in this library.</p>
+        <h3>Five posters in fifteen seconds</h3>
+        <p class="help">A silent film made with these layouts. Choose Find stills to collect the five final frames.</p>
       </div>
       <div id="frame-board" hidden>
         <div class="reel-bar"><h2>Selected <em>frames</em></h2><output id="frame-count"></output></div>
@@ -399,18 +454,22 @@
 <script src="web/hour.js"></script>
 <script src="web/wave.js"></script>
 <script src="web/groove.js"></script>
-<script src="catalog.js?v=6"></script>
+<script src="prints/designs.js"></script>
+<script src="catalog.js?v=8"></script>
 <script src="artwork.js?v=6"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
 <script src="files.js?v=6"></script>
-<script src="library.js?v=7"></script>
-<script src="web/recording.js?v=7"></script>
+<script src="library.js?v=8"></script>
+<script src="web/recording.js?v=8"></script>
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
-<script src="reel.js"></script>
+<script src="prints/art.js"></script>
+<script src="prints/motion.js"></script>
+<script src="prints/studio.js"></script>
+<script src="reel.js?v=8"></script>
 <script src="draft.js"></script>
-<script src="project.js?v=6"></script>
+<script src="project.js?v=8"></script>
 </body>
 </html>

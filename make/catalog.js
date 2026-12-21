@@ -218,6 +218,10 @@ const guide=(()=>{
         backdrop:site.palette[site.inverse?.includes(index)?1:0]})
     }
   })
+  for(const design of posterKit.designs){
+    art.set(posterKit.key(design),{name:design.name,group:'Posters',poster:design,
+      image:posterKit.thumb(design),tip:design.why,backdrop:design.colours[0]})
+  }
   // A portable copy resolves only the bundled artwork locally. Original links stay online.
   const bundle=window.referenceBundle
   const asset=url=>bundle?.assets[url]||url

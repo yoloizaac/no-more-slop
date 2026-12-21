@@ -3,8 +3,16 @@ function videoStill(v,time,canvas=document.createElement('canvas')){
   const scale=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight))
   canvas.width=Math.max(1,Math.round(v.videoWidth*scale))
   canvas.height=Math.max(1,Math.round(v.videoHeight*scale))
-  canvas.getContext('2d',{alpha:false}).drawImage(v,0,0,canvas.width,canvas.height)
-  return {time,url:canvas.toDataURL('image/jpeg',.86),portrait:canvas.height>canvas.width,
+  const ctx=canvas.getContext('2d',{alpha:false})
+  ctx.drawImage(v,0,0,canvas.width,canvas.height)
+  // Some browsers seek successfully in an unsupported HEVC clip, but the
+  // decoded surface is entirely black. Flag it without rejecting a dark scene.
+  const sample=document.createElement('canvas')
+  sample.width=sample.height=16
+  const test=sample.getContext('2d')
+  test.drawImage(canvas,0,0,16,16)
+  const blank=test.getImageData(0,0,16,16).data.every((v,i)=>i%4===3||v<3)
+  return {time,blank,url:canvas.toDataURL('image/jpeg',.86),portrait:canvas.height>canvas.width,
     cue:'Frame at '+time.toFixed(2)+' seconds.'}
 }
 

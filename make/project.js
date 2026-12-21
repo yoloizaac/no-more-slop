@@ -142,7 +142,8 @@ const project=(()=>{
       const v=guide.visual(id)
       return {seconds:5,title:v.name,art:id,layout:'poster',cue:v.tip||'Hold this frame and introduce the next shot.'}
     })
-    const format=guide.visual(ids[0])?.phone?'vertical':'wide'
+    const firstVisual=guide.visual(ids[0])
+    const format=firstVisual?.phone||firstVisual?.poster?'vertical':'wide'
     start({name:'Saved visuals',theme:'linen',format,version:1,beats})
   }
   function marker(updatePlayer=true){

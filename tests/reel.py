@@ -106,7 +106,8 @@ def check_offline(browser, target):
     p.locator('#reel-find:enabled').wait_for()
     p.locator('#reel-find').click()
     p.wait_for_function("document.getElementById('reel-progress').hidden",timeout=45000)
-    assert p.locator('#reel-frames li').count()==3
+    assert p.locator('#reel-frames li').count()==5
+    assert p.locator('#reel-frames input').first.input_value()=='Afterlight'
     p.locator('#reel-map').click()
     p.locator('#shot-template').select_option('pip')
     p.locator('#use-shots:enabled').click()
@@ -115,7 +116,7 @@ def check_offline(browser, target):
     assert all('Frame at' in cue for cue in p.evaluate('project.draft.beats.map(b=>b.cue)'))
     assert not errors, errors
     p.close()
-    print('Offline sample, three holds and mapped timestamps passed')
+    print('Offline sample, five finished posters and mapped timestamps passed')
 
 
 if __name__=='__main__':

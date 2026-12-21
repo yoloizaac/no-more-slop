@@ -396,7 +396,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){
  #formats{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
  #formats button{grid-column:span 3;font-size:clamp(11.5px,3.25vw,14px)}
- #formats button:nth-child(-n+3){grid-column:span 4}
  #website-tools{gap:5px 9px;margin-top:0;margin-bottom:15px;padding-bottom:9px}
  #website-intro:not([hidden]):has(#more-formats[aria-expanded=false])~#formats{display:none}
  #more-formats{display:block;min-height:40px;text-decoration:underline;text-underline-offset:4px;font-size:13px}

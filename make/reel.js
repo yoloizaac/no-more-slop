@@ -5,15 +5,17 @@ const reelStudy=(()=>{
   const id=new URL($('reel-source').href).pathname.split('/')[2]
   const film=$('reel-film'),photo=$('reel-photo'),picker=$('reel-file')
   const note=$('reel-note'),meter=$('reel-progress'),list=$('reel-frames')
-  let frames=[],source=null,preview='',scan,version=0,printing=false
+  const blankHint='The captured picture looks black. Try another moment, an H.264 MP4 or screenshots.'
+  let frames=[],source=null,preview='',scan,version=0,printing=false,demo=false
   const time=t=>{
     const n=Math.round(t*100),two=x=>String(x).padStart(2,'0')
     return two(Math.floor(n/6000))+':'+two(Math.floor(n/100)%60)+'.'+two(n%100)
   }
   function open(){
-    document.title='Reel study · No More Slop'
+    pause()
+    printStudio.open(desk.query())
     if(!$('sample-covers').childElementCount){
-      for(const name of ['pip','groove'])$('sample-covers').append(desk.thumb('web-'+name+'-1-phone','',false))
+      for(const name of ['night-run','make-space'])$('sample-covers').append(desk.thumb('print-'+name,'',false))
     }
   }
   function pause(){
@@ -21,7 +23,7 @@ const reelStudy=(()=>{
     scan?.abort()
   }
   function clear(){
-    version++;pause();scan=null;source=null;frames=[]
+    version++;pause();scan=null;source=null;frames=[];demo=false
     film.removeAttribute('src');film.load()
     if(preview)URL.revokeObjectURL(preview)
     preview='';picker.value='';photo.removeAttribute('src');list.replaceChildren()
@@ -33,7 +35,7 @@ const reelStudy=(()=>{
   listen('reel-reset',()=>{
     if(!frames.length||confirm('Clear the selected frames? Your saved project will stay unchanged.'))clear()
   })
-  listen('reel-share',()=>copy('https://yoloizaac.github.io/no-more-slop/make/?for=website&reel='+id,'Reference link copied. Files stay private.'))
+  listen('reel-share',()=>copy(printStudio.link()||'https://yoloizaac.github.io/no-more-slop/make/?for=website&reel='+id,'Reference link copied. Edits and files stay private.'))
   function status(){
     const n=frames.length,ready=film.readyState>=2&&!film.seeking&&Number.isFinite(film.duration)
     $('reel-clock').textContent=time(film.currentTime||0)
@@ -99,7 +101,7 @@ const reelStudy=(()=>{
     source=file;preview=URL.createObjectURL(file)
     film.src=preview
     showBoard(label)
-    film.play().then(()=>{if(source===file)film.pause()}).catch(()=>{})
+    film.play().then(()=>{if(!demo&&source===file)film.pause()}).catch(()=>{})
   }
   listen('reel-choose',()=>picker.click())
   picker.onchange=async()=>{
@@ -132,16 +134,27 @@ const reelStudy=(()=>{
       clear();note.textContent='Try a smaller selection of JPG, PNG or WebP files under 32 MB each.'
     }
   }
+  listen('print-play',()=>{
+    if(demo){
+      film.currentTime=0
+      film.play().catch(()=>{})
+      film.scrollIntoView({block:'center'})
+    }else if(!$('reel-player').hidden){
+      window.open(guide.link('./prints/poster-studies.mp4'),'_blank','noopener')
+    }else $('reel-demo').click()
+  })
   listen('reel-demo',async()=>{
     const ticket=++version
     $('reel-demo').disabled=true;note.textContent='Opening the library demo…'
     try{
-      const response=await fetch(guide.asset('examples/pip-and-side-room.mp4'))
+      const response=await fetch(guide.asset('prints/poster-studies.mp4'))
       if(!response.ok)throw Error()
       const blob=await response.blob()
       if(version!==ticket)return
-      note.textContent='Try Find stills to collect all three comparisons.'
-      playFile(blob,'Library demo / Pip Soda and Side Room Radio')
+      demo=true
+      note.textContent='Choose Find stills to collect all five finished posters.'
+      playFile(blob,'Poster studies / Five builds')
+      film.scrollIntoView({block:'center'})
     }catch{
       if(version===ticket){clear();note.textContent='The demo could not load. You can still use your own file.'}
     }
@@ -157,7 +170,7 @@ const reelStudy=(()=>{
         note.textContent='This frame is already in your selection.';return
       }
       frames.sort((a,b)=>a.time-b.time)
-      draw();note.textContent='Kept '+time(pick.time)+'. Tap its thumbnail to return to it.'
+      draw();note.textContent=pick.blank?blankHint:'Kept '+time(pick.time)+'. Tap its thumbnail to return to it.'
     }catch(e){note.textContent=e.message}
   })
   listen('reel-find',async()=>{
@@ -167,12 +180,22 @@ const reelStudy=(()=>{
     meter.value=0;meter.hidden=false;status()
     note.textContent='Looking for pauses…'
     try{
-      await readCarousel(source,meter,controller.signal,f=>add(batch,{...f,name:undefined}))
+      if(demo){
+        await captureFrames.withVideo(source,meter,controller.signal,async(v,seek)=>{
+          for(const [i,d] of posterKit.designs.entries()){
+            const at=(i+2/3)*printMotion.seconds
+            await seek(at)
+            add(batch,{...videoStill(v,at),name:d.name})
+            meter.value=(i+1)/posterKit.designs.length
+          }
+        })
+      }else await readCarousel(source,meter,controller.signal,f=>add(batch,{...f,name:undefined}))
       if(scan!==controller||controller.signal.aborted)return
       const count=batch.length-frames.length
       frames=batch.sort((a,b)=>a.time-b.time)
       draw()
-      note.textContent=count?'Added '+count+(count===1?' still.':' stills.'):'All detected stills are already selected.'
+      note.textContent=frames.some(f=>f.blank)?blankHint:
+        count?'Added '+count+(count===1?' still.':' stills.'):'All detected stills are already selected.'
     }catch(e){
       if(scan===controller)note.textContent=controller.signal.aborted?'Search cancelled.':e.message+' You can keep frames manually.'
     }finally{

@@ -2,11 +2,29 @@
 
 **[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
 
-## Website design
+## Poster studies · Reference by @composedbyyou
 
-[Open Reel study](https://yoloizaac.github.io/no-more-slop/make/?for=website&reel=DfGIrRLS1vb) to follow the [Instagram reference](https://www.instagram.com/reel/DfGIrRLS1vb/). The library links to the original. Instagram controls access. The Pip Soda and Side Room Radio demo is a separate example.
+[Open all five posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster). These editable studies follow [the original reel](https://www.instagram.com/reel/DfGIrRLS1vb/) with different photographs and new motion. Each time below marks a finished design in the original.
+
+| Time | Study | What to try |
+| --- | --- | --- |
+| 5.77 s | [Afterlight](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=afterlight) | Centre the figure in the ring, then move the horizon by adjusting the crop. |
+| 6.83 s | [Night Run](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=night-run) | Fit three words into gaps in the photograph. |
+| 8.90 s | [Ordinary Days](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=ordinary-days) | Replace the café photograph to generate a new dot pattern. |
+| 9.67 s | [Design Culture](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=design-culture) | Reverse the two headline colours and compare the weight of the words. |
+| 10.30 s | [Make Space](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=make-space) | Write a six-line phrase and watch where the red type crosses the dark spot. |
+
+Choose **Replay build** to see the layers. Change the type, colours or grain. The first three studies also accept a local photo. **Save PNG** exports a 1600 × 2400 image. **Save MP4** exports the three-second build when the browser supports H.264 encoding. **Make a five-slide deck** includes your edits from this tab. Shared links and saved bookmarks open the original templates. Save your work before reloading.
+
+[Download the set](https://yoloizaac.github.io/no-more-slop/make/prints/poster-studies.zip) or open the [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/prints/poster-studies.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/prints/poster-studies.html) or [15-second silent film](https://yoloizaac.github.io/no-more-slop/make/prints/poster-studies.mp4). The slides use full poster images with editable headings, explanatory text and speaker notes.
+
+Photographs from Unsplash by [Hristina Šatalova](https://unsplash.com/photos/silhouette-of-person--wUA26evUy0), [Simone Mascellari](https://unsplash.com/photos/a-taxi-speeds-through-a-blurry-city-street-at-night-z8BTlpWMS5E) and [MChe Lee](https://unsplash.com/photos/people-sitting-at-outdoor-restaurant-table-aU7487fs_HI).
+
+### Collect frames from another reel
 
 Choose a recording or screenshots you can use. Pause on a design and select **Keep frame**, or choose **Find stills** for a recording with pauses. The two step buttons move the playhead by a tenth of a second. Name the frames and download a **Reference sheet**, make a project, or match them to a website layout. The reference link leaves out your files. Downloaded sheets and projects include the pictures you chose.
+
+## Website design
 
 [Browse 12 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
 
@@ -40,7 +58,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 16 slide and video plans, 12 websites and 202 visuals. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 16 slide and video plans, 12 websites and 207 visuals including all five posters. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -85,6 +103,8 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
 
 ## Check a local copy
+
+Run `python tests/posters.py --build` to regenerate the covers, film, five-slide deck, illustrated guide, project file and poster ZIP. Rebuild the offline library with `python make/portable.py`, then run `python tests/posters.py` for the online and offline editor checks.
 
 Run `python tests/reel.py` after rebuilding the offline edition. It checks manual and automatic frame selection, privacy, timestamps, PowerPoint output and the offline demo.
 

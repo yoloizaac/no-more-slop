@@ -27,14 +27,14 @@ def uri(path, mime):
 
 
 def images():
-    files = [*HERE.glob('posters/*.webp'), *WEB.glob('studio/previews/*.webp'),
+    files = [*HERE.glob('posters/*.webp'), *HERE.glob('prints/*.webp'), *WEB.glob('studio/previews/*.webp'),
              *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
              *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
              *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
     for path in sorted(set(files)):
         relative = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../'+path.relative_to(WEB).as_posix()
         yield relative, uri(path, 'image/jpeg' if path.suffix == '.jpg' else 'image/webp')
-    yield 'examples/pip-and-side-room.mp4', uri(HERE/'examples/pip-and-side-room.mp4', 'video/mp4')
+    yield 'prints/poster-studies.mp4', uri(HERE/'prints/poster-studies.mp4', 'video/mp4')
     # Website downloads embed their own fonts and licence so they work on their own.
     yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
     for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800']:
@@ -46,7 +46,7 @@ def pack(full=False):
     assets = dict(images())
     data = json.dumps({'motion':full, 'assets':assets}, separators=(',',':'))
     fonts = re.sub(r'url\("fonts/([^"]+)"\)', lambda m: 'url("'+uri(FONTS/m[1],'font/woff2')+'")',read(WEB/'shared/type.css'))
-    style = '<style>'+fonts+'\n'+read(HERE/'make.css')+'</style>'
+    style = '<style>'+fonts+'\n'+read(HERE/'make.css')+'\n'+read(HERE/'prints/studio.css')+'</style>'
     html = re.sub(r'<link rel="stylesheet" href="[^"]+">', '', html)
     html = html.replace('</head>',style+'\n<script>window.referenceBundle='+data+'</script></head>')
     html = html.replace('href="../favicon.svg"','href="'+uri(WEB/'favicon.svg','image/svg+xml')+'"')
@@ -54,6 +54,7 @@ def pack(full=False):
     html = re.sub(r'<a id="portable"[^>]*>[^<]+</a>', '<a href="'+BASE+'">Online library ↗</a>',html)
     # All individual website files already work offline. Avoid a second copy of the ZIP.
     html = re.sub(r'<a [^>]*id="web-pack"[^>]*>[^<]+</a>', '', html)
+    html = re.sub(r'<a id="print-pack"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'href="(\.\./[^"]*)"',lambda m:'href="'+urljoin(BASE,m[1])+'"',html)
     html = html.replace('</body>', '<!--\n'+escape(read(FONTS/'OFL.txt')).replace('--','- -')+'\n--></body>')
 
