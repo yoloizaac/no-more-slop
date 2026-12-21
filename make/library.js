@@ -70,7 +70,9 @@ const desk=(()=>{
     if(!$('reel-study').hidden){
       if(history.state?.fromPrints){history.back();return}
       const params=query()
-      if(params.has('poster')&&!history.state?.gallerySteps){route({for:'poster'},true,null);show();return}
+      if(params.has('poster')&&!history.state?.gallerySteps){
+        route(printStudio.galleryParams(),true,null);show();return
+      }
       if(params.get('for')==='poster'&&!history.state?.gallerySteps){route({},true,null);show();return}
     }
     if(!$('website').hidden&&history.state?.fromPair){history.back();return}
@@ -556,8 +558,8 @@ const desk=(()=>{
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
     const pair=!editing&&!ref&&webCompare.parse(params)
-    const reel=!editing&&!ref&&!pair&&(params.get('reel')===reelStudy.id||
-      params.get('for')==='poster'||posterKit.designs.some(d=>d.id===params.get('poster')))
+    const reel=!editing&&!ref&&!pair&&(posterKit.series.some(s=>s.reel===params.get('reel'))||
+      params.get('for')==='poster'||posterKit.all.some(d=>d.id===params.get('poster')))
     $('reel-study').hidden=!reel
     if(!reel)reelStudy.pause()
     $('resume').hidden=!project.draft||!!editing

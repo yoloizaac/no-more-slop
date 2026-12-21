@@ -218,7 +218,7 @@ const guide=(()=>{
         backdrop:site.palette[site.inverse?.includes(index)?1:0]})
     }
   })
-  for(const design of posterKit.designs){
+  for(const design of posterKit.all){
     art.set(posterKit.key(design),{name:design.name,group:'Posters',poster:design,
       image:posterKit.thumb(design),tip:design.why,backdrop:design.colours[0]})
   }

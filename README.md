@@ -2,6 +2,16 @@
 
 **[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
 
+## Halftone poems · Reference by @charles.unemployed
+
+[Open the seven posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=poems) or [edit Close](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close). Charles Liu’s [original reel](https://www.instagram.com/reel/DhLlZLVxGcj/) places a serif word behind a photograph that fades into paper. The pelicans appear together at 11.67 seconds. The final view at 13.90 seconds shows six variations. Our versions use new photographs, short poems and motion.
+
+Choose **Change photo** and position the subject using the crop sliders. Select **Bring forward** and paint over the part that should cross the headline. Use **Erase** to expose the letters again, or **Undo** to remove the last stroke. Switch to **View** to scroll the poster on a phone. You can adjust the dot size, fade line, word position and warmth. The inset shows the photo before the crop.
+
+[Download the set](https://yoloizaac.github.io/no-more-slop/make/poems/halftone-poems.zip) for the seven 1800 × 2400 PNGs, editable slide sequence, guide and film. You can also open the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/poems/halftone-poems.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/poems/halftone-poems.html) or [21-second silent film](https://yoloizaac.github.io/no-more-slop/make/poems/halftone-poems.mp4). The browser editor changes the poster itself. In PowerPoint you can edit the headings, explanations and speaker notes around the poster image.
+
+Save a PNG or add the poster to your project before reloading. Reference links and bookmarks open the starting layout. Each editor links to its photographer.
+
 ## Poster studies · Reference by @composedbyyou
 
 [Open all five posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster). These editable studies follow [the original reel](https://www.instagram.com/reel/DfGIrRLS1vb/) with different photographs and new motion. Each time below marks a finished design in the original.
@@ -58,7 +68,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 16 slide and video plans, 12 websites and 207 visuals including all five posters. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 16 slide and video plans, 12 websites and 214 visuals including all 12 posters. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -105,6 +115,8 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 ## Check a local copy
 
 Run `python tests/posters.py --build` to regenerate the covers, film, five-slide deck, illustrated guide, project file and poster ZIP. Rebuild the offline library with `python make/portable.py`, then run `python tests/posters.py` for the online and offline editor checks.
+
+For the second collection, run `python tests/posters.py --poems --build`, then `python make/portable.py` and `python tests/posters.py --poems`.
 
 Run `python tests/reel.py` after rebuilding the offline edition. It checks manual and automatic frame selection, privacy, timestamps, PowerPoint output and the offline demo.
 

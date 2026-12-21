@@ -14,8 +14,17 @@ const reelStudy=(()=>{
   function open(){
     pause()
     printStudio.open(desk.query())
-    if(!$('sample-covers').childElementCount){
-      for(const name of ['night-run','make-space'])$('sample-covers').append(desk.thumb('print-'+name,'',false))
+    const set=printStudio.current,count=set.items.length
+    const sample=$('reel-sample')
+    sample.querySelector('.eyebrow').textContent=set.name+' / Motion'
+    sample.querySelector('.mono').textContent='00:'+count*printMotion.seconds
+    sample.querySelector('h3').textContent=count+' posters in '+count*printMotion.seconds+' seconds'
+    sample.querySelector('.help').textContent='A silent film made with these layouts. Choose Find stills to collect the final frames.'
+    $('reel-demo').setAttribute('aria-label','Watch '+set.name)
+    if(!$('reel-tools').hidden){
+      $('sample-covers').replaceChildren()
+      const covers=set.id==='poems'?['close','dawn']:['night-run','make-space']
+      for(const name of covers)$('sample-covers').append(desk.thumb('print-'+name,'',false))
     }
   }
   function pause(){
@@ -135,25 +144,31 @@ const reelStudy=(()=>{
     }
   }
   listen('print-play',()=>{
-    if(demo){
+    if(demo===printStudio.current){
       film.currentTime=0
       film.play().catch(()=>{})
       film.scrollIntoView({block:'center'})
-    }else if(!$('reel-player').hidden){
-      window.open(guide.link('./prints/poster-studies.mp4'),'_blank','noopener')
+    }else if(!$('reel-player').hidden&&(!demo||frames.length)){
+      const view=$('print-film-dialog'),player=$('print-film')
+      player.src=guide.asset(printStudio.current.base+'.mp4')
+      view.onclose=()=>{player.pause();player.removeAttribute('src');player.load()}
+      view.showModal();player.play().catch(()=>{})
+    }else if(demo){
+      clear();$('reel-demo').click()
     }else $('reel-demo').click()
   })
   listen('reel-demo',async()=>{
-    const ticket=++version
+    const ticket=++version,set=printStudio.current
     $('reel-demo').disabled=true;note.textContent='Opening the library demo…'
     try{
-      const response=await fetch(guide.asset('prints/poster-studies.mp4'))
+      const response=await fetch(guide.asset(set.base+'.mp4'))
       if(!response.ok)throw Error()
       const blob=await response.blob()
       if(version!==ticket)return
-      demo=true
-      note.textContent='Choose Find stills to collect all five finished posters.'
-      playFile(blob,'Poster studies / Five builds')
+      if(set!==printStudio.current||$('reel-tools').hidden||$('reel-study').hidden){clear();return}
+      demo=set
+      note.textContent='Choose Find stills to collect the '+set.items.length+' finished posters.'
+      playFile(blob,set.name+' / '+set.items.length+' builds')
       film.scrollIntoView({block:'center'})
     }catch{
       if(version===ticket){clear();note.textContent='The demo could not load. You can still use your own file.'}
@@ -182,11 +197,11 @@ const reelStudy=(()=>{
     try{
       if(demo){
         await captureFrames.withVideo(source,meter,controller.signal,async(v,seek)=>{
-          for(const [i,d] of posterKit.designs.entries()){
+          for(const [i,d] of demo.items.entries()){
             const at=(i+2/3)*printMotion.seconds
             await seek(at)
             add(batch,{...videoStill(v,at),name:d.name})
-            meter.value=(i+1)/posterKit.designs.length
+            meter.value=(i+1)/demo.items.length
           }
         })
       }else await readCarousel(source,meter,controller.signal,f=>add(batch,{...f,name:undefined}))

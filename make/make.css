@@ -234,7 +234,7 @@ body:has(dialog[open]){overflow:hidden}
  .views{gap:14px}
  #beats{grid-template-columns:1fr 1fr}
  #picker{grid-template-columns:repeat(3,minmax(0,1fr))}
- nav a:nth-child(2){display:none}
+ header nav a:nth-child(2){display:none}
  #storage{max-width:25ch;text-align:right}
 }
 @media(max-width:720px){

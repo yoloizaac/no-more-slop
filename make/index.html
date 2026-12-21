@@ -11,8 +11,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=8">
-<link rel="stylesheet" href="prints/studio.css?v=1">
+<link rel="stylesheet" href="make.css?v=9">
+<link rel="stylesheet" href="prints/studio.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -80,18 +80,22 @@
       <button class="back">← References</button>
       <button id="reel-share"><svg><use href="#copy-icon"/></svg>Copy reference link</button>
     </div>
+    <nav id="print-series" aria-label="Poster collections">
+      <a href="?for=poster">Poster studies <sup>05</sup></a>
+      <a href="?for=poster&amp;series=poems">Halftone poems <sup>07</sup></a>
+    </nav>
     <div class="reel-heading">
-      <div><p class="eyebrow">Design references / 01–05</p><h1>Poster <em>studies</em></h1></div>
+      <div><p class="eyebrow" id="print-issue">Design references / 01–05</p><h1 id="print-heading">Poster <em>studies</em></h1></div>
       <div class="reel-source">
         <a class="text-link" id="reel-source" href="https://www.instagram.com/reel/DfGIrRLS1vb/" rel="noopener noreferrer" target="_blank">Original reel by @composedbyyou ↗</a>
-        <p class="help">Five editable interpretations with new photography.</p>
+        <p class="help" id="print-about">Five editable interpretations with new photography.</p>
       </div>
     </div>
     <section id="print-collection" aria-label="Poster designs">
       <div id="print-grid"></div>
       <div class="print-commands">
         <p>Choose a poster to see how it’s built and make your own version.</p>
-        <button class="text-link" id="print-play"><svg><use href="#play-icon"/></svg> Watch all · 15s</button>
+        <button class="text-link" id="print-play"><svg><use href="#play-icon"/></svg><span>Watch all · 15s</span></button>
         <button class="pill dark" id="print-deck">Make a five-slide deck</button>
         <a id="print-pack" class="text-link" href="prints/poster-studies.zip" download>Download set ↓</a>
       </div>
@@ -104,6 +108,16 @@
           <button id="print-next" aria-label="Next poster">→</button>
         </div>
         <div id="print-mat"><canvas id="print-canvas" width="1000" height="1500" role="img"></canvas></div>
+        <div id="poem-brush" hidden>
+          <div class="print-bar">
+            <div class="switcher" role="group" aria-label="Foreground tool">
+              <button data-tool="view">View</button><button data-tool="paint">Bring forward</button><button data-tool="erase">Erase</button>
+            </div>
+            <button id="stroke-undo" class="text-link" disabled>Undo</button>
+          </div>
+          <label>Brush size<input type="range" min="8" max="180" value="76" id="brush-width"></label>
+          <p class="help">Paint over the part that should cover the word. Switch back to View to scroll the image.</p>
+        </div>
         <div class="print-bar"><p id="print-instruction" aria-live="polite"></p><button id="print-replay" class="text-link">Replay build</button></div>
       </div>
       <div id="print-inspector">
@@ -130,6 +144,16 @@
           </div>
         </div>
         <div id="print-fields"></div>
+        <div id="poem-settings" hidden>
+          <div class="print-crop">
+            <label>Word height<input id="poem-level" type="range" min="18" max="47"></label>
+            <label>Fade line<input id="poem-fade" type="range" min="32" max="68"></label>
+            <label>Dot size<input id="poem-dots" type="range" min="3" max="17"></label>
+            <label>Warmth<input id="poem-warmth" type="range" min="0" max="100"></label>
+          </div>
+          <label><input id="poem-inset" type="checkbox"> Original photo inset</label>
+          <label><input id="poem-depth" type="checkbox"> Word behind subject</label>
+        </div>
         <div class="print-inks">
           <label>Paper<input type="color"></label><label>Ink<input type="color"></label><label>Accent<input type="color"></label>
           <label>Grain<input type="range" min="0" max="100" id="print-grain"></label>
@@ -367,6 +391,10 @@
   <div id="saved-options"></div>
   <div class="dialog-bottom"><button id="toggle-saved" class="text-link">Clear all</button><button id="add-saved" class="pill dark">Use selected</button></div>
 </dialog>
+<dialog id="print-film-dialog" aria-label="Poster film">
+  <div class="dialog-top"><h2>Poster film</h2><button data-dismiss aria-label="Close">×</button></div>
+  <video id="print-film" playsinline controls muted aria-label="Poster film"></video>
+</dialog>
 <dialog id="shots-dialog" aria-labelledby="shots-title">
   <div class="dialog-top"><h2 id="shots-title">Use my screenshots</h2><button data-dismiss aria-label="Close">×</button></div>
   <p>Choose images or one recording. Pause on each screen for about a second as you record.</p>
@@ -454,21 +482,23 @@
 <script src="web/hour.js"></script>
 <script src="web/wave.js"></script>
 <script src="web/groove.js"></script>
-<script src="prints/designs.js"></script>
-<script src="catalog.js?v=8"></script>
+<script src="poems/series.js"></script>
+<script src="prints/designs.js?v=2"></script>
+<script src="catalog.js?v=9"></script>
 <script src="artwork.js?v=6"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
 <script src="files.js?v=6"></script>
-<script src="library.js?v=8"></script>
+<script src="library.js?v=9"></script>
 <script src="web/recording.js?v=8"></script>
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
-<script src="prints/art.js"></script>
-<script src="prints/motion.js"></script>
-<script src="prints/studio.js"></script>
-<script src="reel.js?v=8"></script>
+<script src="poems/art.js"></script>
+<script src="prints/art.js?v=2"></script>
+<script src="prints/motion.js?v=2"></script>
+<script src="prints/studio.js?v=2"></script>
+<script src="reel.js?v=9"></script>
 <script src="draft.js"></script>
 <script src="project.js?v=8"></script>
 </body>

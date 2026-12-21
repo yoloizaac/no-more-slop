@@ -47,8 +47,18 @@ const posterKit=(()=>{
     }
   ]
   const key=d=>'print-'+d.id
-  const thumb=d=>'prints/'+d.id+'.webp'
-  const photo=d=>'prints/'+d.photo+'.webp'
-  const defaults=d=>({text:d.fields.map(f=>f[1]),colours:[...d.colours],crop:[...(d.crop||[])],grain:45})
-  return {designs,key,thumb,photo,defaults}
+  const dir=d=>d.poem?'poems/':'prints/'
+  const thumb=d=>dir(d)+d.id+'.webp'
+  const photo=d=>dir(d)+d.photo+'.webp'
+  const defaults=d=>({text:d.fields.map(f=>f[1]),colours:[...d.colours],crop:[...(d.crop||[])],grain:d.poem?68:45,
+    ...(d.poem?{level:25,fade:44,dots:5,warmth:d.id==='close'?60:12,inset:true,depth:true,strokes:[]}:{})})
+  const series=[
+    {id:'studies',name:'Poster studies',author:'@composedbyyou',reel:'DfGIrRLS1vb',items:designs,base:'prints/poster-studies'},
+    {id:'poems',name:'Halftone poems',author:'@charles.unemployed',reel:'DhLlZLVxGcj',items:poemSeries,base:'poems/halftone-poems'}
+  ]
+  function collection(params){
+    return series.find(s=>s.items.some(d=>d.id===params.get('poster'))) ||
+      series.find(s=>s.reel===params.get('reel')||s.id===params.get('series')) || series[0]
+  }
+  return {designs,all:[...designs,...poemSeries],series,collection,key,thumb,photo,defaults}
 })()

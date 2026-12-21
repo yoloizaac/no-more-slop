@@ -1,4 +1,34 @@
 /* Special issue. The same poster plates appear in the gallery, picker and deck. */
+#print-series{display:flex;gap:clamp(16px,3vw,42px);margin:0 0 24px;border-bottom:1px solid var(--rule)}
+#print-series a{padding:8px 0 12px;font-size:clamp(13px,1.1vw,16px);font-weight:530;border-bottom:3px solid transparent;color:var(--muted)}
+#print-series a[aria-current=page]{color:var(--ink);font-weight:670;border-color:var(--punch)}
+#print-series sup{font:var(--mono);font-size:11px;color:var(--red);vertical-align:super}
+#reel-study.editing-print #print-series{display:none}
+#print-film{display:block;width:100%;max-height:65svh;background:#151515}
+.poem-mode #print-canvas,.poem-mode .print-tile img,.poem-mode #print-jump canvas{aspect-ratio:3/4}
+.poem-mode #print-jump canvas{height:auto}
+#print-canvas.painting{cursor:crosshair;touch-action:none;outline:2px solid var(--red);outline-offset:3px}
+#poem-settings,#poem-brush{border-block:1px solid var(--rule);padding:13px 0;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+#poem-brush{margin:10px 0 0;padding:6px 0 11px}
+#poem-brush .print-bar,#poem-settings .print-crop{width:100%}
+#poem-settings>label,#poem-brush>label{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+#poem-settings>label input{accent-color:var(--red);width:17px;height:17px;margin:0}
+#poem-brush>label{width:100%;white-space:nowrap}
+#poem-brush input{width:auto;flex:1}
+#poem-brush p{margin:0}
+.poem-mode #print-image .print-buttons{gap:8px;flex-wrap:wrap}
+.poem-mode #print-credit{max-width:100%;overflow-wrap:anywhere}
+.poem-mode #print-fields label:first-child{grid-column:1/-1}
+.poem-mode #print-fields label:nth-child(2),.poem-mode #print-fields label:nth-child(3){grid-column:span 1}
+.poem-mode #print-fields label:last-child{grid-column:1/-1}
+.poem-mode #print-fields textarea{font-size:14px;min-height:84px}
+.poem-mode #print-stage:has(#poem-brush:not([hidden])) #print-canvas{max-height:min(58svh,800px)}
+@media(min-width:960px){
+ .poem-mode #print-grid{grid-template-columns:2.24fr repeat(3,minmax(0,1fr));gap:28px clamp(16px,1.7vw,29px)}
+ .poem-mode .print-tile:first-child{grid-row:span 2}
+ .poem-mode .print-tile:first-child h2{font-size:clamp(30px,2.85vw,48px)}
+ .poem-mode .print-tile:first-child p{font-size:17px}
+}
 #print-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,30px);margin:30px 0}
 .print-tile{display:block;min-width:0}
 .print-tile img{width:100%;aspect-ratio:2/3;outline:1px solid #24170d20;outline-offset:-1px;box-shadow:0 4px 9px #18141114}
@@ -62,6 +92,16 @@
  #print-fields label{grid-column:1/-1}
 }
 @media(max-width:720px){
+ #print-series{margin-bottom:16px}
+ #print-series a{font-size:13px}
+ .poem-mode #print-fields label:nth-child(n){grid-column:1/-1}
+ #poem-brush .switcher button{font-size:13px;padding-inline:9px}
+ #poem-brush .print-bar{flex-wrap:wrap}
+ #poem-settings .print-crop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .poem-mode #print-grid .print-tile:first-child{grid-column:1/-1}
+ .poem-mode #print-grid .print-tile:first-child h2{font-size:25px}
+ .poem-mode #print-grid .print-tile:first-child img{max-height:55svh;object-fit:contain;background:#ecebe4}
+ #print-series sup{font-size:10px}
  #print-jump:not([hidden]){position:sticky;display:flex;justify-content:center;gap:19px;align-items:center;width:100%;top:0;z-index:4;background:var(--paper);padding:8px;border-top:1px solid var(--rule);font-size:14px;font-weight:570}
  #print-jump canvas{width:58px;height:87px;box-shadow:0 2px 6px #23190920}
  #print-inspector :is(input,textarea){scroll-margin-top:118px}

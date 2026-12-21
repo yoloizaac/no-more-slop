@@ -18,6 +18,11 @@ const posterArt=(()=>{
   function draw(canvas,design,state,image,phase=2){
     const c=canvas.getContext('2d',{alpha:false}),[paper,ink,accent]=state.colours,t=state.text
     c.save()
+    if(design.poem){
+      poemArt.draw(c,design,state,image,phase,paperGrain)
+      c.restore()
+      return
+    }
     c.scale(canvas.width/1000,canvas.height/1500)
     const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
     function circle(x,y,r,col,width=0){

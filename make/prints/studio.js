@@ -2,17 +2,22 @@
 // the original layout. PNGs and projects include the user's local changes.
 const printStudio=(()=>{
   const {$,node,listen,copy,bookmark,route,query}=desk
-  const {designs,key,defaults}=posterKit
+  const {key,defaults}=posterKit
+  let series=posterKit.series[0],designs=series.items
+  const galleryParams=()=>series.id==='poems'?{for:'poster',series:'poems'}:{for:'poster'}
+  const library='https://yoloizaac.github.io/no-more-slop/make/?'
   const grid=$('print-grid'),canvas=$('print-canvas'),status=$('print-status')
   const values=new Map(),photos=new Map()
   let active=null,source=null,ticket=0,timer=0,phase=2,painting=0,encoding
-  const link=()=>active?'https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster='+active.id:''
+  const link=()=>active?library+'for=poster&poster='+active.id:
+    series.id==='poems'?library+new URLSearchParams(galleryParams()):''
   const num=i=>String(i+1).padStart(2,'0')
   const get=d=>{
     if(!values.has(d.id))values.set(d.id,defaults(d))
     return values.get(d.id)
   }
   function close(){
+    tool('view')
     cancelAnimationFrame(timer);cancelAnimationFrame(painting);ticket++
     if(encoding)encoding.abort()
     encoding=null;$('print-clip').textContent='Save MP4 ↓'
@@ -20,10 +25,35 @@ const printStudio=(()=>{
     active=source=null
   }
   function credit(d){
-    return 'Reel reference by @composedbyyou · '+d.at+' s'+(d.by?' · Photo by '+d.by:'')
+    return 'Reel reference by '+series.author+' · '+d.at+' s'+(d.by?' · Photo by '+d.by:'')
+  }
+  function arrange(params){
+    series=posterKit.collection(params);designs=series.items
+    const poem=series.id==='poems'
+    $('reel-study').classList.toggle('poem-mode',poem)
+    const [title,subtitle]=series.name.split(' ')
+    $('print-heading').replaceChildren(title+' ',node('em','',subtitle))
+    $('print-issue').textContent='Design references / 01–'+num(designs.length-1)
+    $('reel-source').href='https://www.instagram.com/reel/'+series.reel+'/'
+    $('reel-source').textContent='Original reel by '+series.author+' ↗'
+    $('print-about').textContent=poem?'Seven photographs, seven short poems.':'Five editable interpretations with new photography.'
+    for(const [i,b] of [...$('print-series').children].entries()){
+      const dest=i?{for:'poster',series:'poems'}:{for:'poster'}
+      b.href=(guide.bundle?'#':'?')+new URLSearchParams(dest)
+      if(posterKit.series[i]===series)b.setAttribute('aria-current','page')
+      else b.removeAttribute('aria-current')
+      b.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+        e.preventDefault()
+        if(posterKit.series[i]!==series){route(dest,true);desk.show()}
+      }
+    }
+    $('print-play').querySelector('span').textContent='Watch all · '+designs.length*printMotion.seconds+'s'
+    $('print-deck').textContent=poem?'Make a seven-slide deck':'Make a five-slide deck'
+    if($('print-pack'))$('print-pack').href=series.base+'.zip'
   }
   function gallery(){
-    document.title='Poster studies · @composedbyyou · No More Slop'
+    document.title=series.name+' · '+series.author+' · No More Slop'
     grid.replaceChildren()
     designs.forEach((d,i)=>{
       const a=node('a','print-tile'),meta=node('div','print-bar')
@@ -35,11 +65,11 @@ const printStudio=(()=>{
         route(params,false,{fromPrints:true})
       }
       const img=desk.thumb(key(d),'',false)
-      meta.append(node('span','eyebrow',num(i)+' / '+d.at+' s'),node('span','','↗'))
+      meta.append(node('span','eyebrow',num(i)+' / '+(d.poem?'Poem':d.at+' s')),node('span','','↗'))
       const s=get(d)
       if(s.edited){
         const small=node('canvas')
-        small.width=500;small.height=750
+        small.width=500;small.height=d.poem?667:750
         posterArt.draw(small,d,s,s.custom||photos.get(d.id))
         img.src=small.toDataURL('image/jpeg',.93)
       }
@@ -51,7 +81,9 @@ const printStudio=(()=>{
     if(!active||active.photo&&!source)return
     phase=n
     posterArt.draw(canvas,active,get(active),source,phase)
-    $('print-jump').firstChild.getContext('2d').drawImage(canvas,0,0,144,216)
+    const mini=$('print-jump').firstChild
+    mini.height=active.poem?192:216
+    mini.getContext('2d').drawImage(canvas,0,0,mini.width,mini.height)
     canvas.setAttribute('aria-label',active.name+' · '+active.steps[phase])
     for(const [j,b] of [...$('print-steps').children].entries())b.setAttribute('aria-pressed',String(phase===j))
     $('print-instruction').textContent=active.steps[phase]
@@ -76,8 +108,9 @@ const printStudio=(()=>{
   }
   listen('print-prev',()=>next(-1))
   listen('print-next',()=>next(1))
-  for(const [n,b] of [...$('print-steps').children].entries())b.onclick=()=>select(n)
+  for(const [n,b] of [...$('print-steps').children].entries())b.onclick=()=>{tool('view');select(n)}
   listen('print-replay',()=>{
+    tool('view')
     if($('print-replay').textContent==='Stop'){select(2);return}
     select(0)
     $('print-replay').textContent='Stop'
@@ -103,7 +136,52 @@ const printStudio=(()=>{
       e.target.closest('textarea,input,select,dialog,[contenteditable]'))return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();next(e.key==='ArrowLeft'?-1:1)}
   })
+  let brush='view',stroke=null,pointer=null
+  function tool(mode){
+    brush=mode;stroke=pointer=null
+    canvas.classList.toggle('painting',mode!=='view')
+    for(const b of document.querySelectorAll('#poem-brush [data-tool]'))b.setAttribute('aria-pressed',String(mode===b.dataset.tool))
+    $('brush-width').parentElement.hidden=mode==='view'
+    if(mode!=='view')select(2)
+  }
+  for(const button of document.querySelectorAll('#poem-brush [data-tool]')){
+    button.onclick=()=>tool(button.dataset.tool)
+  }
+  function trace(e){
+    const r=canvas.getBoundingClientRect(),s=get(active),f=poemArt.place(active,s,source)
+    const x=((e.clientX-r.left)/r.width*1000-f.x)/f.k
+    const y=((e.clientY-r.top)/r.height*4000/3-f.y)/f.k
+    stroke.points.push(x,y)
+    update()
+  }
+  canvas.onpointerdown=e=>{
+    if(!active?.poem||brush==='view'||!source||!e.isPrimary||e.button!==0)return
+    const s=get(active)
+    if(!s.depth){s.depth=true;$('poem-depth').checked=true}
+    canvas.setPointerCapture(e.pointerId);pointer=e.pointerId
+    stroke={width:+$('brush-width').value/poemArt.place(active,s,source).k,erase:brush==='erase',points:[]}
+    s.strokes.push(stroke)
+    $('stroke-undo').disabled=false
+    trace(e)
+  }
+  canvas.onpointermove=e=>{if(stroke&&e.pointerId===pointer)trace(e)}
+  canvas.onlostpointercapture=()=>{stroke=pointer=null}
+  listen('stroke-undo',()=>{
+    const s=get(active)
+    s.strokes.pop()
+    $('stroke-undo').disabled=!s.strokes.length;update()
+  })
   function controls(d,s){
+    $('poem-settings').hidden=!d.poem
+    $('poem-brush').hidden=!d.poem||d.id==='close'&&!s.custom
+    if(d.poem){
+      $('stroke-undo').disabled=!s.strokes.length
+      for(const key of ['level','fade','dots','warmth','inset','depth']){
+        const el=$('poem-'+key),toggle=el.type==='checkbox'
+        if(toggle)el.checked=s[key];else el.value=s[key]
+        el.oninput=()=>{s[key]=toggle?el.checked:+el.value;update()}
+      }
+    }
     const fields=$('print-fields')
     fields.replaceChildren(...d.fields.map(([name,initial],i)=>{
       const label=node('label','',name)
@@ -113,7 +191,7 @@ const printStudio=(()=>{
         input.rows=Math.max(2,initial.split('\n').length)
         if(initial.includes('\n'))label.title='One line per row'
       }
-      input.value=s.text[i];input.maxLength=multi?150:88
+      input.value=s.text[i];input.maxLength=d.poem?(multi?110:24):(multi?150:88)
       input.oninput=()=>{
         if(multi&&initial.includes('\n')){
           const lines=input.value.split('\n')
@@ -131,7 +209,7 @@ const printStudio=(()=>{
     $('print-grain').oninput=e=>{s.grain=+e.target.value;update()}
     $('print-image').hidden=!d.photo
     if(d.photo){
-      for(const [i,el] of [...document.querySelectorAll('.print-crop input')].entries()){
+      for(const [i,el] of [...$('print-image').querySelectorAll('.print-crop input')].entries()){
         el.value=s.crop[i];el.oninput=()=>{s.crop[i]=+el.value;update()}
       }
       const credit=$('print-credit')
@@ -145,6 +223,7 @@ const printStudio=(()=>{
   }
   async function open(params){
     close()
+    arrange(params)
     const d=designs.find(x=>x.id===params.get('poster'))
     $('print-editor').hidden=!d
     $('print-collection').hidden=$('reel-tools').hidden=!!d
@@ -157,8 +236,10 @@ const printStudio=(()=>{
     studioMP4.supported('vertical').then(config=>{
       if(token===ticket)$('print-clip').hidden=!config
     })
-    document.title=d.name+' · Poster study · @composedbyyou'
-    $('print-position').textContent=num(designs.indexOf(d))+' / 05  ·  '+d.at+' s  ·  '+d.technique
+    canvas.width=d.poem?1080:1000
+    canvas.height=d.poem?1440:1500
+    document.title=d.name+' · '+series.name+' · '+series.author
+    $('print-position').textContent=num(designs.indexOf(d))+' / '+num(designs.length-1)+'  ·  '+d.at+' s  ·  '+d.technique
     $('print-name').textContent=d.name
     $('print-why').textContent=d.why
     $('print-steps').firstElementChild.textContent=d.photo?'Photo':'Type'
@@ -174,11 +255,12 @@ const printStudio=(()=>{
         if(!photos.has(d.id))photos.set(d.id,img)
       }
       await document.fonts.load('700 100px Geist')
+      if(d.poem)await document.fonts.load('700 20px "Courier Prime"')
       await document.fonts.ready
       if(token!==ticket)return
       source=s.custom||photos.get(d.id)
       select(2);busy(false);canvas.style.visibility=''
-      status.textContent='PNG · 1600 × 2400. Reference links leave out your edits.'
+      status.textContent='PNG · '+(d.poem?'1800':'1600')+' × 2400. Reference links leave out your edits.'
     }catch{
       if(token===ticket)status.textContent='The design could not load. Reopen the poster or try a local photo.'
     }
@@ -194,6 +276,7 @@ const printStudio=(()=>{
       if(token!==ticket)return
       const state=get(d)
       state.custom=source=photo;state.crop=[50,50,100]
+      if(d.poem){state.strokes=[];tool('view')}
       controls(d,state);busy(false);canvas.style.visibility='';update()
     }catch{if(token===ticket)status.textContent='Choose a readable JPG, PNG or WebP under 32 MB.'}
   }
@@ -202,16 +285,16 @@ const printStudio=(()=>{
   })
   listen('print-prompt',()=>{
     const d=active,s=get(d)
-    copy(['Create a vertical 2:3 poster for the supplied subject.',d.prompt,
+    copy(['Create a vertical '+(d.poem?'3:4':'2:3')+' poster for the supplied subject.',d.prompt,
       'Paper, ink and accent colours: '+s.colours.join(', ')+'.',
       ...d.fields.map(([name],i)=>name+' — '+s.text[i]),
-      'Keep the text editable. Include an unclipped 1600 × 2400 PNG.',
-      'Reference by @composedbyyou at '+d.at+' seconds. '+link()].join('\n'),'Poster prompt copied')
+      'Keep the text editable. Include an unclipped '+(d.poem?'1800':'1600')+' × 2400 PNG.',
+      'Reference by '+series.author+' at '+d.at+' seconds. '+link()].join('\n'),'Poster prompt copied')
   })
   function output(){
     select(2)
     const el=node('canvas')
-    el.width=1600;el.height=2400
+    el.width=active.poem?1800:1600;el.height=2400
     posterArt.draw(el,active,get(active),source)
     return el
   }
@@ -250,7 +333,7 @@ const printStudio=(()=>{
       cue:d.steps.join(' ')+'\n'+credit(s.custom?{...d,by:null}:d)}
     if(s.edited){
       const plate=node('canvas')
-      plate.width=1200;plate.height=1800
+      plate.width=1200;plate.height=d.poem?1600:1800
       posterArt.draw(plate,d,s,s.custom||photos.get(d.id))
       beat.photo=plate.toDataURL('image/jpeg',.91)
     }
@@ -260,6 +343,6 @@ const printStudio=(()=>{
     const d=active,beat={...shot(d),layout:'poster'}
     project.start({version:1,name:d.name,format:'vertical',theme:'linen',beats:[beat]},!!beat.photo)
   })
-  listen('print-deck',()=>project.start({version:1,name:'Poster studies',format:'wide',theme:'linen',beats:designs.map(shot)}))
-  return {open,close,link}
+  listen('print-deck',()=>project.start({version:1,name:series.name,format:'wide',theme:'linen',beats:designs.map(shot)}))
+  return {open,close,link,galleryParams,get current(){return series}}
 })()

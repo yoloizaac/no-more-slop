@@ -5,7 +5,7 @@ const printMotion=(()=>{
   function passes(d,state,image){
     return [0,1,2].map(phase=>{
       const plate=document.createElement('canvas')
-      plate.width=1080;plate.height=1620
+      plate.width=1080;plate.height=d.poem?1440:1620
       posterArt.draw(plate,d,state,image,phase)
       return plate
     })
@@ -24,7 +24,9 @@ const printMotion=(()=>{
     else{
       c.drawImage(plates[0],0,0,1000,1500)
       const a=ease((t-.26)/.58),b=ease((t-.84)/.6)
-      if(id==='night-run'){
+      if(plates[0].height===1440){
+        reveal(1,()=>c.rect(0,0,1000,1500*a))
+      }else if(id==='night-run'){
         reveal(1,()=>{
           for(let j=0;j<8;j++)for(let i=0;i<5;i++){
             const size=ease((a-(i+j)*.048)*2.1)
@@ -41,7 +43,9 @@ const printMotion=(()=>{
       }else{
         reveal(1,()=>c.rect(0,0,1000,a*1500))
       }
-      if(id==='afterlight'){
+      if(plates[0].height===1440){
+        reveal(2,()=>c.rect(0,0,1000*b,1500))
+      }else if(id==='afterlight'){
         reveal(2,()=>c.arc(500,750,950*b,0,Math.PI*2))
       }else if(id==='ordinary-days'){
         reveal(2,()=>c.rect(0,0,b*1000,1500))
@@ -64,16 +68,19 @@ const printMotion=(()=>{
     return studioMP4.encode(config,{duration},signal,progress,(canvas,_,u,moving,frame)=>{
       const i=Math.floor(frame/(30*seconds)),t=(frame%(30*seconds))/30
       const {d,state,img}=items[i]
-      if(last!==i){plates=passes(d,state,img);last=i}
+      if(last!==i){
+        plates=passes(d,state,img);last=i
+        surface.height=plates[0].height
+      }
       paint(g,plates,d.id,t)
       const c=canvas.getContext('2d',{alpha:false})
       c.fillStyle='#faf8f6';c.fillRect(0,0,1080,1920)
-      const w=895+40*ease(t/1.1),x=(1080-w)/2,y=(1920-w*1.5)/2
+      const w=895+40*ease(t/1.1),h=w*surface.height/surface.width,x=(1080-w)/2,y=(1920-h)/2
       c.save()
       c.shadowColor='#241c1a55';c.shadowOffsetY=16;c.shadowBlur=41
-      c.fillStyle='#ffffff';c.fillRect(x,y,w,w*1.5)
+      c.fillStyle='#ffffff';c.fillRect(x,y,w,h)
       c.restore()
-      c.drawImage(surface,x,y,w,w*1.5)
+      c.drawImage(surface,x,y,w,h)
     })
   }
   return {seconds,passes,paint,movie}

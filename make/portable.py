@@ -28,13 +28,14 @@ def uri(path, mime):
 
 def images():
     files = [*HERE.glob('posters/*.webp'), *HERE.glob('prints/*.webp'), *WEB.glob('studio/previews/*.webp'),
-             *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
+             *HERE.glob('poems/*.webp'), *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
              *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
              *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
     for path in sorted(set(files)):
         relative = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../'+path.relative_to(WEB).as_posix()
         yield relative, uri(path, 'image/jpeg' if path.suffix == '.jpg' else 'image/webp')
     yield 'prints/poster-studies.mp4', uri(HERE/'prints/poster-studies.mp4', 'video/mp4')
+    yield 'poems/halftone-poems.mp4', uri(HERE/'poems/halftone-poems.mp4', 'video/mp4')
     # Website downloads embed their own fonts and licence so they work on their own.
     yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
     for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800']:
