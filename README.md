@@ -4,6 +4,10 @@
 
 ## Website design
 
+[Open Reel study](https://yoloizaac.github.io/no-more-slop/make/?for=website&reel=DfGIrRLS1vb) to follow the [Instagram reference](https://www.instagram.com/reel/DfGIrRLS1vb/). The library links to the original. Instagram controls access. The Pip Soda and Side Room Radio demo is a separate example.
+
+Choose a recording or screenshots you can use. Pause on a design and select **Keep frame**, or choose **Find stills** for a recording with pauses. The two step buttons move the playhead by a tenth of a second. Name the frames and download a **Reference sheet**, make a project, or match them to a website layout. The reference link leaves out your files. Downloaded sheets and projects include the pictures you chose.
+
 [Browse 12 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
 
 Choose **Try live site** to [mix a six-pack](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=pip&screen=2&device=phone), [compare two Hokusai prints](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=wave&screen=2&device=desktop) or [trace a checkout delay](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=trace&screen=3&device=desktop). The examples run locally with sample content. **Download HTML** gives you a single editable page with its styles, fonts, images and controls. Photo credits and artwork sources appear under **Image sources** and in the HTML.
@@ -81,6 +85,8 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
 
 ## Check a local copy
+
+Run `python tests/reel.py` after rebuilding the offline edition. It checks manual and automatic frame selection, privacy, timestamps, PowerPoint output and the offline demo.
 
 Run `python tests/reuse.py` with Python Playwright and Chrome to check screenshot mapping, draft recovery, saved selections, paired links and PowerPoint exports on phone and desktop layouts.
 

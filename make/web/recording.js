@@ -1,3 +1,13 @@
+// Keep the same size limit and timestamp for manual picks and detected holds.
+function videoStill(v,time,canvas=document.createElement('canvas')){
+  const scale=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight))
+  canvas.width=Math.max(1,Math.round(v.videoWidth*scale))
+  canvas.height=Math.max(1,Math.round(v.videoHeight*scale))
+  canvas.getContext('2d',{alpha:false}).drawImage(v,0,0,canvas.width,canvas.height)
+  return {time,url:canvas.toDataURL('image/jpeg',.86),portrait:canvas.height>canvas.width,
+    cue:'Frame at '+time.toFixed(2)+' seconds.'}
+}
+
 // Find holds in a swipe-through recording, then decode only the chosen frames at full size.
 async function readCarousel(source,progress,signal,onFrame){
   function different(a,b){
@@ -34,15 +44,9 @@ async function readCarousel(source,progress,signal,onFrame){
     if(!stops.length)throw Error('No still screens found. Pause a little longer on each page or choose screenshots.')
     if(stops.length>150)throw Error('More than 150 screens found. Use a shorter recording.')
     const picture=document.createElement('canvas')
-    const factor=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight))
-    picture.width=Math.max(1,Math.round(v.videoWidth*factor))
-    picture.height=Math.max(1,Math.round(v.videoHeight*factor))
-    const output=picture.getContext('2d',{alpha:false})
     for(const [i,{time}] of stops.entries()){
       await seek(time)
-      output.drawImage(v,0,0,picture.width,picture.height)
-      onFrame({name:'Screen '+(i+1),url:picture.toDataURL('image/jpeg',.86),
-        portrait:picture.height>picture.width,cue:'Frame at '+time.toFixed(2)+' seconds.'})
+      onFrame({name:'Screen '+(i+1),...videoStill(v,time,picture)})
       progress.value=.72+.28*(i+1)/stops.length
     }
   })

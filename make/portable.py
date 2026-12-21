@@ -34,6 +34,7 @@ def images():
     for path in sorted(set(files)):
         relative = path.relative_to(HERE).as_posix() if path.is_relative_to(HERE) else '../'+path.relative_to(WEB).as_posix()
         yield relative, uri(path, 'image/jpeg' if path.suffix == '.jpg' else 'image/webp')
+    yield 'examples/pip-and-side-room.mp4', uri(HERE/'examples/pip-and-side-room.mp4', 'video/mp4')
     # Website downloads embed their own fonts and licence so they work on their own.
     yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
     for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800']:

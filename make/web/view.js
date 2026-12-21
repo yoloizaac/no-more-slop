@@ -502,7 +502,7 @@ const webView=(()=>{
           await stage.load(b.photo)
           if(ticket!==selection)return
           const img=stage.imageOf(b.photo)
-          append({url:b.photo,name:b.title||b.role,portrait:img.naturalHeight>img.naturalWidth})
+          append({url:b.photo,name:b.title||b.role,portrait:img.naturalHeight>img.naturalWidth,cue:b.frameTime})
         }
       }catch{
         if(ticket===selection)note.textContent='Could not read the draft images. Choose the original files instead.'
@@ -544,5 +544,10 @@ const webView=(()=>{
     dialog.close()
     project.start(data,true)
   }
-  return {filter,includes,open,close,pickSaved,get screens(){return screens()},get phone(){return covers}}
+  function mapFrames(frames){
+    openImport('')
+    readFiles(frames.map(f=>({photo:f.url,title:f.name,frameTime:f.cue})),true)
+    template.focus()
+  }
+  return {filter,includes,open,close,pickSaved,mapFrames,get screens(){return screens()},get phone(){return covers}}
 })()

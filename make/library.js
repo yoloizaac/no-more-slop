@@ -74,7 +74,7 @@ const desk=(()=>{
     // A shared link has no previous library entry. Replace it in place.
     const params=query()
     if((!$('website').hidden||!$('comparison').hidden)&&!params.has('tab'))params.set('for','website')
-    for(const k of ['edit','ref','visual','shot','from','screen','compare','side'])params.delete(k)
+    for(const k of ['edit','ref','visual','shot','from','screen','compare','side','reel'])params.delete(k)
     route(params,true,null)
     show()
   }
@@ -235,6 +235,7 @@ const desk=(()=>{
     hover++
     const pick=activeIDs()
     const web=mode==='website'
+    $('open-reel').hidden=!web&&mode!=='video'
     webView.filter(web)
     const test=search($('search').value)
     const matchedVisual=visualFilter($('search').value)
@@ -318,6 +319,7 @@ const desk=(()=>{
     if(tab==='saved'&&!activeIDs().shared&&!activeIDs().recipes.length&&!activeIDs().images.length)params.delete('tab')
     route(params)
   })
+  listen('open-reel',()=>leaveGallery({for:mode,reel:reelStudy.id}))
   listen('all-saved',()=>route({tab:'saved'}))
   listen('compare-start',()=>webCompare.pick(null,0,webView.phone))
   listen('compare-saved',()=>webCompare.saved(selection.recipes,webView.phone))
@@ -538,8 +540,11 @@ const desk=(()=>{
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
     const pair=!editing&&!ref&&webCompare.parse(params)
+    const reel=!editing&&!ref&&!pair&&params.get('reel')===reelStudy.id
+    $('reel-study').hidden=!reel
+    if(!reel)reelStudy.pause()
     $('resume').hidden=!project.draft||!!editing
-    $('browse').hidden=!!(ref||editing||pair)
+    $('browse').hidden=!!(ref||editing||pair||reel)
     $('comparison').hidden=!pair
     $('website').hidden=!!editing||!ref?.site
     $('inspect').hidden=!!editing||!ref||!!ref.site
@@ -550,6 +555,8 @@ const desk=(()=>{
       if(editing){
         document.title='My project · No More Slop'
         await project.render()
+      }else if(reel){
+        reelStudy.open()
       }else if(pair){
         webCompare.open(pair,params)
       }else if(ref?.site){
@@ -566,7 +573,7 @@ const desk=(()=>{
         gallery()
       }
       if(stamp!==token)return
-      const back=!ref&&!editing&&!pair?history.state:null
+      const back=!ref&&!editing&&!pair&&!reel?history.state:null
       if(back?.focus)[...$('gallery').querySelectorAll('a')].find(a=>a.href===back.focus)?.focus({preventScroll:true})
       window.scrollTo(0,back?.y||0)
     }catch(e){

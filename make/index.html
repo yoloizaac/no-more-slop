@@ -11,7 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=6">
+<link rel="stylesheet" href="make.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -51,6 +51,7 @@
       <div role="group" class="views" aria-label="Browse">
         <button id="sequences" aria-pressed="true"><span>Sequences</span> <sup></sup></button>
         <button id="visuals" aria-pressed="false"><span>Visuals</span> <sup></sup></button>
+        <button id="open-reel" hidden><svg><use href="#play-icon"/></svg>Reel study</button>
         <button id="saved" aria-pressed="false"><svg><use href="#save-icon"/></svg>Saved <sup></sup></button>
       </div>
       <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Search by name or technique"></label>
@@ -72,6 +73,67 @@
     </div>
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
+  </section>
+  <section id="reel-study" hidden>
+    <div class="utility">
+      <button class="back">← References</button>
+      <button id="reel-share"><svg><use href="#copy-icon"/></svg>Copy reference link</button>
+    </div>
+    <div class="reel-heading">
+      <div><p class="eyebrow">Design references / Instagram</p><h1>Reel <em>study</em></h1></div>
+      <div class="reel-source">
+        <a class="pill" id="reel-source" href="https://www.instagram.com/reel/DfGIrRLS1vb/" rel="noopener noreferrer" target="_blank">Open original on Instagram ↗</a>
+        <p class="help">External source · Instagram may require sign-in.</p>
+      </div>
+    </div>
+    <div class="reel-work">
+      <div>
+        <div id="reel-intro">
+          <h2>Collect the <em>frames.</em></h2>
+          <p>Bring a copy of the reel or screenshots you can use. Keep the designs you want to study, then turn them into slides or a storyboard.</p>
+          <button class="pill dark" id="reel-choose">Choose video or screenshots</button>
+          <p class="help">Local files stay on this device. A shared link opens only the reference.</p>
+        </div>
+        <input type="file" id="reel-file" hidden multiple accept="video/*,image/jpeg,image/png,image/webp">
+        <div id="reel-player" hidden>
+          <div class="reel-bar"><span class="eyebrow" id="reel-title"></span><button class="text-link" id="reel-reset">Start over</button></div>
+          <video id="reel-film" playsinline controls muted preload="metadata" aria-label="Recording to sample"></video>
+          <div id="reel-scrub">
+            <button id="reel-earlier" aria-label="Back one tenth of a second">−0.1s</button>
+            <output id="reel-clock">00:00.00</output>
+            <button id="reel-later" aria-label="Forward one tenth of a second">+0.1s</button>
+            <button id="pin-frame" class="pill dark" disabled>Keep frame</button>
+          </div>
+          <div class="reel-bar" id="reel-auto">
+            <p class="help">Use the video controls to seek, or look for still screens automatically.</p>
+            <button class="text-link" id="reel-find">Find stills</button>
+          </div>
+          <progress id="reel-progress" max="1" hidden aria-label="Finding still frames"></progress>
+          <img id="reel-photo" hidden alt="">
+        </div>
+        <p id="reel-note" role="status" class="help"></p>
+      </div>
+      <div id="reel-sample">
+        <div class="reel-bar"><span class="eyebrow">Library demo</span><span class="mono">00:18</span></div>
+        <button id="reel-demo" aria-label="Try the library demo with Pip Soda and Side Room Radio">
+          <span id="sample-covers"></span>
+          <span class="demo-start"><svg><use href="#play-icon"/></svg>Try the demo</span>
+        </button>
+        <h3>Pip Soda &amp; Side Room Radio</h3>
+        <p class="help">Practise with a separate example made in this library.</p>
+      </div>
+      <div id="frame-board" hidden>
+        <div class="reel-bar"><h2>Selected <em>frames</em></h2><output id="frame-count"></output></div>
+        <p id="no-frames">Pause on a design and choose <strong>Keep frame</strong>. Your selection will appear here in time order.</p>
+        <ol id="reel-frames"></ol>
+        <div class="reel-bar" id="reel-actions">
+          <button class="pill dark" id="reel-project" disabled>Make my project</button>
+          <button class="text-link" id="reel-sheet" disabled>Reference sheet ↓</button>
+          <button class="text-link" id="reel-map" disabled>Follow a website layout</button>
+        </div>
+        <p class="help">The project includes your chosen stills and notes. It leaves out the video and audio.</p>
+      </div>
+    </div>
   </section>
   <section id="comparison" hidden>
     <div class="utility"><button class="back">← Back</button><button id="copy-pair"><svg><use href="#copy-icon"/></svg>Copy comparison link</button></div>
@@ -340,13 +402,14 @@
 <script src="catalog.js?v=6"></script>
 <script src="artwork.js?v=6"></script>
 <script src="powerpoint.js"></script>
-<script src="sheet.js"></script>
+<script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
 <script src="files.js?v=6"></script>
-<script src="library.js?v=6"></script>
-<script src="web/recording.js"></script>
-<script src="web/view.js?v=6"></script>
+<script src="library.js?v=7"></script>
+<script src="web/recording.js?v=7"></script>
+<script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
+<script src="reel.js"></script>
 <script src="draft.js"></script>
 <script src="project.js?v=6"></script>
 </body>

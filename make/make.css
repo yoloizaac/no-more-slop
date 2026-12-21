@@ -546,3 +546,77 @@ body:has(dialog[open]){overflow:hidden}
  #shots-dialog .dialog-bottom{padding-top:10px}
  #shot-map .help{font-size:12px}
 }
+
+/* A linked reel stays external. Only an explicit local choice opens a player. */
+#open-reel svg{width:14px;height:14px}
+.reel-heading,.reel-bar,#reel-scrub,.demo-start{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.reel-heading{padding:12px 0 28px;border-bottom:1px solid var(--rule);align-items:end}
+.reel-heading h1{margin-top:9px}
+.reel-source{text-align:right}
+.reel-source .help{margin-top:10px}
+.reel-work{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1fr);gap:clamp(32px,6vw,102px);margin:32px 0 48px}
+.reel-work>div{min-width:0}
+#reel-intro{padding:clamp(25px,6vw,105px) 0 0}
+#reel-intro h2{font-size:clamp(36px,4.2vw,72px)}
+#reel-intro>p:not(.help){font-size:clamp(17px,1.45vw,23px);line-height:1.4;max-width:41ch;color:var(--muted);margin:19px 0 28px}
+#reel-intro .help{max-width:46ch;margin-top:13px}
+#reel-demo{display:block;position:relative;width:100%;overflow:hidden;border-radius:8px;background:#242420;margin:10px 0 16px}
+#sample-covers{display:flex;align-items:center;justify-content:center;gap:3.5%;padding:6% 0;background:linear-gradient(135deg,#39322e,#1c1717)}
+#sample-covers img{width:32%;border-radius:4px;box-shadow:0 6px 21px #0004}
+.demo-start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);font-weight:620;border-radius:40px;padding:13px 20px;white-space:nowrap;box-shadow:0 3px 12px #0003;gap:8px}
+#reel-demo:hover .demo-start{color:white;background:var(--red)}
+#reel-sample .mono,#reel-clock,#frame-count,#reel-frames time{font:var(--mono)}
+#reel-sample h3{font-size:23px;letter-spacing:-.045em}
+#reel-sample .help,#reel-actions+.help{margin-top:6px}
+#reel-note:not(:empty){margin-top:15px;color:var(--red);font-size:14px}
+#reel-film,#reel-photo{width:100%;height:clamp(300px,52svh,650px);object-fit:contain;background:#151616;border-radius:8px;margin:12px 0}
+#reel-player video:not(#reel-film){display:none}
+#reel-photo{background:#e9e8e1}
+#reel-scrub{padding:2px 0 14px;border-bottom:1px solid var(--rule)}
+#reel-clock{font-size:15px}
+#reel-scrub button:not(.pill){font:var(--mono);min-height:40px;min-width:52px;border:1px solid var(--rule);border-radius:6px}
+#pin-frame{margin-left:auto}
+#reel-auto{margin:13px 0}
+.reel-bar .text-link{white-space:nowrap}
+#reel-progress{width:100%;accent-color:var(--red)}
+#frame-board h2{font-size:clamp(29px,3vw,46px)}
+#no-frames{margin:24px 0;color:var(--muted);max-width:41ch}
+#reel-frames{padding:0;margin:18px 0;list-style:none;max-height:50svh;overflow:auto}
+#reel-frames li{display:grid;grid-template-columns:108px minmax(0,1fr) 34px;gap:15px;padding:12px 4px;border-top:1px solid var(--rule);align-items:center}
+.frame-seek img{width:100%;height:80px;object-fit:contain;background:#eae9e4;border-radius:5px}
+.frame-seek time{display:block;margin-top:4px}
+#reel-frames [data-remove]{font-size:24px;min-height:40px}
+#reel-actions{justify-content:start;flex-wrap:wrap;gap:8px 17px;padding-top:15px;border-top:1px solid var(--rule)}
+@media(max-width:900px){
+ .reel-work{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px}
+ #reel-scrub{gap:6px}
+ #pin-frame{padding-inline:14px}
+}
+@media(max-width:720px){
+ .views:has(#open-reel:not([hidden])){width:100%;justify-content:space-between;gap:5px}
+ .views:has(#open-reel:not([hidden])) button{gap:3px;font-size:clamp(12px,3.4vw,15px)}
+ #open-reel svg{display:none}
+ .reel-heading{display:block;padding:5px 0 20px}
+ .reel-heading h1{font-size:46px}
+ .reel-source{margin-top:15px;text-align:left}
+ .reel-work{display:block;margin:23px 0 40px}
+ #reel-intro{padding-top:0}
+ #reel-intro h2{font-size:29px}
+ #reel-intro>p:not(.help){font-size:16px;margin:12px 0 17px}
+ #frame-board,#reel-sample{margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}
+ #sample-covers img{width:min(32%,135px)}
+ #reel-film,#reel-photo{height:clamp(205px,43svh,510px)}
+ #reel-frames li{grid-template-columns:80px minmax(0,1fr) 30px;gap:10px}
+ #reel-frames input{padding-inline:7px}
+ #reel-actions .pill{padding-inline:13px}
+ #reel-actions .text-link{font-size:13px}
+ #reel-clock{font-size:13px}
+ #reel-scrub button:not(.pill){min-width:45px}
+ #pin-frame{font-size:13px;padding-inline:12px}
+}
+@media(max-width:360px){
+ .views:has(#open-reel:not([hidden])) svg{display:none}
+ #reel-scrub{gap:4px}
+ #reel-scrub button:not(.pill){min-width:40px}
+ #pin-frame{padding-inline:8px}
+}
