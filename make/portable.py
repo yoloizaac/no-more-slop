@@ -28,7 +28,7 @@ def uri(path, mime):
 
 def images():
     files = [*HERE.glob('posters/*.webp'), *HERE.glob('prints/*.webp'), *WEB.glob('studio/previews/*.webp'),
-             *HERE.glob('poems/*.webp'), *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
+             *HERE.glob('poems/*.webp'), *HERE.glob('audition/*.webp'), *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
              *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
              *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
     for path in sorted(set(files)):
@@ -47,7 +47,7 @@ def pack(full=False):
     assets = dict(images())
     data = json.dumps({'motion':full, 'assets':assets}, separators=(',',':'))
     fonts = re.sub(r'url\("fonts/([^"]+)"\)', lambda m: 'url("'+uri(FONTS/m[1],'font/woff2')+'")',read(WEB/'shared/type.css'))
-    style = '<style>'+fonts+'\n'+read(HERE/'make.css')+'\n'+read(HERE/'prints/studio.css')+'</style>'
+    style = '<style>'+fonts+'\n'+read(HERE/'make.css')+'\n'+read(HERE/'prints/studio.css')+'\n'+read(HERE/'audition/style.css')+'</style>'
     html = re.sub(r'<link rel="stylesheet" href="[^"]+">', '', html)
     html = html.replace('</head>',style+'\n<script>window.referenceBundle='+data+'</script></head>')
     html = html.replace('href="../favicon.svg"','href="'+uri(WEB/'favicon.svg','image/svg+xml')+'"')
@@ -56,6 +56,7 @@ def pack(full=False):
     # All individual website files already work offline. Avoid a second copy of the ZIP.
     html = re.sub(r'<a [^>]*id="web-pack"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'<a id="print-pack"[^>]*>[^<]+</a>', '', html)
+    html = re.sub(r'<a class="text-link" id="aud-sample"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'href="(\.\./[^"]*)"',lambda m:'href="'+urljoin(BASE,m[1])+'"',html)
     html = html.replace('</body>', '<!--\n'+escape(read(FONTS/'OFL.txt')).replace('--','- -')+'\n--></body>')
 
@@ -91,8 +92,10 @@ def output(path, full=False):
                     for cut in ['pair','clean']:
                         file = WEB/'films'/film/(cut+'.mp4')
                         entry(file.relative_to(WEB).as_posix(),file.read_bytes(),ZIP_STORED)
+                for clip in ['last-bowl.mp4', 'pip.mp4']:
+                    entry('audition/'+clip, (HERE/'audition'/clip).read_bytes(), ZIP_STORED)
                 entry('Film source.zip',(WEB/'films/source.zip').read_bytes(),ZIP_STORED)
-                entry('Read me.txt',b'Extract the whole folder first, then open Reference library.html in Chrome or Edge. Keep films beside the HTML file. The reference editor, shot plans, slides, original films and drawings work offline. Links to the main collection and the online editor open the website. Save your draft as a project file to move it to another browser.\n')
+                entry('Read me.txt',b'Extract the whole folder first, then open Reference library.html in Chrome or Edge. Keep the films and audition folders beside the HTML file. The reference editor, shot plans, slides, original films and drawings work offline. Links to the main collection and the online editor open the website. Save your draft as a project file to move it to another browser.\n')
         with ZipFile(path) as z:
             assert z.testzip() is None and z.read(NAME)==html
     print(path.name, path.stat().st_size, 'bytes')

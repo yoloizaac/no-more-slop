@@ -1,7 +1,7 @@
 // Each reference is a sequence, with an editable example and a separate direction for each shot.
 const guide=(()=>{
   const formats={slides:'PowerPoint',website:'Website design',hackathon:'Hackathon demo',explainer:'Explainer',launch:'Product launch',video:'Short video'}
-  const kinds={feature:'Split page',spread:'Editorial cover',frame:'Caption below',poster:'Full image',type:'Type only',compare:'Storyboard pair',film:'Title over image'}
+  const kinds={feature:'Split page',plate:'Art and caption',spread:'Editorial cover',frame:'Caption below',poster:'Full image',type:'Type only',compare:'Storyboard pair',film:'Title over image'}
   const themes={
     linen:['Linen','#f5f0e3','#191e1b','#bb3826','Georgia'],
     signal:['Signal','#ff592e','#191914','#fff7d6','Arial'],
@@ -222,6 +222,9 @@ const guide=(()=>{
     art.set(posterKit.key(design),{name:design.name,group:'Posters',poster:design,
       image:posterKit.thumb(design),tip:design.why,backdrop:design.colours[0]})
   }
+  directions.scenes.forEach((s,i)=>art.set(directions.key(i),{
+    name:s.title,group:'Style Audition',audition:i,image:'audition/'+directions.ids[i]+'.webp',tip:s.note
+  }))
   // A portable copy resolves only the bundled artwork locally. Original links stay online.
   const bundle=window.referenceBundle
   const asset=url=>bundle?.assets[url]||url

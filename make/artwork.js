@@ -13,6 +13,7 @@ const stage=(()=>{
   }
   const prepare=async beats=>{
     const list=new Set(beats.flatMap(b=>[b.art,b.second,b.photo,b.sketch]).filter(Boolean))
+    if(beats.some(b=>guide.visual(b.art)?.audition!=null))await directions.fonts()
     await Promise.all([document.fonts.ready,...Array.from(list,load)])
   }
   const imageOf=id=>cache.get(imageURL(id))?.image
@@ -66,7 +67,24 @@ const stage=(()=>{
     const shape=b.layout
     const id=b.photo||b.art
     const m=tall?48:64
-    if(shape==='compare'){
+    if(shape==='plate'){
+      // Keep the whole exhibit visible. The folio, title and caption remain
+      // real PowerPoint text, even when the illustration contains its own type.
+      const order=project.beats.indexOf(b),folio=pad(Math.max(1,order+1))+'   /   '+(project.name||'Study')
+      const placard=(x,y,width)=>text.push(textBox(folio,'Folio',x,y,width,38,'Arial',accent,18,1,true))
+      if(tall){
+        placard(48,50,625)
+        title(48,113,624,318,88,4)
+        pic(id,0,461,720,405)
+        body(48,900,624,319,36)
+      }else{
+        const left=order%2===1,x=left?907:48
+        placard(x,103,328)
+        title(x,159,328,211,61,4)
+        text.push(textBox(b.body,'Subtitle',x,391,329,224,'Arial',ink,24,8))
+        pic(id,left?0:422,119,858,482)
+      }
+    }else if(shape==='compare'){
       const other=b.sketch||b.second||id
       const img=imageOf(id)
       if(isSitePair(b)){
@@ -207,13 +225,16 @@ const stage=(()=>{
       ctx.save()
       ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
       let img=imageOf(box.id)
-      if(info.motion||info.custom){
+      if(info.motion||info.custom||info.audition!=null){
         const native=info.motion&&!artById.get(info.motion).id
         const ratio=native?w/h:16/9
         const width=Math.min(1920,Math.max(512,Math.ceil(w*ctx.getTransform().a/16)*16))
         const height=Math.round(width/ratio)
         if(scratch.width!==width||scratch.height!==height){scratch.width=width;scratch.height=height}
-        if(info.custom){
+        if(info.audition!=null){
+          const phase=b.range?b.range[0]+(b.range[1]-b.range[0])*t:t
+          directions.draw(scratch,info.audition,phase,b.brief,b.masked)
+        }else if(info.custom){
           const g=scratch.getContext('2d');g.save()
           g.scale(width/1280,height/720);drawDemo(g,info.custom,t);g.restore()
         }else{
@@ -260,6 +281,10 @@ const stage=(()=>{
       ctx.restore()
     }
     function paint(canvas,b,t,project,withText=true){
+      if(b.director&&b.photo&&b.layout==='poster'&&imageOf(b.photo)){
+        filmCuts.paint(canvas,b,t,project,imageOf)
+        return
+      }
       const ctx=canvas.getContext('2d',{alpha:false}),sheet=slide(b,project)
       const {w,h,paper,pictures,text}=sheet
       ctx.save()

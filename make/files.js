@@ -36,7 +36,7 @@ const files=(()=>{
     const [,paper,ink,accent,font]=guide.themes[d.theme]
     const site=siteKit.sites.find(s=>d.theme==='web-'+s.id)
     const length=stage.duration(d.beats)
-    const isDeck=ref?.format==='slides'
+    const isDeck=ref?.format==='slides'||d.beats.every(b=>b.layout==='plate')
     const type=isDeck?'PowerPoint presentation':ref?.site?'website walkthrough':(guide.formats[ref?.format]?.toLowerCase()||'sequence')
     const lines=[
       'Create a '+(d.format==='vertical'?'9:16':'16:9')+' '+type+' for “'+(d.name||'my project')+'”.',
@@ -53,7 +53,15 @@ const files=(()=>{
     let cursor=0
     d.beats.forEach((b,i)=>{
       lines.push('',(i+1)+'. '+b.role+' ('+fraction(cursor)+'–'+fraction(cursor+b.seconds)+' s)')
-      const art=b.photo?'supplied image':guide.visual(b.art)?.name||'project visual'
+      const source=guide.visual(b.art)
+      const study=source?.audition!=null&&b.brief?directions.describe(source.audition,b.brief):null
+      const art=b.photo?'supplied image':study?.title||source?.name||'project visual'
+      if(study&&!b.photo){
+        const data=b.brief
+        lines.push(data.name+' · '+(data.sample?'Illustrative brief. ':'')+data.problem+' '+data.result,
+          'Use '+data.colour+' as an accent. Close on “'+data.action+'”.')
+      }
+      if(b.director)lines.push('Frame the selected point at '+Math.round(100*b.director.x)+'% from the left and '+Math.round(100*b.director.y)+'% from the top.')
       if(b.layout==='compare')lines.push('Pair '+art+' with '+(b.sketch?'the supplied sketch':guide.visual(b.second)?.name||'a matching storyboard')+'. Match framing and motion.')
       else if(b.layout!=='type')lines.push('Visual direction — '+art+'. '+guide.kinds[b.layout]+'.')
       if(stage.isSitePair(b)){

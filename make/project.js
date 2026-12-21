@@ -35,6 +35,11 @@ const project=(()=>{
         view:bounded(b.view,-100,100,0),angle:bounded(b.angle,-100,100,0),pose:bounded(b.pose,0,1,.82)
       }
       if(Array.isArray(b.range)&&b.range.length===2)out.range=b.range.map(n=>bounded(n,0,1,.5))
+      if(guide.visual(b.art).audition!=null){
+        if(b.brief)out.brief=directions.normalize(b.brief)
+        if(b.art==='aud-scan'&&b.masked===true)out.masked=true
+      }
+      if(b.director&&b.photo)out.director=filmCuts.validate(b.director)
       return out
     })
     return draft
@@ -159,8 +164,9 @@ const project=(()=>{
     $('main-pic').hidden=b.layout==='type'
     $('second-pic').hidden=b.layout!=='compare'
     $('visual-title').textContent=b.photo?'Your image':guide.visual(b.art).name
+    $('edit-brief').hidden=!!b.photo||b.layout==='type'||guide.visual(b.art)?.audition==null
     $('board-title').textContent=b.sketch?'Your sketch':guide.visual(b.second)?.name||'Add the second image'
-    $('pose-field').hidden=!!b.photo||b.layout==='type'||!(guide.visual(b.art)?.motion||guide.visual(b.art)?.custom)
+    $('pose-field').hidden=!!b.photo||b.layout==='type'||!(guide.visual(b.art)?.motion||guide.visual(b.art)?.custom||guide.visual(b.art)?.audition!=null)
     const count=b.voice.trim()?b.voice.trim().split(/\s+/).length:0
     const speaking=Math.ceil(count/2.3)
     $('pace').textContent=count?'About '+speaking+' seconds at 138 words per minute'+(speaking>b.seconds?' · Longer than this shot':''):'Add narration here for speaker notes and subtitles.'
@@ -269,10 +275,28 @@ const project=(()=>{
     change(()=>draft.beats.splice(++index,0,{role:'New shot',title:'',body:'',cue:'',voice:'',art:'camera',second:'',seconds:5,layout:'feature',pose:.82}))
   })
 
+  listen('edit-brief',()=>{
+    const brief=current().brief||directions.sample
+    const same=draft.beats.filter(b=>!b.photo&&guide.visual(b.art)?.audition!=null&&
+      JSON.stringify(b.brief||directions.sample)===JSON.stringify(brief))
+    audition.editProject(brief,same.length,next=>change(()=>{
+      if(draft.name===brief.name)draft.name=next.name
+      for(const beat of same){
+        const i=guide.visual(beat.art).audition
+        const previous=directions.describe(i,brief),s=directions.describe(i,next)
+        if(beat.title===previous.title)beat.title=s.title
+        if(beat.body===previous.note)beat.body=s.note
+        if(beat.role===previous.name)beat.role=s.name
+        if(beat.cue===previous.brief||beat.cue===previous.note)beat.cue=s.brief
+        beat.brief={...next}
+      }
+    }))
+  })
   function replaceVisual(beat,field,id){
     beat[field]=id
     beat[field==='art'?'photo':'sketch']=''
     if(field==='art'){
+      delete beat.director;delete beat.brief;delete beat.masked
       delete beat.range
       beat.angle=beat.view=0
       if(beat.layout==='type')beat.layout='feature'
@@ -328,7 +352,10 @@ const project=(()=>{
     try{
       const {url}=await readImage(file)
       await stage.load(url)
-      if(target===current())change(()=>target[field]=url)
+      if(target===current())change(()=>{
+        target[field]=url
+        if(field==='photo'){delete target.director;delete target.brief;delete target.masked}
+      })
     }catch{flash('Choose a JPG, PNG or WebP under 32 MB.')}
   }
   listen('open-project',()=>$('open-file').click())

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../shared/type.css">
 <link rel="stylesheet" href="make.css?v=9">
 <link rel="stylesheet" href="prints/studio.css?v=2">
+<link rel="stylesheet" href="audition/style.css">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -40,7 +41,8 @@
   <section id="browse">
     <div class="intro" id="general-intro">
       <h1>What are you <em>making?</em></h1>
-      <p>Choose a starting point. See the shots, copy the prompt or build your own version.</p>
+      <div class="try-audition"><p>See one brief in six styles. Try your own text, numbers and screenshots.</p>
+        <a href="?for=audition" id="open-audition" class="text-link">Try Style Audition →</a></div>
     </div>
     <div class="intro" id="website-intro" hidden>
       <h1>Website <em>design</em></h1>
@@ -74,6 +76,142 @@
     </div>
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
+  </section>
+  <section id="audition" hidden>
+    <div class="utility"><button class="back">← References</button><button id="aud-share"><svg><use href="#copy-icon"/></svg>Copy example link</button></div>
+    <div class="aud-heading">
+      <h1>Style <em>Audition</em></h1>
+      <div class="brief-summary"><div><strong id="brief-name"></strong><span class="help" id="brief-kind"></span></div><button id="brief-edit" class="pill dark">Change brief</button></div>
+    </div>
+    <div id="aud-tools" role="group" aria-label="Creative tools">
+      <button data-tool="styles" aria-label="Six directions"><span class="wide-label">Six directions</span><span class="short-label">Styles</span></button>
+      <button data-tool="director">Director</button>
+      <button data-tool="judge" aria-label="Judge mode">Judge<span class="wide-label"> mode</span></button>
+      <button data-tool="dna" aria-label="Design DNA"><span class="wide-label">Design </span>DNA</button>
+      <button data-tool="arena" aria-label="Blind arena"><span class="wide-label">Blind </span>Arena</button>
+    </div>
+    <div id="aud-styles" class="aud-page">
+      <div id="style-picker" role="group" aria-label="Choose a direction"></div>
+      <div class="aud-work">
+        <div class="aud-screen">
+          <canvas id="aud-canvas" width="1600" height="900" role="img" aria-label="Preview"></canvas>
+          <div class="aud-transport">
+            <button class="pill" id="aud-play">Play</button>
+            <input type="range" id="aud-time" min="0" max="1000" step="1" aria-label="Preview position">
+            <output id="aud-status"></output>
+          </div>
+          <p class="help" id="aud-hint">Drag the art or scrub the timeline. Save a PNG at any point.</p>
+        </div>
+        <div class="aud-aside">
+          <div class="eyebrow" id="aud-kind"></div>
+          <h2 id="aud-title"></h2>
+          <p id="aud-note"></p>
+          <div class="aud-actions">
+            <button class="pill dark" id="aud-use">Use this shot</button>
+            <button class="pill" id="aud-png">Save PNG ↓</button>
+            <button class="text-link" id="aud-movie">Save MP4 ↓</button>
+            <button class="text-link" id="aud-copy">Copy prompt</button>
+            <button class="text-link" id="aud-save">Save reference</button>
+          </div>
+          <div class="aud-special" id="aud-print" hidden>
+            <h3>Physical poster</h3>
+            <p class="help">Print one page on paper and one on clear film at actual size. Slide the film sideways. Check the 100 mm bars first.</p>
+            <div class="aud-actions"><button class="text-link" id="aud-mask" aria-pressed="false">Show mask</button>
+            <button class="text-link" id="aud-pdf">Print kit PDF ↓</button></div>
+          </div>
+          <div class="aud-special" id="aud-data" hidden>
+            <h3>Beautiful Data</h3>
+            <p class="help">One mark per unit, up to 100. Change the counts, label or symbol.</p>
+            <button id="edit-count" class="text-link">Edit data</button>
+          </div>
+          <p id="aud-message" role="status" class="help"></p>
+          <a id="aud-watch" class="text-link" href="audition/last-bowl.mp4" target="_blank" rel="noopener">Watch all six · 24 s ↗</a>
+        </div>
+      </div>
+      <div class="aud-bottom"><button class="pill" id="aud-all">Make a six-slide deck</button><button class="text-link" id="aud-film">Build full-frame film</button><button class="text-link" data-switch="arena">Compare without labels →</button><a class="text-link" id="aud-sample" href="audition/last-bowl.zip" download>Last Bowl kit ↓</a></div>
+    </div>
+    <div id="aud-director" class="aud-page" hidden>
+      <div class="aud-work">
+        <div class="aud-screen">
+          <canvas id="director-canvas" width="1600" height="900" role="img" aria-label="Preview the three-shot edit"></canvas>
+          <div class="aud-transport">
+            <button class="pill" id="director-play">Play</button>
+            <input type="range" id="director-time" aria-label="Film position" min="0" max="1000" step="1">
+            <output id="director-status"></output>
+          </div>
+          <div id="director-frames"></div>
+          <p class="help">Tap or drag to mark the same feature in each picture. Arrow keys move a focused marker.</p>
+        </div>
+        <div class="aud-aside">
+          <div class="eyebrow">Director mode / Three screenshots</div>
+          <h2>Match the <em>cut.</em></h2>
+          <p>Pick three screenshots in order. Connect a button, icon or word across them. The camera follows your marks.</p>
+          <button id="director-load" class="pill">Choose three images</button>
+          <input id="director-files" hidden type="file" multiple accept="image/png,image/jpeg,image/webp">
+          <div class="aud-form">
+            <label>Transition<select id="director-transition"><option value="match">Match cut</option><option value="iris">Iris reveal</option><option value="wipe">Diagonal wipe</option></select></label>
+            <label>Length<select id="director-length"><option value="6">6 seconds</option><option selected value="12">12 seconds</option><option value="18">18 seconds</option></select></label>
+          </div>
+          <div class="aud-actions"><button class="pill dark" id="director-use">Open in editor</button><button class="text-link" id="director-movie">Save MP4 ↓</button><button class="text-link" id="director-reset">Reset demo</button></div>
+          <p id="director-info" role="status" class="help"></p>
+          <a id="director-watch" class="text-link" href="audition/pip.mp4" target="_blank" rel="noopener">Watch the Pip film · 12 s ↗</a>
+        </div>
+      </div>
+    </div>
+    <div id="aud-judge" class="aud-page" hidden>
+      <div class="aud-work">
+        <div>
+          <div id="judge-track" aria-label="Time allocated to each section"></div>
+          <div id="judge-lines"></div>
+        </div>
+        <div class="aud-aside">
+          <div class="eyebrow">Judge mode / Hackathon pitch</div>
+          <h2>Beat the <em>clock.</em></h2>
+          <p>Start with the brief or paste your pitch. Keep the strongest sentences you can deliver in the time available.</p>
+          <div class="switcher" id="judge-length"><button data-length="30">30 s</button><button data-length="60">60 s</button><button data-length="180">180 s</button></div>
+          <label>Pitch text<textarea rows="5" id="judge-pitch" maxlength="10000" placeholder="Six lines work best. Hook, problem, product, demo, evidence, ask."></textarea></label>
+          <div class="aud-actions"><button id="judge-trim" class="pill">Fit to time</button><button class="text-link" id="judge-current">Use project notes</button><button class="text-link" id="judge-reset">Use brief</button></div>
+          <p class="help" id="judge-info" role="status"></p>
+          <div class="aud-actions"><button id="judge-use" class="pill dark">Make pitch deck</button><button class="text-link" id="judge-copy">Copy script</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="aud-dna" class="aud-page" hidden>
+      <div class="aud-work">
+        <div class="aud-screen">
+          <canvas id="dna-canvas" width="1280" height="720" role="img" aria-label="Reference analysed locally"></canvas>
+          <div id="dna-strip" role="group" aria-label="Pick a frame to analyse" hidden></div>
+          <div id="dna-picks" hidden>
+            <div class="aud-actions"><button id="dna-pick" class="pill">Pick frame</button>
+              <button id="dna-direct" class="pill dark" disabled>Send to Director</button>
+              <button id="dna-unpick" class="text-link">Clear picks</button></div>
+            <p id="dna-selection" class="help" role="status"></p>
+            <p class="help">Three picks replace the pictures in Director. The edit uses stills in time order.</p>
+          </div>
+          <div id="dna-swatches"></div>
+          <p class="help">Pick a colour to try as your accent. Shared links always open the public example.</p>
+        </div>
+        <div class="aud-aside">
+          <div class="eyebrow">Design DNA / Local analysis</div>
+          <h2>Borrow the <em>rhythm.</em></h2>
+          <p>Read a reference’s palette, composition, type scale and movement. These are pixel estimates. A screenshot can’t identify an exact typeface.</p>
+          <button class="pill" id="dna-load">Choose image or video</button>
+          <input type="file" accept="image/jpeg,image/png,image/webp,video/*" id="dna-file" hidden>
+          <progress id="dna-progress" max="1" hidden aria-label="Reading the reference"></progress>
+          <p class="help" id="dna-info" role="status"></p>
+          <dl id="dna-report"></dl>
+          <div class="aud-actions"><button class="pill dark" id="dna-apply">Use accent</button><button class="text-link" id="dna-copy">Copy notes</button><button class="text-link" id="dna-reset">Reset demo</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="aud-arena" class="aud-page" hidden>
+      <div class="aud-vote-header"><div><div class="eyebrow">Anti-Slop Arena / Blind review</div><h2 id="arena-question"></h2></div>
+        <label>Judge by<select id="arena-goal"><option value="clear">Clarity</option><option value="recall">Memorability</option><option value="style">Visual craft</option></select></label>
+      </div>
+      <div id="arena-choices"></div>
+      <div class="aud-bottom"><span class="help" id="arena-info" role="status"></span><button class="text-link" id="arena-undo">Undo vote</button><button class="text-link" id="arena-new">Shuffle and restart</button><button id="arena-use" class="pill dark" hidden>Use winner</button></div>
+    </div>
+    <p class="privacy">Files stay in this browser. Add your work to a project and save it before reloading. Scene artwork is rendered as images in PowerPoint.</p>
   </section>
   <section id="reel-study" hidden>
     <div class="utility">
@@ -361,6 +499,7 @@
           <div class="replace" id="main-pic"><span id="visual-title">Visual</span><button id="choose">Browse</button><button id="upload">Add image</button></div>
           <div class="replace" id="second-pic" hidden><span id="board-title">Sketch</span><button id="choose-board">Browse</button><button id="upload-board">Add image</button></div>
           <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-file" hidden>
+          <button id="edit-brief" class="text-link" hidden>Edit artwork brief</button>
           <label id="pose-field">Slide frame<input type="range" id="pose" min="0" max="100" step="1"></label>
           <label>Speaker notes or voiceover<textarea id="voice" rows="3" maxlength="720"></textarea></label>
           <div class="help" id="pace" role="status"></div>
@@ -390,6 +529,26 @@
   <p class="help">Your saved screens come first, followed by the sites you saved. Each screen appears once.</p>
   <div id="saved-options"></div>
   <div class="dialog-bottom"><button id="toggle-saved" class="text-link">Clear all</button><button id="add-saved" class="pill dark">Use selected</button></div>
+</dialog>
+<dialog id="aud-brief" aria-labelledby="brief-heading">
+ <form id="brief-form">
+  <div class="dialog-top"><h2 id="brief-heading">One brief, six directions</h2><button type="button" data-dismiss aria-label="Close">×</button></div>
+  <div class="aud-actions"><button type="button" class="text-link" id="brief-blank">Start blank</button><button type="button" class="text-link" id="brief-example">Try a help desk</button><button type="button" class="text-link" id="brief-restore">Restore Last Bowl</button></div>
+  <div class="aud-form">
+    <label>Product<input name="name" required maxlength="28" placeholder="Product name"></label>
+    <label>Audience<input name="audience" maxlength="64" placeholder="Who needs it?"></label>
+    <label class="span">Problem<input name="problem" required maxlength="90" placeholder="What gets in the way?"></label>
+    <label class="span">Result<input name="result" required maxlength="90" placeholder="What changes for them?"></label>
+    <label>Before<input type="number" name="before" required min="0" max="100" step="1"></label>
+    <label>After<input type="number" name="after" required min="0" max="100" step="1"></label>
+    <label>Unit<input name="unit" required maxlength="20" placeholder="Open tickets"></label>
+    <label>Symbol<select name="symbol"><option value="tiles">Tiles</option><option value="people">People</option><option value="bowl">Bowls</option></select></label>
+    <label>Call to action<input name="action" required maxlength="44" placeholder="Try it now"></label>
+    <label>Accent<input name="colour" type="color"></label>
+  </div>
+  <p class="help" id="brief-help">Use whole counts from 0 to 100. Change the sample copy to switch to project layouts. Applying a new brief restarts the vote and the generated pitch.</p>
+  <div class="aud-actions"><button class="pill dark" id="brief-submit" type="submit">Apply to all six</button><button type="button" data-dismiss class="text-link">Cancel</button></div>
+ </form>
 </dialog>
 <dialog id="print-film-dialog" aria-label="Poster film">
   <div class="dialog-top"><h2>Poster film</h2><button data-dismiss aria-label="Close">×</button></div>
@@ -484,13 +643,15 @@
 <script src="web/groove.js"></script>
 <script src="poems/series.js"></script>
 <script src="prints/designs.js?v=2"></script>
-<script src="catalog.js?v=9"></script>
-<script src="artwork.js?v=6"></script>
+<script src="audition/scenes.js"></script>
+<script src="catalog.js?v=10"></script>
+<script src="audition/director.js"></script>
+<script src="artwork.js?v=10"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
-<script src="files.js?v=6"></script>
-<script src="library.js?v=9"></script>
+<script src="files.js?v=10"></script>
+<script src="library.js?v=10"></script>
 <script src="web/recording.js?v=8"></script>
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
@@ -500,6 +661,9 @@
 <script src="prints/studio.js?v=3"></script>
 <script src="reel.js?v=9"></script>
 <script src="draft.js"></script>
-<script src="project.js?v=8"></script>
+<script src="audition/print.js"></script>
+<script src="audition/analysis.js"></script>
+<script src="audition/workshop.js"></script>
+<script src="project.js?v=10"></script>
 </body>
 </html>

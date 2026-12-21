@@ -67,6 +67,7 @@ const desk=(()=>{
     route({edit:1},false,steps?{gallerySteps:steps+1}:null)
   }
   function goHome(){
+    if(!$('audition').hidden&&!history.state?.gallerySteps){route({},true,null);show();return}
     if(!$('reel-study').hidden){
       if(history.state?.fromPrints){history.back();return}
       const params=query()
@@ -116,6 +117,7 @@ const desk=(()=>{
       if(button.id==='pin-site')button.replaceChildren(svg('save'),on?'Site saved':'Save site')
       if(button.id==='pin-screen')button.replaceChildren(svg('save'),on?'Screen saved':'Save screen')
       if(button.id==='print-save')button.replaceChildren(svg('save'),on?'Reference saved':'Save reference')
+      if(button.id==='aud-save')button.replaceChildren(svg('save'),on?'Saved':'Save reference')
       if(button.closest('.phone-cover')){
         button.replaceChildren(node('span','save-label',on?'Saved':'Save'),svg('save'))
       }
@@ -183,6 +185,9 @@ const desk=(()=>{
     const article=node('article','card'),a=node('a'),fig=node('div','poster')
     const params=query();params.set(ref?'ref':'visual',d.id)
     const imageRef=!ref&&guide.visual(d.id)
+    if(imageRef?.audition!=null){
+      params.delete('visual');params.set('for','audition');params.set('style',directions.ids[imageRef.audition])
+    }
     if(imageRef?.poster){
       article.classList.add('print-card')
       params.delete('visual');params.set('poster',imageRef.poster.id)
@@ -543,7 +548,8 @@ const desk=(()=>{
     if(ref.film&&Number.isInteger(shot)&&shot>=1&&shot<=data.beats.length)compareShot(shot-1,false)
   }
   async function show(){
-    for(const id of ['shots-dialog','pair-dialog','saved-dialog'])if($(id).open)$(id).close()
+    for(const id of ['shots-dialog','pair-dialog','saved-dialog','aud-brief'])if($(id).open)$(id).close()
+    audition.close()
     stop();hover++
     webView.close()
     printStudio.close()
@@ -558,12 +564,14 @@ const desk=(()=>{
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
     const pair=!editing&&!ref&&webCompare.parse(params)
-    const reel=!editing&&!ref&&!pair&&(posterKit.series.some(s=>s.reel===params.get('reel'))||
+    const lab=!editing&&!ref&&!pair&&params.get('for')==='audition'
+    $('audition').hidden=!lab
+    const reel=!lab&&!editing&&!ref&&!pair&&(posterKit.series.some(s=>s.reel===params.get('reel'))||
       params.get('for')==='poster'||posterKit.all.some(d=>d.id===params.get('poster')))
     $('reel-study').hidden=!reel
     if(!reel)reelStudy.pause()
     $('resume').hidden=!project.draft||!!editing
-    $('browse').hidden=!!(ref||editing||pair||reel)
+    $('browse').hidden=!!(ref||editing||pair||reel||lab)
     $('comparison').hidden=!pair
     $('website').hidden=!!editing||!ref?.site
     $('inspect').hidden=!!editing||!ref||!!ref.site
@@ -574,6 +582,8 @@ const desk=(()=>{
       if(editing){
         document.title='My project · No More Slop'
         await project.render()
+      }else if(lab){
+        await audition.open(params)
       }else if(reel){
         reelStudy.open()
       }else if(pair){
@@ -592,7 +602,7 @@ const desk=(()=>{
         gallery()
       }
       if(stamp!==token)return
-      const back=!ref&&!editing&&!pair&&!reel?history.state:null
+      const back=!ref&&!editing&&!pair&&!reel&&!lab?history.state:null
       if(back?.focus)[...$('gallery').querySelectorAll('a')].find(a=>a.href===back.focus)?.focus({preventScroll:true})
       window.scrollTo(0,back?.y||0)
     }catch(e){

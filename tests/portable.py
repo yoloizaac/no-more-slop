@@ -21,13 +21,23 @@ def verify(browser, target):
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.clip=v}})")
     page.goto(html.as_uri())
     assert page.locator('.card').count() == 28
+    page.locator('#open-audition').click()
+    page.wait_for_selector('#style-picker button')
+    assert page.locator('#style-picker button').count() == 6
+    assert not page.locator('#aud-sample').count()
+    assert not page.locator('#aud-watch').is_visible()
+    page.locator('#aud-tools [data-tool=director]').click()
+    page.wait_for_selector('#director-frames input')
+    assert page.locator('#director-frames input').count() == 3
+    page.locator('#audition .back').click()
+    page.wait_for_selector('#gallery .card')
     page.locator('#visuals').click()
     assert page.evaluate("""async()=>{
         const imgs = Array.from(document.querySelectorAll('.card img'))
         for(const img of imgs)img.loading='eager'
         await Promise.all(imgs.map(img=>img.decode()))
         return imgs.length
-    }""") == 214
+    }""") == 220
     page.locator('#sequences').click()
     page.locator('[data-mode=website]').click()
     assert page.locator('.site-card').count() == 12
@@ -102,7 +112,7 @@ def verify(browser, target):
         assert package.testzip() is None
         assert len([name for name in package.namelist() if name.startswith('ppt/media/')]) == 22
     assert not errors, errors
-    print('Portable gallery, 214 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
+    print('Portable gallery, 220 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
     page.close()
 
 
