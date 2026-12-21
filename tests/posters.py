@@ -253,16 +253,24 @@ def check_poems(page,folder,offline=False):
     el('#print-credit').wait_for(state='hidden')
     el('#poem-brush').wait_for()
     plain=image()
+    if page.viewport_size['width']<600:
+        el('#print-fields input').first.focus()
     el('[data-tool=paint]').click()
     canvas=el('#print-canvas')
-    canvas.scroll_into_view_if_needed()
     box=canvas.bounding_box()
+    assert box['y']>=0 and box['y']+box['height']<=page.viewport_size['height']+1
     x,y=box['x']+.5*box['width'],box['y']+.4*box['height']
     page.mouse.move(x-55,y)
     page.mouse.down()
     page.mouse.move(x+55,y,steps=9)
     page.mouse.up()
-    assert image()!=plain
+    painted=image()
+    assert painted!=plain
+    el('[data-tool=erase]').click()
+    page.mouse.click(x,y)
+    assert image()!=painted
+    el('#stroke-undo').click()
+    assert image()==painted
     el('#stroke-undo').click()
     assert image()==plain
     el('#print-save').click()

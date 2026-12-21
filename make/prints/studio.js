@@ -142,7 +142,11 @@ const printStudio=(()=>{
     canvas.classList.toggle('painting',mode!=='view')
     for(const b of document.querySelectorAll('#poem-brush [data-tool]'))b.setAttribute('aria-pressed',String(mode===b.dataset.tool))
     $('brush-width').parentElement.hidden=mode==='view'
-    if(mode!=='view')select(2)
+    if(mode!=='view'){
+      select(2)
+      const box=canvas.getBoundingClientRect()
+      if(box.top<0||box.bottom>innerHeight)canvas.scrollIntoView({block:'center'})
+    }
   }
   for(const button of document.querySelectorAll('#poem-brush [data-tool]')){
     button.onclick=()=>tool(button.dataset.tool)
