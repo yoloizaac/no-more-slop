@@ -39,6 +39,8 @@ const project=(()=>{
         if(b.brief)out.brief=directions.normalize(b.brief)
         if(b.art==='aud-scan'&&b.masked===true)out.masked=true
       }
+      const field=guide.visual(b.art).field
+      if(field!=null&&!b.photo)out.study=fieldGuide.options(field,b.study)
       if(b.director&&b.photo)out.director=filmCuts.validate(b.director)
       return out
     })
@@ -119,7 +121,9 @@ const project=(()=>{
     $('restyle').onclick=()=>{
       const updated=structuredClone(draft)
       if(oneVisual){
-        replaceVisual(updated.beats[index],'art',next.beats[0].art)
+        const incoming=next.beats[0],target=updated.beats[index]
+        replaceVisual(target,'art',incoming.art)
+        if(incoming.study){target.study=incoming.study;target.pose=incoming.pose}
       }else{
         updated.theme=next.theme;updated.ref=next.ref
         updated.format=next.format
@@ -145,6 +149,7 @@ const project=(()=>{
     if(ids.length>150){flash('Choose up to 150 visuals for one project.');return}
     const beats=ids.map(id=>{
       const v=guide.visual(id)
+      if(v.field!=null)return fieldGuide.shot(v.field)
       return {seconds:5,title:v.name,art:id,layout:'poster',cue:v.tip||'Hold this frame and introduce the next shot.'}
     })
     const firstVisual=guide.visual(ids[0])
@@ -166,7 +171,8 @@ const project=(()=>{
     $('visual-title').textContent=b.photo?'Your image':guide.visual(b.art).name
     $('edit-brief').hidden=!!b.photo||b.layout==='type'||guide.visual(b.art)?.audition==null
     $('board-title').textContent=b.sketch?'Your sketch':guide.visual(b.second)?.name||'Add the second image'
-    $('pose-field').hidden=!!b.photo||b.layout==='type'||!(guide.visual(b.art)?.motion||guide.visual(b.art)?.custom||guide.visual(b.art)?.audition!=null)
+    $('field-edit').hidden=!!b.photo||b.layout==='type'||guide.visual(b.art)?.field==null
+    $('pose-field').hidden=!!b.photo||b.layout==='type'||!(guide.visual(b.art)?.motion||guide.visual(b.art)?.custom||guide.visual(b.art)?.audition!=null||guide.visual(b.art)?.field!=null)
     const count=b.voice.trim()?b.voice.trim().split(/\s+/).length:0
     const speaking=Math.ceil(count/2.3)
     $('pace').textContent=count?'About '+speaking+' seconds at 138 words per minute'+(speaking>b.seconds?' · Longer than this shot':''):'Add narration here for speaker notes and subtitles.'
@@ -292,12 +298,26 @@ const project=(()=>{
       }
     }))
   })
+  listen('field-edit',()=>{
+    const target=current()
+    fieldStudio.edit(target,(study,position)=>{
+      if(current()!==target)return
+      change(()=>{
+        const tempoChanged=target.study?.bpm!==study.bpm
+        target.study=study
+        if(!target.range)target.pose=position
+        if(tempoChanged&&target.art===fieldGuide.key(3))target.seconds=fieldGuide.duration(3,study)
+      })
+    })
+  })
   function replaceVisual(beat,field,id){
     beat[field]=id
     beat[field==='art'?'photo':'sketch']=''
     if(field==='art'){
       delete beat.director;delete beat.brief;delete beat.masked
-      delete beat.range
+      delete beat.range;delete beat.study
+      const i=guide.visual(id)?.field
+      if(i!=null){beat.study=fieldGuide.options(i);beat.pose=fieldGuide.items[i].time}
       beat.angle=beat.view=0
       if(beat.layout==='type')beat.layout='feature'
     }
@@ -308,7 +328,7 @@ const project=(()=>{
     $('picker').replaceChildren()
     for(const [id,art] of guide.art){
       if(group==='Saved'?!saved.has(id):group!=='All'&&group!==art.group)continue
-      if(!(art.name+' '+art.group+' '+(art.tip||'')).toLowerCase().includes(query))continue
+      if(!(art.name+' '+art.group+' '+(art.tip||'')+' '+(art.tags||'')).toLowerCase().includes(query))continue
       const b=node('button')
       b.append(thumb(id),document.createTextNode(art.name))
       b.onclick=async()=>{
@@ -354,7 +374,7 @@ const project=(()=>{
       await stage.load(url)
       if(target===current())change(()=>{
         target[field]=url
-        if(field==='photo'){delete target.director;delete target.brief;delete target.masked}
+        if(field==='photo'){delete target.director;delete target.brief;delete target.masked;delete target.study;delete target.range}
       })
     }catch{flash('Choose a JPG, PNG or WebP under 32 MB.')}
   }

@@ -13,7 +13,7 @@ const stage=(()=>{
   }
   const prepare=async beats=>{
     const list=new Set(beats.flatMap(b=>[b.art,b.second,b.photo,b.sketch]).filter(Boolean))
-    if(beats.some(b=>guide.visual(b.art)?.audition!=null))await directions.fonts()
+    if([...list].some(id=>guide.visual(id)?.audition!=null||guide.visual(id)?.field!=null))await directions.fonts()
     await Promise.all([document.fonts.ready,...Array.from(list,load)])
   }
   const imageOf=id=>cache.get(imageURL(id))?.image
@@ -225,13 +225,17 @@ const stage=(()=>{
       ctx.save()
       ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
       let img=imageOf(box.id)
-      if(info.motion||info.custom||info.audition!=null){
+      if(info.motion||info.custom||info.audition!=null||info.field!=null){
         const native=info.motion&&!artById.get(info.motion).id
         const ratio=native?w/h:16/9
         const width=Math.min(1920,Math.max(512,Math.ceil(w*ctx.getTransform().a/16)*16))
         const height=Math.round(width/ratio)
         if(scratch.width!==width||scratch.height!==height){scratch.width=width;scratch.height=height}
-        if(info.audition!=null){
+        if(info.field!=null){
+          const own=box.id===b.art
+          const phase=own&&b.range?b.range[0]+(b.range[1]-b.range[0])*t:t
+          fieldArt.pose(scratch,info.field,phase,own?b.study:{})
+        }else if(info.audition!=null){
           const phase=b.range?b.range[0]+(b.range[1]-b.range[0])*t:t
           directions.draw(scratch,info.audition,phase,b.brief,b.masked)
         }else if(info.custom){

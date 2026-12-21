@@ -20,7 +20,7 @@ def verify(browser, target):
             if request.url.startswith(('http:', 'https:')) else None)
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.clip=v}})")
     page.goto(html.as_uri())
-    assert page.locator('.card').count() == 28
+    assert page.locator('.card').count() == 32
     page.locator('#open-audition').click()
     page.wait_for_selector('#style-picker button')
     assert page.locator('#style-picker button').count() == 6
@@ -37,7 +37,7 @@ def verify(browser, target):
         for(const img of imgs)img.loading='eager'
         await Promise.all(imgs.map(img=>img.decode()))
         return imgs.length
-    }""") == 220
+    }""") == 224
     page.locator('#sequences').click()
     page.locator('[data-mode=website]').click()
     assert page.locator('.site-card').count() == 12
@@ -112,7 +112,7 @@ def verify(browser, target):
         assert package.testzip() is None
         assert len([name for name in package.namelist() if name.startswith('ppt/media/')]) == 22
     assert not errors, errors
-    print('Portable gallery, 220 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
+    print('Portable gallery, 224 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
     page.close()
 
 

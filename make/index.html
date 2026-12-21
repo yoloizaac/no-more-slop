@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="make.css?v=9">
 <link rel="stylesheet" href="prints/studio.css?v=2">
 <link rel="stylesheet" href="audition/style.css">
+<link rel="stylesheet" href="studies/style.css">
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -41,8 +42,9 @@
   <section id="browse">
     <div class="intro" id="general-intro">
       <h1>What are you <em>making?</em></h1>
-      <div class="try-audition"><p>See one brief in six styles. Try your own text, numbers and screenshots.</p>
-        <a href="?for=audition" id="open-audition" class="text-link">Try Style Audition →</a></div>
+      <div class="try-audition"><p>Try one brief in six styles or turn a motion study into a slide.</p>
+        <a href="?for=audition" id="open-audition" class="text-link">Style Audition →</a>
+        <a href="?for=studies" id="open-studies" class="text-link">Motion studies →</a></div>
     </div>
     <div class="intro" id="website-intro" hidden>
       <h1>Website <em>design</em></h1>
@@ -77,6 +79,88 @@
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
   </section>
+  <section id="studies" hidden>
+    <div class="utility">
+      <button class="back">← References</button>
+      <button id="field-bookmark"></button>
+      <button id="field-copy"><svg><use href="#copy-icon"/></svg>Copy study link</button>
+    </div>
+    <div class="field-layout">
+      <div class="field-side">
+        <h1>Motion <em>studies</em></h1>
+        <p class="field-lead">Open a cassette, compare rain records, draw a forecast or play a word.</p>
+        <div id="field-designs" role="group" aria-label="Select a motion study"></div>
+        <div class="field-caption">
+          <p id="field-use" class="eyebrow"></p>
+          <p id="field-reason"></p>
+        </div>
+      </div>
+      <div class="field-main">
+        <div id="field-slot">
+          <div id="field-player">
+            <div class="field-art">
+              <canvas id="field-screen" width="1600" height="900" role="img" aria-label="Interactive design"></canvas>
+            </div>
+            <div class="field-transport">
+              <button id="field-play" class="pill dark">Play</button>
+              <input id="field-scrub" type="range" min="0" max="1000" step="1" aria-label="Scrub animation">
+              <output id="field-time" for="field-scrub"></output>
+              <button id="field-save" class="text-link">Save PNG ↓</button>
+            </div>
+            <div id="field-camera" class="field-tweaks" hidden>
+              <button id="field-open">Open case</button><button id="field-close">Close case</button>
+              <label>Wind tape <input type="range" min="0" max="100" id="field-wind" value="67"></label>
+            </div>
+            <div id="field-flower" class="field-tweaks">
+              <button id="field-day">Rain days</button><button id="field-volume">Rainfall</button>
+              <select id="field-quarter" aria-label="Select months"><option value="0">Jan, Jul, Nov</option><option value="1">Jan to Mar</option><option value="2">Apr to Jun</option><option value="3">Jul to Sep</option><option value="4">Oct to Dec</option></select>
+            </div>
+            <div id="field-forecast" class="field-tweaks" hidden>
+              <button id="field-reveal">Reveal actual</button><button id="field-clear">Reset</button>
+              <label id="field-adjust"><select aria-label="Edit prediction for year" id="field-year"><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select><input id="field-value" type="range" min="1850" max="3650" step="10" value="2300" aria-label="Estimated average daily MRT ridership, thousands"><output id="field-estimate">2.30 M</output></label>
+            </div>
+            <div id="field-music" class="field-tweaks" hidden>
+              <label>Word <input id="field-word" type="text" maxlength="6" size="6" value="WAVE" autocomplete="off" spellcheck="false" aria-label="Three to six letters or numbers"></label>
+              <label>Tempo <input id="field-tempo" type="range" min="80" max="160" step="5" value="120"></label>
+              <button type="button" id="field-sound" aria-pressed="false">Play with sound</button>
+            </div>
+            <p id="field-tip"></p><div id="field-weather" hidden></div><p id="field-message" role="status"></p>
+          </div>
+        </div>
+        <div class="field-actions">
+          <button id="field-add" class="pill dark">Use this shot</button>
+          <button id="field-pair" class="pill">Make two slides</button>
+          <button id="field-prompt" class="text-link">Copy prompt</button>
+        </div>
+      </div>
+    </div>
+    <details id="field-about">
+      <summary id="field-who">Design notes and sources</summary>
+      <div id="field-sources"></div>
+    </details>
+    <div class="field-footer">
+      <h2>All four <em>together</em></h2>
+      <div class="field-actions">
+        <button id="field-reel" class="pill">Build a film</button>
+        <button id="field-watch" class="text-link">Watch 31 seconds ↗</button>
+        <a id="field-deck" class="text-link" href="studies/four-studies.pptx" download>PowerPoint ↓</a>
+        <a id="field-film" class="text-link" href="studies/four-studies.mp4" download>Save film ↓</a>
+      </div>
+    </div>
+    <p class="privacy">Study links open the public examples. Save a project to keep your changes. Soundcheck plays audio here. Video exports are silent.</p>
+  </section>
+  <dialog id="field-dialog" aria-labelledby="field-heading">
+    <div class="dialog-top"><h2 id="field-heading">Edit study</h2><button data-dismiss aria-label="Close">×</button></div>
+    <div id="field-mount"></div>
+    <div class="field-actions"><button class="pill dark" id="field-apply">Apply to this shot</button><button data-dismiss class="text-link">Cancel</button></div>
+  </dialog>
+  <dialog id="field-movie" aria-labelledby="field-film-title">
+    <div class="dialog-top"><h2 id="field-film-title">Four motion studies</h2><button data-dismiss aria-label="Close">×</button></div>
+    <video id="field-video" preload="none" controls playsinline aria-label="Four motion studies, silent"></video>
+    <p id="field-error" hidden role="alert">This browser could not play the film. Use Save film to open it in a video player.</p>
+    <div id="field-chapters" class="field-actions"></div>
+  </dialog>
+
   <section id="audition" hidden>
     <div class="utility"><button class="back">← References</button><button id="aud-share"><svg><use href="#copy-icon"/></svg>Copy example link</button></div>
     <div class="aud-heading">
@@ -500,6 +584,7 @@
           <div class="replace" id="second-pic" hidden><span id="board-title">Sketch</span><button id="choose-board">Browse</button><button id="upload-board">Add image</button></div>
           <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-file" hidden>
           <button id="edit-brief" class="text-link" hidden>Edit artwork brief</button>
+          <button id="field-edit" class="text-link" hidden>Edit motion study</button>
           <label id="pose-field">Slide frame<input type="range" id="pose" min="0" max="100" step="1"></label>
           <label>Speaker notes or voiceover<textarea id="voice" rows="3" maxlength="720"></textarea></label>
           <div class="help" id="pace" role="status"></div>
@@ -644,14 +729,16 @@
 <script src="poems/series.js"></script>
 <script src="prints/designs.js?v=2"></script>
 <script src="audition/scenes.js"></script>
-<script src="catalog.js?v=10"></script>
+<script src="studies/art.js"></script>
+<script src="studies/guide.js"></script>
+<script src="catalog.js?v=11"></script>
 <script src="audition/director.js"></script>
-<script src="artwork.js?v=10"></script>
+<script src="artwork.js?v=11"></script>
 <script src="powerpoint.js"></script>
 <script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
 <script src="files.js?v=10"></script>
-<script src="library.js?v=10"></script>
+<script src="library.js?v=11"></script>
 <script src="web/recording.js?v=8"></script>
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
@@ -664,6 +751,7 @@
 <script src="audition/print.js"></script>
 <script src="audition/analysis.js"></script>
 <script src="audition/workshop.js"></script>
-<script src="project.js?v=10"></script>
+<script src="studies/studio.js"></script>
+<script src="project.js?v=11"></script>
 </body>
 </html>

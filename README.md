@@ -2,6 +2,17 @@
 
 **[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
 
+## Four motion studies
+
+[Open the studies](https://yoloizaac.github.io/no-more-slop/make/?for=studies), [watch the 31-second film](https://yoloizaac.github.io/no-more-slop/make/studies/four-studies.mp4) or [download the PowerPoint](https://yoloizaac.github.io/no-more-slop/make/studies/four-studies.pptx). The deck includes a cover and seven full-frame stills. The speaker notes include prompts and sources.
+
+- [Side A](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=tape) opens a cassette. Wind the tape and watch the two reels change size.
+- [Rain, in bloom](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=rain) gives each rainy day at Changi a petal. Change the months and switch to gauges to compare the amount of rain.
+- [Back on track?](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=mrt) asks you to predict Singapore’s average daily MRT ridership for 2021 to 2025. Draw the line or adjust each year, then reveal the LTA figures.
+- [Soundcheck](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=type) moves a short word to a 16-note phrase. Set the tempo and try **Play with sound**. The video export is silent.
+
+Choose **Use this shot** to keep the current frame and its animation. The first three studies also offer **Make two slides** for a question and reveal. Select **Edit motion study** in the project to change that shot. **Copy study link** shares the public example. Export the project JSON to share your settings.
+
 ## Style Audition
 
 [Watch Last Bowl](https://yoloizaac.github.io/no-more-slop/make/audition/) to see a fictional midnight food finder pitched six ways in 24 seconds. Pick a scene to loop it or send a link to that exact moment. The [full kit](https://yoloizaac.github.io/no-more-slop/make/audition/last-bowl.zip) includes a local player, six PNGs, the films, decks, prompts, captions and editable projects. Extract the folder and open **Start here.html**.
@@ -83,7 +94,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 16 slide and video plans, 12 websites and 220 visuals including the 12 posters and six Style Audition scenes. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 20 slide and video plans, 12 websites and 224 visuals including 12 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -128,6 +139,8 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
 
 ## Check a local copy
+
+Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 
 Run `python tests/audition.py` to check the six directions, the pitch timings, video frame selection, camera marks, project import and editable slides in Chrome with Python Playwright. To rebuild the sample files and kit, run `python tests/audition_kit.py` and then `python make/portable.py`. The kit builder also accepts `--output DIR` for a separate review copy.
 

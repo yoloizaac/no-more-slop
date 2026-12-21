@@ -189,6 +189,8 @@ const guide=(()=>{
     if(i>0&&websites.length)library.push(websites.shift())
   })
   library.push(...websites)
+  // Let each new study appear in its usual format and in the shared picker.
+  fieldGuide.items.forEach((_,i)=>library.splice(3+i*4,0,fieldGuide.reference(i)))
   const refs=new Map(library.map(d=>[d.id,d]))
   const art=new Map()
   const live=new Map(motionProgram.map(m=>[m.id,m]))
@@ -224,6 +226,9 @@ const guide=(()=>{
   }
   directions.scenes.forEach((s,i)=>art.set(directions.key(i),{
     name:s.title,group:'Style Audition',audition:i,image:'audition/'+directions.ids[i]+'.webp',tip:s.note
+  }))
+  fieldGuide.items.forEach((s,i)=>art.set(fieldGuide.key(i),{
+    name:s.title,group:'Motion studies',field:i,image:'studies/'+s.id+'.webp',tip:s.label,tags:s.tags
   }))
   // A portable copy resolves only the bundled artwork locally. Original links stay online.
   const bundle=window.referenceBundle

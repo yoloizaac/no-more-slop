@@ -36,7 +36,7 @@ const desk=(()=>{
     const test=search(value)
     return id=>{
       const v=guide.visual(id)
-      return test([v.name,v.group,v.tip,v.site?.category,v.site?.tags,id].join(' '))
+      return test([v.name,v.group,v.tip,v.tags,v.site?.category,v.site?.tags,id].join(' '))
     }
   }
   let toastTimer, active, current, tab, mode, refs, cursor,playing=false,first,run,stamp=0,hover=0
@@ -67,7 +67,7 @@ const desk=(()=>{
     route({edit:1},false,steps?{gallerySteps:steps+1}:null)
   }
   function goHome(){
-    if(!$('audition').hidden&&!history.state?.gallerySteps){route({},true,null);show();return}
+    if((!$('audition').hidden||!$('studies').hidden)&&!history.state?.gallerySteps){route({},true,null);show();return}
     if(!$('reel-study').hidden){
       if(history.state?.fromPrints){history.back();return}
       const params=query()
@@ -117,6 +117,7 @@ const desk=(()=>{
       if(button.id==='pin-site')button.replaceChildren(svg('save'),on?'Site saved':'Save site')
       if(button.id==='pin-screen')button.replaceChildren(svg('save'),on?'Screen saved':'Save screen')
       if(button.id==='print-save')button.replaceChildren(svg('save'),on?'Reference saved':'Save reference')
+      if(button.id==='field-bookmark')button.replaceChildren(svg('save'),on?'Saved':ref?'Save sequence':'Save visual')
       if(button.id==='aud-save')button.replaceChildren(svg('save'),on?'Saved':'Save reference')
       if(button.closest('.phone-cover')){
         button.replaceChildren(node('span','save-label',on?'Saved':'Save'),svg('save'))
@@ -141,6 +142,9 @@ const desk=(()=>{
   }
   function item(id){
     const asset=guide.visual(id)
+    if(asset.field!=null)return {id,name:asset.name,hero:id,why:asset.tip,format:'',project:asset.name,
+      method:fieldGuide.items[asset.field].input,theme:fieldGuide.items[asset.field].theme,field:asset.field,
+      beats:[fieldGuide.shot(asset.field)]}
     return {id,name:asset.name,hero:id,why:asset.group+' · '+(asset.motion?'Animated artwork':'Visual reference'),format:'',project:asset.name,
       method:asset.tip||'Keep the focal point clear. Use the image in a slide or pair it with a storyboard.',
       theme:asset.film?'cinema':'linen',source:asset.href,
@@ -151,7 +155,7 @@ const desk=(()=>{
     const draft=ref?stage.copy(ref):{name:'Lumen',theme:artById.get(guide.visual(art).motion)?.theme===1?'night':'linen',format:'wide'}
     const frame=ref?draft.beats[['ink','moon'].includes(ref.id)?1:0]:{art,layout:'poster',seconds:4,body:'',title:''}
     const chosen=guide.visual(frame.art)
-    if(!chosen?.motion&&!chosen?.custom)return
+    if(!chosen?.motion&&!chosen?.custom&&chosen?.field==null)return
     let running=false
     const c=node('canvas');c.width=512;c.height=288
     function start(){
@@ -185,6 +189,11 @@ const desk=(()=>{
     const article=node('article','card'),a=node('a'),fig=node('div','poster')
     const params=query();params.set(ref?'ref':'visual',d.id)
     const imageRef=!ref&&guide.visual(d.id)
+    if(d.field!=null){
+      params.delete('ref');params.delete('visual')
+      params.set('for','studies');params.set('study',fieldGuide.items[d.field].id)
+      params.set('tab',ref?'sequences':'visuals')
+    }
     if(imageRef?.audition!=null){
       params.delete('visual');params.set('for','audition');params.set('style',directions.ids[imageRef.audition])
     }
@@ -203,8 +212,8 @@ const desk=(()=>{
       else params.delete('device')
     }
     a.href=(guide.bundle?'#':'?')+params
-    const image=site?thumb(ref?siteKit.key(site,0,phone):d.id):ref&&!d.film?node('img'):thumb(d.hero)
-    if(ref&&!d.film&&!site){image.alt='';image.loading='lazy';image.src=guide.asset('posters/'+d.id+'.webp')}
+    const image=site?thumb(ref?siteKit.key(site,0,phone):d.id):ref&&!d.film&&d.field==null?node('img'):thumb(d.hero)
+    if(ref&&!d.film&&!site&&d.field==null){image.alt='';image.loading='lazy';image.src=guide.asset('posters/'+d.id+'.webp')}
     fig.append(image)
     if(d.film)fig.append(thumb(d.film+'-board-'+(d.film==='aphelion'?9:7)))
     if(ref&&!site){
@@ -549,7 +558,7 @@ const desk=(()=>{
   }
   async function show(){
     for(const id of ['shots-dialog','pair-dialog','saved-dialog','aud-brief'])if($(id).open)$(id).close()
-    audition.close()
+    audition.close();fieldStudio.close()
     stop();hover++
     webView.close()
     printStudio.close()
@@ -564,17 +573,19 @@ const desk=(()=>{
     const ref=r||(guide.art.has(id)?item(id):null)
     const editing=params.has('edit')&&project.draft
     const pair=!editing&&!ref&&webCompare.parse(params)
+    const field=!editing&&!pair&&(ref?.field!=null||(!ref&&params.get('for')==='studies'))
+    $('studies').hidden=!field
     const lab=!editing&&!ref&&!pair&&params.get('for')==='audition'
     $('audition').hidden=!lab
-    const reel=!lab&&!editing&&!ref&&!pair&&(posterKit.series.some(s=>s.reel===params.get('reel'))||
+    const reel=!field&&!lab&&!editing&&!ref&&!pair&&(posterKit.series.some(s=>s.reel===params.get('reel'))||
       params.get('for')==='poster'||posterKit.all.some(d=>d.id===params.get('poster')))
     $('reel-study').hidden=!reel
     if(!reel)reelStudy.pause()
     $('resume').hidden=!project.draft||!!editing
-    $('browse').hidden=!!(ref||editing||pair||reel||lab)
+    $('browse').hidden=!!(ref||editing||pair||reel||lab||field)
     $('comparison').hidden=!pair
     $('website').hidden=!!editing||!ref?.site
-    $('inspect').hidden=!!editing||!ref||!!ref.site
+    $('inspect').hidden=!!editing||!!field||!ref||!!ref.site
     $('edit').hidden=!editing
     $('open-project').title='Open an editable project file'
     document.title='Reference library · No More Slop'
@@ -582,6 +593,8 @@ const desk=(()=>{
       if(editing){
         document.title='My project · No More Slop'
         await project.render()
+      }else if(field){
+        await fieldStudio.open(params,ref?.field)
       }else if(lab){
         await audition.open(params)
       }else if(reel){
@@ -602,7 +615,7 @@ const desk=(()=>{
         gallery()
       }
       if(stamp!==token)return
-      const back=!ref&&!editing&&!pair&&!reel&&!lab?history.state:null
+      const back=!ref&&!editing&&!pair&&!reel&&!lab&&!field?history.state:null
       if(back?.focus)[...$('gallery').querySelectorAll('a')].find(a=>a.href===back.focus)?.focus({preventScroll:true})
       window.scrollTo(0,back?.y||0)
     }catch(e){
