@@ -41,6 +41,38 @@ def check_gallery(browser, width):
         page.context.close()
 
 
+def check_phone_scroll(browser, path):
+    page, errors = local_page(browser, 390)
+    try:
+        page.set_viewport_size({'width': 390, 'height': 760})
+        page.goto(HOME + path)
+        page.wait_for_function("document.body.dataset.ready==='true'")
+        page.evaluate("""() => {
+            const canvas = document.querySelector('#gl')
+            window.geometry = () => {
+                const hero = canvas.getBoundingClientRect()
+                const copy = document.querySelector('.foot').getBoundingClientRect()
+                return [hero.width, hero.height, Math.round(copy.top - hero.top), canvas.width, canvas.height]
+            }
+            window.resets = 0
+            new MutationObserver(events => window.resets += events.length).observe(
+                canvas, {attributes: true, attributeFilter: ['width', 'height']})
+        }""")
+        original = page.evaluate('geometry()')
+        for height in (800, 844, 760):
+            # A phone can change the visible height without rotating or changing width.
+            page.evaluate("window.scrollBy({top: 50, behavior: 'instant'})")
+            page.set_viewport_size({'width': 390, 'height': height})
+            page.wait_for_timeout(280)
+            assert page.evaluate('geometry()') == original
+        assert page.evaluate('scrollY > 0 && resets === 0')
+        page.set_viewport_size({'width': 760, 'height': 390})
+        page.wait_for_function("geometry()[0] === 760 && geometry()[1] < 500 && resets > 0")
+        assert not errors, errors
+    finally:
+        page.context.close()
+
+
 def sample_audio():
     buf = io.BytesIO()
     with wave.open(buf, 'wb') as audio:
@@ -90,6 +122,8 @@ if __name__ == '__main__':
         with pw.chromium.launch(**options, headless=True, args=['--mute-audio']) as browser:
             for size in (320, 390, 1440):
                 check_gallery(browser, size)
+            for path in ('', 'poster/'):
+                check_phone_scroll(browser, path)
             for site in ('cloth', 'plate', 'poster', 'record'):
                 check_site(browser, site)
     print('Motion gallery, website editing and audio privacy passed')
