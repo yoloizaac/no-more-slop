@@ -163,7 +163,7 @@
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
     $('#find-refs').hidden = review || motion
-    $('.feature').hidden = review || motion
+    $('.feature').hidden = $('#make-yours').hidden = review || motion
     $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {
       button.setAttribute('aria-pressed', button.dataset.view === (motion ? 'motion' : review ? 'review' : 'collection'))

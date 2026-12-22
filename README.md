@@ -2,6 +2,16 @@
 
 **[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
 
+## Make a slide, make a site
+
+**[Open the nine designs](https://yoloizaac.github.io/no-more-slop/motion/)**. Change the words, colours and pictures in your browser, then download your own copy. Nothing you add is uploaded.
+
+- [Motion studio](https://yoloizaac.github.io/no-more-slop/motion/studio/) has five moving slides: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle. Save an MP4, a PowerPoint deck, a PNG or a page that plays on its own.
+- [Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/) has four one-page websites: [Cloth](https://yoloizaac.github.io/no-more-slop/motion/cloth/), [Plate](https://yoloizaac.github.io/no-more-slop/motion/plate/), [Poster](https://yoloizaac.github.io/no-more-slop/motion/poster/) and [Record](https://yoloizaac.github.io/no-more-slop/motion/record/). Each one downloads as a single HTML file.
+- [Watch all five slides](https://yoloizaac.github.io/no-more-slop/motion/all-five.mp4) in 45 seconds, or [get the PowerPoint](https://yoloizaac.github.io/no-more-slop/motion/all-five.pptx).
+
+The brands in the samples are made up. Each slide lists its sources in Motion studio, under **How to use this study**.
+
 ## Four motion studies
 
 [Open the studies](https://yoloizaac.github.io/no-more-slop/make/?for=studies), [watch the 31-second film](https://yoloizaac.github.io/no-more-slop/make/studies/four-studies.mp4) or [download the PowerPoint](https://yoloizaac.github.io/no-more-slop/make/studies/four-studies.pptx). The deck includes a cover and seven full-frame stills. The speaker notes include prompts and sources.
