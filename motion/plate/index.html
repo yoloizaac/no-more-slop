@@ -1,10 +1,6 @@
 <!doctype html><html lang="en" data-page="plate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><title>Nodal Audio</title><meta name="robots" content="noindex"><link rel="canonical" href="https://yoloizaac.github.io/no-more-slop/motion/plate/"><meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/motion/plate/"><meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/motion/clips/plate-wide.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Rooms and speakers tuned by ear and by measurement."><meta name="theme-color" content="#b9c6cf"><meta property="og:type" content="website"><meta property="og:title" content="Nodal Audio"><meta property="og:description" content="Rooms and speakers tuned by ear and by measurement."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23c22a12%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223.6%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20fill%3D%22%23ffffff%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style id="colours">:root{--paper:#b9c6cf;--ink:#10171c;--action:#c22a12;--on-action:#ffffff;--focus:#10171c}</style>
 <style>/*
-Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
-Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
-Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
-Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -162,15 +158,18 @@ nav{display:flex;gap:28px}
 .more{background:linear-gradient(color-mix(in srgb,var(--paper),#000 36%),var(--paper) 40px)}
 #rooms{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,41vw,660px);column-gap:clamp(24px,5vw,84px);align-content:start}#rooms>*{grid-column:1}#rooms .extra{grid-area:1/2/span 4/3;align-self:center}#rooms .extra canvas{border-radius:4px}#rooms .photo{--shape:1/1.06}
 @media(max-width:700px){#rooms{display:block}#rooms .extra{margin-top:32px}}
-</style></head><body><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
+#visit{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,41vw,660px);column-gap:clamp(24px,5vw,84px);align-content:start}#visit>*{grid-column:1}#visit .go{justify-self:start}#visit .deck{grid-area:1/2/span 5/3;align-self:start}#visit .photo{--shape:1/1}@media(max-width:700px){#visit{display:block}#visit .deck{margin:34px 0 6px}}
+</style><style>#example-links{margin:0 clamp(20px,4vw,64px);padding:14px 0 28px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;border-top:1px solid currentColor}
+#example-links a{min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:650}
+#example-links a:last-child{margin-left:auto}.only #example-links{display:none}</style></head><body><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
 <header><strong>Nodal Audio</strong><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#speakers" target="_self">Speakers</a><a href="#rooms" target="_self">Rooms</a><a href="#visit" target="_self">Visit</a><button id="sound" aria-pressed="false">Sound: off</button></nav></header>
 <div class="copy"><h1 data-ink>Hear where it goes quiet.</h1><div class="foot"><p>Sand settles where a plate is still. We tune rooms the same way.</p><div class="actions"><a class="go" href="#visit" target="_self">Book a listening room</a><button class="go quiet" id="strike">Strike the plate</button></div></div></div>
 </section>
 <main class="more">
 <section id="speakers"><h2>Three sizes, drawn to scale.</h2><p>The number is the width of the cone in inches.</p><ul class="rows" role="list"><li><b>N3</b><span>For a desk</span><span>€480</span></li><li><b>N5</b><span>For a living room</span><span>€1,150</span></li><li><b>N8</b><span>For a hall</span><span>€2,900</span></li></ul></section>
-<section id="rooms" class="steps"><h2>Every room has quiet spots.</h2><p>Low notes pile up in the corners and thin out in the middle.</p><div class="extra" aria-hidden="true"></div><ul class="rows" role="list"><li><b>Listen</b><span>We play slow tones and walk the floor.</span></li><li><b>Move</b><span>Speakers and chair go where the bass is even.</span></li><li><b>Treat</b><span>Panels go up only where you can hear the difference.</span></li></ul></section>
-<section id="visit" class="contact"><h2>Bring a record.</h2><p>An hour in the listening room is free. Pick the room, the speakers and the music.</p><a class="go" href="mailto:hello@example.com">Email the studio</a><ul class="rows" role="list"><li><b>Nodal Audio</b><span>12 Foundry Yard</span></li><li><b>Open</b><span>Tuesday to Saturday, 11:00 to 19:00</span></li></ul></section>
-</main>
+<section id="rooms" class="steps"><h2>Every room has quiet spots.</h2><p>Low notes pile up in the corners and thin out in the middle.</p><div class="extra" data-show="Show the room drawing" aria-hidden="true"></div><ul class="rows" role="list"><li><b>Listen</b><span>We play slow tones and walk the floor.</span></li><li><b>Move</b><span>Speakers and chair go where the bass is even.</span></li><li><b>Treat</b><span>Panels go up only where you can hear the difference.</span></li></ul></section>
+<section id="visit" class="contact"><h2>Bring a record.</h2><p>An hour in the listening room is free. Pick the room, the speakers and the music.</p><a class="go" href="mailto:hello@example.com">Email the studio</a><div class="extra deck" data-show="Show the record player" aria-hidden="true"></div><ul class="rows" role="list"><li><b>Nodal Audio</b><span>12 Foundry Yard</span></li><li><b>Open</b><span>Tuesday to Saturday, 11:00 to 19:00</span></li></ul></section>
+</main><footer id="example-links" aria-label="Design library"><a href="../">All designs</a><a href="../site/#plate">Make it yours ↗</a></footer>
 <script>// Small WebGL2 helper shared by the four pages. No libraries.
 const root=document.documentElement,canvas=document.getElementById('gl');root.classList.add('js')
 // With ?opening after the address only the opening shows, and its button leads to the full page.
@@ -230,12 +229,12 @@ function printText(selector,scale,colourOf){
  c.width=Math.round(box.width*scale);c.height=Math.round(box.height*scale);k.scale(scale,scale);k.globalCompositeOperation='lighter'
  for(const el of document.querySelectorAll(selector)){
   const css=getComputedStyle(el),walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
-  k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
+  const loose=k.letterSpacing===undefined;k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
   const up=k.measureText('H').fontBoundingBoxAscent
   while(walk.nextNode())for(const m of walk.currentNode.data.matchAll(/\S+/g)){
    const r=document.createRange();r.setStart(walk.currentNode,m.index);r.setEnd(walk.currentNode,m.index+m[0].length)
-   // A word broken over two lines is drawn letter by letter.
-   const lines=r.getClientRects(),parts=lines.length>1?[...m[0]]:[m[0]];let i=m.index
+   // A word broken over two lines is drawn letter by letter. So is every word where a canvas cannot space letters, as on older iPhones.
+   const lines=r.getClientRects(),parts=loose||lines.length>1?[...m[0]]:[m[0]];let i=m.index
    for(const part of parts){if(parts.length>1){r.setStart(walk.currentNode,i);r.setEnd(walk.currentNode,i+part.length)}i+=part.length;const q=r.getBoundingClientRect();if(q.width)k.fillText(part,q.left-box.left,q.top-box.top+up)}
   }
  }
@@ -245,12 +244,20 @@ function point(x,y){const r=canvas.getBoundingClientRect();pointer.tx=(x-r.left)
 // Fingers: a quick swipe scrolls the page. A tap, a sideways drag or a short press moves what lies under the finger.
 // At the top of the page there is nothing above to scroll to, so there a pull downwards belongs to the letter or the record too.
 let finger=null,grip=()=>false
-const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(e.timeStamp-f.t>150||y>0&&scrollY<1)}return f.own}
+const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(y>0&&scrollY<1||e.timeStamp-f.t>150&&Math.abs(y)<20)}return f.own}
 {const box=canvas.parentElement
  box.addEventListener('pointerdown',e=>{if(e.isPrimary)finger=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,t:e.timeStamp,held:!e.target.closest('a,button')&&grip(e)}:null},true)
  box.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||mine(e))point(e.clientX,e.clientY)})
- box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button'))point(e.clientX,e.clientY)})
- box.addEventListener('touchmove',e=>{if(finger?.held&&e.touches.length<2&&mine(e)&&e.cancelable)e.preventDefault()},{passive:false})}
+ // Touch position can update between painted frames. Do not make vertical scrolling wait for a draw.
+ box.addEventListener('pointerrawupdate',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&finger?.own&&!calm.matches)point(e.clientX,e.clientY)
+ },{passive:true})
+ box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button')){point(e.clientX,e.clientY);pointer.x=pointer.tx;pointer.y=pointer.ty}})
+ box.addEventListener('touchmove',e=>{
+  if(!finger||e.touches.length!==1||!mine(e))return
+  point(e.touches[0].clientX,e.touches[0].clientY)
+  if(finger.held&&e.cancelable)e.preventDefault()
+ },{passive:false})}
 // Where small text and buttons sit. Everything at the right end of the header counts as one place.
 function places(...more){
  const group=[...document.querySelectorAll('.motion,.menu,nav:not(.open)')],seen=e=>e.offsetWidth,all=l=>{const r=l.filter(seen).map(e=>e.getBoundingClientRect());return r.length?new DOMRect(Math.min(...r.map(q=>q.left)),Math.min(...r.map(q=>q.top)),Math.max(...r.map(q=>q.right))-Math.min(...r.map(q=>q.left)),Math.max(...r.map(q=>q.bottom))-Math.min(...r.map(q=>q.top))):0}
@@ -276,7 +283,7 @@ function drawing(box,ratio,ms,make){
  if(c.done||calm.matches)show(1);else{show(0);watch.observe(c)}
 }
 const random=seed=>()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
-let redo=()=>{}
+let redo=()=>{},syncMotion=()=>{}
 // Runs when the fonts are in, when the window changes width, and after an edit.
 const lower=()=>{if(root.classList.contains('only'))return;fitWords();if(typeof dress==='function')dress()}
 document.fonts.ready.then(lower);{let w=innerWidth,wait;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(wait);wait=setTimeout(lower,160)}})}
@@ -291,14 +298,21 @@ function hero({resize,draw,rest=6}){
  window.one=dt=>{draw(calm.matches?rest:seconds,dt,canvas.width,canvas.height)}
  const tick=now=>{
   if(!running)return
-  const dt=Math.max(0,Math.min(.05,(now-before)/1000));before=now;seconds+=dt
+  const raw=Math.max(0,(now-before)/1000),dt=Math.min(.25,raw);before=now;seconds+=dt
   const idle=!pointer.used||seconds-pointer.last>7
   if(idle){pointer.tx=.66+.2*Math.sin(seconds*.42);pointer.ty=(innerWidth<700?.38:.47)+(innerWidth<700?.13:.24)*Math.sin(seconds*.63+.6)}
   const ease=1-Math.exp(-dt*(idle?1.6:9));pointer.x+=(pointer.tx-pointer.x)*ease;pointer.y+=(pointer.ty-pointer.y)*ease
+  // Resizing clears the backing store. Always draw after a size change.
+  // React within the first second on slow devices. Do not resize through a drag.
+  slow+=raw
+  if(++count>=8&&!canvas.parentElement.classList.contains('hold')){
+   const mean=slow/count
+   if(quality>.5&&((count>=8&&mean>.075)||count>=36&&mean>.028)){
+    quality=Math.max(.5,quality*(mean>.075?.68:.84));fit();slow=count=0
+   }else if(count>=36)slow=count=0
+  }
   one(dt)
-  // Draw fewer pixels on slower machines instead of dropping frames.
-  slow+=dt;if(++count===45){if(slow/count>.024&&quality>.5){quality*=.82;fit()}slow=count=0}
-  frameId=requestAnimationFrame(tick)
+  if(running)frameId=requestAnimationFrame(tick)
  }
  const sync=()=>{
   const go=ready&&visible&&!paused&&!document.hidden&&!calm.matches&&!gl.isContextLost()
@@ -306,6 +320,7 @@ function hero({resize,draw,rest=6}){
   if(!go&&running){running=false;cancelAnimationFrame(frameId)}
   if(calm.matches&&ready)one(0)
  }
+ syncMotion=sync
  // Anyone can stop the moving background. Pressing the picture or its button starts it again. The record has its own button.
  if(!document.getElementById('spin')){
   const b=document.createElement('button'),set=off=>{paused=off;const say=(off?'Play':'Pause')+' the moving background';b.title=say;b.setAttribute('aria-label',say);b.classList.toggle('off',off);b.hidden=calm.matches;sync()}
@@ -337,7 +352,28 @@ function dress(){
   }
   return q=>{q=1-(1-q)**3;k.fillStyle=metal;k.fillRect(0,0,side,side);k.fillStyle=css(blend(p,[1,1,1],.6));k.fillRect(0,0,side,1);k.fillRect(0,0,1,side);k.fillStyle=css(ink);for(let j=0;j<N;j++)k.fillRect((at[j*4]+(at[j*4+2]-at[j*4])*q)*side,(at[j*4+1]+(at[j*4+3]-at[j*4+1])*q)*side,d,d);k.beginPath();k.arc(side/2,side/2,side*.012+2,0,7);k.fill()}
  }))
- const box=document.querySelector('.extra');if(!box.hidden&&!box.classList.contains('photo'))drawing(box,1.06,4200,(k,W,H,dpr)=>plan(k,W,H,dpr,sheet(k,W,H),p,ink))
+ const drawn=s=>{const e=document.querySelector(s);return e.offsetWidth&&!e.classList.contains('photo')&&e},box=drawn('#rooms .extra'),deck=drawn('.deck');if(box)drawing(box,1.06,4200,(k,W,H,dpr)=>plan(k,W,H,dpr,sheet(k,W,H),p,ink))
+ if(deck)drawing(deck,.98,3600,(k,W,H,dpr)=>turntable(k,W,H,dpr,p,ink))
+}
+// A round plate held in the middle rings in circles, so its sand settles into the grooves of a record.
+function turntable(k,W,H,dpr,paper,ink){
+ const R=W*.43,x=W*.455,y=H*.475,r=random(23),N=Math.round(Math.min(16000,R*R*.17+1500)),at=new Float32Array(N*4),dot=Math.max(1.1/dpr,.0019*W+.5),black=css(ink),pale=blend(paper,[1,1,1],.42)
+ // Still circles of a round plate: where the Bessel function J0 is zero.
+ const zeros=[11.792,14.931,18.071,21.212,24.352,27.493,30.635],ring=zeros.map(z=>z/31.9),weight=ring.reduce((a,b)=>a+b,0)
+ for(let i=0;i<N;i++){let u=r()*weight,j=0;while(u>ring[j]&&j<ring.length-1)u-=ring[j++];const a=r()*6.2832,far=Math.sqrt(.13+.86*r()),loose=i%15===0?.045:.0085,e=ring[j]+(r()+r()-1)*loose,b=a+(r()-.5)*.5;at.set([Math.cos(a)*far,Math.sin(a)*far,Math.cos(b)*Math.min(.985,e),Math.sin(b)*Math.min(.985,e)],i*4)}
+ const metal=k.createLinearGradient(-R,-R,R,R);[[0,blend(paper,[1,1,1],.62)],[.45,blend(paper,[1,1,1],.16)],[1,blend(paper,[0,0,0],.20)]].forEach(([q,v])=>metal.addColorStop(q,css(v)))
+ const ease=(q,a,b)=>{q=Math.max(0,Math.min(1,(q-a)/(b-a)));return q*q*(3-2*q)},circle=(r,f)=>{k.fillStyle=f;k.beginPath();k.arc(0,0,r,0,7);k.fill()}
+ return q=>{
+  const s=1-(1-Math.min(1,q/.62))**3,swing=ease(q,.56,.94);k.clearRect(0,0,W,H);k.save();k.translate(x,y)
+  k.shadowColor='rgb(0 0 0/.40)';k.shadowBlur=W*.045*dpr;k.shadowOffsetX=W*.012*dpr;k.shadowOffsetY=W*.024*dpr;circle(R,metal);k.shadowColor='#0000'
+  k.strokeStyle=css(blend(paper,[1,1,1],.72));k.lineWidth=Math.max(1,W*.0032);k.beginPath();k.arc(0,0,R-k.lineWidth,2.5,5.4);k.stroke()
+  k.fillStyle=black;for(let i=0;i<N;i++)k.fillRect((at[i*4]+(at[i*4+2]-at[i*4])*s)*R,(at[i*4+1]+(at[i*4+3]-at[i*4+1])*s)*R,dot,dot)
+  circle(R*.285,css(colour('--action')));circle(R*.285*.42,css(pale));circle(R*.030,black);k.restore()
+  // The arm swings in once the sand lies still.
+  const px=W*.905,py=H*.135,len=R*1.17,turn=1.60+.40*swing;k.save();k.translate(px,py);k.shadowColor='rgb(0 0 0/.34)';k.shadowBlur=W*.018*dpr;k.shadowOffsetX=W*.010*dpr;k.shadowOffsetY=W*.018*dpr
+  circle(W*.060,black);k.rotate(turn);k.lineCap='round';k.strokeStyle=black;k.lineWidth=W*.0135;k.beginPath();k.moveTo(-W*.075,0);k.lineTo(len*.80,0);k.lineTo(len*.97,W*.030);k.stroke();k.fillStyle=black;k.beginPath();k.roundRect(-W*.115,-W*.026,W*.060,W*.052,W*.010);k.fill()
+  k.translate(len*.97,W*.030);k.rotate(.40);k.beginPath();k.roundRect(-W*.012,-W*.019,W*.074,W*.038,W*.007);k.fill();k.shadowColor='#0000';k.rotate(-.40-turn);k.restore();k.save();k.translate(px,py);circle(W*.022,css(pale));k.restore()
+ }
 }
 // A room from above, with the low notes drawn in sand: thick in the corners, thin in the middle.
 // Then the chair moves out of the loud zone and panels go up in the corners.
@@ -397,7 +433,7 @@ void main(){
  const vec2 e=vec2(.0015,0.);float F=sound(p);
  vec2 G=vec2(sound(p+e)-sound(p-e),sound(p+e.yx)-sound(p-e.yx))/(2.*e.x);
  vec2 flow=-F*G/(dot(G,G)+3.)*5.5+r*(.10+1.5*abs(F));
- vec2 spring=(home.xy-p)*(5.+3.*fract(home.z))+r*.03;
+ vec2 spring=(home.xy-p)*(5.+3.*fract(home.z))+r*.012;
  // Loose grains keep drawing the pattern while the others hold the headline.
  // A click shakes only the sand near it. The button shakes the whole plate.
  float near=hit.z>0.?smoothstep(hit.z,hit.z*.5,distance(p,hit.xy)):1.,free=hit.z>0.?loosen*smoothstep(hit.z,hit.z*.6,distance(home.xy,hit.xy)):0.;
@@ -406,7 +442,7 @@ void main(){
  // A strike throws the sand across the whole plate, so every line gets its share.
  want+=(vec2(hash(vec2(id*.0173,3.1))*wide,hash(vec2(id*.0291,8.7)))-p)*kick*9.*(1.-words);
  if(hit.z>0.)want+=normalize(p-hit.xy+r*.02)*kick*near*(.5+1.1*home.w);
- v=mix(v,want,1.-exp(-dt*9.))+r*kick*near*(1.6+2.4*home.w)*dt*22.;
+ v=mix(v,want,1.-exp(-dt*9.))+r*kick*near*(1.-letter)*(1.6+2.4*home.w)*dt*22.;
  p+=v*dt;
  // A grain that settles where no line runs is thrown again.
  bool stuck=dot(G,G)<7.||held(p)>.8||p.x<.004||p.x>wide-.004||p.y<.004||p.y>.996;
@@ -431,7 +467,7 @@ if(gl){
  gl.bindBuffer(gl.ARRAY_BUFFER,home);gl.bufferData(gl.ARRAY_BUFFER,N*16,gl.STATIC_DRAW)
  for(let i=0;i<N;i++){seat[i*4+2]=Math.random();seat[i*4+3]=Math.random()}
  const keep=new Float32Array(36)
- let side=0,wide=1,dotSize=1,filled=false,struck=-99,kick=0,pressed=0,choice=0,hum=-99,next=5
+ let layout='',side=0,wide=1,dotSize=1,filled=false,struck=-99,kick=0,pressed=0,choice=0,hum=-99,next=5
  const modes=[[5,2],[7,3],[8,5],[9,4],[10,3]]
  function strike(note,x,y){const near=x!==undefined;hit=near?[x*wide,y,innerWidth<700?.17:.27]:[0,0,0];struck=seconds;kick=calm.matches?0:1;choice=typeof note==='number'?note:(choice+1)%modes.length;if(loud)chime(audio,audio.currentTime+.01,98*(modes[choice][0]**2+modes[choice][1]**2)/29);if(calm.matches){if(!near)still=!still;settle();one(0)}}
  let still=false,hit=[0,0,0]
@@ -461,7 +497,8 @@ if(gl){
  const settle=()=>{for(let i=0;i<170;i++)step(i*.013,.03,still?0:1)}
  hero({
   resize:(w,h,k)=>{
-   wide=w/h;dotSize=k
+   wide=w/h;dotSize=Math.max(k,.76)
+   const heading=document.querySelector('h1'),key=[canvas.clientWidth,canvas.clientHeight,heading.textContent,getComputedStyle(heading).fontSize].join('|')
    const c=printText('[data-ink]',1,()=>'#fff'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,spots=[]
    for(let i=3,n=0;i<d.length;i+=4,n++)if(d[i]>120)spots.push(n)
    // Every block of text or button is a place where the plate is held still.
@@ -470,6 +507,10 @@ if(gl){
    r.selectNodeContents(document.querySelector('h1'));for(const q of r.getClientRects()){const l=lines.find(l=>Math.abs(l.top-q.top)<q.height*.4);if(l){l.left=Math.min(l.left,q.left);l.right=Math.max(l.right,q.right)}else lines.push({left:q.left,right:q.right,top:q.top,bottom:q.bottom,width:1})}
    if(lines.length>4)lines.splice(0,lines.length,r.getBoundingClientRect())
    box.push(...lines);for(let i=0;i<9;i++){const r=box[i],g=i<5?0:(r?.bottom-r?.top)*.13;keep.set(r?.width?[(r.left-all.left-14)/all.height,1-(r.bottom-all.top+10-g)/all.height,(r.right-all.left+14)/all.height,1-(r.top-all.top-10+g)/all.height]:[-9,-9,-9,-9],i*4)}
+   // Update the controls above, but keep the settled grains when only the pixel density changes.
+   const nextLayout=key+'|'+lines.map(q=>[q.left,q.top,q.right,q.bottom].join(',')).join('|')
+   if(layout===nextLayout&&filled&&!calm.matches)return
+   layout=nextLayout
    const every=4
    for(let i=0;i<N;i++){
     // Grains that are not part of a letter carry a 1 in front of their random size.
@@ -490,7 +531,10 @@ if(gl){
  // Left alone, the plate changes its note every few seconds. The headline holds while the lines find new places.
    if(dt&&seconds>next){next=seconds+8;if(since>9&&(!pointer.used||seconds-pointer.last>6)){choice=(choice+1)%modes.length;kick=.42*Math.min(1,parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)/canvas.clientHeight/.17);hum=seconds}}
    kick*=Math.exp(-dt*5.5);pressed+=((pointer.used&&seconds-pointer.last<.5?1:0)-pressed)*Math.min(1,dt*7)
-   if(dt)step(t,dt,words)
+   // Keep the integration stable even when a frame takes longer than 50 ms.
+   if(dt){const steps=Math.min(4,Math.ceil(dt/.045)),interval=Math.min(.045,dt/steps)
+    for(let j=0;j<steps;j++)step(t-(steps-j-1)*interval,interval,words)
+   }
    gl.disable(gl.BLEND);gl.bindVertexArray(empty);plate.use();plate.set('size',w,h);plate.set('t',t);plate.set('ring',Math.max(Math.exp(-Math.max(0,since)*1.7)*(since<9?1:0),.6*Math.exp(-(seconds-hum)*1.7)));plate.set('mouse',pointer.x,pointer.y,0);plate.set('metal',...colour('--paper'));gl.drawArrays(gl.TRIANGLES,0,3)
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);dots.use();dots.set('wide',wide);dots.set('sand',...colour('--ink'));gl.uniform4fv(gl.getUniformLocation(dots.p,'keep'),keep);dots.set('px',dotSize*(innerWidth<700?1.05:1.2));gl.bindVertexArray(sides[side].a)
    for(const drop of [.0022,0]){dots.set('drop',drop);gl.drawArrays(gl.POINTS,0,N)}

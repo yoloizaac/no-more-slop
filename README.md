@@ -4,13 +4,15 @@
 
 ## Make a slide, make a site
 
-**[Open the nine designs](https://yoloizaac.github.io/no-more-slop/motion/)**. Change the words, colours and pictures in your browser, then download your own copy. Nothing you add is uploaded.
+**[Open the nine designs](https://yoloizaac.github.io/no-more-slop/motion/)**. Use the link icon beside a design to share the original example. To share your edits, send the file you download. Your media stays in your browser until you share the file.
 
 - [Motion studio](https://yoloizaac.github.io/no-more-slop/motion/studio/) has five moving slides: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle. Save an MP4, a PowerPoint deck, a PNG or a page that plays on its own.
 - [Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/) has four one-page websites: [Cloth](https://yoloizaac.github.io/no-more-slop/motion/cloth/), [Plate](https://yoloizaac.github.io/no-more-slop/motion/plate/), [Poster](https://yoloizaac.github.io/no-more-slop/motion/poster/) and [Record](https://yoloizaac.github.io/no-more-slop/motion/record/). Each one downloads as a single HTML file.
 - [Watch all five slides](https://yoloizaac.github.io/no-more-slop/motion/all-five.mp4) in 45 seconds, or [get the PowerPoint](https://yoloizaac.github.io/no-more-slop/motion/all-five.pptx).
 
-The brands in the samples are made up. Each slide lists its sources in Motion studio, under **How to use this study**.
+On the [Record page](https://yoloizaac.github.io/no-more-slop/motion/record/), turn on sound and drag the vinyl backwards to reverse the song. To use your own track, open [Record in Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/#record) and expand **Sound**. Choose up to three minutes of audio under 4 MB. The downloaded page includes the track only when sound is enabled.
+
+The sample brands are fictional. Each slide lists its sources in Motion studio under **How to use this study**.
 
 ## Four motion studies
 

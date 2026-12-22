@@ -1,10 +1,6 @@
 <!doctype html><html lang="en" data-page="cloth"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><title>Fathom Mill</title><meta name="robots" content="noindex"><link rel="canonical" href="https://yoloizaac.github.io/no-more-slop/motion/cloth/"><meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/motion/cloth/"><meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/motion/clips/cloth-wide.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Wool twill by the metre."><meta name="theme-color" content="#17443c"><meta property="og:type" content="website"><meta property="og:title" content="Fathom Mill"><meta property="og:description" content="Wool twill by the metre."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23ffb6c1%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2223.6%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2222%22%20fill%3D%22%2314332d%22%3EF%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style id="colours">:root{--paper:#17443c;--ink:#fbeae6;--action:#ffb6c1;--on-action:#14332d;--focus:#ffffff}</style>
 <style>/*
-Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
-Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
-Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
-Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -169,15 +165,21 @@ nav{display:flex;gap:28px}
 #cloths li:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(#ffffff38,#ffffff00 16%,#00000000 58%,#00000059),linear-gradient(90deg,#00000040,#00000000 34px)}
 #cloths b{font-size:clamp(1.55rem,3.5vw,3.5rem)}#cloths span:nth-child(3){font-size:1.3em;font-weight:680;letter-spacing:-.03em}
 @media(max-width:700px){#cloths li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-content:center}#cloths b{align-self:end}#cloths span:nth-child(2){grid-row:2}#cloths span:nth-child(3){grid-area:1/2;align-self:end}}
-</style></head><body><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
+/* Each step keeps a place for its stitched sign. The thread itself is drawn on one sheet behind the words. */
+#care{position:relative}#care>*{position:relative}#care .thread{position:absolute;inset:0;pointer-events:none}.thread canvas{display:block;width:100%;height:100%}
+.sewn .rows{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(44px,5vw,84px) clamp(24px,4vw,64px);margin-top:clamp(64px,7.4vw,112px)}.sewn li{display:block;padding-top:calc(var(--sign)*.86 + clamp(24px,2.4vw,40px))}.sewn span{display:block;max-width:26ch;margin-top:10px}
+.more{--sign:clamp(170px,17vw,270px)}@media(max-width:700px){.more{--sign:104px}.sewn .rows{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:40px}.sewn li{min-height:calc(var(--sign)*1.02);padding:0 calc(var(--sign) + 22px) 0 0}.sewn span{margin-top:6px}}
+</style><style>#example-links{margin:0 clamp(20px,4vw,64px);padding:14px 0 28px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;border-top:1px solid currentColor}
+#example-links a{min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:650}
+#example-links a:last-child{margin-left:auto}.only #example-links{display:none}</style></head><body><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
 <header><strong>Fathom Mill</strong><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#cloths" target="_self">Cloths</a><a href="#care" target="_self">Care</a><a href="#swatches" target="_self">Swatches</a></nav></header>
 <div class="copy"><h1 data-ink>Woven, not printed.</h1><div class="foot"><p>Wool twill by the metre. Take hold of a letter and pull.</p><div class="actions"><a class="go" href="#swatches" target="_self">Order a swatch</a><button class="go quiet" id="pull">Pull a thread</button></div></div></div>
 </section>
 <main class="more">
 <section id="cloths"><h2>Five cloths, one loom.</h2><p>Every length is cut when you order. Prices are per metre.</p><ul class="rows" role="list"><li><b>Pine twill</b><span>420 g, 150 cm wide</span><span>€62</span></li><li><b>Rose twill</b><span>420 g, 150 cm wide</span><span>€62</span></li><li><b>Harbour herringbone</b><span>510 g, 148 cm wide</span><span>€74</span></li><li><b>Oat plain weave</b><span>340 g, 152 cm wide</span><span>€54</span></li><li><b>Night houndstooth</b><span>480 g, 150 cm wide</span><span>€68</span></li></ul></section>
-<section id="care" class="steps"><h2>Wash it less.</h2><p>Fresh air does most of the work.</p><ul class="rows" role="list"><li><b>Air</b><span>Hang it overnight after a day of wear.</span></li><li><b>Brush</b><span>Once it is dry, with the grain.</span></li><li><b>Wash</b><span>By hand at 30 degrees. Dry it flat.</span></li></ul></section>
-<section id="swatches" class="contact"><h2>Feel it first.</h2><p>Tell us where you live and which cloths you like. Five swatches, 10 cm square, no charge.</p><a class="go" href="mailto:hello@example.com">Email the mill</a><div class="extra" aria-hidden="true"></div><ul class="rows" role="list"><li><b>Fathom Mill</b><span>3 Weir Lane</span></li><li><b>Open</b><span>Monday to Friday, 9:00 to 17:00</span></li></ul></section>
-</main>
+<section id="care" class="steps"><div class="thread" data-show="Stitch a sign for every step" aria-hidden="true"></div><h2>Wash it less.</h2><p>Fresh air does most of the work.</p><ul class="rows" role="list"><li><b>Air</b><span>Hang it overnight after a day of wear.</span></li><li><b>Brush</b><span>Once it is dry, with the grain.</span></li><li><b>Wash</b><span>By hand at 30 degrees. Dry it flat.</span></li></ul></section>
+<section id="swatches" class="contact"><h2>Feel it first.</h2><p>Tell us where you live and which cloths you like. Five swatches, 10 cm square, no charge.</p><a class="go" href="mailto:hello@example.com">Email the mill</a><div class="extra" data-show="Show the swatches" aria-hidden="true"></div><ul class="rows" role="list"><li><b>Fathom Mill</b><span>3 Weir Lane</span></li><li><b>Open</b><span>Monday to Friday, 9:00 to 17:00</span></li></ul></section>
+</main><footer id="example-links" aria-label="Design library"><a href="../">All designs</a><a href="../site/#cloth">Make it yours ↗</a></footer>
 <script>// Small WebGL2 helper shared by the four pages. No libraries.
 const root=document.documentElement,canvas=document.getElementById('gl');root.classList.add('js')
 // With ?opening after the address only the opening shows, and its button leads to the full page.
@@ -237,12 +239,12 @@ function printText(selector,scale,colourOf){
  c.width=Math.round(box.width*scale);c.height=Math.round(box.height*scale);k.scale(scale,scale);k.globalCompositeOperation='lighter'
  for(const el of document.querySelectorAll(selector)){
   const css=getComputedStyle(el),walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
-  k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
+  const loose=k.letterSpacing===undefined;k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
   const up=k.measureText('H').fontBoundingBoxAscent
   while(walk.nextNode())for(const m of walk.currentNode.data.matchAll(/\S+/g)){
    const r=document.createRange();r.setStart(walk.currentNode,m.index);r.setEnd(walk.currentNode,m.index+m[0].length)
-   // A word broken over two lines is drawn letter by letter.
-   const lines=r.getClientRects(),parts=lines.length>1?[...m[0]]:[m[0]];let i=m.index
+   // A word broken over two lines is drawn letter by letter. So is every word where a canvas cannot space letters, as on older iPhones.
+   const lines=r.getClientRects(),parts=loose||lines.length>1?[...m[0]]:[m[0]];let i=m.index
    for(const part of parts){if(parts.length>1){r.setStart(walk.currentNode,i);r.setEnd(walk.currentNode,i+part.length)}i+=part.length;const q=r.getBoundingClientRect();if(q.width)k.fillText(part,q.left-box.left,q.top-box.top+up)}
   }
  }
@@ -252,12 +254,20 @@ function point(x,y){const r=canvas.getBoundingClientRect();pointer.tx=(x-r.left)
 // Fingers: a quick swipe scrolls the page. A tap, a sideways drag or a short press moves what lies under the finger.
 // At the top of the page there is nothing above to scroll to, so there a pull downwards belongs to the letter or the record too.
 let finger=null,grip=()=>false
-const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(e.timeStamp-f.t>150||y>0&&scrollY<1)}return f.own}
+const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(y>0&&scrollY<1||e.timeStamp-f.t>150&&Math.abs(y)<20)}return f.own}
 {const box=canvas.parentElement
  box.addEventListener('pointerdown',e=>{if(e.isPrimary)finger=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,t:e.timeStamp,held:!e.target.closest('a,button')&&grip(e)}:null},true)
  box.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||mine(e))point(e.clientX,e.clientY)})
- box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button'))point(e.clientX,e.clientY)})
- box.addEventListener('touchmove',e=>{if(finger?.held&&e.touches.length<2&&mine(e)&&e.cancelable)e.preventDefault()},{passive:false})}
+ // Touch position can update between painted frames. Do not make vertical scrolling wait for a draw.
+ box.addEventListener('pointerrawupdate',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&finger?.own&&!calm.matches)point(e.clientX,e.clientY)
+ },{passive:true})
+ box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button')){point(e.clientX,e.clientY);pointer.x=pointer.tx;pointer.y=pointer.ty}})
+ box.addEventListener('touchmove',e=>{
+  if(!finger||e.touches.length!==1||!mine(e))return
+  point(e.touches[0].clientX,e.touches[0].clientY)
+  if(finger.held&&e.cancelable)e.preventDefault()
+ },{passive:false})}
 // Where small text and buttons sit. Everything at the right end of the header counts as one place.
 function places(...more){
  const group=[...document.querySelectorAll('.motion,.menu,nav:not(.open)')],seen=e=>e.offsetWidth,all=l=>{const r=l.filter(seen).map(e=>e.getBoundingClientRect());return r.length?new DOMRect(Math.min(...r.map(q=>q.left)),Math.min(...r.map(q=>q.top)),Math.max(...r.map(q=>q.right))-Math.min(...r.map(q=>q.left)),Math.max(...r.map(q=>q.bottom))-Math.min(...r.map(q=>q.top))):0}
@@ -283,7 +293,7 @@ function drawing(box,ratio,ms,make){
  if(c.done||calm.matches)show(1);else{show(0);watch.observe(c)}
 }
 const random=seed=>()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
-let redo=()=>{}
+let redo=()=>{},syncMotion=()=>{}
 // Runs when the fonts are in, when the window changes width, and after an edit.
 const lower=()=>{if(root.classList.contains('only'))return;fitWords();if(typeof dress==='function')dress()}
 document.fonts.ready.then(lower);{let w=innerWidth,wait;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(wait);wait=setTimeout(lower,160)}})}
@@ -298,14 +308,21 @@ function hero({resize,draw,rest=6}){
  window.one=dt=>{draw(calm.matches?rest:seconds,dt,canvas.width,canvas.height)}
  const tick=now=>{
   if(!running)return
-  const dt=Math.max(0,Math.min(.05,(now-before)/1000));before=now;seconds+=dt
+  const raw=Math.max(0,(now-before)/1000),dt=Math.min(.25,raw);before=now;seconds+=dt
   const idle=!pointer.used||seconds-pointer.last>7
   if(idle){pointer.tx=.66+.2*Math.sin(seconds*.42);pointer.ty=(innerWidth<700?.38:.47)+(innerWidth<700?.13:.24)*Math.sin(seconds*.63+.6)}
   const ease=1-Math.exp(-dt*(idle?1.6:9));pointer.x+=(pointer.tx-pointer.x)*ease;pointer.y+=(pointer.ty-pointer.y)*ease
+  // Resizing clears the backing store. Always draw after a size change.
+  // React within the first second on slow devices. Do not resize through a drag.
+  slow+=raw
+  if(++count>=8&&!canvas.parentElement.classList.contains('hold')){
+   const mean=slow/count
+   if(quality>.5&&((count>=8&&mean>.075)||count>=36&&mean>.028)){
+    quality=Math.max(.5,quality*(mean>.075?.68:.84));fit();slow=count=0
+   }else if(count>=36)slow=count=0
+  }
   one(dt)
-  // Draw fewer pixels on slower machines instead of dropping frames.
-  slow+=dt;if(++count===45){if(slow/count>.024&&quality>.5){quality*=.82;fit()}slow=count=0}
-  frameId=requestAnimationFrame(tick)
+  if(running)frameId=requestAnimationFrame(tick)
  }
  const sync=()=>{
   const go=ready&&visible&&!paused&&!document.hidden&&!calm.matches&&!gl.isContextLost()
@@ -313,6 +330,7 @@ function hero({resize,draw,rest=6}){
   if(!go&&running){running=false;cancelAnimationFrame(frameId)}
   if(calm.matches&&ready)one(0)
  }
+ syncMotion=sync
  // Anyone can stop the moving background. Pressing the picture or its button starts it again. The record has its own button.
  if(!document.getElementById('spin')){
   const b=document.createElement('button'),set=off=>{paused=off;const say=(off?'Play':'Pause')+' the moving background';b.title=say;b.setAttribute('aria-label',say);b.classList.toggle('off',off);b.hidden=calm.matches;sync()}
@@ -341,8 +359,77 @@ function dress(){
   }
   cut.push(k.canvas);li.style.backgroundImage='url('+k.canvas.toDataURL()+')';li.style.backgroundSize=n*3+'px';li.style.color=css(over(c))
  })
+ care();
  const box=document.querySelector('.extra');const own=box.classList.contains('photo');box.style.display=cut.length||own?'':'none';if(cut.length&&!own&&!box.hidden)drawing(box,.84,1100,(k,W,H,d)=>fan(k,W,H,d,cut.slice(0,7)))
 }
+// Signs for the care steps, drawn like the ones on a clothes label. A step with no sign of its own gets its number.
+const SIGNS=[[/dry.?clean/,'M-72 0A72 72 0 1 1 72 0A72 72 0 1 1 -72 0'],[/wash|rinse|soak|clean/,'M-100 -50L-75 56Q-73 64 -64 64H64Q73 64 75 56L100 -50','M-93 -24C-76 -46 -62 -46 -47 -27S-16 -8 0 -27S31 -46 47 -27S76 -8 92 -27'],[/air|hang|rest|store/,'M-100 46L-13 -13Q0 -22 0 -38C0 -52 23 -54 23 -76A23 23 0 1 0 -22 -70','M-86 46H86','M8 -16L100 46'],[/brush|lint|comb/,'M-98 -8C-98 -46 -60 -54 0 -54S98 -46 98 -8Z','M-82 2L-75 52L-59 2L-52 52L-36 2L-29 52L-13 2L-6 52L10 2L17 52L33 2L40 52L56 2L63 52L79 2'],[/iron|press|steam/,'M-98 52H98C92 0 60 -22 14 -22H-68Z','M-64 -22C-64 -56 -46 -60 -20 -60H42'],[/dry|flat|tumble/,'M-74 -62H74V62H-74Z','M-46 0H46'],[/bleach/,'M-86 60L0 -72L86 60Z'],[/mend|repair|darn|sew|button|fix/,'M-72 0A72 72 0 1 1 72 0A72 72 0 1 1 -72 0','M-20 -20L20 20','M-20 20L20 -20']]
+const DIGITS=['M31 0C6 0 3 26 3 50S6 100 31 100S59 74 59 50S56 0 31 0','M10 22L36 0V100','M5 26C5 -10 58 -8 58 27C58 50 22 74 4 100H60','M5 12C24 -8 56 -2 55 24C54 42 38 47 24 47C44 47 60 56 59 74C58 102 20 108 3 88','M46 100V0L2 68H62','M54 0H14L9 45C28 32 59 38 59 67C59 101 20 108 3 88','M50 6C24 -8 4 26 4 62C4 88 14 100 32 100S60 88 60 68S48 40 33 40S8 50 4 66','M2 0H60L24 100','M31 47C8 45 6 0 31 0S54 45 31 47C-2 49 -2 100 31 100S64 49 31 47','M12 94C38 108 58 74 58 38C58 12 48 0 30 0S2 12 2 32S14 60 29 60S54 50 58 34']
+const number=(n,x,y,h)=>[...String(n)].map((v,i,l)=>[DIGITS[v],h/100,x+(i-l.length/2)*h*.76+h*.07,y-h/2])
+const signOf=li=>SIGNS.find(q=>q[0].test(li.querySelector('b')?.textContent.toLowerCase()||''))
+let sewn=null
+function care(){
+ const sec=document.getElementById('care'),rows=[...sec.querySelectorAll('.rows>li')],n=rows.length,box=sec.querySelector('.thread'),on=!box.hidden&&n>0;sec.classList.toggle('sewn',on);box.replaceChildren();if(!on)sewn=null;if(!on||!sec.offsetWidth)return
+ sec.style.setProperty('--cols',n<5?n<2?2:n:n<7||n===9?3:4)
+ const c=document.createElement('canvas'),k=c.getContext('2d'),all=sec.getBoundingClientRect(),W=all.width,H=all.height,d=Math.min(2,devicePixelRatio||1),small=innerWidth<=700,size=small?104:Math.max(170,Math.min(270,innerWidth*.17)),u=size/200
+ c.width=Math.round(W*d);c.height=Math.round(H*d);box.append(c)
+ // One list of strokes from the end of the heading to the needle: loose yarn first, then stitches.
+ const line=[],pen=document.createElementNS('http://www.w3.org/2000/svg','path'),add=(path,f=1,x=0,y=0,gap=.34,fine=1)=>{pen.setAttribute('d',path);const L=pen.getTotalLength(),m=Math.max(2,Math.ceil(L*f/3)),pts=[];for(let i=0;i<=m;i++){const p=pen.getPointAtLength(L*i/m);pts.push([p.x*f+x,p.y*f+y])}line.push({pts,len:L*f,gap,fine})}
+ const head=sec.querySelector('h2'),r=document.createRange(),text=[...sec.querySelectorAll('h2,h2+p')].filter(e=>e.offsetWidth),floor=text.length?text.at(-1).getBoundingClientRect().bottom-all.top:0,spots=rows.map(li=>{const b=li.getBoundingClientRect();return [small?b.right-all.left-size/2:b.left-all.left+size/2,b.top-all.top+size*(small?.44:.40)]})
+ // What each step gets: a sign of its own, or its number, flush with the words below it.
+ const signs=rows.map((li,i)=>{
+  const [x,y]=spots[i],name=li.querySelector('b')?.textContent.toLowerCase()||'',sign=signOf(li),heat=/(\d\d)\s*(?:°|deg|c\b)/i.exec(li.textContent),h=size*.74
+  if(!sign)return number(i+1,small?x:x-size/2+String(i+1).length*h*.38-h*.05,y,h)
+  const l=sign.slice(1).map(q=>[q,u,x,y]);if(/^M-100 -50/.test(sign[1])&&heat)l.push(...number(heat[1],x,y+size*.115,size*.28).map(q=>[...q,.34,.62]))
+  if(/\b(no|not|never|avoid|skip)\b|n['’]t\b/.test(name))l.push(['M-88 -66L88 66',u,x,y],['M88 -66L-88 66',u,x,y]);return l
+ }),first=i=>{const [q,f,x,y]=signs[i][0],[,a,b]=/M(-?\d+) (-?\d+)/.exec(q);return [x+a*f,y+b*f]}
+ const [x,y]=spots[0];let from
+ if(head.offsetWidth){
+  r.selectNodeContents(head);const q=[...r.getClientRects()].at(-1),e=parseFloat(getComputedStyle(head).fontSize);from=[q.right-all.left-e*.09,q.bottom-all.top-e*.27]
+  const [a,b]=from,[sx,sy]=first(0),low=(floor+y-size*.42)/2,out=small?W-10:Math.min(W-40,a+size*1.5)
+  add(small?`M${a} ${b}C${a+60} ${b+4} ${out} ${b-6} ${out} ${(b+y)/2-20}S${out+2} ${y-size*.62} ${x-size*.12} ${y-size*.58}S${x-size*.68} ${y-size*.1} ${sx} ${sy-3}`:`M${a} ${b}C${a+size*.5} ${b+8} ${out} ${b-size*.28} ${out} ${(b+low)/2}S${out-size*.7} ${low} ${out-size*1.2} ${low}S${x+size*.4} ${low-8} ${x-size*.1} ${low+6}S${x-size*.64} ${y-size*.05} ${sx} ${sy-4}`,1,0,0,0)
+ }
+ signs.forEach((sign,i)=>{
+  if(i){const p=line.at(-1).pts.at(-1),q=first(i),back=q[0]<p[0]+20;add(!back?`M${p[0]+size*.05} ${p[1]}C${p[0]+(q[0]-p[0])*.4} ${p[1]+size*.16} ${p[0]+(q[0]-p[0])*.6} ${q[1]-size*.16} ${q[0]-size*.05} ${q[1]}`:small?`M${p[0]} ${p[1]+8}C${p[0]+size*.06} ${p[1]+size*.5} ${q[0]-size*.2} ${q[1]-size*.55} ${q[0]-4} ${q[1]-7}`:`M${p[0]+size*.05} ${p[1]}Q${W-30} ${p[1]} ${W+30} ${p[1]+30}`,1,0,0,.95);if(back&&!small)add(`M-30 ${q[1]-size*.16}Q${q[0]*.45} ${q[1]-size*.16} ${q[0]-size*.05} ${q[1]}`,1,0,0,.95)}
+  for(const q of sign)add(...q)
+ })
+ const [ex,ey]=line.at(-1).pts.at(-1),[cx,cy]=spots.at(-1)
+ // Rest the needle below the last symbol, clear of the stitched wash temperature.
+ add(small?`M${cx+size*.16} ${cy+size*.35}q${-size*.04} ${size*.10} ${-size*.20} ${size*.10}`:`M${ex+size*.05} ${ey}q${size*.14} ${size*.10} ${size*.32} ${size*.02}`,1,0,0,.95)
+ let total=0;for(const l of line){l.at=total;total+=l.len}
+ const pink=colour('--action'),deep=css(blend(pink,[0,0,0],.36)),body=css(blend(pink,[0,0,0],.10)),lit=css(blend(pink,[1,1,1],.34)),w=Math.max(3.4,size*.030),stitch=w*2.5
+ const along=(l,s)=>{const f=Math.max(0,Math.min(1,s/l.len))*(l.pts.length-1),i=Math.min(l.pts.length-2,Math.floor(f)),[a,b]=[l.pts[i],l.pts[i+1]];return [a[0]+(b[0]-a[0])*(f-i),a[1]+(b[1]-a[1])*(f-i)]}
+ const trace=p=>{k.beginPath();p.forEach((v,i)=>k[i?'lineTo':'moveTo'](v[0],v[1]))},ink=(p,colour,width,x=0,y=0)=>{k.save();k.translate(x,y);k.strokeStyle=colour;k.lineWidth=width;trace(p);k.stroke();k.restore()}
+ // Twisted yarn: a dark edge, a body, a light side and short slanted lines across it.
+ function yarn(p,len,high){
+  ink(p,'rgb(0 0 0/'+(high?.20:.32)+')',w*(high?1.5:1.1),w*(high?.9:.22),w*(high?1.5:.42));ink(p,deep,w);ink(p,body,w*.80,-w*.05,-w*.06);ink(p,lit,w*.26,-w*.16,-w*.20)
+  k.strokeStyle=deep;k.lineWidth=Math.max(.7,w*.15);k.globalAlpha=.62;const m=Math.max(1,Math.round(len/(w*.62)));k.beginPath()
+  for(let i=0;i<m;i++){const f=(i+.5)/m*(p.length-1),j=Math.min(p.length-2,Math.floor(f)),[a,b]=[p[j],p[j+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,tx=(b[0]-a[0])/L,ty=(b[1]-a[1])/L,cx=a[0]+(b[0]-a[0])*(f-j),cy=a[1]+(b[1]-a[1])*(f-j);k.moveTo(cx-ty*w*.36-tx*w*.26,cy+tx*w*.36-ty*w*.26);k.lineTo(cx+ty*w*.36+tx*w*.26,cy-tx*w*.36+ty*w*.26)}k.stroke();k.globalAlpha=1
+ }
+ function needle(l,s){
+  const N=size*.42,[x,y]=along(l,s),ahead=along(l,Math.min(l.len,s+N*.5)),back=along(l,s-N*.3),a=Math.atan2(ahead[1]-back[1],ahead[0]-back[0]),t=Math.max(2.4,w*.62);k.save();k.translate(x,y);k.rotate(a)
+  const piece=(a,b)=>{k.save();k.beginPath();k.rect(a*N,-N,(b-a)*N,N*2);k.clip();k.shadowColor='#0007';k.shadowBlur=5*d;k.shadowOffsetY=4*d;const g=k.createLinearGradient(0,-t,0,t);g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#c9cbd0');g.addColorStop(1,'#6f737b');k.fillStyle=g;k.beginPath();k.moveTo(-N*.03,0);k.quadraticCurveTo(-N*.02,-t,N*.06,-t);k.lineTo(N*.62,-t*.8);k.lineTo(N,0);k.lineTo(N*.62,t*.8);k.lineTo(N*.06,t);k.quadraticCurveTo(-N*.02,t,-N*.03,0);k.fill();k.restore()}
+  if(l.gap){piece(-.1,.40);piece(.60,1.1)}else piece(-.1,1.1);k.fillStyle='#30343a';k.beginPath();k.ellipse(N*.075,0,N*.045,t*.38,0,0,7);k.fill();k.restore()
+ }
+ const draw=q=>{
+  const to=q*total;k.setTransform(d,0,0,d,0,0);k.clearRect(0,0,W,H);k.lineCap=k.lineJoin='round';let last=null
+  for(const l of line){
+   if(l.at>=to&&q<1)break;const end=Math.min(l.len,to-l.at);last=[l,end]
+   if(!l.gap){const m=Math.max(1,Math.ceil(end/4)),p=[];for(let i=0;i<=m;i++)p.push(along(l,end*i/m));yarn(p,end,true);continue}
+   const long=stitch*l.fine,count=Math.max(1,Math.round((l.len+long*l.gap)/(long*(1+l.gap)))),step=(l.len+long*l.gap)/count
+   for(let i=0;i<count&&i*step<end;i++){const to=Math.min(end,i*step+long),a=along(l,i*step),b=along(l,to),c=along(l,(i*step+to)/2);k.fillStyle='rgb(0 0 0/.42)';for(const p of [a,b]){k.beginPath();k.arc(p[0],p[1]+w*.1,w*.62,0,7);k.fill()}yarn([a,[(a[0]+b[0])*.2+c[0]*.6,(a[1]+b[1])*.2+c[1]*.6],b],to-i*step)}
+  }
+  if(last&&q>0)needle(...last)
+ }
+ sewn={c,draw,q:sewn?.q??0};if(calm.matches)draw(1);else sew()
+}
+// The needle moves as far as you have scrolled.
+let sewing=false,when=0
+function sew(){if(sewing||!sewn||calm.matches)return;sewing=true;when=performance.now();requestAnimationFrame(function go(now){
+ if(!sewn){sewing=false;return}const b=sewn.c.getBoundingClientRect(),last=Math.min(innerHeight*.12,innerHeight*.90-b.height*.86),to=innerHeight+scrollY>root.scrollHeight-6?1:Math.max(0,Math.min(1,(innerHeight*.74-b.top)/(innerHeight*.74-last))),far=to-sewn.q;sewn.q=Math.abs(far)<.0008?to:sewn.q+far*(1-Math.exp(-Math.min(.1,(now-when)/1000)*7));when=now
+ if(b.top<innerHeight&&b.bottom>0)sewn.draw(sewn.q);if(sewn.q!==to&&b.top<innerHeight*1.2&&b.bottom>-200)requestAnimationFrame(go);else sewing=false
+})}
+addEventListener('scroll',sew,{passive:true})
 // The same cloths as pinked swatches on a ring. They fan out when they come into view.
 function fan(k,W,H,d,cut){
  const s=W*.46,x=W*.425,y=W*.19,off=-s*.10,teeth=Math.round(s/Math.max(9,s*.034)),step=s/teeth,edge=new Path2D(),r=s*.085,n=cut.length
@@ -360,7 +447,7 @@ function fan(k,W,H,d,cut){
   });ring(-2.36,.785)
  }
 }
-const FRAG=`const int R=64;uniform vec2 size,hang,cell,look;uniform vec3 mouse,dark,light,thread,pulled;uniform float t,phone,per,soft,bend,pale;uniform vec2 rope[65];uniform vec4 snag,box,quiet[4];uniform sampler2D words;out vec4 o;
+const FRAG=`const int R=64;uniform vec2 size,hang,cell,look;uniform vec3 mouse,dark,light,thread,pulled;uniform float t,phone,per,soft,bend,pale;uniform vec2 rope[65];uniform vec4 bounds[8];uniform float yarnStart[8];uniform vec4 snag,box,quiet[4];uniform sampler2D words;out vec4 o;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 // Cloth height: long folds that hang from the top edge and travel in the wind. The same sum is in the script below.
 float fold(vec2 p){
@@ -400,8 +487,13 @@ vec3 weave(vec2 q,float close){
 float rise=1.;
 vec4 loose(vec2 p,float w,float px){
  vec4 k=vec4(0);if(snag.w<=0.||p.x<box.x||p.y<box.y||p.x>box.z||p.y>box.w)return k;
- float run=0.;
- for(int i=0;i<R;i++){
+ // Reject eight spans at a time outside their swept area, including the shadow.
+ for(int group=0;group<8;group++){
+  vec4 area=bounds[group];
+  if(p.x<area.x||p.y<area.y||p.x>area.z||p.y>area.w)continue;
+  float run=yarnStart[group];
+  for(int j=0;j<8;j++){
+  int i=group*8+j;
   vec2 a=rope[i],e=rope[i+1]-a,v=p-a;float L=length(e)+1e-6;vec2 u=e/L;
   float up=1.-abs(float(i)*2./float(R)-1.);vec2 s=v-vec2(.020,-.034)*up;
   k.w=max(k.w,smoothstep(w*(1.5+2.6*up),0.,length(s-u*clamp(dot(s,u),0.,L)))*(.66-.34*up));
@@ -410,6 +502,7 @@ vec4 loose(vec2 p,float w,float px){
   float end=min(run+at,snag.w-run-at),c=smoothstep(h+px*.5,h-px*.5,d)*smoothstep(0.,w*.9,end);
   if(c>.02&&(c>=k.x||d<h)&&c>k.x*.5){k.x=max(k.x,c);k.y=clamp(dot(v,vec2(-u.y,u.x))/h,-1.,1.);k.z=run+at;rise=smoothstep(0.,w*3.4,end);}
   run+=L;
+  }
  }
  return k;
 }
@@ -450,8 +543,8 @@ void main(){
 }`
 if(gl){
  const cloth=program(FULL,FRAG),stage=canvas.parentElement,button=document.getElementById('pull'),R=64,M=17
- let words,map,spots=[],per=190,time=0,bend=.028,snag=null,by=null,show=null,wait=1.1,still=true,cut=0
- const quiet=new Float32Array(16),glass={x:.7,y:.45,r:.18,u:0,v:0,low:0,high:1},rope=Array.from({length:M},()=>[0,0,0,0]),flat=new Float32Array(R*2+2),wide=()=>canvas.width/canvas.height
+ let layoutKey='',words,map,spots=[],per=190,time=0,bend=.028,snag=null,by=null,show=null,wait=1.1,still=true,cut=0
+ const quiet=new Float32Array(16),glass={x:.7,y:.45,r:.18,u:0,v:0,low:0,high:1},rope=Array.from({length:M},()=>[0,0,0,0]),flat=new Float32Array(R*2+2),bounds=new Float32Array(32),yarnStart=new Float32Array(8),wide=()=>canvas.width/canvas.height
  const smooth=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
  // The same folds as the shader, so the thread stays fixed to its place in the moving cloth.
  function fold(x,y){
@@ -477,7 +570,7 @@ if(gl){
   if(s.held)s.len=Math.min(most,Math.max(s.len,reach*2+.012));else s.len*=Math.exp(-dt*(3.4+1.1/(s.len+.12)))
   s.tight+=((s.held?.30+.70*s.len/most+.35*Math.max(0,Math.min(.3,d-reach))/.3:0)-s.tight)*(1-Math.exp(-dt*(s.held?14:7)))
   if(!s.held&&s.len<.014&&s.tight<.02){snag=null;return}
-  const step=s.len/(M-1),gap=1/per,n=4,h=dt/n,mid=(M-1)/2,x=s.p[0]+dx*reach,y=s.p[1]+dy*reach,round=Math.min(.0085,step*.45)
+  const step=s.len/(M-1),gap=1/per,n=Math.max(4,Math.ceil(dt/.0125)),h=dt/n,mid=(M-1)/2,x=s.p[0]+dx*reach,y=s.p[1]+dy*reach,round=Math.min(.0085,step*.45)
   for(let k=0;k<n;k++){
    for(const q of rope){const vx=(q[0]-q[2])*.985,vy=(q[1]-q[3])*.985;q[2]=q[0];q[3]=q[1];q[0]+=vx;q[1]+=vy-2.6*h*h}
    for(let j=0;j<16;j++){
@@ -501,7 +594,7 @@ if(gl){
   const wideScreen=wide()>1.1,last=spots.filter(s=>s[1]<spots.low+spots.line*.62),end=Math.max(...last.map(s=>s[0])),tail=last.filter(s=>s[0]>end-spots.line*.2)
   const foot=Math.min(...tail.map(s=>s[1])),list=any?spots:tail.filter(s=>s[1]<foot+spots.line*.10),c=list[Math.floor(Math.random()*list.length)],a=wideScreen?(wide()-c[0]>.62?-.24+.5*(c[1]<.55):-2.3):-1.35;take(c,true);const far=wideScreen?.40:Math.min(.24,Math.max(.09,c[1]-glass.foot-.03));show={auto:!any,from:time,to:[Math.cos(a)*far,Math.sin(a)*far]}
   // The glass waits next to the letter, on the side the thread runs to.
-  const by=innerWidth<700?1:.74;snag.lead=[Math.cos(a)*by,Math.sin(a)*by];if(!any)snag.soft=.42
+  const by=any?(innerWidth<700?1:.74):(innerWidth<700?1.36:1.08);snag.lead=[Math.cos(a)*by,Math.sin(a)*by];if(!any)snag.soft=.30
  }
  const place=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.height,1-(e.clientY-r.top)/r.height]}
  stage.addEventListener('pointerdown',e=>{
@@ -529,14 +622,17 @@ if(gl){
    const foot=document.querySelector('.foot').getBoundingClientRect(),title=document.querySelector('h1').getBoundingClientRect();glass.foot=1-(foot.top-all.top)/all.height;glass.low=glass.foot+.165;glass.high=1-(title.bottom-all.top)/all.height-.165
    const H=c.height,line=parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)/canvas.clientHeight,in_=Math.max(2,Math.round(line*H*.045));spots=[];for(let y=8;y<H-8;y+=3)for(let x=8;x<c.width-8;x+=3)if([0,-in_,in_].every(d=>map.data[(y*c.width+x+d)*4+3]>200&&map.data[((y+d)*c.width+x)*4+3]>200))spots.push([x/H,1-y/H])
    spots.low=Math.min(...spots.map(s=>s[1]));spots.line=line;bend=.028*Math.min(1,line/.17)
-   per=Math.round(Math.min(canvas.clientHeight/2,Math.max(canvas.clientHeight/(Math.min(innerWidth,innerHeight)<700?3:4.5),21/line)));release();snag=null;time=calm.matches?6:seconds;if(calm.matches&&still)pose()
+   per=Math.round(Math.min(canvas.clientHeight/2,Math.max(canvas.clientHeight/(Math.min(innerWidth,innerHeight)<700?3:4.5),21/line)));
+   // A change in backing resolution alone must not cut the thread.
+   const key=[canvas.clientWidth,canvas.clientHeight,document.querySelector('h1').textContent,line].join('|')
+   if(layoutKey!==key){release();snag=null;layoutKey=key;time=calm.matches?6:seconds;if(calm.matches&&still)pose()}
   },
   draw:(t,dt,w,h)=>{
    time=t
    if(show?.auto&&pointer.used&&!calm.matches)release()
    if(show){
-    const s=t-show.from,k=smooth(.25,1.9,s);if(snag&&s<4.4)snag.tip=[snag.p[0]+show.to[0]*k+.022*Math.sin(s*2.1)*k,snag.p[1]+show.to[1]*k+.03*Math.sin(s*1.4)*k]
-    else{release();wait=t+4.6}
+    const s=t-show.from,k=smooth(.25,1.9,s);if(snag&&s<5.2)snag.tip=[snag.p[0]+show.to[0]*k+.022*Math.sin(s*2.1)*k,snag.p[1]+show.to[1]*k+.03*Math.sin(s*1.4)*k]
+    else{release();wait=t+3.8}
    }else if(!pointer.used&&!calm.matches&&!snag&&t>wait)demo()
    if(snag&&dt)swing(dt)
    canvas.thread=snag&&{pink:snag.pink,len:snag.len,held:snag.held,at:snag.p}
@@ -547,11 +643,23 @@ if(gl){
    glass.u+=(-lead[0]*big-glass.u)*k;glass.v+=(-lead[1]*big-glass.v)*k;glass.x+=(goal[0]-glass.x)*k;glass.r+=(big-glass.r)*(dt?1-Math.exp(-dt*7):1);glass.y+=(goal[1]-glass.y)*k
    const at=snag?snag.p:[0,0],paper=colour('--paper'),ink=colour('--action');trace()
    let edge=[9,9,-9,-9];for(let i=0;i<=R;i++)edge=[Math.min(edge[0],flat[i*2]),Math.min(edge[1],flat[i*2+1]),Math.max(edge[2],flat[i*2]),Math.max(edge[3],flat[i*2+1])]
-   let long=0;for(let i=0;i<R;i++)long+=Math.hypot(flat[i*2+2]-flat[i*2],flat[i*2+3]-flat[i*2+1])
+   let long=0
+   if(snag)for(let g=0;g<8;g++){
+    let l=Infinity,b=Infinity,r=-Infinity,top=-Infinity
+    yarnStart[g]=long
+    for(let j=0;j<=8;j++){
+     const i=2*(g*8+j),x=flat[i],y=flat[i+1]
+     l=Math.min(l,x);b=Math.min(b,y);r=Math.max(r,x);top=Math.max(top,y)
+     if(j<8)long+=Math.hypot(flat[i+2]-x,flat[i+3]-y)
+    }
+    const pad=.004+2.35/per
+    bounds.set([l-pad,b-pad-.034,r+pad+.020,top+pad],4*g)
+   }
    cloth.use();cloth.set('size',w,h);cloth.set('t',t);cloth.set('per',per);cloth.set('phone',innerWidth<700?1:0);cloth.set('mouse',glass.x*wide(),glass.y,glass.r);cloth.set('look',glass.u,glass.v);cloth.set('soft',(snag?.soft||1)*bend/.028);cloth.set('bend',bend);cloth.set('hang',...slope(glass.x*wide()+glass.u,glass.y+glass.v))
    // Pale cloth needs less contrast between its threads, or small text gets lost in it.
    const pale=smooth(.22,.62,.30*paper[0]+.59*paper[1]+.11*paper[2]);cloth.set('pale',pale);cloth.set('dark',...paper.map(v=>v*(.74+.08*pale)));cloth.set('light',...paper.map(v=>v*(1.34-.32*pale)));cloth.set('thread',...ink);cloth.set('pulled',...(snag&&!snag.pink?paper.map(v=>Math.min(1,v*1.7+.02)):ink))
    cloth.set('snag',...at,snag?snag.tight:0,snag?long:0);cloth.set('cell',...(snag?snag.c.map(v=>Math.floor(v*per)):[-9,-9]));cloth.set('box',edge[0]-.02,edge[1]-.06,edge[2]+.04,edge[3]+.02)
+   if(snag){gl.uniform4fv(gl.getUniformLocation(cloth.p,'bounds[0]'),bounds);gl.uniform1fv(gl.getUniformLocation(cloth.p,'yarnStart[0]'),yarnStart)}
    gl.uniform4fv(gl.getUniformLocation(cloth.p,'quiet'),quiet);gl.uniform2fv(cut||=gl.getUniformLocation(cloth.p,'rope[0]'),flat);cloth.tex('words',0,words);gl.drawArrays(gl.TRIANGLES,0,3)
   }})
 }

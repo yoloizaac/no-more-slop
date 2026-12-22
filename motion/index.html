@@ -1,10 +1,6 @@
 <!doctype html><html lang="en" data-page="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><title>Make a slide, make a site · No More Slop</title><meta name="description" content="Nine moving designs. Change the words, colours and pictures in your browser, then download your own video, PowerPoint deck or web page."><meta name="robots" content="noindex"><meta name="theme-color" content="#f0e7d2"><link rel="canonical" href="https://yoloizaac.github.io/no-more-slop/motion/"><meta property="og:type" content="website"><meta property="og:site_name" content="No More Slop"><meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/motion/"><meta property="og:title" content="Make a slide, make a site"><meta property="og:description" content="Nine moving designs. Change the words, colours and pictures in your browser, then download your own video, PowerPoint deck or web page."><meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/motion/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A poster of a fox and an owl in red and blue ink. A red filter shows the words Make a site."><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style id="colours">:root{--paper:#f0e7d2;--ink:#132326;--action:#132326;--on-action:#fbf4e4;--focus:#132326;--day:#e23a1c;--night:#00798a}</style>
 <style>/*
-Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
-Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
-Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
-Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime).
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -185,6 +181,17 @@ footer{display:flex;flex-wrap:wrap;gap:0 28px;margin:clamp(76px,9vw,136px) clamp
 @media(hover:hover){.links a:hover,.hold:hover,footer a:hover,summary:hover{color:var(--day)}}
 @media(max-width:900px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(20px,4vw,64px));padding-inline:clamp(20px,4vw,64px);scroll-padding-inline:clamp(20px,4vw,64px);padding-bottom:8px}.strip .work{flex:0 0 min(68vw,300px);scroll-snap-align:start}.strip .work:nth-child(even){margin-top:0}}
 @media(max-width:700px){.work,.work.wide{grid-column:1/-1}.full .note{display:block}.more .full p{margin-top:10px}.wall{grid-template-columns:minmax(0,1fr);gap:46px 0}.asks{display:block}#examples li{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}#examples li>a{order:-1}#examples h3{margin-top:0}h1 span{max-width:4.4ch}}
+
+.work{scroll-margin-top:20px}
+.copy-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;font:600 15px Geist,Arial,sans-serif;color:inherit;letter-spacing:-.012em;cursor:pointer;border:0;padding:0;background:none}
+.copy-link svg{height:21px;width:21px;flex:none}
+.copy-link:hover{color:var(--day)}
+.strip .links{column-gap:clamp(8px,1.25vw,18px)}
+.strip .copy-link{margin-left:auto}
+.strip .copy-link span{display:none}
+#link-status:not(:empty){position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-width:max-content;max-width:94%;background:var(--ink);color:var(--paper);border-radius:4px;padding:13px 18px;z-index:10;pointer-events:none;font-weight:630;font-size:16px}
+@media(max-width:460px){.links{gap:0 16px}.links .copy-link{margin-left:auto}}
+@media(min-width:901px) and (max-width:1060px){.strip .links{font-size:16px}}
 </style></head><body><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
 <header><strong><a href="../"><svg viewBox="0 0 51 36" aria-hidden="true"><path d="M0 35 13 1h10L10 35zm14 0L27 1h10L24 35zm14 0L41 1h10L38 35z"/></svg>No More Slop</a></strong><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#slides" target="_self">Slides</a><a href="#sites" target="_self">Sites</a><a href="#examples" target="_self">Examples</a><a href="#questions" target="_self">Questions</a></nav></header>
 <div class="copy"><h1><span class="day" data-ink="red">Make a&nbsp;slide</span> <span class="night" data-ink="blue">Make a&nbsp;site</span></h1><div class="foot"><p>Nine moving designs. Change the words, colours and pictures, then download your own. Free, no account.</p><div class="actions"><a class="go" href="studio/">Make a slide</a><a class="go quiet" href="site/">Make a site</a></div></div></div>
@@ -193,18 +200,18 @@ footer{display:flex;flex-wrap:wrap;gap:0 28px;margin:clamp(76px,9vw,136px) clamp
 <main class="more">
 <section id="slides"><h2>Five slides that move.</h2><p class="lede">For a talk, a launch or a demo. Change what they say, then save a video, a PowerPoint deck or a page that plays by itself.</p><button class="hold" type="button">Pause the clips</button>
 <div class="wall">
-<article class="work full"><a class="clip" href="studio/#plate" tabindex="-1" aria-hidden="true"><video data-clip="still-points" width="1280" height="720"></video></a><div class="note"><h3>Still Points</h3><div><p>A violin bow shakes a metal plate, and 14,400 grains of sand settle where it stays quiet. Finish on a name or your own logo.</p><div class="links"><a href="studio/#plate" aria-label="Make Still Points yours">Make it yours</a></div></div></div></article>
-<article class="work"><a class="clip" href="studio/#print" tabindex="-1" aria-hidden="true"><video data-clip="fox-and-owl" width="960" height="540"></video></a><h3>Fox &amp; Owl</h3><p>Two pictures share one sheet and a lens shows them one at a time. Good for before and after.</p><div class="links"><a href="studio/#print" aria-label="Make Fox and Owl yours">Make it yours</a></div></article>
-<article class="work wide"><a class="clip" href="studio/#queue" tabindex="-1" aria-hidden="true"><video data-clip="ticket-office" width="1280" height="720"></video></a><h3>Ticket Office</h3><p>Eight customers, two ways to queue. Change the times and watch who waits.</p><div class="links"><a href="studio/#queue" aria-label="Make Ticket Office yours">Make it yours</a></div></article>
-<article class="work wide"><a class="clip" href="studio/#weave" tabindex="-1" aria-hidden="true"><video data-clip="selvedge" width="1280" height="720"></video></a><h3>Selvedge</h3><p>A cloth you can inspect thread by thread. Use your colours in three weaves, or add a photo of your own fabric.</p><div class="links"><a href="studio/#weave" aria-label="Make Selvedge yours">Make it yours</a></div></article>
-<article class="work"><a class="clip" href="studio/#record" tabindex="-1" aria-hidden="true"><video data-clip="full-circle" width="960" height="540"></video></a><h3>Full Circle</h3><p>Twelve drawings on a record run like a film. One logo is enough to make all twelve.</p><div class="links"><a href="studio/#record" aria-label="Make Full Circle yours">Make it yours</a></div></article>
+<article class="work full" id="still-points"><a class="clip" href="studio/#plate" tabindex="-1" aria-hidden="true"><video data-clip="still-points" width="1280" height="720"></video></a><div class="note"><h3>Still Points</h3><div><p>A violin bow shakes a metal plate, and 14,400 grains of sand settle where it stays quiet. Finish on a name or your own logo.</p><div class="links"><a href="studio/#plate" aria-label="Make Still Points yours">Make it yours</a></div></div></div></article>
+<article class="work" id="fox-and-owl"><a class="clip" href="studio/#print" tabindex="-1" aria-hidden="true"><video data-clip="fox-and-owl" width="960" height="540"></video></a><h3>Fox &amp; Owl</h3><p>Two pictures share one sheet and a lens shows them one at a time. Good for before and after.</p><div class="links"><a href="studio/#print" aria-label="Make Fox and Owl yours">Make it yours</a></div></article>
+<article class="work wide" id="ticket-office"><a class="clip" href="studio/#queue" tabindex="-1" aria-hidden="true"><video data-clip="ticket-office" width="1280" height="720"></video></a><h3>Ticket Office</h3><p>Eight customers, two ways to queue. Change the times and watch who waits.</p><div class="links"><a href="studio/#queue" aria-label="Make Ticket Office yours">Make it yours</a></div></article>
+<article class="work wide" id="selvedge"><a class="clip" href="studio/#weave" tabindex="-1" aria-hidden="true"><video data-clip="selvedge" width="1280" height="720"></video></a><h3>Selvedge</h3><p>A cloth you can inspect thread by thread. Use your colours in three weaves, or add a photo of your own fabric.</p><div class="links"><a href="studio/#weave" aria-label="Make Selvedge yours">Make it yours</a></div></article>
+<article class="work" id="full-circle"><a class="clip" href="studio/#record" tabindex="-1" aria-hidden="true"><video data-clip="full-circle" width="960" height="540"></video></a><h3>Full Circle</h3><p>Twelve drawings on a record run like a film. One logo is enough to make all twelve.</p><div class="links"><a href="studio/#record" aria-label="Make Full Circle yours">Make it yours</a></div></article>
 </div></section>
-<section id="sites"><h2>Four sites that react.</h2><p class="lede">Open one and put a finger on it. Each is a whole web page in a single file, with three sections under the opening.</p><button class="hold" type="button">Pause the clips</button>
+<section id="sites"><h2>Four sites that react.</h2><p class="lede">Open one, put a finger on it, then scroll. Each is a whole web page in a single file.</p><button class="hold" type="button">Pause the clips</button>
 <div class="strip">
-<article class="work"><a class="clip tall" href="cloth/" tabindex="-1" aria-hidden="true"><video data-clip="cloth" width="390" height="760"></video></a><h3>Cloth</h3><p>The headline is woven in. Pull a letter and a thread comes out.</p><div class="links"><a href="cloth/" aria-label="Open the Cloth site">Open it</a><a href="site/#cloth" aria-label="Make the Cloth site yours">Make it yours</a></div></article>
-<article class="work"><a class="clip tall" href="plate/" tabindex="-1" aria-hidden="true"><video data-clip="plate" width="390" height="760"></video></a><h3>Plate</h3><p>Tap the metal and the sand jumps into a sound pattern.</p><div class="links"><a href="plate/" aria-label="Open the Plate site">Open it</a><a href="site/#plate" aria-label="Make the Plate site yours">Make it yours</a></div></article>
-<article class="work"><a class="clip tall" href="poster/" tabindex="-1" aria-hidden="true"><video data-clip="poster" width="390" height="760"></video></a><h3>Poster</h3><p>Two messages in one print. Slide a filter to read each.</p><div class="links"><a href="poster/" aria-label="Open the Poster site">Open it</a><a href="site/#poster" aria-label="Make the Poster site yours">Make it yours</a></div></article>
-<article class="work"><a class="clip tall" href="record/" tabindex="-1" aria-hidden="true"><video data-clip="record" width="390" height="760"></video></a><h3>Record</h3><p>Spin it and twelve hares run with your hand.</p><div class="links"><a href="record/" aria-label="Open the Record site">Open it</a><a href="site/#record" aria-label="Make the Record site yours">Make it yours</a></div></article>
+<article class="work" id="cloth"><a class="clip tall" href="cloth/" tabindex="-1" aria-hidden="true"><video data-clip="cloth" width="390" height="760"></video></a><h3>Cloth</h3><p>The headline is woven in. Pull a letter and a thread comes out. Scroll, and a needle stitches the care signs.</p><div class="links"><a href="cloth/" aria-label="Open the Cloth site">Open it</a><a href="site/#cloth" aria-label="Make the Cloth site yours">Make it yours</a></div></article>
+<article class="work" id="plate"><a class="clip tall" href="plate/" tabindex="-1" aria-hidden="true"><video data-clip="plate" width="390" height="760"></video></a><h3>Plate</h3><p>Tap the metal and the sand jumps into a sound pattern. Scroll, and it settles into a record.</p><div class="links"><a href="plate/" aria-label="Open the Plate site">Open it</a><a href="site/#plate" aria-label="Make the Plate site yours">Make it yours</a></div></article>
+<article class="work" id="poster"><a class="clip tall" href="poster/" tabindex="-1" aria-hidden="true"><video data-clip="poster" width="390" height="760"></video></a><h3>Poster</h3><p>Two messages in one print. Slide a filter to read each. Scroll, and lanterns hang in both inks.</p><div class="links"><a href="poster/" aria-label="Open the Poster site">Open it</a><a href="site/#poster" aria-label="Make the Poster site yours">Make it yours</a></div></article>
+<article class="work" id="record"><a class="clip tall" href="record/" tabindex="-1" aria-hidden="true"><video data-clip="record" width="390" height="760"></video></a><h3>Record</h3><p>Turn on sound and drag the record backwards. The hares and the song follow your hand.</p><div class="links"><a href="record/" aria-label="Open the Record site">Open it</a><a href="site/#record" aria-label="Make the Record site yours">Make it yours</a></div></article>
 </div></section>
 <section id="examples"><h2>Made with it.</h2><ul class="rows" role="list">
 <li><b>0:28</b><div><h3>Quay Rooms</h3><p>The launch of an app that books rehearsal rooms. Two inboxes, one booking, one record.</p><div class="links"><a href="examples/quay-rooms.html" aria-label="Play and edit Quay Rooms">Play and edit</a></div></div><a href="examples/quay-rooms.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="clips/quay-rooms.jpg" alt="" width="960" height="540"></a></li>
@@ -213,8 +220,8 @@ footer{display:flex;flex-wrap:wrap;gap:0 28px;margin:clamp(76px,9vw,136px) clamp
 </ul></section>
 <section id="questions"><h2>Good to know.</h2><div class="asks"><div>
 <details><summary>Does it cost anything?</summary><p>No. There is no account and nothing to install.</p></details>
-<details><summary>Where do my pictures go?</summary><p>They stay in your browser. Nothing you add is uploaded. Save your project as a file if you want to keep it or open it on another device.</p></details>
-<details><summary>Which browser do I need?</summary><p>Any recent browser can show, play and edit everything here. To save a video, use Chrome or Edge on a computer.</p></details>
+<details><summary>What does a copied link share?</summary><p>It opens the original example. Your pictures, audio and edits stay in your browser. To share your version, send the downloaded file. Anyone with it can access the media you included.</p></details>
+<details><summary>Which browser do I need?</summary><p>The moving websites use WebGL 2. For video export, use Chrome or Edge on a computer. Record audio needs a browser with Web Audio support.</p></details>
 </div><div>
 <details><summary>How do I put my site online?</summary><p>Press Download page in the editor. You get one HTML file. Rename it to index.html and upload it to any web host. Open the same file in the editor again to change it.</p></details>
 <details><summary>Can visitors stop the movement?</summary><p>Yes. Every site has a pause button. People who ask their device for less motion get a still page.</p></details>
@@ -222,6 +229,7 @@ footer{display:flex;flex-wrap:wrap;gap:0 28px;margin:clamp(76px,9vw,136px) clamp
 </div></div></section>
 </main>
 <footer><span>No More Slop</span><a href="../make/">Design library</a><a href="../?view=motion#films">Short films</a><a href="https://github.com/Collaboration95/no-more-slop">Original project</a></footer>
+<div id="link-status" role="status" aria-live="polite"></div>
 <script>// Small WebGL2 helper shared by the four pages. No libraries.
 const root=document.documentElement,canvas=document.getElementById('gl');root.classList.add('js')
 // With ?opening after the address only the opening shows, and its button leads to the full page.
@@ -281,12 +289,12 @@ function printText(selector,scale,colourOf){
  c.width=Math.round(box.width*scale);c.height=Math.round(box.height*scale);k.scale(scale,scale);k.globalCompositeOperation='lighter'
  for(const el of document.querySelectorAll(selector)){
   const css=getComputedStyle(el),walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
-  k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
+  const loose=k.letterSpacing===undefined;k.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily;k.letterSpacing=css.letterSpacing==='normal'?'0px':css.letterSpacing;k.fillStyle=colourOf(el)
   const up=k.measureText('H').fontBoundingBoxAscent
   while(walk.nextNode())for(const m of walk.currentNode.data.matchAll(/\S+/g)){
    const r=document.createRange();r.setStart(walk.currentNode,m.index);r.setEnd(walk.currentNode,m.index+m[0].length)
-   // A word broken over two lines is drawn letter by letter.
-   const lines=r.getClientRects(),parts=lines.length>1?[...m[0]]:[m[0]];let i=m.index
+   // A word broken over two lines is drawn letter by letter. So is every word where a canvas cannot space letters, as on older iPhones.
+   const lines=r.getClientRects(),parts=loose||lines.length>1?[...m[0]]:[m[0]];let i=m.index
    for(const part of parts){if(parts.length>1){r.setStart(walk.currentNode,i);r.setEnd(walk.currentNode,i+part.length)}i+=part.length;const q=r.getBoundingClientRect();if(q.width)k.fillText(part,q.left-box.left,q.top-box.top+up)}
   }
  }
@@ -296,12 +304,20 @@ function point(x,y){const r=canvas.getBoundingClientRect();pointer.tx=(x-r.left)
 // Fingers: a quick swipe scrolls the page. A tap, a sideways drag or a short press moves what lies under the finger.
 // At the top of the page there is nothing above to scroll to, so there a pull downwards belongs to the letter or the record too.
 let finger=null,grip=()=>false
-const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(e.timeStamp-f.t>150||y>0&&scrollY<1)}return f.own}
+const mine=e=>{const f=finger,q=e.touches?.[0]||e;if(!f)return true;if(f.own===undefined){const x=Math.abs(q.clientX-f.x),y=q.clientY-f.y;if(x+Math.abs(y)<3)return false;f.own=x>Math.abs(y)||f.held&&(y>0&&scrollY<1||e.timeStamp-f.t>150&&Math.abs(y)<20)}return f.own}
 {const box=canvas.parentElement
  box.addEventListener('pointerdown',e=>{if(e.isPrimary)finger=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,t:e.timeStamp,held:!e.target.closest('a,button')&&grip(e)}:null},true)
  box.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||mine(e))point(e.clientX,e.clientY)})
- box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button'))point(e.clientX,e.clientY)})
- box.addEventListener('touchmove',e=>{if(finger?.held&&e.touches.length<2&&mine(e)&&e.cancelable)e.preventDefault()},{passive:false})}
+ // Touch position can update between painted frames. Do not make vertical scrolling wait for a draw.
+ box.addEventListener('pointerrawupdate',e=>{
+  if(e.pointerType==='touch'&&e.isPrimary&&finger?.own&&!calm.matches)point(e.clientX,e.clientY)
+ },{passive:true})
+ box.addEventListener('click',e=>{if(finger&&!e.target.closest('a,button')){point(e.clientX,e.clientY);pointer.x=pointer.tx;pointer.y=pointer.ty}})
+ box.addEventListener('touchmove',e=>{
+  if(!finger||e.touches.length!==1||!mine(e))return
+  point(e.touches[0].clientX,e.touches[0].clientY)
+  if(finger.held&&e.cancelable)e.preventDefault()
+ },{passive:false})}
 // Where small text and buttons sit. Everything at the right end of the header counts as one place.
 function places(...more){
  const group=[...document.querySelectorAll('.motion,.menu,nav:not(.open)')],seen=e=>e.offsetWidth,all=l=>{const r=l.filter(seen).map(e=>e.getBoundingClientRect());return r.length?new DOMRect(Math.min(...r.map(q=>q.left)),Math.min(...r.map(q=>q.top)),Math.max(...r.map(q=>q.right))-Math.min(...r.map(q=>q.left)),Math.max(...r.map(q=>q.bottom))-Math.min(...r.map(q=>q.top))):0}
@@ -327,7 +343,7 @@ function drawing(box,ratio,ms,make){
  if(c.done||calm.matches)show(1);else{show(0);watch.observe(c)}
 }
 const random=seed=>()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
-let redo=()=>{}
+let redo=()=>{},syncMotion=()=>{}
 // Runs when the fonts are in, when the window changes width, and after an edit.
 const lower=()=>{if(root.classList.contains('only'))return;fitWords();if(typeof dress==='function')dress()}
 document.fonts.ready.then(lower);{let w=innerWidth,wait;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;clearTimeout(wait);wait=setTimeout(lower,160)}})}
@@ -342,14 +358,21 @@ function hero({resize,draw,rest=6}){
  window.one=dt=>{draw(calm.matches?rest:seconds,dt,canvas.width,canvas.height)}
  const tick=now=>{
   if(!running)return
-  const dt=Math.max(0,Math.min(.05,(now-before)/1000));before=now;seconds+=dt
+  const raw=Math.max(0,(now-before)/1000),dt=Math.min(.25,raw);before=now;seconds+=dt
   const idle=!pointer.used||seconds-pointer.last>7
   if(idle){pointer.tx=.66+.2*Math.sin(seconds*.42);pointer.ty=(innerWidth<700?.38:.47)+(innerWidth<700?.13:.24)*Math.sin(seconds*.63+.6)}
   const ease=1-Math.exp(-dt*(idle?1.6:9));pointer.x+=(pointer.tx-pointer.x)*ease;pointer.y+=(pointer.ty-pointer.y)*ease
+  // Resizing clears the backing store. Always draw after a size change.
+  // React within the first second on slow devices. Do not resize through a drag.
+  slow+=raw
+  if(++count>=8&&!canvas.parentElement.classList.contains('hold')){
+   const mean=slow/count
+   if(quality>.5&&((count>=8&&mean>.075)||count>=36&&mean>.028)){
+    quality=Math.max(.5,quality*(mean>.075?.68:.84));fit();slow=count=0
+   }else if(count>=36)slow=count=0
+  }
   one(dt)
-  // Draw fewer pixels on slower machines instead of dropping frames.
-  slow+=dt;if(++count===45){if(slow/count>.024&&quality>.5){quality*=.82;fit()}slow=count=0}
-  frameId=requestAnimationFrame(tick)
+  if(running)frameId=requestAnimationFrame(tick)
  }
  const sync=()=>{
   const go=ready&&visible&&!paused&&!document.hidden&&!calm.matches&&!gl.isContextLost()
@@ -357,6 +380,7 @@ function hero({resize,draw,rest=6}){
   if(!go&&running){running=false;cancelAnimationFrame(frameId)}
   if(calm.matches&&ready)one(0)
  }
+ syncMotion=sync
  // Anyone can stop the moving background. Pressing the picture or its button starts it again. The record has its own button.
  if(!document.getElementById('spin')){
   const b=document.createElement('button'),set=off=>{paused=off;const say=(off?'Play':'Pause')+' the moving background';b.title=say;b.setAttribute('aria-label',say);b.classList.toggle('off',off);b.hidden=calm.matches;sync()}
@@ -380,6 +404,33 @@ function hero({resize,draw,rest=6}){
  const near=new IntersectionObserver(l=>l.forEach(e=>{e.target.near=e.isIntersecting;run(e.target)}),{threshold:.3});clips.forEach(v=>near.observe(v))
  holds.forEach(b=>b.onclick=()=>set(!off));document.addEventListener('visibilitychange',()=>clips.forEach(run));calm.addEventListener('change',()=>set(calm.matches))
  document.addEventListener('click',e=>{const b=e.target.closest('.motion');if(b)set(b.classList.contains('off'))});set(off)}
+
+// Only canonical demo URLs go to the clipboard. Query parameters and local edits stay here.
+{
+ const base=document.querySelector('link[rel=canonical]').href,status=document.getElementById('link-status')
+ let clear
+ function addCopy(box,title,path){
+  const button=document.createElement('button')
+  button.type='button';button.className='copy-link'
+  const hint='Copy link to '+title
+  button.title=hint;button.setAttribute('aria-label',hint)
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2"/></svg><span>Copy link</span>'
+  button.onclick=async()=>{
+   const url=new URL(path,base).href
+   try{await navigator.clipboard.writeText(url)}
+   catch{window.prompt(hint,url);return}
+   clearTimeout(clear)
+   status.textContent=title+' link copied'
+   clear=setTimeout(()=>{status.textContent=''},2300)
+  }
+  box.append(button)
+ }
+ for(const item of document.querySelectorAll('.work, #examples li')){
+  const target=item.closest('.wall')?'#'+item.id:item.querySelector('a').getAttribute('href')
+  addCopy(item.querySelector('.links'),item.querySelector('h3').textContent,target)
+ }
+ addCopy(document.querySelector('footer'),'all designs','')
+}
 const FRAG=`uniform vec2 size,look,wink;uniform vec4 gels,box;uniform vec3 dayInk,nightInk,dayGel,nightGel,paperInk;uniform vec2 ghost;uniform vec2 eyes;uniform float t,rad,tall;uniform sampler2D words,art;out vec4 o;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
@@ -426,7 +477,9 @@ vec3 sheet(vec2 p,vec2 seen){
  vec2 ink=vec2(plates(p+vec2(.0009,-.0006)).x,plates(p-vec2(.0008,.0004)).y);
  ink*=vec2(.93+.07*noise(p*310.),.93+.07*noise(p*290.+9.))*smoothstep(.0,.26,vec2(noise(p*760.),noise(p*700.+4.))+.12);
  // Under its own filter an ink almost disappears.
- ink*=1.-ghost*seen;
+ // Keep paper texture under the gel while dropping the unwanted ink from the headline.
+ vec2 type=texture(words,vec2(p.x*size.y/size.x,p.y)).rb;
+ ink*=1.-mix(ghost,vec2(.96),smoothstep(vec2(.05),vec2(.85),type))*seen;
  return paper*mix(vec3(1.),dayInk,ink.x)*mix(vec3(1.),nightInk,ink.y);
 }
 float curl(vec2 p){return .030*sin(p.x*2.1-p.y*1.3+t*.22)+.016*sin(p.x*4.3+p.y*2.2-t*.17);}
@@ -468,7 +521,10 @@ if(gl){
    words=upload(words,printText('[data-ink]',k,el=>el.dataset.ink==='red'?'#f00':'#00f'))
    const all=canvas.getBoundingClientRect(),text=n=>{const a=document.createRange();a.selectNodeContents(document.querySelector(n));return a.getBoundingClientRect()},r=text('h1 .day'),q=text('h1 .night'),em=parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)
    title={x:((Math.min(r.left,q.left)+Math.max(r.right,q.right))/2-all.left)/all.width,y:1-((r.top+q.bottom)/2+em*.28-all.top)/all.height}
-   const wide=w/h,tall=innerWidth<700||wide<1;rad=tall?Math.min(.195,wide*.42):.292;title.x=Math.max(title.x,rad*.95/wide)
+   const wide=w/h,tall=innerWidth<700||wide<1;const textWidth=Math.max(r.right,q.right)-Math.min(r.left,q.left)
+   const cover=Math.hypot(textWidth*.54,(q.bottom-r.top)*.44)/all.height
+   rad=tall?Math.min(.216,wide*.47):Math.min(.353,Math.max(.292,cover+.018))
+   title.x=Math.max(title.x,rad*.95/wide)
    const foot=1-(document.querySelector('.foot').getBoundingClientRect().top-all.top)/all.height,base=Math.max(.20,foot+.005),head=1-(Math.max(r.bottom,q.bottom)-all.top)/all.height
    const s=tall?Math.min(.56,wide*1.09,Math.max(.34,head-base+.03)):1.02;box=tall?[wide-s*.93,base,s*1.089,s]:[wide-s*1.089+.03,-.02,s*1.089,s]
    low=foot+rad+.02
@@ -477,7 +533,7 @@ if(gl){
   draw:(t,dt,w,h)=>{
    const wide=w/h,moving=pointer.used&&seconds-pointer.last<7,far=g=>Math.hypot((g.x-pointer.x)*wide,g.y-pointer.y)
    if(moving&&far(gels[1-held])<rad*.6&&far(gels[held])>rad*1.25)held=1-held
-   const tall=wide<1,spot=[0,1].map(i=>i?{x:(tall?.58:.70)+.10*Math.sin(t*.37),y:tall?Math.max(low,.44+.05*Math.sin(t*.52)):.50+.09*Math.sin(t*.52)}:{x:title.x+.03*Math.sin(t*.31+2),y:title.y+(tall?.015:.03)*Math.sin(t*.44)})
+   const tall=wide<1,spot=[0,1].map(i=>i?{x:(tall?.58:.70)+.10*Math.sin(t*.37),y:tall?Math.max(low,.44+.05*Math.sin(t*.52)):.50+.09*Math.sin(t*.52)}:{x:title.x+.008*Math.sin(t*.31+2),y:title.y+(tall?.012:.017)*Math.sin(t*.44)})
    // The free filter gives way: it moves to whichever resting place the pointer is not using.
    if(!moving)seat=1-held
    else if(Math.hypot((spot[seat].x-pointer.x)*wide,spot[seat].y-pointer.y)<rad*1.7&&Math.hypot((spot[1-seat].x-pointer.x)*wide,spot[1-seat].y-pointer.y)>rad*1.7)seat=1-seat
