@@ -47,18 +47,33 @@ const posterKit=(()=>{
     }
   ]
   const key=d=>'print-'+d.id
-  const dir=d=>d.poem?'poems/':'prints/'
+  const dir=d=>(d.set||(d.poem?'poems':'prints'))+'/'
+  // The first five sheets are 2:3. Every later one is 3:4.
+  const height=(d,width)=>Math.round(width*(d.poem||d.set?4/3:3/2))
+  const full=d=>d.poem||d.set?1800:1600
+  const sources=d=>d.sources||(d.by?[['Photo by '+d.by,d.url]]:[])
   const thumb=d=>dir(d)+d.id+'.webp'
   const photo=d=>dir(d)+d.photo+'.webp'
-  const defaults=d=>({text:d.fields.map(f=>f[1]),colours:[...d.colours],crop:[...(d.crop||[])],grain:d.poem?68:45,
+  const defaults=d=>({text:d.fields.map(f=>f[1]),colours:[...d.colours],crop:[...(d.crop||[])],grain:d.poem?68:d.set?50:45,
+    ...Object.fromEntries((d.controls||[]).map(c=>[c[0],c[4]])),
     ...(d.poem?{level:25,fade:44,dots:5,warmth:d.id==='close'?60:12,inset:true,depth:true,strokes:[]}:{})})
   const series=[
-    {id:'studies',name:'Poster studies',author:'@composedbyyou',reel:'DfGIrRLS1vb',items:designs,base:'prints/poster-studies'},
-    {id:'poems',name:'Halftone poems',author:'@charles.unemployed',reel:'DhLlZLVxGcj',items:poemSeries,base:'poems/halftone-poems'}
+    {id:'studies',name:'Poster studies',author:'@composedbyyou',reel:'DfGIrRLS1vb',items:designs,base:'prints/poster-studies',
+      covers:['night-run','make-space'],about:'Five editable interpretations with new photography.'},
+    {id:'poems',name:'Halftone poems',author:'@charles.unemployed',reel:'DhLlZLVxGcj',items:poemSeries,base:'poems/halftone-poems',
+      covers:['close','dawn'],about:'Seven photographs, seven short poems.'},
+    {id:'swiss',name:'Neo-Swiss posters',author:'@charles.unemployed',items:swissSeries,base:'swiss/neo-swiss-posters',
+      covers:['blue-hour','signal'],about:'Seven posters, built one printed layer at a time.'},
+    {id:'pairs',name:'Style pairs',author:'@charles.unemployed',items:pairSeries,base:'pairs/style-pairs',
+      covers:['cherry','two-thousandth'],about:'Four posters. Each joins two styles that already share a shape.'},
+    {id:'nights',name:'Pixel nights',author:'@borish.dwg',reel:'DhOmdjkxwBM',items:nightSeries,base:'nights/pixel-nights',
+      covers:['low-tide','slow-honey'],about:'Four sleepers, one room. The ceiling fan changes who is in the bed.'}
   ]
+  // Two of the reels came as files, so their credit opens the author’s page.
+  for(const s of series)s.source='https://www.instagram.com/'+(s.reel?'reel/'+s.reel:s.author.slice(1))+'/'
   function collection(params){
     return series.find(s=>s.items.some(d=>d.id===params.get('poster'))) ||
       series.find(s=>s.reel===params.get('reel')||s.id===params.get('series')) || series[0]
   }
-  return {designs,all:[...designs,...poemSeries],series,collection,key,thumb,photo,defaults}
+  return {designs,all:series.flatMap(s=>s.items),series,collection,key,thumb,photo,defaults,height,full,sources}
 })()

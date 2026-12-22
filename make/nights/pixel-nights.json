@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Pixel nights",
+  "theme": "linen",
+  "format": "wide",
+  "ref": null,
+  "beats": [
+    {
+      "role": "A diver and a leaking dream",
+      "title": "Low Tide",
+      "body": "The helmet is the only shiny thing in the room, so the eye lands there first. The rest of the picture is three materials and one lamp outside.",
+      "cue": "Draw the room flat, seen from the ceiling. Put someone in the bed. The room stays the same. Turn the light out. Eight tones of one purple. Let one colour in through the blinds, bent over the body. Break the soft edges into checks. Add the title at full size, so the type stays sharp. Bring in the fan. When it passes, someone else is asleep.\nReel reference by @borish.dwg",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-low-tide",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "A moth with its wings tucked in",
+      "title": "Moth Season",
+      "body": "The wings go under the blanket and over the edge of the bed. Letting a shape leave its frame makes the bed look small.",
+      "cue": "Draw the room flat, seen from the ceiling. Put someone in the bed. The room stays the same. Turn the light out. Eight tones of one purple. Let one colour in through the blinds, bent over the body. Break the soft edges into checks. Add the title at full size, so the type stays sharp. Bring in the fan. When it passes, someone else is asleep.\nReel reference by @borish.dwg",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-moth-season",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "A knight on a day off",
+      "title": "Knight Off",
+      "body": "Steel, red feather, nothing else. Each plate slides under the next, so the light finds an edge every few pixels.",
+      "cue": "Draw the room flat, seen from the ceiling. Put someone in the bed. The room stays the same. Turn the light out. Eight tones of one purple. Let one colour in through the blinds, bent over the body. Break the soft edges into checks. Add the title at full size, so the type stays sharp. Bring in the fan. When it passes, someone else is asleep.\nReel reference by @borish.dwg",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-knight-off",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "A beekeeper and an open jar",
+      "title": "Slow Honey",
+      "body": "You see the face through every other pixel of the veil. The joke is on the left: the jar tipped over hours ago.",
+      "cue": "Draw the room flat, seen from the ceiling. Put someone in the bed. The room stays the same. Turn the light out. Eight tones of one purple. Let one colour in through the blinds, bent over the body. Break the soft edges into checks. Add the title at full size, so the type stays sharp. Bring in the fan. When it passes, someone else is asleep.\nReel reference by @borish.dwg",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-slow-honey",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    }
+  ]
+}

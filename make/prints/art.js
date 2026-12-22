@@ -1,4 +1,4 @@
-// Each poster is drawn in the same 1000 × 1500 coordinate space at any output size.
+// The first set is drawn in a 1000 × 1500 space at any output size. Later sets bring their own painter.
 const posterArt=(()=>{
   let texture
   function paperGrain(){
@@ -15,9 +15,14 @@ const posterArt=(()=>{
     g.putImageData(pixels,0,0)
     return texture
   }
-  function draw(canvas,design,state,image,phase=2){
+  function draw(canvas,design,state,image,phase=design.steps.length-1){
     const c=canvas.getContext('2d',{alpha:false}),[paper,ink,accent]=state.colours,t=state.text
     c.save()
+    if(design.set){
+      ;({swiss:swissArt,pairs:pairArt,nights:nightArt})[design.set].draw(c,design,state,image,phase,paperGrain)
+      c.restore()
+      return
+    }
     if(design.poem){
       poemArt.draw(c,design,state,image,phase,paperGrain)
       c.restore()

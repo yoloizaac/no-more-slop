@@ -1,5 +1,6 @@
 """Exercise the reference picker, bookmarks and local downloads without a server."""
 import json
+import mimetypes
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
@@ -10,6 +11,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = 'https://library.invalid/'
+# A downloaded page keeps the type of each file inside it. Windows does not know these two.
+mimetypes.add_type('image/webp', '.webp')
+mimetypes.add_type('font/woff2', '.woff2')
 
 def check_gallery(page):
     cards = page.locator('#gallery .card')

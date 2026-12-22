@@ -1,11 +1,11 @@
-// A silent portrait build. Prepare the three printing passes once per design,
-// then reveal them in registration. Export and live playback share this painter.
+// A silent portrait build. Prepare the printing passes once per design, then
+// reveal them in registration. Export and live playback share this painter.
 const printMotion=(()=>{
   const seconds=3
   function passes(d,state,image){
-    return [0,1,2].map(phase=>{
+    return d.steps.map((_,phase)=>{
       const plate=document.createElement('canvas')
-      plate.width=1080;plate.height=d.poem?1440:1620
+      plate.width=1080;plate.height=posterKit.height(d,1080)
       posterArt.draw(plate,d,state,image,phase)
       return plate
     })
@@ -13,6 +13,16 @@ const printMotion=(()=>{
   const ease=t=>1-(1-Math.max(0,Math.min(1,t)))**3
   function paint(c,plates,id,t){
     const w=c.canvas.width,h=c.canvas.height
+    if(plates.length>3){
+      // A longer build lands its last layer before two seconds, where Find stills looks.
+      const beat=1.7/(plates.length-1),n=Math.max(0,Math.min(plates.length-1,Math.floor((t-.12)/beat)+1))
+      c.save()
+      c.drawImage(plates[Math.max(0,n-1)],0,0,w,h)
+      c.globalAlpha=n?ease((t-.12-(n-1)*beat)/Math.min(.15,beat*.8)):1
+      c.drawImage(plates[n],0,0,w,h)
+      c.restore()
+      return
+    }
     c.save();c.scale(w/1000,h/1500)
     function reveal(index,clip){
       c.save()
@@ -68,6 +78,8 @@ const printMotion=(()=>{
     return studioMP4.encode(config,{duration},signal,progress,(canvas,_,u,moving,frame)=>{
       const i=Math.floor(frame/(30*seconds)),t=(frame%(30*seconds))/30
       const {d,state,img}=items[i]
+      // The pixel room fills the screen, and its ceiling fan makes each change.
+      if(d.set==='nights'){nightArt.film(canvas.getContext('2d',{alpha:false}),items,i,t);return}
       if(last!==i){
         plates=passes(d,state,img);last=i
         surface.height=plates[0].height

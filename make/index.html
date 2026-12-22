@@ -12,7 +12,7 @@
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
 <link rel="stylesheet" href="make.css?v=9">
-<link rel="stylesheet" href="prints/studio.css?v=2">
+<link rel="stylesheet" href="prints/studio.css?v=3">
 <link rel="stylesheet" href="audition/style.css">
 <link rel="stylesheet" href="studies/style.css">
 </head>
@@ -305,6 +305,9 @@
     <nav id="print-series" aria-label="Poster collections">
       <a href="?for=poster">Poster studies <sup>05</sup></a>
       <a href="?for=poster&amp;series=poems">Halftone poems <sup>07</sup></a>
+      <a href="?for=poster&amp;series=swiss">Neo-Swiss posters <sup>07</sup></a>
+      <a href="?for=poster&amp;series=pairs">Style pairs <sup>04</sup></a>
+      <a href="?for=poster&amp;series=nights">Pixel nights <sup>04</sup></a>
     </nav>
     <div class="reel-heading">
       <div><p class="eyebrow" id="print-issue">Design references / 01–05</p><h1 id="print-heading">Poster <em>studies</em></h1></div>
@@ -327,6 +330,7 @@
         <div class="print-bar">
           <button id="print-prev" aria-label="Previous poster">←</button>
           <div class="switcher" id="print-steps" role="group" aria-label="Composition stage"><button>Source</button><button>Layout</button><button>Poster</button></div>
+          <div id="print-scrub" hidden><label for="print-step">Step</label><input type="range" id="print-step" min="1" max="3"><span id="print-step-at" aria-hidden="true"></span></div>
           <button id="print-next" aria-label="Next poster">→</button>
         </div>
         <div id="print-mat"><canvas id="print-canvas" width="1000" height="1500" role="img"></canvas></div>
@@ -357,7 +361,7 @@
           <div class="print-buttons">
             <button class="text-link" id="print-upload">Change photo</button>
             <input type="file" id="print-file" accept="image/jpeg,image/webp,image/png" hidden>
-            <a class="help" id="print-credit" target="_blank" rel="noopener noreferrer"></a>
+            <p class="help" id="print-credit"></p>
           </div>
           <div class="print-crop">
             <label>Horizontal<input type="range" min="0" max="100"></label>
@@ -366,6 +370,7 @@
           </div>
         </div>
         <div id="print-fields"></div>
+        <div id="print-dials" class="print-crop" hidden></div>
         <div id="poem-settings" hidden>
           <div class="print-crop">
             <label>Word height<input id="poem-level" type="range" min="18" max="47"></label>
@@ -727,7 +732,10 @@
 <script src="web/wave.js"></script>
 <script src="web/groove.js"></script>
 <script src="poems/series.js"></script>
-<script src="prints/designs.js?v=2"></script>
+<script src="swiss/series.js"></script>
+<script src="pairs/series.js"></script>
+<script src="nights/series.js"></script>
+<script src="prints/designs.js?v=3"></script>
 <script src="audition/scenes.js"></script>
 <script src="studies/art.js"></script>
 <script src="studies/guide.js"></script>
@@ -743,10 +751,15 @@
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>
 <script src="poems/art.js"></script>
-<script src="prints/art.js?v=2"></script>
-<script src="prints/motion.js?v=2"></script>
-<script src="prints/studio.js?v=3"></script>
-<script src="reel.js?v=9"></script>
+<script src="prints/press.js"></script>
+<script src="swiss/art.js"></script>
+<script src="pairs/art.js"></script>
+<script src="nights/room.js"></script>
+<script src="nights/art.js"></script>
+<script src="prints/art.js?v=3"></script>
+<script src="prints/motion.js?v=3"></script>
+<script src="prints/studio.js?v=4"></script>
+<script src="reel.js?v=10"></script>
 <script src="draft.js"></script>
 <script src="audition/print.js"></script>
 <script src="audition/analysis.js"></script>

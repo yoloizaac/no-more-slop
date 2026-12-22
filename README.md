@@ -38,6 +38,41 @@ In the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/audition/
 
 The editor processes files in your browser. Example links open the public sample. To send your work to someone else, export the project file. It contains your text and any images you included. Video exports are silent and depend on browser support.
 
+## Pixel nights · Reference by @borish.dwg
+
+[Open the four posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=nights) or [edit Low Tide](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=low-tide). In the [original reel](https://www.instagram.com/reel/DhOmdjkxwBM/), a ceiling fan sweeps across a bedroom in pixel art. Each pass leaves a different film character asleep in the same bed. Our four sleepers are a diver, a moth, a knight and a beekeeper, in a new room with new titles.
+
+There is no picture file behind these posters. Your browser gives every object in the room a height, then lets light from the window bend over it.
+
+Drag **Fan blade** to pull the blade across by hand. The sleeper from the poster before is still on its far side. Lower **Light angle** and the light reaches further into the room. Set **Dither** to zero to see the few flat colours underneath, or drag **Step** to watch the picture come together in seven steps.
+
+[Download the set](https://yoloizaac.github.io/no-more-slop/make/nights/pixel-nights.zip) for the four 1800 × 2400 JPGs, editable slide sequence, guide and film. You can also open the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/nights/pixel-nights.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/nights/pixel-nights.html) or [12-second silent film](https://yoloizaac.github.io/no-more-slop/make/nights/pixel-nights.mp4).
+
+## Neo-Swiss posters · Reference by @charles.unemployed
+
+[Open the seven posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=swiss) or [edit Press Night](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=press-night). In a reel by [Charles Liu](https://www.instagram.com/charles.unemployed/), one market poster is built in printing order: warm red, an overprint of black, the type, then a dissolve and grain. Six more posters in the same style appear at the end. Our seven use new words, pictures and motion.
+
+Drag **Step** to stop at any layer, or choose **Replay build** to watch the layers arrive. Edit the words and colours, then try the sliders below them. They change the part each poster depends on, such as the dissolve in Press Night, the sun in High Ground or the slices in Second Thoughts. High Ground, Wild Forms, Second Thoughts and Look Twice also accept your own photo.
+
+[Signal](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=signal) carries a working Code 128 barcode. Type up to 24 letters, numbers or symbols, save the PNG and scan it.
+
+[Download the set](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.zip) for the seven 1800 × 2400 JPGs, editable slide sequence, guide and film. You can also open the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.html) or [21-second silent film](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.mp4). Each editor links to the source of its picture.
+
+## Style pairs · Reference by @charles.unemployed
+
+[Open the four posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=pairs) or [edit Cherry](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=cherry). A second reel by [Charles Liu](https://www.instagram.com/charles.unemployed/) joins two styles that already share a shape. We chose new works for each pair and looked for the shape first.
+
+| Poster | Two styles | What they share |
+| --- | --- | --- |
+| [Maansteen](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=maansteen) | Dutch Golden Age and Space Age | One bright ball, lit from the left |
+| [Yūdachi](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=yudachi) | Japanese print and Swiss design | Parallel lines |
+| [Cherry](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=cherry) | Vintage type and botanical print | A ball on a thin stalk |
+| [1/2000](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=two-thousandth) | Motion study and HUD graphics | A line used as a ruler |
+
+Choose **Sources** to see the two styles, **Shared** to trace the shape and **Poster** for the result. In 1/2000, change the exposure to `1/60` and the horse blurs by the distance it would have moved.
+
+[Download the set](https://yoloizaac.github.io/no-more-slop/make/pairs/style-pairs.zip) for the four 1800 × 2400 JPGs, editable slide sequence, guide and film. You can also open the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/pairs/style-pairs.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/pairs/style-pairs.html) or [12-second silent film](https://yoloizaac.github.io/no-more-slop/make/pairs/style-pairs.mp4). Each editor links to the sources of its pictures.
+
 ## Halftone poems · Reference by @charles.unemployed
 
 [Open the seven posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=poems) or [edit Close](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close). Charles Liu’s [original reel](https://www.instagram.com/reel/DhLlZLVxGcj/) places a serif word behind a photograph that fades into paper. The pelicans appear together at 11.67 seconds. The final view at 13.90 seconds shows six variations. Our versions use new photographs, short poems and motion.
@@ -104,7 +139,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 20 slide and video plans, 12 websites and 224 visuals including 12 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 20 slide and video plans, 12 websites and 239 visuals including 27 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -156,7 +191,7 @@ Run `python tests/audition.py` to check the six directions, the pitch timings, v
 
 Run `python tests/posters.py --build` to regenerate the covers, film, five-slide deck, illustrated guide, project file and poster ZIP. Rebuild the offline library with `python make/portable.py`, then run `python tests/posters.py` for the online and offline editor checks.
 
-For the second collection, run `python tests/posters.py --poems --build`, then `python make/portable.py` and `python tests/posters.py --poems`.
+For another collection, add `--series poems`, `--series swiss`, `--series pairs` or `--series nights` to both commands. Rebuild the offline library between them.
 
 Run `python tests/reel.py` after rebuilding the offline edition. It checks manual and automatic frame selection, privacy, timestamps, PowerPoint output and the offline demo.
 

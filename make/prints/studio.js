@@ -2,16 +2,20 @@
 // the original layout. PNGs and projects include the user's local changes.
 const printStudio=(()=>{
   const {$,node,listen,copy,bookmark,route,query}=desk
-  const {key,defaults}=posterKit
+  const {key,defaults,height,full,sources}=posterKit
   let series=posterKit.series[0],designs=series.items
-  const galleryParams=()=>series.id==='poems'?{for:'poster',series:'poems'}:{for:'poster'}
+  const home=s=>s===posterKit.series[0]?{for:'poster'}:{for:'poster',series:s.id}
+  const galleryParams=()=>home(series)
   const library='https://yoloizaac.github.io/no-more-slop/make/?'
   const grid=$('print-grid'),canvas=$('print-canvas'),status=$('print-status')
   const values=new Map(),photos=new Map()
-  let active=null,source=null,ticket=0,timer=0,phase=2,painting=0,encoding
+  let active=null,source=null,ticket=0,timer=0,phase=0,painting=0,encoding
+  const last=()=>active.steps.length-1
   const link=()=>active?library+'for=poster&poster='+active.id:
-    series.id==='poems'?library+new URLSearchParams(galleryParams()):''
+    series===posterKit.series[0]?'':library+new URLSearchParams(galleryParams())
   const num=i=>String(i+1).padStart(2,'0')
+  // What the three colours are for, and what the grain slider does.
+  const inks=d=>d.set==='nights'?['Title','Night','Window','Dither']:['Paper','Ink','Accent','Grain']
   const get=d=>{
     if(!values.has(d.id))values.set(d.id,defaults(d))
     return values.get(d.id)
@@ -24,21 +28,21 @@ const printStudio=(()=>{
     $('print-jump').hidden=true
     active=source=null
   }
-  function credit(d){
-    return 'Reel reference by '+series.author+' · '+d.at+' s'+(d.by?' · Photo by '+d.by:'')
+  function credit(d,custom){
+    return ['Reel reference by '+series.author,...(d.at?[d.at+' s']:[]),...(custom?[]:sources(d).map(s=>s[0]))].join(' · ')
   }
   function arrange(params){
     series=posterKit.collection(params);designs=series.items
-    const poem=series.id==='poems'
-    $('reel-study').classList.toggle('poem-mode',poem)
+    $('reel-study').dataset.series=series.id
+    $('reel-study').classList.toggle('poem-mode',series.id==='poems')
     const [title,subtitle]=series.name.split(' ')
     $('print-heading').replaceChildren(title+' ',node('em','',subtitle))
     $('print-issue').textContent='Design references / 01–'+num(designs.length-1)
-    $('reel-source').href='https://www.instagram.com/reel/'+series.reel+'/'
-    $('reel-source').textContent='Original reel by '+series.author+' ↗'
-    $('print-about').textContent=poem?'Seven photographs, seven short poems.':'Five editable interpretations with new photography.'
+    $('reel-source').href=series.source
+    $('reel-source').textContent=(series.reel?'Original reel by ':'From a reel by ')+series.author+' ↗'
+    $('print-about').textContent=series.about
     for(const [i,b] of [...$('print-series').children].entries()){
-      const dest=i?{for:'poster',series:'poems'}:{for:'poster'}
+      const dest=home(posterKit.series[i])
       b.href=(guide.bundle?'#':'?')+new URLSearchParams(dest)
       if(posterKit.series[i]===series)b.setAttribute('aria-current','page')
       else b.removeAttribute('aria-current')
@@ -49,7 +53,7 @@ const printStudio=(()=>{
       }
     }
     $('print-play').querySelector('span').textContent='Watch all · '+designs.length*printMotion.seconds+'s'
-    $('print-deck').textContent=poem?'Make a seven-slide deck':'Make a five-slide deck'
+    $('print-deck').textContent='Make a '+{4:'four',5:'five',7:'seven'}[designs.length]+'-slide deck'
     if($('print-pack'))$('print-pack').href=series.base+'.zip'
   }
   function gallery(){
@@ -65,11 +69,12 @@ const printStudio=(()=>{
         route(params,false,{fromPrints:true})
       }
       const img=desk.thumb(key(d),'',false)
-      meta.append(node('span','eyebrow',num(i)+' / '+(d.poem?'Poem':d.at+' s')),node('span','','↗'))
+      const kind=d.poem?'Poem':d.set==='pairs'?'Pair':d.set?d.steps.length+' steps':d.at+' s'
+      meta.append(node('span','eyebrow',num(i)+' / '+kind),node('span','','↗'))
       const s=get(d)
       if(s.edited){
         const small=node('canvas')
-        small.width=500;small.height=d.poem?667:750
+        small.width=500;small.height=height(d,500)
         posterArt.draw(small,d,s,s.custom||photos.get(d.id))
         img.src=small.toDataURL('image/jpeg',.93)
       }
@@ -77,15 +82,18 @@ const printStudio=(()=>{
       grid.append(a)
     })
   }
-  function paint(n=2){
+  function paint(n){
     if(!active||active.photo&&!source)return
     phase=n
     posterArt.draw(canvas,active,get(active),source,phase)
     const mini=$('print-jump').firstChild
-    mini.height=active.poem?192:216
+    mini.height=height(active,144)
     mini.getContext('2d').drawImage(canvas,0,0,mini.width,mini.height)
     canvas.setAttribute('aria-label',active.name+' · '+active.steps[phase])
     for(const [j,b] of [...$('print-steps').children].entries())b.setAttribute('aria-pressed',String(phase===j))
+    $('print-step').value=phase+1
+    $('print-step').setAttribute('aria-valuetext',phase+1+' of '+active.steps.length)
+    $('print-step-at').textContent=num(phase)+' / '+num(last())
     $('print-instruction').textContent=active.steps[phase]
   }
   function select(n){
@@ -96,7 +104,7 @@ const printStudio=(()=>{
   function update(){
     cancelAnimationFrame(timer);cancelAnimationFrame(painting)
     get(active).edited=true
-    painting=requestAnimationFrame(()=>select(2))
+    painting=requestAnimationFrame(()=>select(last()))
     status.textContent='Edits stay in this tab. Save a PNG or add the result to a project to keep it.'
   }
   function next(delta){
@@ -109,11 +117,33 @@ const printStudio=(()=>{
   listen('print-prev',()=>next(-1))
   listen('print-next',()=>next(1))
   for(const [n,b] of [...$('print-steps').children].entries())b.onclick=()=>{tool('view');select(n)}
+  $('print-step').oninput=e=>{
+    const n=e.target.value-1
+    cancelAnimationFrame(painting)
+    painting=requestAnimationFrame(()=>select(n))
+  }
   listen('print-replay',()=>{
     tool('view')
-    if($('print-replay').textContent==='Stop'){select(2);return}
+    const end=last()
+    if($('print-replay').textContent==='Stop'){select(end);return}
     select(0)
     $('print-replay').textContent='Stop'
+    if(end>2){
+      // A longer build shows each layer for the same time, however slow the device.
+      let due=performance.now()+430
+      const layer=now=>{
+        if(now>=due){
+          if(phase===end){
+            if(active.set==='nights'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sweep(performance.now());return}
+            $('print-replay').textContent='Replay build';return
+          }
+          paint(phase+1);due=performance.now()+430
+        }
+        timer=requestAnimationFrame(layer)
+      }
+      timer=requestAnimationFrame(layer)
+      return
+    }
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
     const plates=reduce?null:printMotion.passes(active,get(active),source)
     const start=performance.now()
@@ -127,6 +157,15 @@ const printStudio=(()=>{
     }
     timer=requestAnimationFrame(step)
   })
+  // The last thing to arrive in the pixel room is the fan, so let it pass once.
+  function sweep(start){
+    timer=requestAnimationFrame(now=>{
+      const t=(now-start)/1600
+      if(t>=1){select(last());return}
+      nightArt.pass(canvas.getContext('2d'),active,get(active),Math.max(0,t))
+      sweep(start)
+    })
+  }
   new IntersectionObserver(([entry])=>{
     $('print-jump').hidden=!active||entry.isIntersecting||entry.boundingClientRect.top>=0
   }).observe($('print-mat'))
@@ -143,7 +182,7 @@ const printStudio=(()=>{
     for(const b of document.querySelectorAll('#poem-brush [data-tool]'))b.setAttribute('aria-pressed',String(mode===b.dataset.tool))
     $('brush-width').parentElement.hidden=mode==='view'
     if(mode!=='view'){
-      select(2)
+      select(last())
       const box=canvas.getBoundingClientRect()
       if(box.top<0||box.bottom>innerHeight)canvas.scrollIntoView({block:'center'})
     }
@@ -195,7 +234,9 @@ const printStudio=(()=>{
         input.rows=Math.max(2,initial.split('\n').length)
         if(initial.includes('\n'))label.title='One line per row'
       }
-      input.value=s.text[i];input.maxLength=d.poem?(multi?110:24):(multi?150:88)
+      // The later sets fit short lines to a fixed measure, so keep them near the original length.
+      const line=d.poem?24:d.set?Math.max(8,Math.min(24,initial.length*3)):88
+      input.value=s.text[i];input.maxLength=multi?(d.poem?110:150):line
       input.oninput=()=>{
         if(multi&&initial.includes('\n')){
           const lines=input.value.split('\n')
@@ -206,9 +247,18 @@ const printStudio=(()=>{
       label.append(input)
       return label
     }))
+    for(const [i,el] of [...document.querySelectorAll('.print-inks label')].entries())el.firstChild.textContent=inks(d)[i]
     for(const [i,el] of [...document.querySelectorAll('.print-inks input[type=color]')].entries()){
       el.value=s.colours[i];el.oninput=()=>{s.colours[i]=el.value;update()}
     }
+    $('print-dials').hidden=!d.controls?.length
+    $('print-dials').replaceChildren(...(d.controls||[]).map(([key,name,min,max])=>{
+      const label=node('label','',name),input=node('input')
+      input.type='range';input.min=min;input.max=max;input.value=s[key]
+      input.oninput=()=>{s[key]=+input.value;update()}
+      label.append(input)
+      return label
+    }))
     $('print-grain').value=s.grain
     $('print-grain').oninput=e=>{s.grain=+e.target.value;update()}
     $('print-image').hidden=!d.photo
@@ -216,13 +266,18 @@ const printStudio=(()=>{
       for(const [i,el] of [...$('print-image').querySelectorAll('.print-crop input')].entries()){
         el.value=s.crop[i];el.oninput=()=>{s.crop[i]=+el.value;update()}
       }
-      const credit=$('print-credit')
-      credit.href=d.url;credit.hidden=!!s.custom
-      credit.textContent='Photo by '+d.by+' ↗'
+      // A style pair is cut to fit its own pictures, so those stay as they are.
+      $('print-upload').hidden=$('print-image').querySelector('.print-crop').hidden=d.set==='pairs'
+      $('print-credit').hidden=!!s.custom
+      $('print-credit').replaceChildren(...sources(d).map(([text,url])=>{
+        const a=node('a','',text+' ↗')
+        a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+        return a
+      }))
     }
   }
   function busy(on){
-    for(const id of ['print-use','print-png','print-replay'])$(id).disabled=on
+    for(const id of ['print-use','print-png','print-replay','print-step'])$(id).disabled=on
     for(const el of $('print-steps').children)el.disabled=on
   }
   async function open(params){
@@ -240,13 +295,17 @@ const printStudio=(()=>{
     studioMP4.supported('vertical').then(config=>{
       if(token===ticket)$('print-clip').hidden=!config
     })
-    canvas.width=d.poem?1080:1000
-    canvas.height=d.poem?1440:1500
+    canvas.width=d.poem||d.set?1080:1000
+    canvas.height=height(d,canvas.width)
     document.title=d.name+' · '+series.name+' · '+series.author
-    $('print-position').textContent=num(designs.indexOf(d))+' / '+num(designs.length-1)+'  ·  '+d.at+' s  ·  '+d.technique
+    $('print-position').textContent=[num(designs.indexOf(d))+' / '+num(designs.length-1),...(d.at?[d.at+' s']:[]),d.technique].join('  ·  ')
     $('print-name').textContent=d.name
     $('print-why').textContent=d.why
-    $('print-steps').firstElementChild.textContent=d.photo?'Photo':'Type'
+    const names=d.set==='pairs'?['Sources','Shared']:[d.photo?'Photo':'Type','Layout']
+    names.forEach((name,i)=>{$('print-steps').children[i].textContent=name})
+    $('print-steps').hidden=d.steps.length>3
+    $('print-scrub').hidden=!$('print-steps').hidden
+    $('print-step').max=d.steps.length
     bookmark(key(d),false,$('print-save'))
     controls(d,s)
     busy(true);canvas.style.visibility='hidden'
@@ -260,11 +319,12 @@ const printStudio=(()=>{
       }
       await document.fonts.load('700 100px Geist')
       if(d.poem)await document.fonts.load('700 20px "Courier Prime"')
+      if(d.set)await press.ready(d.set)
       await document.fonts.ready
       if(token!==ticket)return
       source=s.custom||photos.get(d.id)
-      select(2);busy(false);canvas.style.visibility=''
-      status.textContent='PNG · '+(d.poem?'1800':'1600')+' × 2400. Reference links leave out your edits.'
+      select(last());busy(false);canvas.style.visibility=''
+      status.textContent='PNG · '+full(d)+' × 2400. Reference links leave out your edits.'
     }catch{
       if(token===ticket)status.textContent='The design could not load. Reopen the poster or try a local photo.'
     }
@@ -289,16 +349,16 @@ const printStudio=(()=>{
   })
   listen('print-prompt',()=>{
     const d=active,s=get(d)
-    copy(['Create a vertical '+(d.poem?'3:4':'2:3')+' poster for the supplied subject.',d.prompt,
-      'Paper, ink and accent colours: '+s.colours.join(', ')+'.',
-      ...d.fields.map(([name],i)=>name+' — '+s.text[i]),
-      'Keep the text editable. Include an unclipped '+(d.poem?'1800':'1600')+' × 2400 PNG.',
-      'Reference by '+series.author+' at '+d.at+' seconds. '+link()].join('\n'),'Poster prompt copied')
+    copy(['Create a vertical '+(d.poem||d.set?'3:4':'2:3')+' poster for the supplied subject.',d.prompt,
+      inks(d)[0]+', '+inks(d).slice(1,3).join(' and ').toLowerCase()+' colours: '+s.colours.join(', ')+'.',
+      ...d.fields.map(([name],i)=>name+': '+s.text[i]),
+      'Keep the text editable. Include an unclipped '+full(d)+' × 2400 PNG.',
+      'Reference by '+series.author+(d.at?' at '+d.at+' seconds':'')+'. '+link()].join('\n'),'Poster prompt copied')
   })
   function output(){
-    select(2)
+    select(last())
     const el=node('canvas')
-    el.width=active.poem?1800:1600;el.height=2400
+    el.width=full(active);el.height=2400
     posterArt.draw(el,active,get(active),source)
     return el
   }
@@ -334,10 +394,10 @@ const printStudio=(()=>{
   function shot(d){
     const s=get(d)
     const beat={role:d.technique,title:d.name,body:d.why,art:key(d),layout:'feature',seconds:5,
-      cue:d.steps.join(' ')+'\n'+credit(s.custom?{...d,by:null}:d)}
+      cue:d.steps.join(' ')+'\n'+credit(d,s.custom)}
     if(s.edited){
       const plate=node('canvas')
-      plate.width=1200;plate.height=d.poem?1600:1800
+      plate.width=1200;plate.height=height(d,1200)
       posterArt.draw(plate,d,s,s.custom||photos.get(d.id))
       beat.photo=plate.toDataURL('image/jpeg',.91)
     }

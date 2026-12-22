@@ -5,8 +5,12 @@
 #print-series sup{font:var(--mono);font-size:11px;color:var(--red);vertical-align:super}
 #reel-study.editing-print #print-series{display:none}
 #print-film{display:block;width:100%;max-height:65svh;background:#151515}
-.poem-mode #print-canvas,.poem-mode .print-tile img,.poem-mode #print-jump canvas{aspect-ratio:3/4}
-.poem-mode #print-jump canvas{height:auto}
+/* The first set is 2:3. Every later one is 3:4. */
+#reel-study:not([data-series=studies]) :is(#print-canvas,.print-tile img,#print-jump canvas){aspect-ratio:3/4}
+#reel-study:not([data-series=studies]) #print-jump canvas{height:auto}
+#print-scrub{display:flex;align-items:center;gap:12px;flex:1;max-width:430px;font-size:14px;color:var(--muted)}
+#print-scrub input{flex:1}
+#print-step-at{font:var(--mono);color:var(--ink);white-space:nowrap}
 #print-canvas.painting{cursor:crosshair;touch-action:none;outline:2px solid var(--red);outline-offset:3px}
 #poem-settings,#poem-brush{border-block:1px solid var(--rule);padding:13px 0;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
 #poem-brush{margin:10px 0 0;padding:6px 0 11px}
@@ -17,17 +21,23 @@
 #poem-brush input{width:auto;flex:1}
 #poem-brush p{margin:0}
 .poem-mode #print-image .print-buttons{gap:8px;flex-wrap:wrap}
-.poem-mode #print-credit{max-width:100%;overflow-wrap:anywhere}
 .poem-mode #print-fields label:first-child{grid-column:1/-1}
 .poem-mode #print-fields label:nth-child(2),.poem-mode #print-fields label:nth-child(3){grid-column:span 1}
 .poem-mode #print-fields label:last-child{grid-column:1/-1}
 .poem-mode #print-fields textarea{font-size:14px;min-height:84px}
 .poem-mode #print-stage:has(#poem-brush:not([hidden])) #print-canvas{max-height:min(58svh,800px)}
+@media(min-width:721px){
+ :is([data-series=pairs],[data-series=nights]) #print-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:871px){
+ :is([data-series=swiss],[data-series=pairs],[data-series=nights]) #print-fields label:first-child{grid-column:1/-1}
+ :is([data-series=swiss],[data-series=pairs],[data-series=nights]) #print-fields label:last-child:not(:has(textarea)){grid-column:auto}
+}
 @media(min-width:960px){
- .poem-mode #print-grid{grid-template-columns:2.24fr repeat(3,minmax(0,1fr));gap:28px clamp(16px,1.7vw,29px)}
- .poem-mode .print-tile:first-child{grid-row:span 2}
- .poem-mode .print-tile:first-child h2{font-size:clamp(30px,2.85vw,48px)}
- .poem-mode .print-tile:first-child p{font-size:17px}
+ :is(.poem-mode,[data-series=swiss]) #print-grid{grid-template-columns:2.24fr repeat(3,minmax(0,1fr));gap:28px clamp(16px,1.7vw,29px)}
+ :is(.poem-mode,[data-series=swiss]) .print-tile:first-child{grid-row:span 2}
+ :is(.poem-mode,[data-series=swiss]) .print-tile:first-child h2{font-size:clamp(30px,2.85vw,48px)}
+ :is(.poem-mode,[data-series=swiss]) .print-tile:first-child p{font-size:17px}
 }
 #print-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,30px);margin:30px 0}
 .print-tile{display:block;min-width:0}
@@ -57,14 +67,16 @@
 #print-mat{margin:12px 0;display:grid;place-items:center;background:#e9e6df;padding:clamp(14px,2vw,34px);border-radius:4px}
 #print-canvas{display:block;aspect-ratio:2/3;max-width:100%;width:auto;height:auto;max-height:min(69svh,860px);box-shadow:0 8px 19px #23190929,0 1px 3px #23190920}
 #print-instruction{font-size:15px;color:var(--muted);max-width:50ch}
-#print-replay,#print-credit{flex:none}
+#print-replay{flex:none}
 #print-inspector{min-width:0;align-self:start;padding-top:10px}
 #print-inspector h2{margin:13px 0 15px;font-size:clamp(41px,4.6vw,73px)}
 #print-why{font-size:clamp(16px,1.26vw,20px);max-width:48ch;letter-spacing:-.028em;text-wrap:pretty}
 .print-buttons{flex-wrap:wrap;gap:8px 14px;margin:20px 0}
-#print-image,.print-inks,#print-fields{border-top:1px solid var(--rule);padding:17px 0}
-#print-image .print-buttons{margin:0 0 12px;justify-content:space-between}
-#print-credit{text-decoration:underline;text-underline-offset:3px}
+#print-image,.print-inks,#print-fields,#print-dials{border-top:1px solid var(--rule);padding:17px 0}
+#print-image .print-buttons{margin:0;justify-content:space-between}
+#print-image .print-crop{margin-top:12px}
+#print-credit{display:grid;gap:6px;max-width:100%;overflow-wrap:anywhere}
+#print-credit a{text-decoration:underline;text-underline-offset:3px}
 .print-crop label,.print-inks label{font-size:13px;flex:1;min-width:0}
 .print-crop input,.print-inks input{display:block;margin:4px 0 0;cursor:pointer}
 .print-inks input[type=color]{background:transparent;border:0;padding:0;height:33px}
@@ -72,7 +84,7 @@
 #print-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #print-fields label{display:grid;align-content:start;gap:5px;color:var(--muted);font-size:13px;min-width:0}
 #print-fields label:has(textarea),#print-fields label:last-child:nth-child(odd){grid-column:1/-1}
-#print-fields :is(input,textarea){color:var(--ink);font-size:15px;padding:9px;min-width:0}
+#print-fields :is(input,textarea){color:var(--ink);font-family:Geist,Arial,"Noto Sans JP",sans-serif;font-size:15px;padding:9px;min-width:0}
 #print-save{display:inline-flex;align-items:center;gap:6px}
 #print-save[aria-pressed=true] svg{fill:var(--ink)}
 #print-status{margin-top:13px}
@@ -92,15 +104,17 @@
  #print-fields label{grid-column:1/-1}
 }
 @media(max-width:720px){
- #print-series{margin-bottom:16px}
- #print-series a{font-size:13px}
+ #print-series{margin-bottom:16px;display:grid;grid-template-columns:repeat(2,max-content);gap:0 30px}
+ #print-series a{font-size:13px;padding-top:11px}
+ #print-scrub{gap:9px;font-size:13px}
+ #print-scrub input{min-height:44px}
  .poem-mode #print-fields label:nth-child(n){grid-column:1/-1}
  #poem-brush .switcher button{font-size:13px;padding-inline:9px}
  #poem-brush .print-bar{flex-wrap:wrap}
  #poem-settings .print-crop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .poem-mode #print-grid .print-tile:first-child{grid-column:1/-1}
- .poem-mode #print-grid .print-tile:first-child h2{font-size:25px}
- .poem-mode #print-grid .print-tile:first-child img{max-height:55svh;object-fit:contain;background:#ecebe4}
+ :is(.poem-mode,[data-series=swiss]) #print-grid .print-tile:first-child{grid-column:1/-1}
+ :is(.poem-mode,[data-series=swiss]) #print-grid .print-tile:first-child h2{font-size:25px}
+ :is(.poem-mode,[data-series=swiss]) #print-grid .print-tile:first-child img{max-height:55svh;object-fit:contain;background:#ecebe4}
  #print-series sup{font-size:10px}
  #print-jump:not([hidden]){position:sticky;display:flex;justify-content:center;gap:19px;align-items:center;width:100%;top:0;z-index:4;background:var(--paper);padding:8px;border-top:1px solid var(--rule);font-size:14px;font-weight:570}
  #print-jump canvas{width:58px;height:87px;box-shadow:0 2px 6px #23190920}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "Style pairs",
+  "theme": "linen",
+  "format": "wide",
+  "ref": null,
+  "beats": [
+    {
+      "role": "Dutch Golden Age and Space Age",
+      "title": "Maansteen",
+      "body": "A pearl and the Moon are the same drawing: one bright ball, lit from the left. Swap one for the other and the portrait changes scale.",
+      "cue": "Put the two styles side by side. Trace what both already have: one bright ball, lit from the left. Hang the Moon where the pearl was. The light still agrees.\nReel reference by @charles.unemployed · Painting by Johannes Vermeer, public domain · Moon map by NASA’s Scientific Visualization Studio",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-maansteen",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "Japanese print and Swiss design",
+      "title": "Yūdachi",
+      "body": "Hiroshige drew rain as ruled lines. Swiss designers built letters from them. Here the same lines spell the word, then fall on the bridge.",
+      "cue": "Put the two styles side by side. Trace what both already have: parallel lines. Let the rain spell the word, then fall into the print.\nReel reference by @charles.unemployed · Print by Utagawa Hiroshige, Art Institute of Chicago, public domain",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-yudachi",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "Vintage type and botanical print",
+      "title": "Cherry",
+      "body": "A Bodoni r ends in a ball on a hairline. A cherry is a ball on a stalk. Put one in place of the other and the word grows its own fruit.",
+      "cue": "Put the two styles side by side. Trace what both already have: a ball on a thin stalk. Let the letters fruit, and let the leaves in between them.\nReel reference by @charles.unemployed · Watercolour by William Henry Prestele, USDA, public domain",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-cherry",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    },
+    {
+      "role": "Motion study and HUD graphics",
+      "title": "1/2000",
+      "body": "Muybridge’s wires, 27 inches apart, set the columns. Type 1/60 as the exposure and the horse blurs by the distance it would have moved.",
+      "cue": "Put the two styles side by side. Trace what both already have: lines that measure. Turn the wires into the grid and read the picture off it.\nReel reference by @charles.unemployed · Photographs by Eadweard Muybridge, public domain",
+      "voice": "",
+      "seconds": 5,
+      "art": "print-two-thousandth",
+      "layout": "feature",
+      "second": "",
+      "photo": "",
+      "sketch": "",
+      "view": 0,
+      "angle": 0,
+      "pose": 0.82
+    }
+  ]
+}

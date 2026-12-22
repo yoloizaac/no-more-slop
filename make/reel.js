@@ -23,8 +23,7 @@ const reelStudy=(()=>{
     $('reel-demo').setAttribute('aria-label','Watch '+set.name)
     if(!$('reel-tools').hidden){
       $('sample-covers').replaceChildren()
-      const covers=set.id==='poems'?['close','dawn']:['night-run','make-space']
-      for(const name of covers)$('sample-covers').append(desk.thumb('print-'+name,'',false))
+      for(const name of set.covers)$('sample-covers').append(desk.thumb('print-'+name,'',false))
     }
   }
   function pause(){
