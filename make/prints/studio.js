@@ -353,7 +353,7 @@ const printStudio=(()=>{
       inks(d)[0]+', '+inks(d).slice(1,3).join(' and ').toLowerCase()+' colours: '+s.colours.join(', ')+'.',
       ...d.fields.map(([name],i)=>name+': '+s.text[i]),
       'Keep the text editable. Include an unclipped '+full(d)+' × 2400 PNG.',
-      'Reference by '+series.author+(d.at?' at '+d.at+' seconds':'')+'. '+link()].join('\n'),'Poster prompt copied')
+      'Reference by '+series.author+(d.at?' at '+d.at+' seconds':'')+'. '+link(),...termChecks(true)].join('\n'),'Poster prompt copied')
   })
   function output(){
     select(last())

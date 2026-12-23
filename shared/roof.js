@@ -4,7 +4,7 @@
   // The offline copy carries this script inside the page, so its links go to the website.
   const root=src?new URL('../',src).href:live
   const here=src?location.href.split(/[?#]/)[0].slice(root.length).replace(/index\.html$/,''):'make/'
-  const kinds={slides:'Slides',website:'Websites',poster:'Posters',app:'App styles',animation:'Animations',video:'Videos'}
+  const kinds={slides:'Slides',website:'Websites',poster:'Posters',app:'App styles',animation:'Animations',video:'Videos',term:'Design terms'}
   const formats={slides:'slides',website:'website',poster:'poster',hackathon:'video',explainer:'video',launch:'video',video:'video'}
   const host=document.createElement('no-more-slop'),shadow=host.attachShadow({mode:'open'}),$=c=>shadow.querySelector(c)
   const safe=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')
@@ -35,9 +35,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
 .none{padding:16px 10px}
 .quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1100px){.brand{font-size:22px;gap:9px}.brand svg{width:32px}.bar{gap:18px}nav{gap:18px}:host{font-size:15px}.find{width:44px;padding:0;justify-content:center}.find span{display:none}}
-@media(max-width:860px){
+@media(max-width:900px){
  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}
- nav{order:3;flex:0 0 100vw;margin-inline:-4.5vw;padding-inline:4.5vw;gap:clamp(14px,4vw,26px);overflow-x:auto;scrollbar-width:none}
+ nav{order:3;flex:0 0 100vw;margin-inline:-4.5vw;padding-inline:4.5vw 40px;gap:clamp(14px,4vw,26px);overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 40px),#0000)}
 }
 @media(max-width:560px){dialog{top:12px;max-height:calc(100dvh - 24px)}.field input{font-size:18px}.list em{display:none}}
 </style>
@@ -59,6 +59,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
       ...c.moves.map(x=>item('animation',x.group,x,x.use,'move motion')),
       ...c.templates.map(x=>item(x.format,'Ready to edit',x,x.why,'template download')),
       ...c.films.map(x=>item('video','Short film',x,x.why)),
+      ...c.terms.map(x=>item('term',x.group,x,x.what,[x.check,...x.tags].join(' '))),
       ...c.collection.map(x=>({...item('slides',x.group,x,'Animated slides, '+x.group.toLowerCase(),x.type+' motion animation'),deck:true}))
     ]
   }).catch(()=>{loading=null;return items=null})
@@ -103,7 +104,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
     const q=new URLSearchParams(location.search)
     const now=!here?q.get('show')??(q.has('group')&&!q.has('view')?'slides':null):here==='make/'?formats[q.get('for')]:
       /^styles\//.test(here)?'app':/^moves\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^motion\/site/.test(here)?'website':
-      /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':null
+      /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':/^terms\//.test(here)?'term':null
     for(const a of shadow.querySelectorAll('nav a')){if(a.dataset.kind===now){a.setAttribute('aria-current',here?'true':'page');$('nav').scrollLeft=a.offsetLeft-$('nav').clientWidth/2}else a.removeAttribute('aria-current')}
   }
   addEventListener('popstate',mark);addEventListener('click',()=>setTimeout(mark))

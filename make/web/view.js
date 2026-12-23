@@ -60,7 +60,8 @@ const webView=(()=>{
       ...site.views.map(([title,cue],i)=>(i+1)+'. '+title+'. '+cue),
       '', 'Start with '+site.views[index][0].toLowerCase()+'. Show desktop and phone versions. Keep labels readable, preserve the main subject when cropping and avoid horizontal page scrolling.',
       'Connect every control to a working state. Include keyboard focus and reduced motion support. Mark sample content and leave out unsupported claims.',
-      'Deliver the HTML, CSS and JavaScript in a single working file.'
+      'Deliver the HTML, CSS and JavaScript in a single working file.',
+      ...termChecks()
     ].join('\n')
   }
   function resetFrame(){

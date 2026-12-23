@@ -122,6 +122,8 @@ header span,.small,#tip,.intro p,footer{color:var(--sub)}
 header a,header button{font-weight:590;text-decoration:none;min-height:42px;display:inline-flex;align-items:center}
 .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,28%);gap:3.2%;align-items:start;margin-top:28px}
 .work>*{min-width:0}
+/* The list of studies is written by the script below. Show what comes after it once its height is known. */
+.work:has(#designs:empty)>article,.work:has(#designs:empty)~*{visibility:hidden}
 aside{grid-column:2;grid-row:1}article{grid-column:1;grid-row:1}
 h1,h2{font-weight:610;font-size:clamp(34px,3.6vw,59px);line-height:1.04;letter-spacing:-.065em}
 em{font:italic 1.06em/1 Georgia,serif;letter-spacing:-.07em}

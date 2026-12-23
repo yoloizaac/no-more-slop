@@ -7,8 +7,8 @@ from make import HOST, ROOT, local_page
 
 PAGES = {'': None, 'make/': None, 'make/?for=website': 'website', 'make/glass/': 'poster', 'styles/': 'app',
          'moves/': 'animation', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
-         'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
-KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video')
+         'terms/': 'term', 'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
+KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video', 'term')
 FOCUS = 'document.activeElement.shadowRoot?.activeElement?.tagName'
 
 
@@ -22,7 +22,7 @@ def check(browser, width):
         now = header.locator('nav [aria-current]')
         assert (now.get_attribute('data-kind') if now.count() else None) == kind, path
         assert not kind or now.evaluate('a=>a.getBoundingClientRect().right<=innerWidth'), (width, path)
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width, path)
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width'), (width, path)
 
     # The front page lists every item in the catalog, plus the six newest studies.
     catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
@@ -38,7 +38,7 @@ def check(browser, width):
         assert header.locator('nav [aria-current]').get_attribute('data-kind') == kind
         assert not page.locator('.feature').is_visible()
         counts.append(total())
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width, kind)
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width'), (width, kind)
     assert sum(counts) == everything, counts
     page.locator('#kinds button', has_text='Posters').click()
     page.locator('#filter').fill('cherry')
@@ -65,7 +65,7 @@ def check(browser, width):
     header.locator('.find').click()
     assert page.evaluate(FOCUS) == 'INPUT'
     for words, link in (('bento', 'styles/#bento'), ('hold to', 'moves/#hold'), ('cherry', 'poster=cherry'),
-                        ('swarm', 'v5-swarm/'), ('corvid', 'ref=corvid'), ('record', 'motion/record/')):
+                        ('swarm', 'v5-swarm/'), ('corvid', 'ref=corvid'), ('record', 'motion/record/'), ('line height', 'terms/#leading')):
         page.keyboard.press('Control+A')
         page.keyboard.type(words)
         header.locator(f'.list a[href*="{link}"]').first.wait_for()

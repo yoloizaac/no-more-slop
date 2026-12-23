@@ -38,7 +38,7 @@ def film(page, second):
         page.locator(f'[data-cut={key}]').click()
         ready(page, t)
         assert page.locator('#save').get_attribute('href') == key + '.mp4'
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("document.documentElement.scrollWidth <= screen.width")
         assert not page.locator('#error').is_visible()
     page.locator('#copy').click()
     assert f'/{path}/?cut=screen&at={t:.3f}' in page.evaluate('window.clip')

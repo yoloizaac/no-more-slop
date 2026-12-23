@@ -101,7 +101,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 [hidden]{display:none!important}
 html{background:var(--paper);color:var(--ink);font-family:Geist,Arial,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
-@supports(height:1svh){.hero{--print-height:calc(100svh - 77px)}@media(max-width:860px){.hero{--print-height:calc(100svh - 99px)}}}
+@supports(height:1svh){.hero{--print-height:calc(100svh - 77px)}@media(max-width:900px){.hero{--print-height:calc(100svh - 99px)}}}
 .hero{touch-action:pan-y pinch-zoom;position:relative;min-height:100vh;min-height:var(--print-height,100svh);display:grid;grid-template-rows:auto 1fr;overflow:hidden;isolation:isolate}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y pinch-zoom}
 header{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px);font-size:15px;font-weight:560}
@@ -198,7 +198,7 @@ footer{display:flex;flex-wrap:wrap;gap:0 28px;margin:clamp(76px,9vw,136px) clamp
 #link-status:not(:empty){position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-width:max-content;max-width:94%;background:var(--ink);color:var(--paper);border-radius:4px;padding:13px 18px;z-index:10;pointer-events:none;font-weight:630;font-size:16px}
 @media(max-width:460px){.links{gap:0 16px}.links .copy-link{margin-left:auto}}
 @media(min-width:901px) and (max-width:1060px){.strip .links{font-size:16px}}
-</style></head><body><script src="../shared/roof.js"></script><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
+</style><script>document.documentElement.classList.add('js') // Fold the menu before the first paint</script></head><body><script src="../shared/roof.js"></script><section class="hero"><canvas id="gl" aria-hidden="true"></canvas>
 <header><strong>Templates</strong><button class="menu" aria-expanded="false" aria-controls="nav">On this page</button><nav id="nav"><a href="#slides" target="_self">Slides</a><a href="#sites" target="_self">Sites</a><a href="#examples" target="_self">Examples</a><a href="#questions" target="_self">Questions</a></nav></header>
 <div class="copy"><h1><span class="day" data-ink="red">Make a&nbsp;slide</span> <span class="night" data-ink="blue">Make a&nbsp;site</span></h1><div class="foot"><p>Nine moving designs. Change the words, colours and pictures, then download your own. Free, no account.</p><div class="actions"><a class="go" href="studio/">Make a slide</a><a class="go quiet" href="site/">Make a site</a></div></div></div>
 <!-- Two pictures side by side in one file: the left half prints in the day ink, the right half in the night ink. -->

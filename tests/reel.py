@@ -25,7 +25,7 @@ def check(browser, width, target):
     page.wait_for_function("document.querySelector('#reel-note').textContent.includes('could not')")
     el('#reel-file').set_input_files(ROOT/'make/examples/pip-and-side-room.mp4')
     page.wait_for_selector('#pin-frame:enabled')
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
     for time in [14, 2, 8, 8]:
         el('#reel-film').evaluate("""(v,time)=>new Promise(done=>{
             v.addEventListener('seeked',done,{once:true})

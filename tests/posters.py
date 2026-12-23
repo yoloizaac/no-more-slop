@@ -184,7 +184,7 @@ def interact(page,folder,offline=False):
     def image():
         return page.evaluate("""()=>document.getElementById('print-canvas').toDataURL('image/jpeg',.5)""")
     for i,key in enumerate(KEYS):
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert page.evaluate("document.documentElement.scrollWidth<=screen.width")
         assert 'poster='+key in page.url
         page.wait_for_selector('#print-png:enabled')
         stages=[]
@@ -257,7 +257,7 @@ def check_poems(page,folder,offline=False):
     for key in POEMS:
         el('#print-png:enabled').wait_for()
         assert 'poster='+key in page.url
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
         renders=[]
         for button in el('#print-steps button').all():
             button.click()
@@ -284,6 +284,7 @@ def check_poems(page,folder,offline=False):
     el('#print-prompt').click()
     prompt=page.evaluate('window.clip')
     assert 'Private words' in prompt and '1800 × 2400' in prompt and '@charles.unemployed' in prompt
+    assert prompt.split('Before you finish, check these details')[1].count('\n- ')==9 and 'Touch target' not in prompt
     el('#reel-share').click()
     assert page.evaluate('window.clip')=='https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close'
     el('#print-file').set_input_files(ROOT/'make/web/images/lake.webp')
@@ -347,7 +348,7 @@ def check_sheets(page,folder,offline,name):
     assert author in el('#reel-source').inner_text()
     el('#reel-share').click()
     assert page.evaluate('window.clip').endswith('?for=poster&series='+name)
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
     def image():
         return page.evaluate("""async()=>{
             await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
@@ -361,7 +362,7 @@ def check_sheets(page,folder,offline,name):
     for key in keys:
         el('#print-png:enabled').wait_for()
         assert 'poster='+key in page.url
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),key
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width'),key
         design=page.evaluate('id=>{const {steps,photo,controls}=posterKit.all.find(d=>d.id===id);return {steps,photo,controls}}',key)
         steps=design['steps']
         long=len(steps)>3

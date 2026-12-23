@@ -1,6 +1,6 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
- "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.",
+ "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. Before you finish, check the work against every entry in terms that suits it.",
  "count": 50,
  "references": [
   {
@@ -4579,6 +4579,376 @@
    "why": "A short film set in Sengkang at 1:14 am. 24 seconds.",
    "url": "https://yoloizaac.github.io/no-more-slop/last-light/",
    "image": "https://yoloizaac.github.io/no-more-slop/last-light/window.jpg"
+  }
+ ],
+ "terms": [
+  {
+   "id": "kerning",
+   "name": "Kerning",
+   "group": "Letters and lines",
+   "what": "The space between one pair of letters.",
+   "check": "Keep the font’s own kerning on. In logos and big headlines, move pairs such as AV, To and We by hand until every gap looks equal.",
+   "code": "h1 { font-kerning: normal }\n.logo .v { margin-left: -.04em }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "letter",
+    "gap",
+    "spacing",
+    "logo",
+    "pair"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#kerning",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/kerning.webp"
+  },
+  {
+   "id": "tracking",
+   "name": "Tracking",
+   "group": "Letters and lines",
+   "what": "The space across a whole run of letters.",
+   "check": "Tighten big type by 2 to 5%. Open up small capitals by 5 to 10%. Leave body text alone.",
+   "code": "h1 { letter-spacing: -.04em }\n.label { letter-spacing: .08em }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "letter-spacing",
+    "gap",
+    "capitals",
+    "uppercase"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#tracking",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/tracking.webp"
+  },
+  {
+   "id": "leading",
+   "name": "Leading",
+   "group": "Letters and lines",
+   "what": "The distance from one line of text to the next.",
+   "check": "Give body text a line height of 1.4 to 1.6. Bring headlines down to between 1 and 1.15.",
+   "code": "p  { line-height: 1.5 }\nh1 { line-height: 1.05 }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "line",
+    "height",
+    "line-height",
+    "spacing"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#leading",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/leading.webp"
+  },
+  {
+   "id": "x-height",
+   "name": "x-height",
+   "group": "Letters and lines",
+   "what": "How tall the small letters of a font are, measured on an x.",
+   "check": "Two fonts at the same size can look like different sizes. When they share a line, match their x-heights. In CSS, font-size-adjust does it for you.",
+   "code": "/* .53 is the x-height of Geist */\nbody { font-size-adjust: .53 }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "font",
+    "size",
+    "mismatch",
+    "pairing"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#x-height",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/x-height.webp"
+  },
+  {
+   "id": "line-length",
+   "name": "Line length",
+   "group": "Letters and lines",
+   "what": "How many letters fit on one line, spaces included.",
+   "check": "Keep paragraphs between 45 and 75 letters a line. One ch is the width of a zero and most letters are narrower, so in Geist 45ch holds about 65 letters.",
+   "code": "p { max-width: 45ch }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "width",
+    "measure",
+    "characters",
+    "column",
+    "readable"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#line-length",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/line-length.webp"
+  },
+  {
+   "id": "widow",
+   "name": "Widow",
+   "group": "Letters and lines",
+   "what": "One word left alone on the last line.",
+   "check": "Break headlines so their lines come out even, and end a paragraph with at least two words. In CSS, text-wrap does both, with balance for headlines and pretty for paragraphs.",
+   "code": "h1 { text-wrap: balance }\np  { text-wrap: pretty }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "orphan",
+    "runt",
+    "last",
+    "word",
+    "headline",
+    "wrap"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#widow",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/widow.webp"
+  },
+  {
+   "id": "tabular-numbers",
+   "name": "Tabular numbers",
+   "group": "Letters and lines",
+   "what": "Digits that are all equally wide.",
+   "check": "Turn them on for prices, tables, timers and anything that counts, so columns line up and nothing wobbles.",
+   "code": "td, time, .price { font-variant-numeric: tabular-nums }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "figures",
+    "numerals",
+    "tnum",
+    "monospace",
+    "jitter",
+    "wobble",
+    "timer"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#tabular-numbers",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/tabular-numbers.webp"
+  },
+  {
+   "id": "optical-centre",
+   "name": "Optical centre",
+   "group": "Space and colour",
+   "what": "The place where something looks centred, which can differ from the place a ruler gives you.",
+   "check": "Move a play triangle to the right by a sixth of its width, because its weight sits near the flat side. Check arrows and icons by eye too.",
+   "code": ".play svg { translate: 16.7% 0 }",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "center",
+    "align",
+    "alignment",
+    "icon",
+    "middle"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#optical-centre",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/optical-centre.webp"
+  },
+  {
+   "id": "safe-area",
+   "name": "Safe area",
+   "group": "Space and colour",
+   "what": "The part of a screen that no camera, round corner or home bar covers.",
+   "check": "Let colour and pictures run to the edge. Keep words and buttons inside the insets the phone reports.",
+   "code": "/* needs viewport-fit=cover in the viewport tag */\nmain {\n  padding-left: max(20px, env(safe-area-inset-left));\n}",
+   "suits": "websites and apps",
+   "tags": [
+    "notch",
+    "dynamic",
+    "island",
+    "home",
+    "bar",
+    "inset"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#safe-area",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/safe-area.webp"
+  },
+  {
+   "id": "layout-shift",
+   "name": "Layout shift",
+   "group": "Space and colour",
+   "what": "Things jumping because something above them loaded late.",
+   "check": "Give every picture, video and advert its size before it loads. Google calls a layout shift score of 0.1 or less good.",
+   "code": "<img src=\"deck.jpg\" width=\"1600\" height=\"900\" alt=\"\">\nimg { width: 100%; height: auto }",
+   "suits": "websites and apps",
+   "tags": [
+    "jump",
+    "jumping",
+    "cls",
+    "loading",
+    "image",
+    "late"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#layout-shift",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/layout-shift.webp"
+  },
+  {
+   "id": "oklch",
+   "name": "OKLCH",
+   "group": "Space and colour",
+   "what": "A way to write a colour as lightness, strength and hue, built around how bright it looks.",
+   "check": "Keep the lightness and change only the hue, and a set of colours looks equally bright. One text colour can then sit on all of them. Still measure the contrast.",
+   "code": "--merrow: oklch(.76 .12 28);\n--skarra: oklch(.76 .12 237);",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "color",
+    "hsl",
+    "hex",
+    "brightness",
+    "palette"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#oklch",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/oklch.webp"
+  },
+  {
+   "id": "touch-target",
+   "name": "Touch target",
+   "group": "Things to press",
+   "what": "The area that answers a finger. It can be bigger than the thing you see.",
+   "check": "Make it at least 44 by 44 px, or 48 on Android, with 8 px between neighbours.",
+   "code": ".remove { position: relative }  /* a 16 px cross */\n.remove::after {\n  content: \"\"; position: absolute; inset: -14px;\n}",
+   "suits": "websites and apps",
+   "tags": [
+    "tap",
+    "size",
+    "button",
+    "thumb",
+    "finger",
+    "small"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#touch-target",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/touch-target.webp"
+  },
+  {
+   "id": "affordance",
+   "name": "Affordance",
+   "group": "Things to press",
+   "what": "What a thing lets you do.",
+   "check": "Give a slider a handle, a button a shape and a link a line. A clue that only shows on hover never reaches a finger.",
+   "code": "<input type=\"range\" aria-label=\"Cabin light\">\ninput::-webkit-slider-thumb { cursor: grab }",
+   "suits": "websites and apps",
+   "tags": [
+    "signifier",
+    "clickable",
+    "looks",
+    "like",
+    "a",
+    "button",
+    "hint"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#affordance",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/affordance.webp"
+  },
+  {
+   "id": "progressive-disclosure",
+   "name": "Progressive disclosure",
+   "group": "Things to press",
+   "what": "Show what most people need, and keep the rest one press away.",
+   "check": "Name what is inside the closed part. Never hide a field that is required or a choice that costs money.",
+   "code": "<details>\n  <summary>Add a car, pet or meal</summary>\n</details>",
+   "suits": "websites and apps",
+   "tags": [
+    "more",
+    "options",
+    "advanced",
+    "accordion",
+    "hide",
+    "form"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#progressive-disclosure",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/progressive-disclosure.webp"
+  },
+  {
+   "id": "combobox",
+   "name": "Combobox",
+   "group": "Things to press",
+   "what": "One field to type in or pick from.",
+   "check": "Use it when a list has more than about ten choices. Match any part of a word, mark what matched, and make the arrow keys, Enter and Escape work.",
+   "code": "<input list=\"ports\" aria-label=\"Where to?\">\n<datalist id=\"ports\">\n  <option>Merrow<option>Skarra\n</datalist>",
+   "suits": "websites and apps",
+   "tags": [
+    "autocomplete",
+    "select",
+    "dropdown",
+    "search",
+    "field",
+    "typeahead"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#combobox",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/combobox.webp"
+  },
+  {
+   "id": "optimistic-update",
+   "name": "Optimistic update",
+   "group": "Things to press",
+   "what": "Show the result at once and tell the server afterwards.",
+   "check": "Use it for small things that rarely fail, such as a like or a new name. If the server says no, put it back and say so. Never use it for payments.",
+   "code": "show(true)\nsave(photo).catch(() => {\n  show(false)\n  say(\"Not saved\")\n})",
+   "suits": "websites and apps",
+   "tags": [
+    "instant",
+    "like",
+    "loading",
+    "spinner",
+    "wait",
+    "server"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#optimistic-update",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/optimistic-update.webp"
+  },
+  {
+   "id": "origin-aware-animation",
+   "name": "Origin-aware animation",
+   "group": "Things that move",
+   "what": "A menu that grows out of the button you pressed.",
+   "check": "Put the transform origin at the button. Start at 95% size and take 150 to 200 ms.",
+   "code": ".menu {\n  transform-origin: top right;\n  transition: .16s ease-out;\n}\n.menu.closed {\n  scale: .95; opacity: 0; visibility: hidden;\n}",
+   "suits": "websites and apps",
+   "tags": [
+    "popover",
+    "dropdown",
+    "menu",
+    "transform-origin"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#origin-aware-animation",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/origin-aware-animation.webp"
+  },
+  {
+   "id": "stagger",
+   "name": "Stagger",
+   "group": "Things that move",
+   "what": "Things arriving one after another, a few hundredths of a second apart.",
+   "check": "Leave 30 to 60 ms between items. Stop adding time after about eight, so nobody waits for the last one.",
+   "code": "/* number the items: style=\"--i: 0\", then 1, 2 */\nli {\n  animation: rise .3s ease-out backwards;\n  animation-delay: calc(min(var(--i), 8) * 45ms);\n}\n@keyframes rise { from { translate: 0 12px; opacity: 0 } }",
+   "suits": "websites and apps",
+   "tags": [
+    "delay",
+    "list",
+    "one",
+    "by",
+    "cascade"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#stagger",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/stagger.webp"
+  },
+  {
+   "id": "interruptible-animation",
+   "name": "Interruptible animation",
+   "group": "Things that move",
+   "what": "Movement you can turn around halfway.",
+   "check": "Use a transition or a spring for anything a person can reverse. A keyframe animation always starts from its first frame.",
+   "code": ".ramp { transition: rotate .5s ease-out }\n.ramp.open { rotate: 80deg }",
+   "suits": "websites and apps",
+   "tags": [
+    "reverse",
+    "cancel",
+    "spring",
+    "transition",
+    "jump"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#interruptible-animation",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/interruptible-animation.webp"
+  },
+  {
+   "id": "shared-element-transition",
+   "name": "Shared element transition",
+   "group": "Things that move",
+   "what": "The thing you pressed grows into the next page.",
+   "check": "Carry one thing across, usually the picture, and let the rest fade in after it. Keep it under 400 ms.",
+   "code": ".card img { view-transition-name: merrow }\ndocument.startViewTransition(openTrip)",
+   "suits": "websites and apps",
+   "tags": [
+    "view",
+    "transition",
+    "hero",
+    "expand",
+    "card",
+    "page"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/terms/#shared-element-transition",
+   "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/shared-element-transition.webp"
   }
  ],
  "collection": [

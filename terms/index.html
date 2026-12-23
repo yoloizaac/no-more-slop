@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 design terms · No More Slop</title>
+<meta name="description" content="Kerning, leading, layout shift, OKLCH, stagger and 15 more design terms, each shown without it and with it, with the numbers and the code.">
+<meta property="og:title" content="20 design terms · No More Slop">
+<meta property="og:description" content="Each one shown without it and with it, with the numbers and the code.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/terms/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../shared/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/type.css">
+<style>
+:root{--ink:#1d1e1b;--paper:#f8f7f2;--muted:#62645f;--line:#1d1e1b33}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;font:500 17px/1.45 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.018em}
+body{margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1500px;margin:auto;padding:0 clamp(18px,3.4vw,54px)}
+.hero{padding-block:clamp(20px,2.6vw,42px) clamp(34px,4vw,60px)}
+h1{margin:0 0 0 -.045em;font-size:clamp(86px,13.1vw,196px);font-weight:800;line-height:.92;letter-spacing:-.075em;text-wrap:balance}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-top:clamp(18px,2.4vw,38px)}
+.lead p{margin:0;font-size:clamp(21px,2.15vw,33px);line-height:1.16;letter-spacing:-.045em;max-width:27ch;text-wrap:balance}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools label{flex:1 1 100%;display:grid;gap:6px;font-weight:600;font-size:16px}
+.tools input{width:100%;height:56px;border:0;border-radius:14px;padding:0 18px;background:#fff;font-size:18px;font-weight:550}
+.tools input::placeholder{color:var(--muted);opacity:1}
+.tools button{flex:1 1 auto;height:56px;border:0;border-radius:14px;background:#fff;padding:0 20px;font-weight:600;cursor:pointer;white-space:nowrap}
+#switch,#switch:hover{background:var(--ink);color:#fff}.tools button:hover{background:#ecebe2}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
+#side{position:sticky;top:20px;font-weight:600;font-size:16px}
+#side a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:4px 12px;margin-left:-12px;border-radius:10px;text-decoration:none;line-height:1.15}
+#side a:hover{background:#fff}#side>a[aria-current]{background:var(--ink);color:#fff}
+#side i{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+#side ul{list-style:none;margin:4px 0 10px;padding:0}#side li a{font-weight:500;padding-left:24px}
+.group{margin-bottom:clamp(64px,7vw,120px)}
+.group>header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 40px;align-items:end;margin-bottom:26px}
+h2{margin:0;font-size:clamp(34px,4.1vw,64px);line-height:.96;letter-spacing:-.065em;font-weight:750;text-wrap:balance}
+.group>header p{margin:0;max-width:46ch;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:58px 26px}
+article{min-width:0}
+/* Hold the space until the cards are drawn, so the footer never jumps. */
+#all:empty{min-height:200vh}
+.scene{cursor:pointer;aspect-ratio:16/9;border-radius:20px;margin-bottom:18px;background:#e6e5dd}
+.name{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:8px}
+h3{margin:0;font-size:27px;line-height:1.06;letter-spacing:-.05em;font-weight:730}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.pick{display:flex;background:#ebeae2;border-radius:99px}
+.pick button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:620;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+article p{margin:0 0 9px;max-width:47ch;text-wrap:pretty}
+.what{font-weight:680}.note{color:var(--muted)}
+pre{margin:14px 0 6px;padding:15px 18px;border-radius:12px;background:#ebeae2;font:500 14.5px/1.55 "Geist Mono",ui-monospace,monospace;letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere;font-feature-settings:"liga" 0}
+.do{display:flex;flex-wrap:wrap;gap:0 22px}
+.do>*{display:flex;align-items:center;border:0;background:none;padding:0;min-height:44px;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
+.do>:hover{text-decoration-color:currentColor}
+footer{margin-top:clamp(40px,5vw,80px);background:var(--ink);color:#fff}
+footer .wrap{padding-block:46px 56px;display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+footer p{margin:0;max-width:52ch;text-wrap:pretty}footer p+p{margin-top:12px}
+.quiet{position:absolute;margin:-1px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1 span{white-space:nowrap}@media(min-width:701px){h1{white-space:nowrap}}
+@media(min-width:901px){
+ .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:26px}
+ .wide .scene{grid-row:1/-1;margin:0}.wide>:not(.scene){grid-column:2}.wide .name{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:1100px){
+ .body{display:block}
+ #side{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(18px,3.4vw,54px)*-1) 34px;padding:10px clamp(18px,3.4vw,54px);background:var(--paper)}
+ #side a{white-space:nowrap;background:#fff;margin:0;padding:0 14px}#side i,#side ul{display:none}
+ html{scroll-padding-top:78px}
+}
+@media(max-width:900px){.lead,.group>header,footer .wrap{grid-template-columns:1fr}}
+@media(max-width:700px){
+ h1{font-size:clamp(64px,20.4vw,150px);line-height:.88}
+ .name{flex-direction:column-reverse;align-items:stretch;gap:16px}.pick button{flex:1}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .scene{border-radius:0;margin-inline:calc(clamp(18px,3.4vw,54px)*-1)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The page itself without the 20 details. The switch keeps its shape so nobody loses the way back. */
+.bare{font-kerning:none;letter-spacing:0}
+.bare h1,.bare h2,.bare h3,.bare .lead p,.bare pre{letter-spacing:0;text-wrap:wrap}
+.bare h1,.bare h1 span{white-space:normal}.bare h1{line-height:1.35}.bare h2{line-height:1.4}
+.bare article p,.bare .group>header p,.bare .lead p,.bare footer p{max-width:none;line-height:1.08;text-wrap:wrap}
+.bare #side i{font-variant-numeric:normal}
+.bare .do>*,.bare .pick button{min-height:0;text-decoration:none}
+.bare .do{gap:0 7px;font-size:13px}.bare .note{color:inherit}.bare .pick{background:none}.bare .pick button{padding:0 4px;font-size:13px}.bare .pick [aria-pressed=true]{background:none;color:inherit}
+</style>
+</head>
+<body>
+<script src="../shared/roof.js"></script>
+<main>
+<section class="wrap hero">
+ <h1><span>20 design</span> terms</h1>
+ <div class="lead">
+  <p>Each one drawn twice on the same night ferry, without it and with it. Half of them hold this page together too.</p>
+  <div class="tools"><label>Which word do you need?<input id="find" type="search" placeholder="gap, jump, menu" autocomplete="off"></label><button id="switch">Take all 20 away</button><button id="list">Copy all 20 as a checklist</button></div>
+ </div>
+</section>
+<div class="wrap body">
+ <nav id="side" aria-label="Kinds of term"></nav>
+ <div>
+  <div id="all"></div>
+  <p id="none" hidden>Nothing matches yet. Try a plainer word, such as gap, line, button or colour.</p>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><div><p>Paste the checklist into any AI tool and it will go through your design one detail at a time.</p><p>Every picture here is HTML, CSS and SVG. They hold still when a device asks for less motion.</p></div>
+<div><p>The 20 words come from a reel by <a href="https://www.instagram.com/charles.unemployed/">@charles.unemployed</a>. The ferry, the meanings and the code were made for this page.</p><p>The 44 px comes from <a href="https://developer.apple.com/design/tips/">Apple</a>, the 48 px and the 8 px gap from <a href="https://support.google.com/accessibility/android/answer/7101858">Android</a>, and the 0.1 for layout shift from <a href="https://web.dev/articles/cls">Google</a>.</p></div></div></footer>
+<p id="said" class="quiet" role="status"></p>
+<script src="words.js"></script>
+<script src="scenes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

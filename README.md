@@ -10,6 +10,7 @@
 | [App styles](https://yoloizaac.github.io/no-more-slop/?show=app) | One weather app drawn in 19 styles |
 | [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 58 small animations with code to copy |
 | [Videos](https://yoloizaac.github.io/no-more-slop/?show=video) | Launches, explainers, hackathon demos and short films |
+| [Design terms](https://yoloizaac.github.io/no-more-slop/?show=term) | 20 small details, each drawn without it and with it |
 
 Press Ctrl K (Command K on a Mac) to search all of them from any of these pages.
 
@@ -21,7 +22,7 @@ Paste this into your AI agent, then add your brief underneath:
 Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
 ```
 
-[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
+[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, design terms, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
 
 ## Make a slide, make a site
 
@@ -178,6 +179,16 @@ At the bottom, four common screens are fixed: a sign-in code, a paywall, a produ
 
 The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. We drew and wrote every move again from scratch.
 
+## Design terms
+
+[20 design terms](https://yoloizaac.github.io/no-more-slop/terms/) names the small details that make a design look finished, such as kerning, line length, touch target and stagger. Each one is drawn twice on the same night ferry, once without it and once with it. Below each picture you can read what the word means and what to check, and copy the code.
+
+Seven of the pictures are live. Search for a port, dim the cabin light or lower the ramp, first without the detail and then with it. Press **Take all 20 away** to see the whole page without them.
+
+**Copy prompt** asks your AI to check one detail in your project. **Copy all 20 as a checklist** asks it to check all of them. The website prompts in this library already end with the full list. The prompts for slides, posters and videos end with the nine checks that suit them.
+
+The list of words comes from a reel by [@charles.unemployed](https://www.instagram.com/charles.unemployed/). The pictures, meanings and code were made for this library.
+
 ## Slide and video references
 
 Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.
@@ -240,7 +251,7 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 
 ## Check a local copy
 
-Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links.
+Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links. Run `python tests/terms.py` to check the design terms: every picture in both versions, the controls inside them and the copied text.
 
 Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 
@@ -254,7 +265,7 @@ Run `python tests/reel.py` after rebuilding the offline edition. It checks manua
 
 Run `python tests/reuse.py` with Python Playwright and Chrome to check screenshot mapping, draft recovery, saved selections, paired links and PowerPoint exports on phone and desktop layouts.
 
-Run `python tests/websites.py` to check gallery filters, sharing, downloaded HTML, live controls and all 144 image dimensions. Add `--capture` to rebuild the snapshots and website ZIP after a design change. Name the sites to refresh only those, as in `--capture seat,larch`. Use `--build` to refresh the ZIP alone or `--sheets DIR` to save the PNG reference sheets. Rebuild the offline library after changes.
+Run `python tests/websites.py` to check gallery filters, sharing, downloaded HTML, live controls and all 162 image dimensions. Add `--capture` to rebuild the snapshots and website ZIP after a design change. Name the sites to refresh only those, as in `--capture seat,larch`. Use `--build` to refresh the ZIP alone or `--sheets DIR` to save the PNG reference sheets. Rebuild the offline library after changes.
 
 Run `python tests/make.py` with Playwright for Python and Google Chrome to test the reference picker, project files and PowerPoint packages. Run `python tests/release.py` to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.
 

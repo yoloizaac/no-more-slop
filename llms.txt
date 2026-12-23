@@ -2,16 +2,17 @@
 
 > A free library of 50 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
 
-It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) lists everything and filters it by slides, websites, posters, app styles, animations and videos.
+It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) lists everything and filters it by slides, websites, posters, app styles, animations, videos and design terms.
 
 How to use this library when you design something:
 
-1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films and animated slides (collection).
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, design terms (terms) and animated slides (collection).
 2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
 3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
 4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.
 5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.
-6. A brand guide or a specific brief takes priority over anything here.
+6. Before you finish, check the work against the 20 design terms at the end of this file and fix what fails.
+7. A brand guide or a specific brief takes priority over anything here.
 
 ## PowerPoint
 
@@ -277,3 +278,39 @@ See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).
 - [Poster](https://yoloizaac.github.io/no-more-slop/motion/poster/): One-page website for a street market.
 - [Record](https://yoloizaac.github.io/no-more-slop/motion/record/): One-page website with a vinyl record visitors can drag.
 - [Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/): Edit any of the four websites and download it as a single HTML file.
+
+## Design terms
+
+20 details to check in the finished work. Each link shows the same picture without the detail and with it. Those marked for the web only suit websites and apps.
+
+### Letters and lines
+
+- [Kerning](https://yoloizaac.github.io/no-more-slop/terms/#kerning): The space between one pair of letters. Keep the font’s own kerning on. In logos and big headlines, move pairs such as AV, To and We by hand until every gap looks equal.
+- [Tracking](https://yoloizaac.github.io/no-more-slop/terms/#tracking): The space across a whole run of letters. Tighten big type by 2 to 5%. Open up small capitals by 5 to 10%. Leave body text alone.
+- [Leading](https://yoloizaac.github.io/no-more-slop/terms/#leading): The distance from one line of text to the next. Give body text a line height of 1.4 to 1.6. Bring headlines down to between 1 and 1.15.
+- [x-height](https://yoloizaac.github.io/no-more-slop/terms/#x-height): How tall the small letters of a font are, measured on an x. Two fonts at the same size can look like different sizes. When they share a line, match their x-heights. In CSS, font-size-adjust does it for you.
+- [Line length](https://yoloizaac.github.io/no-more-slop/terms/#line-length): How many letters fit on one line, spaces included. Keep paragraphs between 45 and 75 letters a line. One ch is the width of a zero and most letters are narrower, so in Geist 45ch holds about 65 letters.
+- [Widow](https://yoloizaac.github.io/no-more-slop/terms/#widow): One word left alone on the last line. Break headlines so their lines come out even, and end a paragraph with at least two words. In CSS, text-wrap does both, with balance for headlines and pretty for paragraphs.
+- [Tabular numbers](https://yoloizaac.github.io/no-more-slop/terms/#tabular-numbers): Digits that are all equally wide. Turn them on for prices, tables, timers and anything that counts, so columns line up and nothing wobbles.
+
+### Space and colour
+
+- [Optical centre](https://yoloizaac.github.io/no-more-slop/terms/#optical-centre): The place where something looks centred, which can differ from the place a ruler gives you. Move a play triangle to the right by a sixth of its width, because its weight sits near the flat side. Check arrows and icons by eye too.
+- [Safe area (web)](https://yoloizaac.github.io/no-more-slop/terms/#safe-area): The part of a screen that no camera, round corner or home bar covers. Let colour and pictures run to the edge. Keep words and buttons inside the insets the phone reports.
+- [Layout shift (web)](https://yoloizaac.github.io/no-more-slop/terms/#layout-shift): Things jumping because something above them loaded late. Give every picture, video and advert its size before it loads. Google calls a layout shift score of 0.1 or less good.
+- [OKLCH](https://yoloizaac.github.io/no-more-slop/terms/#oklch): A way to write a colour as lightness, strength and hue, built around how bright it looks. Keep the lightness and change only the hue, and a set of colours looks equally bright. One text colour can then sit on all of them. Still measure the contrast.
+
+### Things to press
+
+- [Touch target (web)](https://yoloizaac.github.io/no-more-slop/terms/#touch-target): The area that answers a finger. It can be bigger than the thing you see. Make it at least 44 by 44 px, or 48 on Android, with 8 px between neighbours.
+- [Affordance (web)](https://yoloizaac.github.io/no-more-slop/terms/#affordance): What a thing lets you do. Give a slider a handle, a button a shape and a link a line. A clue that only shows on hover never reaches a finger.
+- [Progressive disclosure (web)](https://yoloizaac.github.io/no-more-slop/terms/#progressive-disclosure): Show what most people need, and keep the rest one press away. Name what is inside the closed part. Never hide a field that is required or a choice that costs money.
+- [Combobox (web)](https://yoloizaac.github.io/no-more-slop/terms/#combobox): One field to type in or pick from. Use it when a list has more than about ten choices. Match any part of a word, mark what matched, and make the arrow keys, Enter and Escape work.
+- [Optimistic update (web)](https://yoloizaac.github.io/no-more-slop/terms/#optimistic-update): Show the result at once and tell the server afterwards. Use it for small things that rarely fail, such as a like or a new name. If the server says no, put it back and say so. Never use it for payments.
+
+### Things that move
+
+- [Origin-aware animation (web)](https://yoloizaac.github.io/no-more-slop/terms/#origin-aware-animation): A menu that grows out of the button you pressed. Put the transform origin at the button. Start at 95% size and take 150 to 200 ms.
+- [Stagger (web)](https://yoloizaac.github.io/no-more-slop/terms/#stagger): Things arriving one after another, a few hundredths of a second apart. Leave 30 to 60 ms between items. Stop adding time after about eight, so nobody waits for the last one.
+- [Interruptible animation (web)](https://yoloizaac.github.io/no-more-slop/terms/#interruptible-animation): Movement you can turn around halfway. Use a transition or a spring for anything a person can reverse. A keyframe animation always starts from its first frame.
+- [Shared element transition (web)](https://yoloizaac.github.io/no-more-slop/terms/#shared-element-transition): The thing you pressed grows into the next page. Carry one thing across, usually the picture, and let the rest fade in after it. Keep it under 400 ms.

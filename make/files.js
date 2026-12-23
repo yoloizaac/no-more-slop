@@ -30,7 +30,7 @@ const files=(()=>{
     })
     if(ref.format==='hackathon')lines.push('Keep a real input and its visible result in the demo. Flag simulated data, dependencies and any fallback recording.')
     if(ref.film)lines.push('Show the same instant in the storyboard and finished shot. Deliver a portrait comparison and a clean widescreen version.')
-    return lines.join('\n')
+    return [...lines,...termChecks(true)].join('\n')
   }
   function prompt(d,ref=guide.refs.get(d.ref)){
     const [,paper,ink,accent,font]=guide.themes[d.theme]
@@ -74,7 +74,7 @@ const files=(()=>{
       if(b.voice)lines.push((isDeck?'Presenter':'Voiceover')+' — “'+b.voice+'”')
       cursor+=b.seconds
     })
-    return lines.join('\n')
+    return [...lines,...termChecks(true)].join('\n')
   }
   // A finished message for any AI assistant. It carries the direction even if the links cannot be opened.
   function shortlist(brief,refs){
@@ -102,7 +102,7 @@ const files=(()=>{
       'Use my own content. If a fact, figure or picture is missing, ask me for it. Do not invent one.',
       'Do not copy the sample names, headlines or numbers from the '+(many?'references.':'reference.'),
       'Give each screen one clear focal point, keep the text easy to read and check it at phone and desktop sizes before you finish.')
-    return lines.join('\n')
+    return [...lines,...termChecks(refs.every(d=>!d.site))].join('\n')
   }
   function subtitles(d){
     const stamp=t=>{

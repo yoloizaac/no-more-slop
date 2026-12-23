@@ -68,11 +68,13 @@ const posters=[...posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.na
   url:make+'?for=poster&poster='+encodeURIComponent(d.id),image:picture(posterKit.thumb(d)),colours:[...d.colours]}))),
   ...guide.glass.map(g=>({id:g.id,name:g.name,series:'Fluted glass',why:g.why,url:make+g.href,image:picture(g.image),colours:[...g.colours]}))]
 const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
-  'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.'
+  'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. '+
+  'Before you finish, check the work against every entry in terms that suits it.'
 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
+const {terms,termGroups}=vm.runInContext(fs.readFileSync(path.join(root,'terms/words.js'),'utf8')+'\n;({terms,termGroups})',vm.createContext({}))
 const {rows,image:still}=vm.runInContext(fs.readFileSync(path.join(root,'library/reviews.js'),'utf8')+'\n;collection',vm.createContext({}))
 
 const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
@@ -91,21 +93,24 @@ const films=[['Change','change/','One question breaks into a dozen objects. Four
   ['Change II','change/ii/','A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.','change/ii/shot-2.webp'],
   ['The last light','last-light/','A short film set in Sengkang at 1:14 am. 24 seconds.','last-light/window.jpg']
 ].map(([name,url,why,image])=>({name,why,url:site+url,image:picture('../'+image)}))
+const words20=terms.map(t=>({id:t.id,name:t.name,group:termGroups.find(g=>g[0]===t.group)[1],what:t.what,check:t.check+(t.web?' '+t.web:''),code:t.code,
+  suits:t.still?'websites, apps, slides, posters and video':'websites and apps',tags:words(t.also),url:site+'terms/#'+t.id,image:picture('../terms/shots/'+t.id+'.webp')}))
 const collection=rows.map(r=>({id:r.id,name:r.title,group:r.group,type:r.face,url:site+r.path+'/index.html#'+r.slide,image:picture('../'+still(r))}))
 if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
-const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,collection},null,1)+'\n'
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,terms:words20,collection},null,1)+'\n'
 
 const llms=[
   '# No More Slop','',
   '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
-  'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations and videos.','',
+  'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations, videos and design terms.','',
   'How to use this library when you design something:','',
-  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films and animated slides (collection).',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, design terms (terms) and animated slides (collection).',
   '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
   '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
   '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.',
   '5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.',
-  '6. A brand guide or a specific brief takes priority over anything here.','',
+  '6. Before you finish, check the work against the '+terms.length+' design terms at the end of this file and fix what fails.',
+  '7. A brand guide or a specific brief takes priority over anything here.','',
   ...Object.entries(guide.formats).flatMap(([id,name])=>['## '+name,'',
     ...references.filter(r=>r.format===id).map(r=>line(r.name,r.url,r.why)),'']),
   ...posterKit.series.flatMap(s=>['## Posters: '+s.name,'',s.about,'',
@@ -118,7 +123,9 @@ const llms=[
   ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see)),'']),
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
-  ...moving.map(([name,url,note])=>line(name,site+url,note)),''
+  ...moving.map(([name,url,note])=>line(name,site+url,note)),'',
+  '## Design terms','',terms.length+' details to check in the finished work. Each link shows the same picture without the detail and with it. Those marked for the web only suit websites and apps.','',
+  ...termGroups.flatMap(([id,name])=>['### '+name,'',...words20.filter(t=>t.group===name).map(t=>line(t.name+(t.suits.includes('slides')?'':' (web)'),t.url,t.what+' '+t.check)),''])
 ].join('\n')
 
 const outputs={'catalog.json':catalog,'llms.txt':llms}

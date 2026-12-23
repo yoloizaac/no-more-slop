@@ -13,11 +13,12 @@
   }
   const prompt=m=>`Add this move to my project: ${m.name}.\n\nUse it to: ${m.use}\nKeep this detail: ${m.see}\n\nMatch my own colours, type and components. Keep the keyboard, screen reader and reduced motion behaviour. Do not add a library for it. Here is a working example:\n\n${code(m)}`
 
+  // The label changes and the button keeps its width, so nothing beside it moves.
   async function copy(button,text,done){
     try{await navigator.clipboard.writeText(text)}
     catch{const t=e('textarea',{value:text});document.body.append(t);t.select();document.execCommand('copy');t.remove()}
     const old=button.dataset.label??=button.textContent
-    button.textContent=done;clearTimeout(button.timer);button.timer=setTimeout(()=>button.textContent=old,1500)
+    button.style.minWidth=button.offsetWidth+'px';button.textContent='Copied';clearTimeout(button.timer);button.timer=setTimeout(()=>button.textContent=old,1500)
     $('#said').textContent=done
   }
 

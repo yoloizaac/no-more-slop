@@ -57,7 +57,7 @@ def check_format(page):
         page.locator('#format').select_option(value)
         assert page.locator('#timeline canvas').evaluate_all(
             '(items,vertical)=>items.length>0 && items.every(c=>(c.width<c.height)===vertical)', value=='vertical')
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
         page.locator('#export').click()
         page.wait_for_selector('#files[open]')
         for option in ('pptx','png','video'):
@@ -154,6 +154,9 @@ def local_page(browser, width):
 
     def route(request):
         url = request.request.url
+        # Safari also asks for pictures the page made itself.
+        if url.startswith('blob:'):
+            return request.continue_()
         path = (ROOT / unquote(urlsplit(url).path).lstrip('/')).resolve()
         if path.is_dir():
             path = path / 'index.html'
@@ -187,7 +190,7 @@ def check(browser, width, output):
     for category in ('slides','launch','hackathon','explainer','video','website'):
         page.locator(f'[data-mode={category}]').click()
         assert page.locator('.card').count() >= 2, category
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
     if mobile:
         page.locator('#more-formats').click()
     page.locator('[data-mode=hackathon]').click()
@@ -195,7 +198,8 @@ def check(browser, width, output):
     assert page.locator('.card').count() == 1
     page.locator('.card a').click()
     page.locator('#prompt').click()
-    assert '25 seconds' in page.evaluate('window.clip')
+    prompt = page.evaluate('window.clip')
+    assert '25 seconds' in prompt and prompt.split('Before you finish, check these details')[1].count('\n- ') == 9
     page.locator('#start').click()
     page.locator('#new').click()
     page.wait_for_function("project.draft.ref==='fix'")

@@ -87,11 +87,12 @@ ${s.tick?"if(!still)requestAnimationFrame(function loop(ms){show(ms);requestAnim
   }
   const ask=s=>`Design my app in this style: ${s.name}.\n\nIt suits apps where: ${s.when}\n\nWhat makes it work:\n${s.rules.map(r=>'- '+r).join('\n')}\n\nWhat ruins it: ${s.ruin}\n\nColours: ${s.look.join(', ')}\nType: ${s.type}\n\nKeep my own content, features and names. Use my own pictures. Text must stay easy to read, every control must work with a keyboard, and movement must stop when a device asks for less motion.\n\nHere is a working weather screen in this style. Copy the thinking, not the weather:\n\n${example(s)}`
 
+  // The label changes and the button keeps its width, so nothing beside it moves.
   async function copy(button,text,done){
     try{await navigator.clipboard.writeText(text)}
     catch{const t=e('textarea',{value:text});(button.closest('dialog')??document.body).append(t);t.select();document.execCommand('copy');t.remove()}
     const old=button.dataset.label??=button.textContent
-    button.textContent=done;clearTimeout(button.timer);button.timer=setTimeout(()=>button.textContent=old,1500)
+    button.style.minWidth=button.offsetWidth+'px';button.textContent='Copied';clearTimeout(button.timer);button.timer=setTimeout(()=>button.textContent=old,1500)
     $('#said').textContent=done
   }
 

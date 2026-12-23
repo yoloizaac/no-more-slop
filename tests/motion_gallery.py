@@ -26,7 +26,7 @@ def check_gallery(browser, width):
     try:
         page.goto(HOME + '?utm_source=visitor#sites')
         page.wait_for_function("document.body.dataset.ready==='true'")
-        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
         copies = page.locator('.copy-link')
         assert copies.count() == len(CARDS)
         for i, path in enumerate(CARDS):

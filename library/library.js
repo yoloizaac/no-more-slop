@@ -22,7 +22,7 @@
   if(picks.shared.size)home.splice(3,0,'Shared')
   const recent = motionProgram.map(s => collectionRows.find(r => r.path === 'pack-gallery' && r.slide === s.id))
   let group = home.includes(init.get('group')) ? init.get('group') : 'All'
-  // Everything else in the library: websites, posters, app styles, animations and videos.
+  // Everything else in the library: websites, posters, app styles, animations, videos and design terms.
   let others = [], waiting = !!roof, show = kinds[init.get('show')] ? init.get('show') : groups.includes(group) || group === 'New work' ? 'slides' : 'All'
   // A link from the header opens its list at the top of the page, without the story above it.
   let direct = init.has('show')
@@ -118,11 +118,11 @@
   }
   overview()
 
-  const single = {slides:'Slide', website:'Website', poster:'Poster', app:'App style', animation:'Animation', video:'Video'}
+  const single = {slides:'Slide', website:'Website', poster:'Poster', app:'App style', animation:'Animation', video:'Video', term:'Design term'}
   let examples
   // Animations have no picture. The card runs the real one, from the same files as its own page.
   const near = new IntersectionObserver(list => {
-    for (const {isIntersecting, target} of list) if (isIntersecting) { near.unobserve(target); play(target) }
+    for (const {isIntersecting, target} of list) if (isIntersecting) { near.unobserve(target); (target.dataset.term ? explain : play)(target) }
   }, {rootMargin:'200px'})
   async function play(stage) {
     examples ??= Promise.all(['tap','change','headline','around','fields'].map(f => fetch('moves/' + f + '.js').then(r => r.text())))
@@ -136,21 +136,34 @@
     new IntersectionObserver((list, watch) => { if (list[0].isIntersecting) { watch.disconnect(); setTimeout(go, 400) } }, {threshold:.8}).observe(stage)
     stage.closest('.entry').onpointerenter = go
   }
+  // A design term shows its picture without the detail and then with it, using the scenes from its own page.
+  let scenes
+  async function explain(stage) {
+    scenes ??= new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), {src:'terms/scenes.js', onload:done, onerror:fail})))
+    await scenes
+    const id = stage.dataset.term, set = mountTerm(stage, id)
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return set(true)
+    let timer
+    const go = () => { clearTimeout(timer); set(false); timer = setTimeout(() => set(true), termScenes[id].time + 500) }
+    set(false)
+    new IntersectionObserver((list, watch) => { if (list[0].isIntersecting) { watch.disconnect(); go() } }, {threshold:.8}).observe(stage)
+    stage.closest('.entry').onpointerenter = go
+  }
   function otherCard(row) {
-    const el = document.createElement('article')
+    const el = document.createElement('article'), live = !row.image || row.kind === 'term'
     el.className = 'entry kind-' + row.kind
     // The link lies over the example, not around it, because an example presses its own buttons.
-    el.innerHTML = (row.image ? '<a class="poster" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy"></a>' :
+    el.innerHTML = (!live ? '<a class="poster" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy"></a>' :
       '<div class="poster"><div class="live" inert></div><a class="cover" tabindex="-1" aria-hidden="true"></a></div>') +
       '<div class="byline"><div><h3><a></a></h3><p></p></div></div>'
     for (const a of el.querySelectorAll('a')) a.href = row.url
     el.querySelector('h3 a').textContent = row.title
     el.querySelector('p').textContent = single[row.kind] + (['website','app'].includes(row.kind) && row.label !== 'Ready to edit' ? '' : ' · ' + row.label)
-    if (row.image) el.querySelector('img').src = row.image
+    if (!live) el.querySelector('img').src = row.image
     else {
       const stage = el.querySelector('.live')
-      stage.dataset.move = row.id
-      el.querySelector('.poster').style.background = row.colour
+      stage.dataset[row.kind === 'term' ? 'term' : 'move'] = row.id
+      if (row.colour) el.querySelector('.poster').style.background = row.colour
       near.observe(stage)
     }
     return el
@@ -201,7 +214,8 @@
   }
   const tools = {
     slides:['motion/studio/','Edit a moving slide'], website:['motion/site/','Edit a ready-made site'], poster:['make/?for=poster','Edit a poster'],
-    app:['styles/','Compare all the app styles'], animation:['moves/','Copy the code for any of these'], video:['make/?for=video','Open the storyboards']
+    app:['styles/','Compare all the app styles'], animation:['moves/','Copy the code for any of these'], video:['make/?for=video','Open the storyboards'],
+    term:['terms/','See all 20 with the numbers and the code']
   }
   // One of each kind in turn, so the full list never opens on a wall of the same thing.
   function everything() {

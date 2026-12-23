@@ -31,7 +31,7 @@ def show(page, index):
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
     }""")
     assert page.locator('[data-view]:visible').count() == 1
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    assert page.evaluate('document.documentElement.scrollWidth<=screen.width+1')
 
 
 def interact(page, key):
@@ -417,7 +417,10 @@ def check_gallery(page):
     page.locator('#web-brief').fill('A music rehearsal calendar')
     page.keyboard.press('ArrowLeft')
     page.locator('#web-adapt').click()
-    assert 'rehearsal calendar' in page.evaluate('window.clip')
+    brief = page.evaluate('window.clip')
+    assert 'rehearsal calendar' in brief
+    # A website gets all 20 design terms to check. Slides, posters and films get the nine that suit them.
+    assert brief.split('Before you finish, check these details')[1].count('\n- ') == 20
     page.locator('#web-copy').click()
     assert page.evaluate('window.clip').endswith('?for=website&ref=pip&screen=2&device=phone&tab=visuals')
     page.keyboard.press('ArrowRight')

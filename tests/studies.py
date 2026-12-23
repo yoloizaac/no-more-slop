@@ -49,7 +49,7 @@ def verify_controls(page):
     el('#field-prompt').click()
     assert 'AMPLY' in page.evaluate('window.clip')
     assert 'AMPLY' not in page.url
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth <= screen.width')
     el('#field-about summary').click()
     assert el('#field-sources a').count() == 3
 

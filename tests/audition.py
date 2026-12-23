@@ -28,7 +28,7 @@ def save(page, control, path, timeout=60000):
 def change_tool(page, kind):
     page.locator('#aud-tools [data-tool=' + kind + ']').click()
     page.locator('#aud-' + kind).wait_for()
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
 
 
 def start(page, path):
@@ -244,7 +244,7 @@ def check_screening(page):
     page.evaluate("()=>{film.currentTime=23.6;return film.play()}")
     page.wait_for_function('film.currentTime>=21 && film.currentTime<21.55')
     page.locator('#toggle').click()
-    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth<=screen.width')
     assert not page.locator('#fallback').is_visible()
 
 
