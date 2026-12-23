@@ -9,9 +9,6 @@ a:hover,button:hover,summary:hover{color:var(--hot)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:4px}
 header,footer,.heading,.actions,#walk-bar,.choices button{display:flex;align-items:center;gap:20px}
 header,footer{height:78px;font-size:14px;letter-spacing:-.02em;gap:32px}
-.brand{font-size:23px;letter-spacing:-.065em;font-weight:800;margin-right:auto;white-space:nowrap}
-.brand:before{content:'';display:inline-block;transform:skew(-19deg);width:33px;height:19px;background:repeating-linear-gradient(90deg,#ff6745 0 8px,transparent 8px 12px);margin:0 10px -1px 3px}
-.make{border-bottom:1px solid var(--hot);padding:5px 0}
 #screening{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(300px,1fr);gap:clamp(28px,4vw,72px);align-items:start;border-top:1px solid var(--rule);padding-top:32px}
 .stage{min-width:0}
 .projection{position:relative;display:grid;place-items:center;overflow:hidden;background:#08090b}
@@ -78,7 +75,7 @@ footer{border-top:1px solid var(--rule)}
  .materials a{display:grid;gap:5px}
 }
 @media(max-width:780px){
- header{gap:16px;height:64px;font-size:13px}.brand{font-size:18px}.brand:before{width:24px;height:15px;background-size:auto;background-image:repeating-linear-gradient(90deg,#ff6745 0 6px,transparent 6px 9px);margin-right:7px}
+ 
  #screening{display:block;padding-top:16px}
  .projection video{max-height:60dvh}
  .projection.tall video{aspect-ratio:9/16;max-height:59dvh}
@@ -101,6 +98,6 @@ footer{border-top:1px solid var(--rule)}
  #walk-bar{letter-spacing:0;font-size:10px;padding-block:2px}
  #sequence article{min-height:48dvh}
 }
-@media(max-width:450px){header>a:nth-child(2){display:none}#cuts small{max-width:13ch;text-align:right}#cuts small span{display:block;margin:0}}
+@media(max-width:450px){#cuts small{max-width:13ch;text-align:right}#cuts small span{display:block;margin:0}}
 @media(max-width:360px){#cuts small{max-width:10ch}#frames{grid-template-columns:repeat(2,1fr)}.heading{flex-wrap:wrap}}
 @media(max-height:500px) and (orientation:landscape){.projection video{max-height:80dvh}.walk .projection video{max-height:43dvh}}

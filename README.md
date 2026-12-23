@@ -1,6 +1,17 @@
 # No More Slop
 
-**[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
+**[Open the library](https://yoloizaac.github.io/no-more-slop/)**. One page lists everything, and the same header is on every other page.
+
+| Pick | What you get |
+| --- | --- |
+| [Slides](https://yoloizaac.github.io/no-more-slop/?show=slides) | PowerPoint references, animated decks and slides you can edit |
+| [Websites](https://yoloizaac.github.io/no-more-slop/?show=website) | 27 references and four sites to edit and download |
+| [Posters](https://yoloizaac.github.io/no-more-slop/?show=poster) | 30 posters you can edit |
+| [App styles](https://yoloizaac.github.io/no-more-slop/?show=app) | One weather app drawn in 19 styles |
+| [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 58 small animations with code to copy |
+| [Videos](https://yoloizaac.github.io/no-more-slop/?show=video) | Launches, explainers, hackathon demos and short films |
+
+Press Ctrl K (Command K on a Mac) to search all of them from any of these pages.
 
 ## Use it with an AI agent
 
@@ -10,7 +21,7 @@ Paste this into your AI agent, then add your brief underneath:
 Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
 ```
 
-[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
+[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
 
 ## Make a slide, make a site
 
@@ -228,6 +239,8 @@ GitHub’s file viewer can’t preview this video. Use the links above to play i
 This edition adapts the illustrations, typefaces and decks from [Collaboration95/no-more-slop](https://github.com/Collaboration95/no-more-slop).
 
 ## Check a local copy
+
+Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links.
 
 Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 

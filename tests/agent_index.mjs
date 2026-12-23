@@ -27,7 +27,8 @@ const html=fs.readFileSync(path.join(root,'make/index.html'),'utf8')
 const scripts=[...html.matchAll(/<script\b[^>]*\bsrc="([^"?]+)/g)].map(m=>m[1])
 const last=scripts.indexOf('catalog.js')
 if(last<0)throw Error('make/index.html no longer loads catalog.js')
-for(const src of scripts.slice(0,last+1)){
+// The shared bar draws no references.
+for(const src of scripts.slice(0,last+1).filter(s=>!s.endsWith('shared/roof.js'))){
   const file=path.join(root,'make',src)
   vm.runInContext(fs.readFileSync(file,'utf8'),page,{filename:file})
 }
@@ -66,30 +67,40 @@ const references=guide.library.map(d=>{
 const posters=[...posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.name,series:s.name,why:d.why,
   url:make+'?for=poster&poster='+encodeURIComponent(d.id),image:picture(posterKit.thumb(d)),colours:[...d.colours]}))),
   ...guide.glass.map(g=>({id:g.id,name:g.name,series:'Fluted glass',why:g.why,url:make+g.href,image:picture(g.image),colours:[...g.colours]}))]
-if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
-
 const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
   'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.'
-const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters},null,1)+'\n'
 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
+const {rows,image:still}=vm.runInContext(fs.readFileSync(path.join(root,'library/reviews.js'),'utf8')+'\n;collection',vm.createContext({}))
 
 const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
 const moving=[
-  ['Motion studio','motion/studio/','Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.'],
-  ['Cloth','motion/cloth/','One-page website for a wool mill.'],
-  ['Plate','motion/plate/','One-page website for a studio that tunes rooms and speakers.'],
-  ['Poster','motion/poster/','One-page website for a street market.'],
-  ['Record','motion/record/','One-page website with a vinyl record visitors can drag.'],
-  ['Site studio','motion/site/','Edit any of the four websites and download it as a single HTML file.']
+  ['Motion studio','motion/studio/','Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.','fox-and-owl'],
+  ['Cloth','motion/cloth/','One-page website for a wool mill.','cloth'],
+  ['Plate','motion/plate/','One-page website for a studio that tunes rooms and speakers.','plate'],
+  ['Poster','motion/poster/','One-page website for a street market.','poster'],
+  ['Record','motion/record/','One-page website with a vinyl record visitors can drag.','record'],
+  ['Site studio','motion/site/','Edit any of the four websites and download it as a single HTML file.','card']
 ]
+const styles=looks.map(s=>({id:s.id,name:s.name,when:s.when,rules:[...s.rules],avoid:s.ruin,type:s.type,url:site+'styles/#'+s.id,image:picture('../styles/shots/'+s.id+'.webp')}))
+const moves=small.moves.map(m=>{const [,group,colour]=small.groups.find(g=>g[0]===m.group);return {id:m.id,name:m.name,group,use:m.use,detail:m.see,url:site+'moves/#'+m.id,colour}})
+const templates=moving.map(([name,url,why,clip])=>({name,why,format:name==='Motion studio'?'slides':'website',url:site+url,image:picture('../motion/clips/'+clip+'.jpg')}))
+const films=[['Change','change/','One question breaks into a dozen objects. Four cuts, 20 seconds.','change/shot-2.webp'],
+  ['Change II','change/ii/','A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.','change/ii/shot-2.webp'],
+  ['The last light','last-light/','A short film set in Sengkang at 1:14 am. 24 seconds.','last-light/window.jpg']
+].map(([name,url,why,image])=>({name,why,url:site+url,image:picture('../'+image)}))
+const collection=rows.map(r=>({id:r.id,name:r.title,group:r.group,type:r.face,url:site+r.path+'/index.html#'+r.slide,image:picture('../'+still(r))}))
+if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,collection},null,1)+'\n'
+
 const llms=[
   '# No More Slop','',
   '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
+  'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations and videos.','',
   'How to use this library when you design something:','',
-  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference.',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films and animated slides (collection).',
   '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
   '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
   '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.',

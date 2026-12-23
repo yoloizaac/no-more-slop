@@ -40,7 +40,7 @@
   }
   function bar(){
     const s=at(hour),night=s.dark>.5
-    document.documentElement.style.setProperty('--paper',night?'#151d3b':mix('#dcebf5','#c5cfd9',s.wet,'#ffd0ab',s.gold*.9))
+    document.documentElement.style.setProperty('--paper',night?'#1d1e1b':mix('#f8f7f2','#e6e6df',s.wet,'#fde6cf',s.gold*.9))
     document.documentElement.classList.toggle('night',night)
     for(const r of $$('.when input')){r.value=hour;r.setAttribute('aria-valuetext',s.time)}
     for(const t of $$('.when output'))if(t.textContent!==s.time)t.textContent=s.time

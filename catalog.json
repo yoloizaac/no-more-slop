@@ -3724,5 +3724,1463 @@
     "#ff5b35"
    ]
   }
+ ],
+ "styles": [
+  {
+   "id": "minimalism",
+   "name": "Minimalism",
+   "when": "People open it for one answer and leave.",
+   "rules": [
+    "One shape carries the main fact. The circle fills up with the chance of rain.",
+    "Everything else is two lines of text at one size.",
+    "The empty space is planned, so the answer always sits in the same place."
+   ],
+   "avoid": "Hiding things people need. If they have to hunt for it, it is not simple.",
+   "type": "Geist, one size, two greys",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#minimalism",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/minimalism.webp"
+  },
+  {
+   "id": "monochrome",
+   "name": "Monochrome",
+   "when": "One brand colour has to do all the work.",
+   "rules": [
+    "One hue from almost black to almost white. Light means dry and dark means wet.",
+    "Size and position mark what is selected, since no second colour can.",
+    "Text swaps between the darkest and lightest shade, so it always reads."
+   ],
+   "avoid": "A row of middle shades that nobody can tell apart.",
+   "type": "Geist, heavy against regular",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#monochrome",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/monochrome.webp"
+  },
+  {
+   "id": "editorial",
+   "name": "Editorial",
+   "when": "The words are the product: news, magazines, essays, recipes.",
+   "rules": [
+    "The headline is a full sentence and says what happened.",
+    "Thin lines, columns and white space do the sorting. There are no cards.",
+    "One picture, cropped with intent and captioned."
+   ],
+   "avoid": "Serif type on an ordinary dashboard. It needs somebody to write real sentences.",
+   "type": "Bodoni Moda 850, Alegreya Sans 500",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#editorial",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/editorial.webp"
+  },
+  {
+   "id": "big-type",
+   "name": "Big type",
+   "when": "There is one message and it has to land from across the room.",
+   "rules": [
+    "The words fill the screen edge to edge. Nothing competes with them.",
+    "Colour changes with the answer, so you know before you read.",
+    "Small facts share one line at the bottom, in the same face."
+   ],
+   "avoid": "Long sentences. Past three or four words, big type turns into a wall.",
+   "type": "Archivo Extra Condensed 900, stretched to fit",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#big-type",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/big-type.webp"
+  },
+  {
+   "id": "warm-neutral",
+   "name": "Warm neutral",
+   "when": "Homes, food, craft, rest. The app should lower the pulse.",
+   "rules": [
+    "Sand, oat and clay with a dark brown for text, never pure black.",
+    "One strong clay colour, used only for what matters now.",
+    "Uneven shapes, as if cut from paper by hand."
+   ],
+   "avoid": "Beige by default. It says calm, so it is wrong for urgent or technical work.",
+   "type": "Alegreya Sans, 800 and 500",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#warm-neutral",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/warm-neutral.webp"
+  },
+  {
+   "id": "liquid-glass",
+   "name": "Liquid glass",
+   "when": "Something beautiful sits behind the controls, like a photo, a map or a video.",
+   "rules": [
+    "Glass is for controls only. The facts sit on the picture itself.",
+    "It bends and magnifies what is behind it, so it feels like a real lens.",
+    "Each pane has a tint and a bright edge, so words stay readable on any photo."
+   ],
+   "avoid": "Glass on top of glass, or glass on a plain background with nothing to bend.",
+   "type": "Geist, 600 and 300",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#liquid-glass",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/liquid-glass.webp"
+  },
+  {
+   "id": "skeuomorphism",
+   "name": "Skeuomorphism",
+   "when": "People already know the real object, such as a dial, a mixer or a notebook.",
+   "rules": [
+    "Light comes from one side only, on every part.",
+    "The controls work like the real thing. Turn the knob and the needle swings.",
+    "Lettering is printed or cut into the material, with ink that fits it."
+   ],
+   "avoid": "Leather and screws around controls that behave like ordinary buttons.",
+   "type": "Bodoni Moda 850, Alegreya Sans 800",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#skeuomorphism",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/skeuomorphism.webp"
+  },
+  {
+   "id": "tactile",
+   "name": "Tactile",
+   "when": "People press the same few controls again and again.",
+   "rules": [
+    "Depth means one thing: this part can be pressed.",
+    "A pressed key stays down, loses its shadow and lights up.",
+    "Parts are big, and there are few of them. Labels are printed on the part they name."
+   ],
+   "avoid": "Soft grey bumps with no edges. If you cannot see the button, it has failed.",
+   "type": "Chakra Petch 700, Geist 650",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#tactile",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/tactile.webp"
+  },
+  {
+   "id": "three-d",
+   "name": "3D",
+   "when": "The app should feel like a toy, or a product needs to be seen from all sides.",
+   "rules": [
+    "Every object shares one clay, one light and one softness.",
+    "The objects carry the news. The sun walks out from behind the cloud as it clears.",
+    "The background stays flat, so the shapes do the work."
+   ],
+   "avoid": "Stock clay hands and floating coins that say nothing about the product.",
+   "type": "Geist 800, tight",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#three-d",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/three-d.webp"
+  },
+  {
+   "id": "full-bleed",
+   "name": "Full bleed",
+   "when": "One strong picture can tell the story: travel, food, homes, fashion.",
+   "rules": [
+    "The picture is the interface. It changes with the answer.",
+    "Words sit where the photo is already calm and dark.",
+    "Two or three lines at most, and no boxes behind them."
+   ],
+   "avoid": "A weak photo, or text laid over a busy part of it.",
+   "type": "Geist 700 at two sizes",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#full-bleed",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/full-bleed.webp"
+  },
+  {
+   "id": "masonry",
+   "name": "Masonry",
+   "when": "People browse pictures of many shapes and do not know what they want yet.",
+   "rules": [
+    "Each picture keeps its own height, and only the width is shared.",
+    "The gaps are small and equal, so the wall reads as one thing.",
+    "Text stays off the pictures except for one short tag."
+   ],
+   "avoid": "Text cards of random heights. Masonry needs pictures, and order gets lost in it.",
+   "type": "Geist 750 and 550",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#masonry",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/masonry.webp"
+  },
+  {
+   "id": "neubrutalism",
+   "name": "Neubrutalism",
+   "when": "You want to be loud, cheap and cheerful, and get noticed in a boring field.",
+   "rules": [
+    "Black outline on everything, always the same width.",
+    "Shadows are hard and flat, and all fall the same way. Pressing closes the gap.",
+    "Flat bright colours with black text, so contrast is never a problem."
+   ],
+   "avoid": "Using it for bad news. Nobody wants a bank error in hot pink.",
+   "type": "Archivo Condensed 850, Geist 700",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#neubrutalism",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/neubrutalism.webp"
+  },
+  {
+   "id": "illustrated",
+   "name": "Illustrated",
+   "when": "The subject is hard to photograph, or the app needs a friendly face.",
+   "rules": [
+    "Every shape comes from one hand: flat colour, no outlines, the same few curves.",
+    "The drawing tells the news. The walker opens or shuts the umbrella.",
+    "A small set of colours, and all of them shift together with the light."
+   ],
+   "avoid": "Generic people with tiny heads from a stock pack.",
+   "type": "Alegreya Sans 900 and 700",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#illustrated",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/illustrated.webp"
+  },
+  {
+   "id": "gradient",
+   "name": "Gradient",
+   "when": "The app is about mood, time, sound or light, and has little to show.",
+   "rules": [
+    "Colours come from something real. Here they are the sky at that hour.",
+    "Soft light moves slowly, and a little grain stops it looking like plastic.",
+    "One block of text, in the calmest part of the picture."
+   ],
+   "avoid": "Purple to blue behind everything because the page looked empty.",
+   "type": "Geist 500, large and quiet",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#gradient",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/gradient.webp"
+  },
+  {
+   "id": "maximalism",
+   "name": "Maximalism",
+   "when": "Music, parties, fashion, food stalls. The crowd wants more.",
+   "rules": [
+    "Lots of pattern, held together by five colours that keep coming back.",
+    "Every corner is busy, but there is still one biggest thing.",
+    "The answer sits on solid colour, so it stays readable in the noise."
+   ],
+   "avoid": "Random clutter. More only works when somebody has arranged it.",
+   "type": "Shrikhand, Grenze Gotisch, Alegreya Sans, Noto Sans JP",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#maximalism",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/maximalism.webp"
+  },
+  {
+   "id": "dark-dashboard",
+   "name": "Dark dashboard",
+   "when": "Screens that stay open for hours: control rooms, trading, servers, music.",
+   "rules": [
+    "Panels get lighter as they come closer. No glow and no borders.",
+    "Colour is kept for data. Here amber is heat and blue is water.",
+    "One time line runs through every chart, so they can be read together."
+   ],
+   "avoid": "Pure black with neon on everything. The eye has nowhere to rest.",
+   "type": "Geist 600 with even-width figures",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#dark-dashboard",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/dark-dashboard.webp"
+  },
+  {
+   "id": "dot-matrix",
+   "name": "Dot matrix",
+   "when": "Music players, timers, transit signs, and gadgets with a bit of a memory.",
+   "rules": [
+    "Everything sits on one grid of dots, the pictures as well as the letters.",
+    "Dots change size to make light and shade.",
+    "Red marks now. The rest is white on black."
+   ],
+   "avoid": "Long text. Dots suit a number and a word, so set the rest in plain type.",
+   "type": "5 by 7 dot letters, Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#dot-matrix",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/dot-matrix.webp"
+  },
+  {
+   "id": "data-dense",
+   "name": "Data dense",
+   "when": "Experts compare many numbers and hate to scroll: traders, sailors, doctors.",
+   "rules": [
+    "Every hour is on screen at once. Nobody has to open anything.",
+    "Figures line up on the right and all have the same width.",
+    "Shading shows the pattern first, and the exact number is still there."
+   ],
+   "avoid": "Cutting the type size but keeping big gaps. Dense means tidy, not tiny.",
+   "type": "Geist 550 at 14 px with even-width figures",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#data-dense",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/data-dense.webp"
+  },
+  {
+   "id": "bento",
+   "name": "Bento",
+   "when": "Several small facts of different weight have to share one screen.",
+   "rules": [
+    "Size means importance. The answer gets the biggest box.",
+    "Each box says one thing and has its own small picture.",
+    "One gap and one corner size, used everywhere."
+   ],
+   "avoid": "Equal boxes, or boxes stuffed with text. Then it is only a grid of cards.",
+   "type": "Geist 750, 600",
+   "url": "https://yoloizaac.github.io/no-more-slop/styles/#bento",
+   "image": "https://yoloizaac.github.io/no-more-slop/styles/shots/bento.webp"
+  }
+ ],
+ "moves": [
+  {
+   "id": "burst",
+   "name": "Burst that lands",
+   "group": "Answer a tap",
+   "use": "Mark something finished, once.",
+   "detail": "The pieces fall back onto the button instead of off the screen.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#burst",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "tick",
+   "name": "Tick that draws itself",
+   "group": "Answer a tap",
+   "use": "Check off a task.",
+   "detail": "The box fills, the tick is drawn, then the line crosses the words. Three small steps in order.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#tick",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "shake",
+   "name": "Shake that settles",
+   "group": "Answer a tap",
+   "use": "Say a password or code was wrong.",
+   "detail": "Each swing is smaller than the one before. The message stays after the shake stops.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#shake",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "like",
+   "name": "Heart with a ring",
+   "group": "Answer a tap",
+   "use": "Save or like something.",
+   "detail": "The heart shrinks before it grows. That dip is what makes it feel pressed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#like",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "stamp",
+   "name": "Stamp with weight",
+   "group": "Answer a tap",
+   "use": "Confirm a payment or an approval.",
+   "detail": "The paper jumps when the stamp lands, not after.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#stamp",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "copied",
+   "name": "Icon swap",
+   "group": "Answer a tap",
+   "use": "Say a link was copied, without a message box.",
+   "detail": "The old icon shrinks and blurs while the new one arrives. The button never changes width.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#copied",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "hold",
+   "name": "Hold to delete",
+   "group": "Answer a tap",
+   "use": "Guard something that cannot be undone.",
+   "detail": "Let go early and it drains twice as fast as it filled.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#hold",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "undo",
+   "name": "Undo while it lasts",
+   "group": "Answer a tap",
+   "use": "Let people take back a message they just sent.",
+   "detail": "The ring shows the time left, so nobody has to guess.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#undo",
+   "colour": "#ff5436"
+  },
+  {
+   "id": "skeleton",
+   "name": "Grey shapes to real content",
+   "group": "Show a wait",
+   "use": "Load a card or a list.",
+   "detail": "Both layers share one grid cell, so nothing jumps. The change is a blur, not a cut.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#skeleton",
+   "colour": "#2f57ff"
+  },
+  {
+   "id": "sheen",
+   "name": "Light through words",
+   "group": "Show a wait",
+   "use": "Show that something is being worked out.",
+   "detail": "The words stay readable the whole time. Only a soft band of light crosses them.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#sheen",
+   "colour": "#2f57ff"
+  },
+  {
+   "id": "button-wait",
+   "name": "Button that does the waiting",
+   "group": "Show a wait",
+   "use": "Submit a form or an upload.",
+   "detail": "The button keeps its place and tells the whole story, so no second message is needed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#button-wait",
+   "colour": "#2f57ff"
+  },
+  {
+   "id": "typing",
+   "name": "Dots that turn into the reply",
+   "group": "Show a wait",
+   "use": "Show a chat answer arriving.",
+   "detail": "The bubble grows out of the dots. It is one bubble, not two.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#typing",
+   "colour": "#2f57ff"
+  },
+  {
+   "id": "rubber",
+   "name": "Rubber band",
+   "group": "Show a wait",
+   "use": "Pull to refresh, or reach the end of a list.",
+   "detail": "The further you pull, the less it gives. Drag the list down to feel it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#rubber",
+   "colour": "#2f57ff"
+  },
+  {
+   "id": "digits",
+   "name": "Digits that roll",
+   "group": "Change one thing for another",
+   "use": "Change a price, a score or a count.",
+   "detail": "Only the digits that changed move, and the smallest one leads.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#digits",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "words",
+   "name": "Words through a blur",
+   "group": "Change one thing for another",
+   "use": "Change a status in place.",
+   "detail": "The old words leave upward and the new ones follow, so the change has a direction.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#words",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "morph",
+   "name": "Play into pause",
+   "group": "Change one thing for another",
+   "use": "Swap two states of one button.",
+   "detail": "It is one path with the same number of points, so the shape really bends.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#morph",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "turn",
+   "name": "Turn it over",
+   "group": "Change one thing for another",
+   "use": "Show the back of something: a ticket, a card, an answer.",
+   "detail": "It lifts towards you halfway round. A flat turn looks like a squeeze.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#turn",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "grow",
+   "name": "Grow the same card",
+   "group": "Change one thing for another",
+   "use": "Open a detail from a list.",
+   "detail": "The picture you pressed becomes the big one. You never lose your place.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#grow",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "gooey",
+   "name": "Drop that splits",
+   "group": "Change one thing for another",
+   "use": "Open two or three quick actions from one button.",
+   "detail": "The drops stay joined for a moment before they let go.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#gooey",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "menu",
+   "name": "Menu from its button",
+   "group": "Change one thing for another",
+   "use": "Open a short list of choices.",
+   "detail": "It grows from the corner you pressed. The choices follow a beat later.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#menu",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "toast",
+   "name": "Messages that stack",
+   "group": "Change one thing for another",
+   "use": "Report something that happened elsewhere.",
+   "detail": "Older messages step back and shrink instead of filling the screen.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#toast",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "dissolve",
+   "name": "Clear a field",
+   "group": "Change one thing for another",
+   "use": "Empty a search box.",
+   "detail": "Letters leave from the end, the way you would delete them.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#dissolve",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "tabs",
+   "name": "Marker that follows",
+   "group": "Change one thing for another",
+   "use": "Switch between a few views.",
+   "detail": "The marker stretches towards the next tab before its back edge catches up.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#tabs",
+   "colour": "#ffd21f"
+  },
+  {
+   "id": "lines",
+   "name": "Lines from behind an edge",
+   "group": "Bring in words and pictures",
+   "use": "Open a page with a headline.",
+   "detail": "The second line starts before the first one stops, so it reads as one breath.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#lines",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "weight",
+   "name": "Weight that follows the pointer",
+   "group": "Bring in words and pictures",
+   "use": "Let a big word react without moving the layout.",
+   "detail": "Each letter keeps its own width, so the word never pushes its neighbours. Move across it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#weight",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "through",
+   "name": "Zoom through a letter",
+   "group": "Bring in words and pictures",
+   "use": "Go from a title into the first scene.",
+   "detail": "The zoom is centred on the hole in the letter, not on the word.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#through",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "wipe",
+   "name": "Colour that opens from the button",
+   "group": "Bring in words and pictures",
+   "use": "Switch between products or themes.",
+   "detail": "The circle starts where the finger was, so the change belongs to the tap.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#wipe",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "depth",
+   "name": "Layers that slide",
+   "group": "Bring in words and pictures",
+   "use": "Give one flat picture some depth.",
+   "detail": "Near things move most and the sky barely moves. Move the pointer across it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#depth",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "gleam",
+   "name": "Light across metal",
+   "group": "Bring in words and pictures",
+   "use": "Point at one important thing, once.",
+   "detail": "The band is narrow, tilted and gone in under a second. It never loops.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#gleam",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "line",
+   "name": "Line that draws the answer",
+   "group": "Bring in words and pictures",
+   "use": "Bring in a chart.",
+   "detail": "The number appears only when the line reaches it. The path length is set to 1, so no measuring is needed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#line",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "fan",
+   "name": "Stack that fans out",
+   "group": "Bring in words and pictures",
+   "use": "Hint that there is more behind one picture.",
+   "detail": "All cards turn round the same point below them, like cards in a hand.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#fan",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "tilt",
+   "name": "Card that tilts",
+   "group": "Bring in words and pictures",
+   "use": "Show off one object: a card, a cover, a pass.",
+   "detail": "The glare slides the other way to the tilt. That sells the angle more than the angle does.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#tilt",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "crowd",
+   "name": "Neighbours that lift too",
+   "group": "Bring in words and pictures",
+   "use": "Show who is in a room or a file.",
+   "detail": "The people either side rise a little. A lone jump looks like a mistake.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#crowd",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "slices",
+   "name": "Signal that breaks",
+   "group": "Bring in words and pictures",
+   "use": "Tell people a page or a connection is lost.",
+   "detail": "Thin slices jump sideways for half a second, then it holds still so it can be read.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#slices",
+   "colour": "#ff9fc6"
+  },
+  {
+   "id": "shrink",
+   "name": "Tab bar that steps aside",
+   "group": "Get around an app",
+   "use": "Give a long list more room.",
+   "detail": "It hides on the way down and returns on the first move up, wherever you are. Scroll the list.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#shrink",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "island",
+   "name": "Bar that grows into a menu",
+   "group": "Get around an app",
+   "use": "Keep the main screen clear until someone asks for more.",
+   "detail": "The bar itself becomes the menu. Nothing new slides in from off screen.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#island",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "stepback",
+   "name": "Screen that steps back",
+   "group": "Get around an app",
+   "use": "Open a drawer without losing the page behind it.",
+   "detail": "The page turns a little as it leaves, so you know it is still there. Tap it to return.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#stepback",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "shortcuts",
+   "name": "Hold a tab for shortcuts",
+   "group": "Get around an app",
+   "use": "Give regulars a faster way to the same places.",
+   "detail": "A tap still opens the tab, so nobody has to know the trick. Hold the bag to try it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#shortcuts",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "title",
+   "name": "Big title that folds away",
+   "group": "Get around an app",
+   "use": "Say where people are, then get out of the way.",
+   "detail": "The small title appears only after the big one has gone. Never show both. Scroll the list.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#title",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "back",
+   "name": "Swipe back",
+   "group": "Get around an app",
+   "use": "Return with the thumb instead of reaching for the corner.",
+   "detail": "The page follows the finger, and the one underneath moves a third as far. Drag the page right.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#back",
+   "colour": "#19b37d"
+  },
+  {
+   "id": "rail",
+   "name": "Rail that opens on hover",
+   "group": "Get around from the side",
+   "use": "Tools people use all day.",
+   "detail": "It opens over the page, so the work underneath never moves.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#rail",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "push",
+   "name": "Menu that pushes",
+   "group": "Get around from the side",
+   "use": "Reading and writing, where the page must stay whole.",
+   "detail": "The page gets narrower instead of being covered.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#push",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "over",
+   "name": "Menu that covers",
+   "group": "Get around from the side",
+   "use": "Phones, and places people rarely visit.",
+   "detail": "The page behind goes dark, and pressing it closes the menu.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#over",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "accordion",
+   "name": "Groups that fold",
+   "group": "Get around from the side",
+   "use": "Many pages in a few families.",
+   "detail": "Only one group is open, and the arrow turns with it. The height is a grid row, so nothing is measured.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#accordion",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "levels",
+   "name": "Two levels side by side",
+   "group": "Get around from the side",
+   "use": "Several workspaces, each with its own pages.",
+   "detail": "The second column slides out from under the first, so you can see which icon it belongs to.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#levels",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "float",
+   "name": "Dock that names things",
+   "group": "Get around from the side",
+   "use": "Drawing and map tools, where the canvas matters most.",
+   "detail": "Names appear beside the icon after a short rest, then follow at once as you move along.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#float",
+   "colour": "#8d6bff"
+  },
+  {
+   "id": "code",
+   "name": "Code that sends itself",
+   "group": "Type something in",
+   "use": "Sign in with six digits from a message.",
+   "detail": "It is one real field drawn as six tiles, so paste and phone autofill work. Try 246 810.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#code",
+   "colour": "#ff8a1f"
+  },
+  {
+   "id": "rules",
+   "name": "Rules that tick off",
+   "group": "Type something in",
+   "use": "Choose a new password.",
+   "detail": "Rules are shown before the first letter, and each one answers by itself.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#rules",
+   "colour": "#ff8a1f"
+  },
+  {
+   "id": "peek",
+   "name": "Last letter shows briefly",
+   "group": "Type something in",
+   "use": "Type a password on a phone.",
+   "detail": "Only the newest letter is readable, for under a second. Typos show without showing the password.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#peek",
+   "colour": "#ff8a1f"
+  },
+  {
+   "id": "likely",
+   "name": "Keys that grow where you aim",
+   "group": "Type something in",
+   "use": "A number pad or a big set of small targets.",
+   "detail": "The keys look the same, but the next likely one catches near misses. Turn on the outline to see it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#likely",
+   "colour": "#ff8a1f"
+  },
+  {
+   "id": "street",
+   "name": "Street at night",
+   "group": "Switches with a life of their own",
+   "use": "Dark mode.",
+   "detail": "The windows come on one house at a time, after the sky has changed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#street",
+   "colour": "#14284f"
+  },
+  {
+   "id": "fish",
+   "name": "Fish that changes bowls",
+   "group": "Switches with a life of their own",
+   "use": "Move something from one place to another.",
+   "detail": "The fish turns to face the way it is going, and the water rocks when it lands.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#fish",
+   "colour": "#14284f"
+  },
+  {
+   "id": "match",
+   "name": "Match and flame",
+   "group": "Switches with a life of their own",
+   "use": "Turn on heating or a power feature.",
+   "detail": "The spark comes while the match is still moving. The flame needs a moment more.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#match",
+   "colour": "#14284f"
+  },
+  {
+   "id": "umbrella",
+   "name": "Umbrella in the rain",
+   "group": "Switches with a life of their own",
+   "use": "Pause messages or turn on Do Not Disturb.",
+   "detail": "The rain stops at the edge of the umbrella, not when the switch is pressed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#umbrella",
+   "colour": "#14284f"
+  },
+  {
+   "id": "train",
+   "name": "Train to the next stop",
+   "group": "Switches with a life of their own",
+   "use": "Start or stop a journey or a sync.",
+   "detail": "The signal changes first. Then the train eases out, and slows before the platform.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#train",
+   "colour": "#14284f"
+  },
+  {
+   "id": "egg",
+   "name": "Egg that hatches",
+   "group": "Switches with a life of their own",
+   "use": "Publish a draft.",
+   "detail": "The egg rolls, stops, waits a beat and only then cracks. The wait is the joke.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#egg",
+   "colour": "#14284f"
+  },
+  {
+   "id": "cat",
+   "name": "Cat on a cushion",
+   "group": "Switches with a life of their own",
+   "use": "Wake a device or set yourself as away.",
+   "detail": "One eye opens before the other. The tail starts last.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#cat",
+   "colour": "#14284f"
+  },
+  {
+   "id": "zip",
+   "name": "Zip that opens",
+   "group": "Switches with a life of their own",
+   "use": "Show the details of a price or a plan.",
+   "detail": "The two sides part behind the slider, never ahead of it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#zip",
+   "colour": "#14284f"
+  }
+ ],
+ "templates": [
+  {
+   "name": "Motion studio",
+   "why": "Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.",
+   "format": "slides",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/studio/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/fox-and-owl.jpg"
+  },
+  {
+   "name": "Cloth",
+   "why": "One-page website for a wool mill.",
+   "format": "website",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/cloth/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/cloth.jpg"
+  },
+  {
+   "name": "Plate",
+   "why": "One-page website for a studio that tunes rooms and speakers.",
+   "format": "website",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/plate/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/plate.jpg"
+  },
+  {
+   "name": "Poster",
+   "why": "One-page website for a street market.",
+   "format": "website",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/poster/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/poster.jpg"
+  },
+  {
+   "name": "Record",
+   "why": "One-page website with a vinyl record visitors can drag.",
+   "format": "website",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/record/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/record.jpg"
+  },
+  {
+   "name": "Site studio",
+   "why": "Edit any of the four websites and download it as a single HTML file.",
+   "format": "website",
+   "url": "https://yoloizaac.github.io/no-more-slop/motion/site/",
+   "image": "https://yoloizaac.github.io/no-more-slop/motion/clips/card.jpg"
+  }
+ ],
+ "films": [
+  {
+   "name": "Change",
+   "why": "One question breaks into a dozen objects. Four cuts, 20 seconds.",
+   "url": "https://yoloizaac.github.io/no-more-slop/change/",
+   "image": "https://yoloizaac.github.io/no-more-slop/change/shot-2.webp"
+  },
+  {
+   "name": "Change II",
+   "why": "A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.",
+   "url": "https://yoloizaac.github.io/no-more-slop/change/ii/",
+   "image": "https://yoloizaac.github.io/no-more-slop/change/ii/shot-2.webp"
+  },
+  {
+   "name": "The last light",
+   "why": "A short film set in Sengkang at 1:14 am. 24 seconds.",
+   "url": "https://yoloizaac.github.io/no-more-slop/last-light/",
+   "image": "https://yoloizaac.github.io/no-more-slop/last-light/window.jpg"
+  }
+ ],
+ "collection": [
+  {
+   "id": "pack-gallery",
+   "name": "Motion studies",
+   "group": "Decks",
+   "type": "Geist · Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/00.webp"
+  },
+  {
+   "id": "v6-rubber-day",
+   "name": "Rubber day",
+   "group": "Decks",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/v6-rubber-day/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/v6-rubber-day/00.webp"
+  },
+  {
+   "id": "v7-customs-desk",
+   "name": "Customs desk",
+   "group": "Decks",
+   "type": "BS Stencil · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/v7-customs-desk/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/v7-customs-desk/00.webp"
+  },
+  {
+   "id": "v5-swarm",
+   "name": "Swarm",
+   "group": "Decks",
+   "type": "Geist · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/v5-swarm/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/v5-swarm/00.webp"
+  },
+  {
+   "id": "v8-powers-of-ten",
+   "name": "Powers of ten",
+   "group": "Decks",
+   "type": "Chakra Petch · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/v8-powers-of-ten/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/v8-powers-of-ten/00.webp"
+  },
+  {
+   "id": "pan-hdb",
+   "name": "HDB night",
+   "group": "Panoramas",
+   "type": "Georgia · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-hdb/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pan-hdb/00.webp"
+  },
+  {
+   "id": "pan-laundry",
+   "name": "Laundry day",
+   "group": "Panoramas",
+   "type": "Alegreya Sans · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-laundry/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pan-laundry/00.webp"
+  },
+  {
+   "id": "pan-school",
+   "name": "School afternoon",
+   "group": "Panoramas",
+   "type": "Geist · Alegreya Sans · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-school/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pan-school/00.webp"
+  },
+  {
+   "id": "pan-street",
+   "name": "Pasar street",
+   "group": "Panoramas",
+   "type": "BS Stencil · Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/pan-street/index.html#0",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pan-street/00.webp"
+  },
+  {
+   "id": "study-01",
+   "name": "Block word",
+   "group": "Reveals",
+   "type": "Seven-row block alphabet",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#1",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/01.webp"
+  },
+  {
+   "id": "study-02",
+   "name": "Constellation",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#2",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/02.webp"
+  },
+  {
+   "id": "study-03",
+   "name": "Fill",
+   "group": "Reveals",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#3",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/03.webp"
+  },
+  {
+   "id": "study-04",
+   "name": "Fold",
+   "group": "Reveals",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#4",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/04.webp"
+  },
+  {
+   "id": "study-05",
+   "name": "Gift box",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#5",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/05.webp"
+  },
+  {
+   "id": "study-06",
+   "name": "Grow",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#6",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/06.webp"
+  },
+  {
+   "id": "study-07",
+   "name": "Headlamp",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#7",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/07.webp"
+  },
+  {
+   "id": "study-08",
+   "name": "Neon sign",
+   "group": "Reveals",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#8",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/08.webp"
+  },
+  {
+   "id": "study-09",
+   "name": "Pixel build",
+   "group": "Reveals",
+   "type": "Drawn pixel alphabet",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#9",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/09.webp"
+  },
+  {
+   "id": "study-10",
+   "name": "Plate drop",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#10",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/10.webp"
+  },
+  {
+   "id": "study-11",
+   "name": "Punch-print",
+   "group": "Reveals",
+   "type": "Alegreya Sans · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#11",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/11.webp"
+  },
+  {
+   "id": "study-12",
+   "name": "Scan",
+   "group": "Reveals",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#12",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/12.webp"
+  },
+  {
+   "id": "study-13",
+   "name": "Split-flap board",
+   "group": "Reveals",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#13",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/13.webp"
+  },
+  {
+   "id": "study-14",
+   "name": "Rubber stamp",
+   "group": "Reveals",
+   "type": "BS Stencil",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#14",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/14.webp"
+  },
+  {
+   "id": "study-15",
+   "name": "Surface",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#15",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/15.webp"
+  },
+  {
+   "id": "study-16",
+   "name": "Swarm word",
+   "group": "Reveals",
+   "type": "Geist · point drawing",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#16",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/16.webp"
+  },
+  {
+   "id": "study-17",
+   "name": "Terminal",
+   "group": "Reveals",
+   "type": "Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#17",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/17.webp"
+  },
+  {
+   "id": "study-18",
+   "name": "Tile and stroke",
+   "group": "Reveals",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#18",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/18.webp"
+  },
+  {
+   "id": "study-19",
+   "name": "Train",
+   "group": "Reveals",
+   "type": "Geist · drawn carriages",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#19",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/19.webp"
+  },
+  {
+   "id": "study-20",
+   "name": "VCR play",
+   "group": "Reveals",
+   "type": "Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#20",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/20.webp"
+  },
+  {
+   "id": "study-21",
+   "name": "Washer tumble",
+   "group": "Reveals",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#21",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/21.webp"
+  },
+  {
+   "id": "study-22",
+   "name": "Alpine · Glacier blue",
+   "group": "Scenes",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#22",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/22.webp"
+  },
+  {
+   "id": "study-23",
+   "name": "Alpine · Alpenglow",
+   "group": "Scenes",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#23",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/23.webp"
+  },
+  {
+   "id": "study-24",
+   "name": "Alpine · Moonrise",
+   "group": "Scenes",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#24",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/24.webp"
+  },
+  {
+   "id": "study-25",
+   "name": "Neon rain · Dusk",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#25",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/25.webp"
+  },
+  {
+   "id": "study-26",
+   "name": "Neon rain · Night shift",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#26",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/26.webp"
+  },
+  {
+   "id": "study-27",
+   "name": "Neon rain · After hours",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#27",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/27.webp"
+  },
+  {
+   "id": "study-28",
+   "name": "Desert road · Afternoon",
+   "group": "Scenes",
+   "type": "BS Stencil",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#28",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/28.webp"
+  },
+  {
+   "id": "study-29",
+   "name": "Desert road · Sunset",
+   "group": "Scenes",
+   "type": "BS Stencil",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#29",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/29.webp"
+  },
+  {
+   "id": "study-30",
+   "name": "Desert road · Night",
+   "group": "Scenes",
+   "type": "BS Stencil",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#30",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/30.webp"
+  },
+  {
+   "id": "study-31",
+   "name": "Fireflies · Twilight",
+   "group": "Scenes",
+   "type": "Georgia Italic",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#31",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/31.webp"
+  },
+  {
+   "id": "study-32",
+   "name": "Fireflies · Moonrise",
+   "group": "Scenes",
+   "type": "Georgia Italic",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#32",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/32.webp"
+  },
+  {
+   "id": "study-33",
+   "name": "Fireflies · Midnight",
+   "group": "Scenes",
+   "type": "Georgia Italic",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#33",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/33.webp"
+  },
+  {
+   "id": "study-34",
+   "name": "Harbour · Dawn",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#34",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/34.webp"
+  },
+  {
+   "id": "study-35",
+   "name": "Harbour · Daylight",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#35",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/35.webp"
+  },
+  {
+   "id": "study-36",
+   "name": "Harbour · Dusk",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#36",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/36.webp"
+  },
+  {
+   "id": "study-37",
+   "name": "Orbit · Day side",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#37",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/37.webp"
+  },
+  {
+   "id": "study-38",
+   "name": "Orbit · Sunset",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#38",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/38.webp"
+  },
+  {
+   "id": "study-39",
+   "name": "Orbit · Night side",
+   "group": "Scenes",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#39",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/39.webp"
+  },
+  {
+   "id": "study-40",
+   "name": "Pixel town · Morning",
+   "group": "Scenes",
+   "type": "Seven-row block alphabet",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#40",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/40.webp"
+  },
+  {
+   "id": "study-41",
+   "name": "Pixel town · Evening",
+   "group": "Scenes",
+   "type": "Seven-row block alphabet",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#41",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/41.webp"
+  },
+  {
+   "id": "study-42",
+   "name": "Pixel town · Night",
+   "group": "Scenes",
+   "type": "Seven-row block alphabet",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#42",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/42.webp"
+  },
+  {
+   "id": "study-43",
+   "name": "Rain window · Early evening",
+   "group": "Scenes",
+   "type": "Georgia Italic · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#43",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/43.webp"
+  },
+  {
+   "id": "study-44",
+   "name": "Rain window · Blue hour",
+   "group": "Scenes",
+   "type": "Georgia Italic · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#44",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/44.webp"
+  },
+  {
+   "id": "study-45",
+   "name": "Rain window · Late evening",
+   "group": "Scenes",
+   "type": "Georgia Italic · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#45",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/45.webp"
+  },
+  {
+   "id": "study-46",
+   "name": "Saturday evening · Afternoon",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#46",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/46.webp"
+  },
+  {
+   "id": "study-47",
+   "name": "Saturday evening · Sunset",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#47",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/47.webp"
+  },
+  {
+   "id": "study-48",
+   "name": "Saturday evening · Dusk",
+   "group": "Scenes",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#48",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/48.webp"
+  },
+  {
+   "id": "study-49",
+   "name": "Balance",
+   "group": "Stories",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#49",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/49.webp"
+  },
+  {
+   "id": "study-50",
+   "name": "Conveyor",
+   "group": "Stories",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#50",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/50.webp"
+  },
+  {
+   "id": "study-51",
+   "name": "Crossing",
+   "group": "Stories",
+   "type": "Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#51",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/51.webp"
+  },
+  {
+   "id": "study-52",
+   "name": "Magnify",
+   "group": "Stories",
+   "type": "Geist · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#52",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/52.webp"
+  },
+  {
+   "id": "study-53",
+   "name": "Paywall bump",
+   "group": "Stories",
+   "type": "Chakra Petch",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#53",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/53.webp"
+  },
+  {
+   "id": "study-54",
+   "name": "Squeeze",
+   "group": "Stories",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#54",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/54.webp"
+  },
+  {
+   "id": "study-55",
+   "name": "Strike list",
+   "group": "Stories",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#55",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/55.webp"
+  },
+  {
+   "id": "study-56",
+   "name": "Two accounts",
+   "group": "Stories",
+   "type": "Geist · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#56",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/56.webp"
+  },
+  {
+   "id": "study-57",
+   "name": "Floor plan",
+   "group": "Motifs",
+   "type": "Geist · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#57",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/57.webp"
+  },
+  {
+   "id": "study-58",
+   "name": "Glyph swarm",
+   "group": "Motifs",
+   "type": "Geist · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#58",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/58.webp"
+  },
+  {
+   "id": "study-59",
+   "name": "Panorama camera",
+   "group": "Motifs",
+   "type": "Georgia Italic · Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#59",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/59.webp"
+  },
+  {
+   "id": "study-60",
+   "name": "Point field",
+   "group": "Motifs",
+   "type": "Point drawing · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#60",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/60.webp"
+  },
+  {
+   "id": "study-61",
+   "name": "Powers of ten",
+   "group": "Motifs",
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#61",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/61.webp"
+  },
+  {
+   "id": "study-62",
+   "name": "Red thread",
+   "group": "Motifs",
+   "type": "Alegreya Sans · Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#62",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/62.webp"
+  },
+  {
+   "id": "study-63",
+   "name": "Ruler beam",
+   "group": "Motifs",
+   "type": "Alegreya Sans · Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#63",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/63.webp"
+  },
+  {
+   "id": "study-64",
+   "name": "Stitch field",
+   "group": "Motifs",
+   "type": "Geist Mono · stitch drawing",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#64",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/64.webp"
+  },
+  {
+   "id": "study-65",
+   "name": "Traveller",
+   "group": "Motifs",
+   "type": "Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#65",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/65.webp"
+  },
+  {
+   "id": "study-66",
+   "name": "Two dots",
+   "group": "Motifs",
+   "type": "Alegreya Sans · Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/pack-gallery/index.html#66",
+   "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/66.webp"
+  }
  ]
 }

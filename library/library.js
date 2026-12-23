@@ -4,6 +4,8 @@
   const $$ = selector => [...document.querySelectorAll(selector)]
   const init = new URLSearchParams(location.search)
   const home = ['All', 'New work', 'Saved', ...groups]
+  const roof = window.slopRoof
+  const kinds = roof?.kinds || {slides:'Slides'}
   const additions = motionProgram.filter(s => s.id > 66).map(s => ({
     id:'study-' + s.id, title:s.name, slide:s.id, cover:s.id, path:'pack-gallery',
     group:'New work', face:s.technique, headline:s.note, study:s
@@ -20,6 +22,10 @@
   if(picks.shared.size)home.splice(3,0,'Shared')
   const recent = motionProgram.map(s => collectionRows.find(r => r.path === 'pack-gallery' && r.slide === s.id))
   let group = home.includes(init.get('group')) ? init.get('group') : 'All'
+  // Everything else in the library: websites, posters, app styles, animations and videos.
+  let others = [], waiting = !!roof, show = kinds[init.get('show')] ? init.get('show') : groups.includes(group) || group === 'New work' ? 'slides' : 'All'
+  // A link from the header opens its list at the top of the page, without the story above it.
+  let direct = init.has('show')
   let review = init.get('view') === 'review'
   let motion = init.get('view') === 'motion'
   let filtered = [], selected, picked = 8
@@ -51,6 +57,7 @@
       params.set('study',workshop.id)
     }
     if (group !== 'All') params.set('group', group)
+    else if (show !== 'All') params.set('show', show)
     if (group === 'Shared') params.set('ids',[...picks.shared].join(','))
     if (search.value) params.set('q', search.value)
     if (walk.value !== '0') params.set('stop', walk.value)
@@ -61,6 +68,7 @@
     }
     url.search = params
     try { history.replaceState(null, '', url) } catch { /* File viewers can restrict history. */ }
+    roof?.mark()
   }
 
   const lines = [
@@ -110,7 +118,46 @@
   }
   overview()
 
+  const single = {slides:'Slide', website:'Website', poster:'Poster', app:'App style', animation:'Animation', video:'Video'}
+  let examples
+  // Animations have no picture. The card runs the real one, from the same files as its own page.
+  const near = new IntersectionObserver(list => {
+    for (const {isIntersecting, target} of list) if (isIntersecting) { near.unobserve(target); play(target) }
+  }, {rootMargin:'200px'})
+  async function play(stage) {
+    examples ??= Promise.all(['tap','change','headline','around','fields'].map(f => fetch('moves/' + f + '.js').then(r => r.text())))
+      .then(files => new Function(files.join('\n') + '\nreturn moves')())
+    const move = (await examples).find(m => m.id === stage.dataset.move)
+    const root = stage.attachShadow({mode:'open'}), one = s => root.querySelector(s), all = s => [...root.querySelectorAll(s)]
+    root.innerHTML = '<style>:host{--ink:#14284f;--font:Geist,system-ui,sans-serif;--out:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.3,1.6,.5,1)}[hidden]{display:none!important}' + move.css + '</style>' + move.html
+    new Function('root','$','$$',move.js)(root,one,all)
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    const go = () => move.play?.({root, $:one, $$:all})
+    new IntersectionObserver((list, watch) => { if (list[0].isIntersecting) { watch.disconnect(); setTimeout(go, 400) } }, {threshold:.8}).observe(stage)
+    stage.closest('.entry').onpointerenter = go
+  }
+  function otherCard(row) {
+    const el = document.createElement('article')
+    el.className = 'entry kind-' + row.kind
+    // The link lies over the example, not around it, because an example presses its own buttons.
+    el.innerHTML = (row.image ? '<a class="poster" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy"></a>' :
+      '<div class="poster"><div class="live" inert></div><a class="cover" tabindex="-1" aria-hidden="true"></a></div>') +
+      '<div class="byline"><div><h3><a></a></h3><p></p></div></div>'
+    for (const a of el.querySelectorAll('a')) a.href = row.url
+    el.querySelector('h3 a').textContent = row.title
+    el.querySelector('p').textContent = single[row.kind] + (['website','app'].includes(row.kind) && row.label !== 'Ready to edit' ? '' : ' · ' + row.label)
+    if (row.image) el.querySelector('img').src = row.image
+    else {
+      const stage = el.querySelector('.live')
+      stage.dataset.move = row.id
+      el.querySelector('.poster').style.background = row.colour
+      near.observe(stage)
+    }
+    return el
+  }
+
   function makeCard(row) {
+    if (row.url) return otherCard(row)
     const el = document.createElement('article')
     el.className = 'entry'
     const href = player(row)
@@ -139,31 +186,50 @@
     return el
   }
 
-  for (const name of home) {
+  const chip = (parent, name, key, value, act) => {
     const button = document.createElement('button')
     button.type = 'button'
-    button.dataset.group = name
+    button.dataset[key] = value
     button.textContent = name
-    button.onclick = () => { group = name; render(); address() }
-    $('#categories').append(button)
+    button.onclick = () => { act(); render(); address() }
+    $(parent).append(button)
+  }
+  for (const [id, name] of [['All','All'], ...Object.entries(kinds)]) chip('#kinds', name, 'show', id, () => { show = id; group = 'All' })
+  for (const name of home) {
+    const own = name === 'Saved' || name === 'Shared'
+    chip(own ? '#kinds' : '#categories', name === 'All' ? 'All slides' : name, 'group', name, () => { group = name; show = own ? 'All' : 'slides' })
+  }
+  const tools = {
+    slides:['motion/studio/','Edit a moving slide'], website:['motion/site/','Edit a ready-made site'], poster:['make/?for=poster','Edit a poster'],
+    app:['styles/','Compare all the app styles'], animation:['moves/','Copy the code for any of these'], video:['make/?for=video','Open the storyboards']
+  }
+  // One of each kind in turn, so the full list never opens on a wall of the same thing.
+  function everything() {
+    const piles = Object.keys(kinds).map(k => [...others.filter(r => r.kind === k), ...(k === 'slides' ? collectionRows : [])])
+    return Array.from({length:Math.max(...piles.map(p => p.length))}, (_, i) => piles.map(p => p[i]).filter(Boolean)).flat()
   }
   function render(study) {
     const q = search.value.trim().toLowerCase().split(/\s+/)
     const pool = group === 'New work' ? recent : group === 'Saved' ? picks.mine :
-      group === 'Shared' ? picks.theirs : review ? rows : collectionRows
+      group === 'Shared' ? picks.theirs : review ? rows :
+      group !== 'All' ? collectionRows : show === 'All' ? everything() :
+      show === 'slides' ? [...others.filter(r => r.kind === 'slides'), ...collectionRows] : others.filter(r => r.kind === show)
     filtered = pool.filter(row => {
+      if (row.url) return q.every(w => row.words.includes(w))
       if (review && row.study) return false
       if (groups.includes(group) && group !== row.group) return false
       const current = recent.indexOf(row)
       const extra = current < 0 ? '' : motionProgram[current].technique + ' motion lab new work ' +
         ([4,57,61,68,69,72].includes(row.slide) ? '3d' : '')
-      const words = [row.title, row.group, row.face, row.id, caption(row), row.path, extra, row.headline || '', row.id === 'pan-hdb' ? 'one light on sengkang' : ''].join(' ').toLowerCase()
+      const words = [row.title, row.group, row.face, row.id, caption(row), row.path, 'slides animation', extra, row.headline || '', row.id === 'pan-hdb' ? 'one light on sengkang' : ''].join(' ').toLowerCase()
       return q.every(w => words.includes(w))
     })
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
-    $('#find-refs').hidden = $('#brief-start').hidden = review || motion
-    $('.feature').hidden = $('#make-yours').hidden = review || motion
+    $('#brief-start').hidden = review || motion
+    $('#tools-row [data-view=collection]').hidden = !review && !motion
+    $('#tools-row').hidden = direct && !review && !motion
+    $('.feature').hidden = $('#make-yours').hidden = review || motion || direct
     $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {
       button.setAttribute('aria-pressed', button.dataset.view === (motion ? 'motion' : review ? 'review' : 'collection'))
@@ -174,13 +240,21 @@
     for (const button of $$('[data-group]')) {
       button.setAttribute('aria-pressed', group === button.dataset.group)
     }
-    $('#collection-title').firstChild.nodeValue = (review ? 'Scorecard' : 'Collection') + ' '
+    for (const button of $$('[data-show]')) {
+      button.setAttribute('aria-pressed', show === button.dataset.show && !['Saved','Shared'].includes(group))
+    }
+    $('#kinds').hidden = review
+    $('#categories').hidden = !review && show !== 'slides'
+    const tool = tools[show]
+    $('#kind-tool').hidden = review || !tool
+    if (tool) { $('#kind-tool').href = tool[0]; $('#kind-tool').textContent = tool[1] + ' ↗' }
+    $('#collection-title').firstChild.nodeValue = (review ? 'Scorecard' : ['Saved','Shared'].includes(group) ? group : kinds[show] || 'Everything') + ' '
     $('#total').textContent = filtered.length
     $('#results').textContent = filtered.length + (filtered.length === 1 ? ' design' : ' designs')
-    $('#empty').hidden = !!filtered.length
+    $('#empty').hidden = !!filtered.length || waiting
     const noPicks=group==='Saved' && !picks.mine.length
     $('#empty h3').textContent=noPicks?'Nothing saved yet':'No matches'
-    $('#empty p').textContent=noPicks?'Use the bookmark on a design to keep it here.':'Try another title or typeface.'
+    $('#empty p').textContent=noPicks?'Use the bookmark on a design to keep it here.':'Try another word.'
     $('#clear').textContent=noPicks?'Browse all designs':'Clear filters'
     const selection=$('.tools .copy-link')
     selection.disabled=group==='Saved' && !filtered.length
@@ -191,6 +265,7 @@
       'make/?'+new URLSearchParams({tab:'saved',ids:filtered.map(row=>row.id).join(',')})
     $('#shuffle').disabled = !filtered.length
     $('#blind-open').disabled = !filtered.length
+    $('#entries').dataset.show = review || group !== 'All' ? '' : show
     $('#entries').replaceChildren(...filtered.map(makeCard))
   }
   function switchView(view, study) {
@@ -205,11 +280,28 @@
     button.onclick = () => switchView(button.dataset.view)
   }
   search.oninput = () => { render(); address() }
-  $('#clear').onclick = () => { group = 'All'; search.value = ''; render(); address(); search.focus() }
+  // The header is already on this page, so its links only change the list.
+  roof?.nav.addEventListener('click', e => {
+    const link = e.target.closest('a')
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    show = link.dataset.kind
+    group = 'All'
+    search.value = ''
+    direct = true
+    switchView('collection')
+  })
+  roof?.load().then(list => {
+    waiting = false
+    others = (list || []).filter(row => !row.deck).map(row => ({...row, title:row.name}))
+    if (!review && !motion) render()
+  })
+  $('#clear').onclick = () => { group = show = 'All'; search.value = ''; render(); address(); search.focus() }
   $('#shuffle').onclick = () => {
     if (!filtered.length) return
     const row = filtered[Math.floor(Math.random() * filtered.length)]
-    if (row.study) switchView('motion',row.slide)
+    if (row.url) location.href = row.url
+    else if (row.study) switchView('motion',row.slide)
     else inspect(row)
   }
 
@@ -244,7 +336,7 @@
 
   function inspect(row, key) {
     selected = row
-    const pairs = filtered.filter(item => !item.study)
+    const pairs = filtered.filter(item => item.before)
     const i = pairs.indexOf(row)
     $('#compare-group').textContent = caption(row)
     $('#compare-title').textContent = row.title
@@ -268,7 +360,7 @@
   $('#compare-range').oninput = event => setAmount(event.target.value)
   for (const option of $$('[data-amount]')) option.onclick = () => setAmount(option.dataset.amount)
   function step(delta) {
-    const pairs = filtered.filter(row => !row.study)
+    const pairs = filtered.filter(row => row.before)
     const i = pairs.indexOf(selected)
     if (i >= 0) inspect(pairs[(i + delta + pairs.length) % pairs.length])
   }

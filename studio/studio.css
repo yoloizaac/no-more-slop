@@ -13,9 +13,6 @@ h1,h2,p,fieldset{margin:0;padding:0;border:none}
 header,footer,.section-head,.transport,.adjust,#proof-note{display:flex;align-items:center;gap:14px}
 header,footer{height:80px;letter-spacing:-.025em}
 header{border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;font-size:23px;font-weight:790;letter-spacing:-.06em;white-space:nowrap}
-.brand:before{content:'';width:33px;height:19px;transform:skew(-20deg);margin:0 9px 0 3px;background:repeating-linear-gradient(90deg,#e74420 0 8px,transparent 8px 12px)}
-.slash{opacity:.34;font-size:23px}
 h1{font:italic 28px/1 Georgia,serif;letter-spacing:-.065em;margin-right:auto}
 header .lab,footer{font-weight:530;font-size:14px}
 header .lab{margin-right:15px}
@@ -96,7 +93,7 @@ textarea{height:120px;resize:vertical;padding:10px;margin-top:12px}
 #toast:not(:empty){position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:30px;padding:10px 20px;text-align:center;font-size:14px;z-index:3}
 @media(max-width:920px){
  #workspace{grid-template-columns:minmax(0,1fr) 282px;gap:22px}
- header{height:68px}.brand{font-size:20px}
+ header{height:68px}
  #inks label{font-size:12px}.transport{gap:9px}
  .stack select,.stack input{font-size:14px}
  #surface:has(.tall){aspect-ratio:4/3}
@@ -126,8 +123,6 @@ textarea{height:120px;resize:vertical;padding:10px;margin-top:12px}
  #controls :is(input,select,button){scroll-margin-top:calc(32dvh + 156px)}
 }
 @media(max-width:550px){
- .brand{font-size:0}.brand:before{margin-right:0;width:27px;height:17px;background:repeating-linear-gradient(90deg,#e74420 0 7px,transparent 7px 10px)}
- .slash{display:none}
  header{height:63px;gap:7px}
  header button{font-size:13px!important;min-height:39px!important;padding:0 13px!important}
  h1{font-size:25px}

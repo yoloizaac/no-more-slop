@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>No More Slop · Motion library</title>
-  <meta name="description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
+  <title>No More Slop · Slides, websites, posters, app styles and animations</title>
+  <meta name="description" content="Slides, websites, posters, app styles, animations and videos in one library. Find one to start from, then make it yours.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0b2430">
@@ -13,8 +13,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="No More Slop">
-  <meta property="og:title" content="No More Slop · Motion library">
-  <meta property="og:description" content="Play 72 motion studies across nine decks. Fold a word, rotate a recording studio or move the lamp in Shadow clock. Share any frame from Motion lab.">
+  <meta property="og:title" content="No More Slop">
+  <meta property="og:description" content="Slides, websites, posters, app styles, animations and videos in one library.">
   <meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/">
   <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <meta property="og:image:width" content="1280">
@@ -23,12 +23,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
   <link rel="stylesheet" href="shared/type.css">
-  <link rel="stylesheet" href="library/library.css?v=2">
+  <link rel="stylesheet" href="library/library.css?v=3">
   <link rel="stylesheet" href="pack-gallery/motion/player.css">
   <link rel="stylesheet" href="library/motion.css?v=7">
-  <link rel="stylesheet" href="library/selection.css?v=10">
+  <link rel="stylesheet" href="library/selection.css?v=11">
 </head>
 <body>
+<script src="shared/roof.js"></script>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="definitions" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -42,41 +43,24 @@
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
   </svg>
 
-  <header class="mast wrap">
-    <a class="brand" href="?" aria-label="No More Slop home">
-      <svg viewBox="0 0 51 36" aria-hidden="true"><path d="M0 35 13 1h10L10 35zm14 0L27 1h10L24 35zm14 0L41 1h10L38 35z"/></svg>
-      No More Slop
-    </a>
-    <nav aria-label="Library views">
-      <button data-view="collection" aria-pressed="true">Collection</button>
-      <button data-view="motion" aria-pressed="false">Motion lab</button>
-      <a href="?view=motion#films" class="films-link">Films</a>
-      <a href="studio/" class="studio-link">Studio <span aria-hidden="true">↗</span></a>
-      <button data-view="review" aria-pressed="false">Design review</button>
-    </nav>
-    <button class="type-open primary"><span>Aa</span> Try your word <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
-  </header>
-
   <main class="wrap">
     <form id="brief-start" action="make/" role="search">
       <label for="brief-q">What are you making?</label>
       <input id="brief-q" name="q" type="search" placeholder="A pitch deck for a climate startup" autocomplete="off" enterkeyhint="search" required>
       <button class="primary">Find references</button>
     </form>
-    <nav id="find-refs" aria-label="Find references by project">
-      <a class="lead" href="make/">Find a reference ↗</a>
+    <div id="tools-row">
+      <button data-view="collection" aria-pressed="true" hidden>← Everything</button>
+      <button data-view="motion" aria-pressed="false">Motion lab</button>
+      <a href="?view=motion#films" class="films-link">Films</a>
+      <a href="motion/studio/">Slide studio</a>
+      <a href="motion/site/">Site studio</a>
       <a href="make/?for=audition">Style Audition</a>
       <a href="make/?for=studies">Motion studies</a>
-      <a href="make/?for=slides">PowerPoint</a>
-      <a href="make/?for=website">Website design</a>
-      <a href="styles/">App styles</a>
-      <a href="moves/">Small animations</a>
-      <a href="make/?for=poster">Posters</a>
-      <a href="make/?for=hackathon">Hackathon demo</a>
-      <a href="make/?for=explainer">Explainer</a>
-      <a href="make/?for=launch">Product launch</a>
-      <a href="make/?for=video">Short video</a>
-    </nav>
+      <a href="studio/">Title loops</a>
+      <button data-view="review" aria-pressed="false">Design review</button>
+      <button class="type-open">Try your word</button>
+    </div>
     <section id="workshop" aria-label="Motion lab" hidden>
       <div class="lab-layout">
         <div class="lab-stage">
@@ -198,22 +182,24 @@
 
     <section id="catalogue" aria-labelledby="collection-title">
       <div class="toolbar">
-        <h2 id="collection-title">Collection <sup id="total">81</sup></h2>
+        <h2 id="collection-title">Everything <sup id="total">81</sup></h2>
         <div class="tools">
           <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>
-            <input type="search" id="filter" placeholder="Search designs or type" aria-label="Search designs or typefaces" autocomplete="off">
+            <input type="search" id="filter" placeholder="Search this list" aria-label="Search this list" autocomplete="off">
           </label>
           <button class="copy-link" type="button" title="Copy link to this view" aria-label="Copy link to this view"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg><span>Copy link</span></button>
           <button id="shuffle" aria-label="Surprise me" title="Surprise me"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg></button>
         </div>
       </div>
-      <div id="categories" role="group" aria-label="Filter collection"></div>
+      <div id="kinds" role="group" aria-label="Choose what to see"></div>
+      <div id="categories" role="group" aria-label="Choose a type of animated slide" hidden></div>
+      <a id="kind-tool" hidden></a>
       <p id="selection-hint" hidden></p>
       <a class="primary" id="build-from-saved" href="make/?tab=saved" hidden>Use these references ↗</a>
       <p id="save-feedback" role="status"></p>
       <div id="results" class="sr" aria-live="polite"></div>
       <div id="entries"></div>
-      <div id="empty" hidden><h3>No matches</h3><p>Try another title or typeface.</p><button class="primary" id="clear">Clear filters</button></div>
+      <div id="empty" hidden><h3>No matches</h3><p>Try another word.</p><button class="primary" id="clear">Clear filters</button></div>
     </section>
     <noscript>
       <p>Turn on JavaScript to play the animated decks.</p>
@@ -332,6 +318,6 @@
   <script src="pack-gallery/motion/moon.js"></script>
   <script src="library/motion.js?v=8"></script>
   <script src="library/selection.js?v=2"></script>
-  <script src="library/library.js?v=11"></script>
+  <script src="library/library.js?v=12"></script>
 </body>
 </html>

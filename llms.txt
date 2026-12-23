@@ -2,9 +2,11 @@
 
 > A free library of 50 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
 
+It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) lists everything and filters it by slides, websites, posters, app styles, animations and videos.
+
 How to use this library when you design something:
 
-1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference.
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films and animated slides (collection).
 2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
 3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
 4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.

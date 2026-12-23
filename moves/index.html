@@ -12,7 +12,7 @@
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../shared/type.css">
 <style>
-:root{--ink:#14284f;--paper:#e9eef4;--line:#14284f33}
+:root{--ink:#1d1e1b;--paper:#f8f7f2;--line:#1d1e1b33}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px;font:500 17px/1.42 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.018em}
 body{margin:0}
@@ -20,12 +20,7 @@ a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 [hidden]{display:none!important}
 .wrap{max-width:1500px;margin:auto;padding:0 clamp(18px,3.4vw,54px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:78px}
-.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
-.top a:hover,.top [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.top nav{display:flex;gap:clamp(16px,2.6vw,40px)}
-.brand{font-weight:750!important;font-size:20px;letter-spacing:-.05em}
-.hero{padding-block:clamp(10px,2vw,30px) clamp(30px,4vw,60px)}
+.hero{padding-block:clamp(22px,2.6vw,42px) clamp(30px,4vw,60px)}
 h1{margin:0 0 0 -.05em;font-size:clamp(104px,29.5vw,452px);font-weight:800;line-height:.86;letter-spacing:-.085em;display:flex;user-select:none;-webkit-user-select:none}
 h1 span{display:block;transform-origin:50% 54%;padding-bottom:.06em}
 .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-top:clamp(18px,2.6vw,42px)}
@@ -33,7 +28,7 @@ h1 span{display:block;transform-origin:50% 54%;padding-bottom:.06em}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .tools label{flex:1 1 230px;display:grid;gap:6px;font-weight:600;font-size:16px}
 .tools input{width:100%;height:56px;border:0;border-radius:14px;padding:0 18px;background:#fff;font-size:18px;font-weight:550}
-.tools input::placeholder{color:#4d5d7e;opacity:1}
+.tools input::placeholder{color:#62645f;opacity:1}
 #slow{align-self:end;height:56px;border:0;border-radius:14px;background:#fff;padding:0 20px;font-weight:600;cursor:pointer}
 #slow[aria-pressed=true]{background:var(--ink);color:#fff}
 .body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
@@ -74,12 +69,11 @@ footer p{margin:0;max-width:60ch;text-wrap:pretty}footer p+p{margin-top:12px}
  #side a{white-space:nowrap;background:#fff;margin:0;padding:0 14px}#side i{display:none}
  html{scroll-padding-top:78px}
 }
-@media(max-width:560px){.top nav a:last-child{display:none}.brand{white-space:nowrap}.top nav{gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.after ol li{animation:none}}
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="../">No More Slop</a><nav aria-label="Workspaces"><a href="../make/">References</a><a href="./" aria-current="page">Moves</a><a href="../styles/">Styles</a><a href="../">Collection</a></nav></header>
+<script src="../shared/roof.js"></script>
 <main>
 <section class="wrap hero">
  <h1 id="moves-title" aria-label="Moves"><span aria-hidden="true">M</span><span aria-hidden="true">o</span><span aria-hidden="true">v</span><span aria-hidden="true">e</span><span aria-hidden="true">s</span></h1>

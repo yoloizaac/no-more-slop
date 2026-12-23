@@ -118,7 +118,6 @@ header,footer{min-height:74px;border-bottom:1px solid var(--line);font-size:14px
 header div,footer a{margin-left:auto}
 header div{display:flex;gap:22px}
 .logo{font-weight:790;letter-spacing:-.064em;font-size:24px;text-decoration:none}
-.logo:before{content:'';display:inline-block;background:repeating-linear-gradient(90deg,#db4722 0 8px,transparent 8px 12px);height:18px;width:32px;transform:skew(-18deg);margin:0 10px 0 3px}
 header span,.small,#tip,.intro p,footer{color:var(--sub)}
 header a,header button{font-weight:590;text-decoration:none;min-height:42px;display:inline-flex;align-items:center}
 .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,28%);gap:3.2%;align-items:start;margin-top:28px}
@@ -250,7 +249,6 @@ footer{border-top:1px solid var(--line);border-bottom:0;margin-top:34px}
  header span{display:none}
  header div{gap:12px;font-size:13px}
  .logo{font-size:19px}
- .logo:before{width:24px;height:14px;margin-right:6px;background-size:auto}
  nav{gap:8px}
  nav button b{font-size:13px;line-height:1.15;display:block}
  .transport{gap:6px;padding:7px 0;font-size:13px}
@@ -279,7 +277,6 @@ footer{border-top:1px solid var(--line);border-bottom:0;margin-top:34px}
 @media(max-width:385px){
  header div{font-size:12px;gap:6px}
  .logo{font-size:17px}
- .logo:before{display:none}
  nav{gap:6px}
  nav button b{font-size:11.7px;overflow-wrap:anywhere}
  #time{font-size:10px}
@@ -325,8 +322,9 @@ article:has(#controls:not([hidden])){overflow:clip;overflow-clip-margin:9px}
 }
 </style></head>
 <body id="home" class="standalone">
+<script src="../../shared/roof.js"></script>
 <main>
- <header class="outside"><a class="logo" href="../">No More Slop</a><span>Motion studio</span>
+ <header class="outside"><a class="logo" href="../">Templates</a><span>Motion studio</span>
  <div><button id="loadProject">Open project</button><a id="jump" href="#project">Project (0)</a></div></header>
  <div id="recover" class="outside tools" role="region" aria-label="Unsaved work" hidden><b id="recoverText"></b><button id="restoreWork">Restore it</button><button id="discardWork">Discard</button></div>
  <div class="work">
