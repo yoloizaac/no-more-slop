@@ -28,7 +28,7 @@ def uri(path, mime):
 
 def images():
     files = [*HERE.glob('posters/*.webp'), *HERE.glob('prints/*.webp'), *WEB.glob('studio/previews/*.webp'),
-             *HERE.glob('poems/*.webp'), *HERE.glob('swiss/*.webp'), *HERE.glob('pairs/*.webp'), *HERE.glob('nights/*.webp'), *HERE.glob('audition/*.webp'), *HERE.glob('studies/*.webp'), *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
+             *HERE.glob('poems/*.webp'), *HERE.glob('swiss/*.webp'), *HERE.glob('pairs/*.webp'), *HERE.glob('nights/*.webp'), *HERE.glob('glass/*.webp'), *HERE.glob('audition/*.webp'), *HERE.glob('studies/*.webp'), *HERE.glob('web/images/*'), *HERE.glob('web/screens/*.webp'),
              *WEB.glob('stills/current/*/00.webp'), *WEB.glob('stills/current/pack-gallery/*.webp'),
              *WEB.glob('films/*/*.webp'), *WEB.glob('films/*/*.jpg')]
     for path in sorted(set(files)):

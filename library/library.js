@@ -162,7 +162,7 @@
     })
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
-    $('#find-refs').hidden = review || motion
+    $('#find-refs').hidden = $('#brief-start').hidden = review || motion
     $('.feature').hidden = $('#make-yours').hidden = review || motion
     $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {

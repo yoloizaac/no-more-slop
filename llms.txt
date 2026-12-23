@@ -1,6 +1,6 @@
 # No More Slop
 
-> A free library of 32 design references and 27 editable posters for websites, slides, demos, explainers, launches and short videos.
+> A free library of 32 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
 
 How to use this library when you design something:
 
@@ -112,6 +112,14 @@ Four sleepers, one room. The ceiling fan changes who is in the bed.
 - [Moth Season](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=moth-season): The wings go under the blanket and over the edge of the bed. Letting a shape leave its frame makes the bed look small.
 - [Knight Off](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=knight-off): Steel, red feather, nothing else. Each plate slides under the next, so the light finds an edge every few pixels.
 - [Slow Honey](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=slow-honey): You see the face through every other pixel of the veil. The joke is on the left: the jar tipped over hours ago.
+
+## Posters: Fluted glass
+
+Three posters from one maker. Add a photo and save a poster, a slide or a story.
+
+- [Moon](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=moon): Lay ribbed glass over a photograph. Each rib bends its own strip and the craters still read as one Moon.
+- [Kiwifruit](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=kiwi): Crop one slice until it fills the sheet. The ribs double the seeds and leave the type alone.
+- [Sundown](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=sun): Start with a plain gradient circle and let the glass supply the texture.
 
 ## Nine moving designs
 

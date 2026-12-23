@@ -70,6 +70,12 @@ Drag **Step** to stop at any layer, or choose **Replay build** to watch the laye
 
 [Download the set](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.zip) for the seven 1800 × 2400 JPGs, editable slide sequence, guide and film. You can also open the [PowerPoint deck](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.pptx), [illustrated guide](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.html) or [21-second silent film](https://yoloizaac.github.io/no-more-slop/make/swiss/neo-swiss-posters.mp4). Each editor links to the source of its picture.
 
+## Fluted glass · Reference by @charles.unemployed
+
+[Open the maker](https://yoloizaac.github.io/no-more-slop/make/glass/) and add your own photo, or start from the [Moon](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=moon), a [kiwifruit](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=kiwi) or a [sunset](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=sun). In the [original reel](https://www.instagram.com/reel/DhQo62AxUX4/), a grapefruit becomes a poster in five steps: crop in, grade the background, add a thin serif title, put tiny text in the corners, then lay ribbed glass over the photo and under the type.
+
+You can change the rib width, bend, colour and words, then save a poster, a 16:9 slide or a 9:16 story as a PNG. Your photo stays in the browser. The Moon map is by [NASA’s Scientific Visualization Studio](https://svs.gsfc.nasa.gov/4720). The kiwifruit and the sunset are drawn in code.
+
 ## Style pairs · Reference by @charles.unemployed
 
 [Open the four posters](https://yoloizaac.github.io/no-more-slop/make/?for=poster&series=pairs) or [edit Cherry](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=cherry). A second reel by [Charles Liu](https://www.instagram.com/charles.unemployed/) joins two styles that already share a shape. We chose new works for each pair and looked for the shape first.

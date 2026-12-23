@@ -292,7 +292,11 @@ const desk=(()=>{
     for(const t of ['sequences','visuals','saved'])$(t).setAttribute('aria-pressed',String(tab===t))
     $('gallery').replaceChildren(...matches)
     const top=tab==='sequences'&&words?refs.slice(0,3):[]
+    // Posters and single pictures live under Visuals, so point there from a sequence search.
+    const related=tab==='sequences'&&!web&&words?visualMatches(words).length:0
     $('match-bar').hidden=!top.length
+    $('match-pictures').hidden=!related
+    $('match-pictures').textContent='See '+related+(related===1?' picture':' pictures')
     if(top.length){
       $('match-title').textContent='Best matches for “'+words+'”'
       $('copy-matches').replaceChildren(svg('copy'),top.length>1?'Copy top '+top.length+' for your AI':'Copy top match for your AI')
@@ -314,10 +318,12 @@ const desk=(()=>{
     $('compare-start').hidden=web&&tab==='saved'&&selection.recipes.length>=2
     $('empty').hidden=matches.length>0
     const none=tab==='saved'&&!pick.images.length&&!pick.recipes.length
-    $('empty-heading').textContent=none?'Nothing saved yet':'No matches'
-    $('empty-copy').textContent=none?'Use the bookmark on a reference to keep it here.':'Try a different technique or a shorter search.'
+    const pictures=matches.length?0:related
+    $('empty-heading').textContent=none?'Nothing saved yet':pictures?pictures+(pictures===1?' picture matches':' pictures match'):'No matches'
+    $('empty-copy').textContent=none?'Use the bookmark on a reference to keep it here.':pictures?'No full sequence uses that idea yet, so look under Visuals.':'Try a different technique or a shorter search.'
+    $('clear').dataset.pictures=pictures||''
     if(web)$('clear').textContent='Clear website filters'
-    else $('clear').textContent='Show all references'
+    else $('clear').textContent=pictures?'Show the pictures':'Show all references'
   }
   for(const [id,name] of Object.entries(modes)){
     const b=node('button','',name)
@@ -353,7 +359,10 @@ const desk=(()=>{
     if($('search').value)params.set('q',$('search').value);else params.delete('q')
     route(params,true);gallery()
   }
+  const showPictures=()=>route({tab:'visuals',q:$('search').value.trim()})
+  listen('match-pictures',showPictures)
   listen('clear',()=>{
+    if($('clear').dataset.pictures)return showPictures()
     if(mode!=='website')return route({})
     const params=query()
     params.delete('q');params.delete('kind')
@@ -512,7 +521,7 @@ const desk=(()=>{
     $('original').hidden=!ref.source&&!onlineFilm
     if(ref.source)$('original').href=guide.link(ref.source)
     if(onlineFilm)$('original').href=base+'?ref='+ref.id
-    $('original').textContent=onlineFilm?'Watch full film online ↗':ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
+    $('original').textContent=onlineFilm?'Watch full film online ↗':ref.credit?'Watch the film ↗':guide.visual(ref.hero)?.maker?'Make it with my photo ↗':guide.visual(ref.hero)?.motion?'Open drawing ↗':'See original ↗'
     bookmark(ref.id,original,$('save-ref'))
     $('compare-frame').hidden=!ref.film
     $('compare-frame').setAttribute('aria-pressed','false')

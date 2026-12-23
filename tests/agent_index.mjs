@@ -63,8 +63,9 @@ const references=guide.library.map(d=>{
     beats:d.beats.map(b=>({seconds:Math.round(b.seconds*100)/100,role:b.role,title:b.title,layout:guide.kinds[b.layout],
       cue:b.cue,image:b.layout==='type'?undefined:beatImage(b.art)}))}
 })
-const posters=posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.name,series:s.name,why:d.why,
-  url:make+'?for=poster&poster='+encodeURIComponent(d.id),image:picture(posterKit.thumb(d)),colours:[...d.colours]})))
+const posters=[...posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.name,series:s.name,why:d.why,
+  url:make+'?for=poster&poster='+encodeURIComponent(d.id),image:picture(posterKit.thumb(d)),colours:[...d.colours]}))),
+  ...guide.glass.map(g=>({id:g.id,name:g.name,series:'Fluted glass',why:g.why,url:make+g.href,image:picture(g.image),colours:[...g.colours]}))]
 if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
 
 const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
@@ -94,6 +95,8 @@ const llms=[
     ...references.filter(r=>r.format===id).map(r=>line(r.name,r.url,r.why)),'']),
   ...posterKit.series.flatMap(s=>['## Posters: '+s.name,'',s.about,'',
     ...posters.filter(p=>p.series===s.name).map(p=>line(p.name,p.url,p.why)),'']),
+  '## Posters: Fluted glass','','Three posters from one maker. Add a photo and save a poster, a slide or a story.','',
+  ...posters.filter(p=>p.series==='Fluted glass').map(p=>line(p.name,p.url,p.why)),'',
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),''

@@ -224,6 +224,14 @@ const guide=(()=>{
     art.set(posterKit.key(design),{name:design.name,group:'Posters',poster:design,
       image:posterKit.thumb(design),tip:design.why,backdrop:design.colours[0]})
   }
+  // Fluted glass opens in its own maker, where visitors can add a photo.
+  const glass=[
+    ['moon','Moon','Lay ribbed glass over a photograph. Each rib bends its own strip and the craters still read as one Moon.',['#12305c','#f8f0df','#b9b3a4']],
+    ['kiwi','Kiwifruit','Crop one slice until it fills the sheet. The ribs double the seeds and leave the type alone.',['#5a1533','#f8f0df','#8cc02f']],
+    ['sun','Sundown','Start with a plain gradient circle and let the glass supply the texture.',['#2b1650','#f8f0df','#ff5b35']]
+  ].map(([id,name,why,colours])=>({id:'glass-'+id,name,why,colours,image:'glass/'+id+'.webp',href:'glass/?subject='+id}))
+  for(const g of glass)art.set(g.id,{name:g.name+' in fluted glass',group:'Posters',image:g.image,href:g.href,maker:true,tip:g.why,
+    tags:'poster photo effect overlay ribbed reeded shower door',backdrop:g.colours[0]})
   directions.scenes.forEach((s,i)=>art.set(directions.key(i),{
     name:s.title,group:'Style Audition',audition:i,image:'audition/'+directions.ids[i]+'.webp',tip:s.note
   }))
@@ -235,5 +243,5 @@ const guide=(()=>{
   const asset=url=>bundle?.assets[url]||url
   const link=url=>bundle?new URL(url,'https://yoloizaac.github.io/no-more-slop/make/').href:url
   for(const a of art.values())if(a.image)a.image=asset(a.image)
-  return {formats,kinds,themes,library,refs,art,visual,keyOf,asset,link,bundle}
+  return {formats,kinds,themes,library,refs,art,glass,visual,keyOf,asset,link,bundle}
 })()

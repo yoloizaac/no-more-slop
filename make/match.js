@@ -5,7 +5,7 @@ const matcher=(()=>{
     make makes making made need needs want wants to of and or i im me we us you it some any please can could should would will just really
     help using use new good best cool nice great something someone thing things like what which how when where do does did build building
     create creating work works working idea project design designs designed show showing`))
-  const phrases=[[/\bdemo day\b/g,'hackathon'],[/\bhow (it|this|that|they) works?\b/g,'explainer'],[/\bsocial media\b/g,'reel'],[/\breal estate\b/g,'property'],[/\bcase study\b/g,'portfolio']]
+  const phrases=[[/\bdemo day\b/g,'hackathon'],[/\bhow (it|this|that|they) works?\b/g,'explainer'],[/\bhow (?:an? |the )?(\w+) works?\b/g,'$1 explainer'],[/\bsocial media\b/g,'reel'],[/\breal estate\b/g,'property'],[/\bcase study\b/g,'portfolio']]
   const synonyms=new Map()
   const link=(from,to)=>{for(const w of words(from))synonyms.set(stem(w),[...new Set([...(synonyms.get(stem(w))||[]),...words(to)])])}
   function stem(w){
@@ -17,6 +17,7 @@ const matcher=(()=>{
   }
   const formats=['slides','website','hackathon','explainer','launch','video']
   link('pitch deck presentation ppt pptx powerpoint keynote talk slide slideshow meeting','slides')
+  link('business quarterly review update proposal strategy board boss manager internship','slides report')
   link('landing homepage site web webpage page online','website')
   link('portfolio resume cv freelancer agency','website portfolio studio agency')
   link('judge mvp hack prototype sprint','hackathon demo prototype')

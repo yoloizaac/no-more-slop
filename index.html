@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="library/library.css?v=2">
   <link rel="stylesheet" href="pack-gallery/motion/player.css">
   <link rel="stylesheet" href="library/motion.css?v=7">
-  <link rel="stylesheet" href="library/selection.css?v=8">
+  <link rel="stylesheet" href="library/selection.css?v=9">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="definitions" aria-hidden="true">
@@ -58,6 +58,11 @@
   </header>
 
   <main class="wrap">
+    <form id="brief-start" action="make/" role="search">
+      <label for="brief-q">What are you making?</label>
+      <input id="brief-q" name="q" type="search" placeholder="A pitch deck for a climate startup" autocomplete="off" enterkeyhint="search" required>
+      <button class="primary">Find references</button>
+    </form>
     <nav id="find-refs" aria-label="Find references by project">
       <a class="lead" href="make/">Find a reference ↗</a>
       <a href="make/?for=audition">Style Audition</a>
@@ -325,6 +330,6 @@
   <script src="pack-gallery/motion/moon.js"></script>
   <script src="library/motion.js?v=8"></script>
   <script src="library/selection.js?v=2"></script>
-  <script src="library/library.js?v=10"></script>
+  <script src="library/library.js?v=11"></script>
 </body>
 </html>

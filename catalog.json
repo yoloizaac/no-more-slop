@@ -2407,6 +2407,45 @@
     "#8a5a88",
     "#c8f135"
    ]
+  },
+  {
+   "id": "glass-moon",
+   "name": "Moon",
+   "series": "Fluted glass",
+   "why": "Lay ribbed glass over a photograph. Each rib bends its own strip and the craters still read as one Moon.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/glass/?subject=moon",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/glass/moon.webp",
+   "colours": [
+    "#12305c",
+    "#f8f0df",
+    "#b9b3a4"
+   ]
+  },
+  {
+   "id": "glass-kiwi",
+   "name": "Kiwifruit",
+   "series": "Fluted glass",
+   "why": "Crop one slice until it fills the sheet. The ribs double the seeds and leave the type alone.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/glass/?subject=kiwi",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/glass/kiwi.webp",
+   "colours": [
+    "#5a1533",
+    "#f8f0df",
+    "#8cc02f"
+   ]
+  },
+  {
+   "id": "glass-sun",
+   "name": "Sundown",
+   "series": "Fluted glass",
+   "why": "Start with a plain gradient circle and let the glass supply the texture.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/glass/?subject=sun",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/glass/sun.webp",
+   "colours": [
+    "#2b1650",
+    "#f8f0df",
+    "#ff5b35"
+   ]
   }
  ]
 }
