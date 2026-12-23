@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moves · No More Slop</title>
+<meta name="description" content="Small interface moves you can press, slow down and copy: feedback, loading, menus, navigation, forms and switches.">
+<meta property="og:title" content="Moves · No More Slop">
+<meta property="og:description" content="Small interface moves you can press, slow down and copy.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/moves/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../shared/type.css">
+<style>
+:root{--ink:#14284f;--paper:#e9eef4;--line:#14284f33}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;font:500 17px/1.42 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.018em}
+body{margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1500px;margin:auto;padding:0 clamp(18px,3.4vw,54px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:78px}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.top a:hover,.top [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.top nav{display:flex;gap:clamp(16px,2.6vw,40px)}
+.brand{font-weight:750!important;font-size:20px;letter-spacing:-.05em}
+.hero{padding-block:clamp(10px,2vw,30px) clamp(30px,4vw,60px)}
+h1{margin:0 0 0 -.05em;font-size:clamp(104px,29.5vw,452px);font-weight:800;line-height:.86;letter-spacing:-.085em;display:flex;user-select:none;-webkit-user-select:none}
+h1 span{display:block;transform-origin:50% 54%;padding-bottom:.06em}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-top:clamp(18px,2.6vw,42px)}
+.lead p{margin:0;font-size:clamp(21px,2.15vw,33px);line-height:1.16;letter-spacing:-.045em;max-width:27ch;text-wrap:balance}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools label{flex:1 1 230px;display:grid;gap:6px;font-weight:600;font-size:16px}
+.tools input{width:100%;height:56px;border:0;border-radius:14px;padding:0 18px;background:#fff;font-size:18px;font-weight:550}
+.tools input::placeholder{color:#4d5d7e;opacity:1}
+#slow{align-self:end;height:56px;border:0;border-radius:14px;background:#fff;padding:0 20px;font-weight:600;cursor:pointer}
+#slow[aria-pressed=true]{background:var(--ink);color:#fff}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
+#side{position:sticky;top:20px;display:grid;gap:1px;font-weight:600;font-size:16px}
+#side a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:4px 12px;margin-left:-12px;border-radius:10px;text-decoration:none;line-height:1.15}
+#side a:hover{background:#fff}#side a[aria-current]{background:var(--ink);color:#fff}
+#side i{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+.group{margin-bottom:clamp(64px,7vw,120px)}
+.group>header,#fixes>header{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 40px;align-items:end;margin-bottom:26px}
+h2{margin:0;font-size:clamp(34px,4.1vw,64px);line-height:.96;letter-spacing:-.065em;font-weight:750;text-wrap:balance}
+.group>header p,#fixes>header p{margin:0;max-width:42ch;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:44px 22px}
+article{min-width:0;display:flex;flex-direction:column}
+.stage{height:292px;border-radius:20px;background:var(--stage);display:grid;place-items:center;overflow:hidden;margin-bottom:16px;contain:content}
+.stage.tall{height:396px}
+h3{margin:0 0 4px;font-size:23px;line-height:1.12;letter-spacing:-.045em;font-weight:700}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+article p{margin:0 0 8px;max-width:44ch;text-wrap:pretty}
+.use{font-weight:650}
+.do{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:auto;padding-top:2px}
+.do button{border:0;background:none;padding:0;min-height:44px;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}
+.do button:hover{text-decoration-color:currentColor}
+#fixes{scroll-margin-top:20px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:54px 26px}
+.screen{position:relative;height:326px;border-radius:20px;overflow:hidden;background:#fff}
+.pairs .do{margin:10px 0 8px;gap:8px}.pairs .do button{text-decoration:none;padding:0 18px;border-radius:99px}.pairs .do [aria-pressed=true]{background:var(--ink);color:#fff}
+.pairs ol{margin:8px 0 0;padding:0 0 0 22px;display:grid;gap:5px;max-width:52ch}.pairs li::marker{font-weight:700}
+.after ol li{animation:in .4s backwards}.after li:nth-child(2){animation-delay:.09s}.after li:nth-child(3){animation-delay:.18s}.after li:nth-child(4){animation-delay:.27s}
+@keyframes in{from{opacity:0;translate:0 8px}}
+footer{margin-top:clamp(70px,8vw,130px);background:var(--ink);color:#fff}
+footer .wrap{padding-block:46px 56px;display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+footer p{margin:0;max-width:60ch;text-wrap:pretty}footer p+p{margin-top:12px}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+ .lead,.group>header,#fixes>header,footer .wrap{grid-template-columns:1fr}
+ .body{display:block}
+ #side{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(clamp(18px,3.4vw,54px)*-1) 34px;padding:10px clamp(18px,3.4vw,54px);background:var(--paper)}
+ #side a{white-space:nowrap;background:#fff;margin:0;padding:0 14px}#side i{display:none}
+ html{scroll-padding-top:78px}
+}
+@media(max-width:560px){.top nav a:last-child{display:none}.top nav{gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.after ol li{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="../">No More Slop</a><nav aria-label="Workspaces"><a href="../make/">References</a><a href="./" aria-current="page">Moves</a><a href="../">Collection</a></nav></header>
+<main>
+<section class="wrap hero">
+ <h1 id="moves-title" aria-label="Moves"><span aria-hidden="true">M</span><span aria-hidden="true">o</span><span aria-hidden="true">v</span><span aria-hidden="true">e</span><span aria-hidden="true">s</span></h1>
+ <div class="lead">
+  <p>Press one, slow it down, copy it. Every move here says when to use it and which detail makes it work.</p>
+  <div class="tools"><label>What needs to happen?<input id="find" type="search" placeholder="delete, chart, menu" autocomplete="off"></label><button id="slow" aria-pressed="false">Slow motion</button></div>
+ </div>
+</section>
+<div class="wrap body">
+ <nav id="side" aria-label="Kinds of move"></nav>
+ <div>
+  <div id="all"></div>
+  <p id="none" hidden>Nothing matches yet. Try a plainer word, such as open, save or wait.</p>
+  <section id="fixes"><header><h2>Screens, fixed</h2><p>Four ordinary screens and the decisions that changed them. Press Before to go back.</p></header><div class="pairs"></div></section>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><div><p>Copy anything on this page into your own work. Each example is plain HTML, CSS and a little script, with no library.</p><p>All of them stop moving when a device asks for less motion. Here they wait for you to press Play.</p></div>
+<div><p>Reels that started this page, all drawn and written again from scratch: <a href="https://www.instagram.com/reel/Dg0WMxQxsHx/">transitions</a> and <a href="https://www.instagram.com/reel/DgYO7KYRrdQ/">motion effects</a>, <a href="https://www.instagram.com/reel/DfUe1XXx6Jw/">code entry</a> and <a href="https://www.instagram.com/reel/Dgs1esqSXBx/">paywalls</a> by @charles.unemployed, <a href="https://www.instagram.com/reel/Dgtu1cRyLXi/">app navigation</a> and <a href="https://www.instagram.com/reel/Dgvy9PwSyVG/">invisible details</a> by @arshan.adili, <a href="https://www.instagram.com/reel/Df5TYQDoAQ3/">side menus</a> by @ale.uiux, <a href="https://www.instagram.com/reel/DfT_DWgzb9H/">dashboards</a> by @code.xr, <a href="https://www.instagram.com/reel/DgOXXIOtR2O/">interface principles</a> by @theecommguy, <a href="https://www.instagram.com/reel/Dg7XG1OoO1u/">card layout</a> by @memorisely and <a href="https://www.instagram.com/reel/DfybnbITXu0/">switches as tiny worlds</a> by @ali.builds.things.</p></div></div></footer>
+<p id="said" class="quiet" role="status"></p>
+<script src="tap.js"></script>
+<script src="change.js"></script>
+<script src="headline.js"></script>
+<script src="around.js"></script>
+<script src="fields.js"></script>
+<script src="fixes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

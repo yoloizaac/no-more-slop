@@ -147,6 +147,16 @@ For a ready-made overview, **Reference sheet** puts all three desktop and phone 
 
 [Download all 24 websites and 144 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
 
+## Small animations
+
+[Moves](https://yoloizaac.github.io/no-more-slop/moves/) has 58 small animations for buttons, waits, menus, forms, headlines and switches. Press one to see it. Turn on **Slow motion** to see how it is timed. Each move says when to use it and which detail makes it work.
+
+**Copy code** gives you the HTML, CSS and script on their own, with nothing to install. **Copy prompt** gives you the same move in words for your AI. If you do not know the name of a move, type what needs to happen, such as "delete" or "chart".
+
+At the bottom, four common screens are fixed: a sign-in code, a paywall, a product card and a dashboard. Switch between before and after, and read what changed.
+
+The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. We drew and wrote every move again from scratch.
+
 ## Slide and video references
 
 Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.

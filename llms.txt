@@ -136,6 +136,108 @@ Three posters from one maker. Add a photo and save a poster, a slide or a story.
 - [Kiwifruit](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=kiwi): Crop one slice until it fills the sheet. The ribs double the seeds and leave the type alone.
 - [Sundown](https://yoloizaac.github.io/no-more-slop/make/glass/?subject=sun): Start with a plain gradient circle and let the glass supply the texture.
 
+## Small animations
+
+58 small animations for buttons, waits, menus, forms, headlines and switches. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.
+
+### Answer a tap
+
+People press again when nothing happens. Answer in under a tenth of a second.
+
+- [Burst that lands](https://yoloizaac.github.io/no-more-slop/moves/#burst): Mark something finished, once. The pieces fall back onto the button instead of off the screen.
+- [Tick that draws itself](https://yoloizaac.github.io/no-more-slop/moves/#tick): Check off a task. The box fills, the tick is drawn, then the line crosses the words. Three small steps in order.
+- [Shake that settles](https://yoloizaac.github.io/no-more-slop/moves/#shake): Say a password or code was wrong. Each swing is smaller than the one before. The message stays after the shake stops.
+- [Heart with a ring](https://yoloizaac.github.io/no-more-slop/moves/#like): Save or like something. The heart shrinks before it grows. That dip is what makes it feel pressed.
+- [Stamp with weight](https://yoloizaac.github.io/no-more-slop/moves/#stamp): Confirm a payment or an approval. The paper jumps when the stamp lands, not after.
+- [Icon swap](https://yoloizaac.github.io/no-more-slop/moves/#copied): Say a link was copied, without a message box. The old icon shrinks and blurs while the new one arrives. The button never changes width.
+- [Hold to delete](https://yoloizaac.github.io/no-more-slop/moves/#hold): Guard something that cannot be undone. Let go early and it drains twice as fast as it filled.
+- [Undo while it lasts](https://yoloizaac.github.io/no-more-slop/moves/#undo): Let people take back a message they just sent. The ring shows the time left, so nobody has to guess.
+
+### Show a wait
+
+Keep the shape of what is coming, so the page does not jump when it lands.
+
+- [Grey shapes to real content](https://yoloizaac.github.io/no-more-slop/moves/#skeleton): Load a card or a list. Both layers share one grid cell, so nothing jumps. The change is a blur, not a cut.
+- [Light through words](https://yoloizaac.github.io/no-more-slop/moves/#sheen): Show that something is being worked out. The words stay readable the whole time. Only a soft band of light crosses them.
+- [Button that does the waiting](https://yoloizaac.github.io/no-more-slop/moves/#button-wait): Submit a form or an upload. The button keeps its place and tells the whole story, so no second message is needed.
+- [Dots that turn into the reply](https://yoloizaac.github.io/no-more-slop/moves/#typing): Show a chat answer arriving. The bubble grows out of the dots. It is one bubble, not two.
+- [Rubber band](https://yoloizaac.github.io/no-more-slop/moves/#rubber): Pull to refresh, or reach the end of a list. The further you pull, the less it gives. Drag the list down to feel it.
+
+### Change one thing for another
+
+Keep one part still. The eye follows whatever moves, so move only what changed.
+
+- [Digits that roll](https://yoloizaac.github.io/no-more-slop/moves/#digits): Change a price, a score or a count. Only the digits that changed move, and the smallest one leads.
+- [Words through a blur](https://yoloizaac.github.io/no-more-slop/moves/#words): Change a status in place. The old words leave upward and the new ones follow, so the change has a direction.
+- [Play into pause](https://yoloizaac.github.io/no-more-slop/moves/#morph): Swap two states of one button. It is one path with the same number of points, so the shape really bends.
+- [Turn it over](https://yoloizaac.github.io/no-more-slop/moves/#turn): Show the back of something: a ticket, a card, an answer. It lifts towards you halfway round. A flat turn looks like a squeeze.
+- [Grow the same card](https://yoloizaac.github.io/no-more-slop/moves/#grow): Open a detail from a list. The picture you pressed becomes the big one. You never lose your place.
+- [Drop that splits](https://yoloizaac.github.io/no-more-slop/moves/#gooey): Open two or three quick actions from one button. The drops stay joined for a moment before they let go.
+- [Menu from its button](https://yoloizaac.github.io/no-more-slop/moves/#menu): Open a short list of choices. It grows from the corner you pressed. The choices follow a beat later.
+- [Messages that stack](https://yoloizaac.github.io/no-more-slop/moves/#toast): Report something that happened elsewhere. Older messages step back and shrink instead of filling the screen.
+- [Clear a field](https://yoloizaac.github.io/no-more-slop/moves/#dissolve): Empty a search box. Letters leave from the end, the way you would delete them.
+- [Marker that follows](https://yoloizaac.github.io/no-more-slop/moves/#tabs): Switch between a few views. The marker stretches towards the next tab before its back edge catches up.
+
+### Bring in words and pictures
+
+Spend this once per screen. A second big entrance makes both feel small.
+
+- [Lines from behind an edge](https://yoloizaac.github.io/no-more-slop/moves/#lines): Open a page with a headline. The second line starts before the first one stops, so it reads as one breath.
+- [Weight that follows the pointer](https://yoloizaac.github.io/no-more-slop/moves/#weight): Let a big word react without moving the layout. Each letter keeps its own width, so the word never pushes its neighbours. Move across it.
+- [Zoom through a letter](https://yoloizaac.github.io/no-more-slop/moves/#through): Go from a title into the first scene. The zoom is centred on the hole in the letter, not on the word.
+- [Colour that opens from the button](https://yoloizaac.github.io/no-more-slop/moves/#wipe): Switch between products or themes. The circle starts where the finger was, so the change belongs to the tap.
+- [Layers that slide](https://yoloizaac.github.io/no-more-slop/moves/#depth): Give one flat picture some depth. Near things move most and the sky barely moves. Move the pointer across it.
+- [Light across metal](https://yoloizaac.github.io/no-more-slop/moves/#gleam): Point at one important thing, once. The band is narrow, tilted and gone in under a second. It never loops.
+- [Line that draws the answer](https://yoloizaac.github.io/no-more-slop/moves/#line): Bring in a chart. The number appears only when the line reaches it. The path length is set to 1, so no measuring is needed.
+- [Stack that fans out](https://yoloizaac.github.io/no-more-slop/moves/#fan): Hint that there is more behind one picture. All cards turn round the same point below them, like cards in a hand.
+- [Card that tilts](https://yoloizaac.github.io/no-more-slop/moves/#tilt): Show off one object: a card, a cover, a pass. The glare slides the other way to the tilt. That sells the angle more than the angle does.
+- [Neighbours that lift too](https://yoloizaac.github.io/no-more-slop/moves/#crowd): Show who is in a room or a file. The people either side rise a little. A lone jump looks like a mistake.
+- [Signal that breaks](https://yoloizaac.github.io/no-more-slop/moves/#slices): Tell people a page or a connection is lost. Thin slices jump sideways for half a second, then it holds still so it can be read.
+
+### Get around an app
+
+The thumb is at the bottom. Put the way out within its reach.
+
+- [Tab bar that steps aside](https://yoloizaac.github.io/no-more-slop/moves/#shrink): Give a long list more room. It hides on the way down and returns on the first move up, wherever you are. Scroll the list.
+- [Bar that grows into a menu](https://yoloizaac.github.io/no-more-slop/moves/#island): Keep the main screen clear until someone asks for more. The bar itself becomes the menu. Nothing new slides in from off screen.
+- [Screen that steps back](https://yoloizaac.github.io/no-more-slop/moves/#stepback): Open a drawer without losing the page behind it. The page turns a little as it leaves, so you know it is still there. Tap it to return.
+- [Hold a tab for shortcuts](https://yoloizaac.github.io/no-more-slop/moves/#shortcuts): Give regulars a faster way to the same places. A tap still opens the tab, so nobody has to know the trick. Hold the bag to try it.
+- [Big title that folds away](https://yoloizaac.github.io/no-more-slop/moves/#title): Say where people are, then get out of the way. The small title appears only after the big one has gone. Never show both. Scroll the list.
+- [Swipe back](https://yoloizaac.github.io/no-more-slop/moves/#back): Return with the thumb instead of reaching for the corner. The page follows the finger, and the one underneath moves a third as far. Drag the page right.
+
+### Get around from the side
+
+Choose a side menu by how often people need it, not by how it opens.
+
+- [Rail that opens on hover](https://yoloizaac.github.io/no-more-slop/moves/#rail): Tools people use all day. It opens over the page, so the work underneath never moves.
+- [Menu that pushes](https://yoloizaac.github.io/no-more-slop/moves/#push): Reading and writing, where the page must stay whole. The page gets narrower instead of being covered.
+- [Menu that covers](https://yoloizaac.github.io/no-more-slop/moves/#over): Phones, and places people rarely visit. The page behind goes dark, and pressing it closes the menu.
+- [Groups that fold](https://yoloizaac.github.io/no-more-slop/moves/#accordion): Many pages in a few families. Only one group is open, and the arrow turns with it. The height is a grid row, so nothing is measured.
+- [Two levels side by side](https://yoloizaac.github.io/no-more-slop/moves/#levels): Several workspaces, each with its own pages. The second column slides out from under the first, so you can see which icon it belongs to.
+- [Dock that names things](https://yoloizaac.github.io/no-more-slop/moves/#float): Drawing and map tools, where the canvas matters most. Names appear beside the icon after a short rest, then follow at once as you move along.
+
+### Type something in
+
+The best help arrives while people type, before they go wrong.
+
+- [Code that sends itself](https://yoloizaac.github.io/no-more-slop/moves/#code): Sign in with six digits from a message. It is one real field drawn as six tiles, so paste and phone autofill work. Try 246 810.
+- [Rules that tick off](https://yoloizaac.github.io/no-more-slop/moves/#rules): Choose a new password. Rules are shown before the first letter, and each one answers by itself.
+- [Last letter shows briefly](https://yoloizaac.github.io/no-more-slop/moves/#peek): Type a password on a phone. Only the newest letter is readable, for under a second. Typos show without showing the password.
+- [Keys that grow where you aim](https://yoloizaac.github.io/no-more-slop/moves/#likely): A number pad or a big set of small targets. The keys look the same, but the next likely one catches near misses. Turn on the outline to see it.
+
+### Switches with a life of their own
+
+Both ends should be readable without colour. Keep the switch quick and let the scene take longer.
+
+- [Street at night](https://yoloizaac.github.io/no-more-slop/moves/#street): Dark mode. The windows come on one house at a time, after the sky has changed.
+- [Fish that changes bowls](https://yoloizaac.github.io/no-more-slop/moves/#fish): Move something from one place to another. The fish turns to face the way it is going, and the water rocks when it lands.
+- [Match and flame](https://yoloizaac.github.io/no-more-slop/moves/#match): Turn on heating or a power feature. The spark comes while the match is still moving. The flame needs a moment more.
+- [Umbrella in the rain](https://yoloizaac.github.io/no-more-slop/moves/#umbrella): Pause messages or turn on Do Not Disturb. The rain stops at the edge of the umbrella, not when the switch is pressed.
+- [Train to the next stop](https://yoloizaac.github.io/no-more-slop/moves/#train): Start or stop a journey or a sync. The signal changes first. Then the train eases out, and slows before the platform.
+- [Egg that hatches](https://yoloizaac.github.io/no-more-slop/moves/#egg): Publish a draft. The egg rolls, stops, waits a beat and only then cracks. The wait is the joke.
+- [Cat on a cushion](https://yoloizaac.github.io/no-more-slop/moves/#cat): Wake a device or set yourself as away. One eye opens before the other. The tail starts last.
+- [Zip that opens](https://yoloizaac.github.io/no-more-slop/moves/#zip): Show the details of a price or a plan. The two sides part behind the slider, never ahead of it.
+
 ## Nine moving designs
 
 See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).

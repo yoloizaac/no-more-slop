@@ -72,6 +72,9 @@ const howToUse='Choose up to three references that fit the brief and open their 
   'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.'
 const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters},null,1)+'\n'
 
+const motion=vm.createContext({window:{},console})
+const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
+
 const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
 const moving=[
   ['Motion studio','motion/studio/','Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.'],
@@ -97,6 +100,8 @@ const llms=[
     ...posters.filter(p=>p.series===s.name).map(p=>line(p.name,p.url,p.why)),'']),
   '## Posters: Fluted glass','','Three posters from one maker. Add a photo and save a poster, a slide or a story.','',
   ...posters.filter(p=>p.series==='Fluted glass').map(p=>line(p.name,p.url,p.why)),'',
+  '## Small animations','',small.moves.length+' small animations for buttons, waits, menus, forms, headlines and switches. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.','',
+  ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see)),'']),
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),''
