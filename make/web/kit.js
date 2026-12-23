@@ -30,7 +30,11 @@ const siteKit=(()=>{
     sans:['geist-var','Geist','100 900'],
     mono:['geist-mono-var','Geist Mono','100 900'],
     display:['bs-stencil-var','BS Stencil','100 900'],
-    soft:['alegreya-sans-800','Alegreya Sans','800']
+    soft:['alegreya-sans-800','Alegreya Sans','800'],
+    fat:['shrikhand-400','Shrikhand','400'],
+    tall:['archivo-extra-condensed-900','Archivo Tall','900'],
+    slip:['courier-prime-700','Courier Prime','700'],
+    grocer:['bodoni-moda-850','Bodoni Fat','850']
   }
   const base=`
 *{box-sizing:border-box}

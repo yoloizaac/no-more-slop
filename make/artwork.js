@@ -226,7 +226,7 @@ const stage=(()=>{
       ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
       let img=imageOf(box.id)
       if(info.motion||info.custom||info.audition!=null||info.field!=null){
-        const native=info.motion&&!artById.get(info.motion).id
+        const native=info.motion&&!artById.get(info.motion).id||info.deck
         const ratio=native?w/h:16/9
         const width=Math.min(1920,Math.max(512,Math.ceil(w*ctx.getTransform().a/16)*16))
         const height=Math.round(width/ratio)
@@ -238,6 +238,9 @@ const stage=(()=>{
         }else if(info.audition!=null){
           const phase=b.range?b.range[0]+(b.range[1]-b.range[0])*t:t
           directions.draw(scratch,info.audition,phase,b.brief,b.masked)
+        }else if(info.deck){
+          const {paper,ink,accent}=sheet
+          deckArt.draw(scratch.getContext('2d'),info.custom,{t,seconds:b.seconds,width,height,paper,ink,accent})
         }else if(info.custom){
           const g=scratch.getContext('2d');g.save()
           g.scale(width/1280,height/720);drawDemo(g,info.custom,t);g.restore()

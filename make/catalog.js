@@ -135,6 +135,33 @@ const guide=(()=>{
     [5,'Distance','Across the clearing','Keep the moon in sight.','moon','frame','Let the subject pass in front of the distant moon.','For a moment the bird covers the moon.'],
     [4,'End','After dark','','study-33','frame','Return to the clearing after the subject has gone.','Then the clearing is empty again.']
   ],{project:'Paper theatre',tags:'illustration parallax narrative landscape hand drawn multiplane'})
+  add('pitch','slides','Count it in cups','signal','cup-one',
+    'Pitch a startup with one object the investor can count on every slide.',
+    'Pick one thing your customer touches. Draw a hundred of them once, then use the same hundred for the problem, the result and the money. Say where each number came from.',[
+    [5,'Cover','Same Cup','One cup, a hundred coffees','cup-one','feature','Open on the thing you sell. Let it show what makes it different.','This cup has held a hundred coffees. Most cups hold one.'],
+    [8,'Problem','94 of 100 go in the bin','The six still standing came back.','cup-binned','frame','Count it yourself for a day and use that number.','We stood in three cafes for a day. Out of every hundred cups, six came back.'],
+    [9,'Product','One cup, one day','Borrow it, drop it in any box, and we wash it.','cup-day','frame','Follow the same object through one ordinary day.','You borrow it at ten past eight. By four it is back on the shelf.'],
+    [8,'Proof','Now 71 come back','Same cafes, eight weeks later','cup-back','frame','Repeat the problem slide exactly. Change only the result.','These are the same three cafes, eight weeks later.'],
+    [8,'Money','10 cents left each time','The cafe pays 30 cents. Washing and transport cost 20.','cup-price','feature','Show what one use earns before you show a market.','Every use brings in thirty cents. Ten of them are ours to keep.'],
+    [7,'Ask','We are raising $400,000','Each cup here is $4,000.','cup-ask','frame','Divide the money into the same hundred, then stop talking.','Half of it buys washing. The rest pays for people and more cups.']
+  ],{project:'Same Cup',tags:'pitch startup investor funding fundraising money business seed numbers product'})
+  add('review','slides','Answer first','pool','bars-all',
+    'Run a business review from one chart that stays on the screen.',
+    'Put the answer in the title. Keep the same bars, scale and order on every slide and change only what is coloured. End on one decision and its price.',[
+    [6,'Answer','Late orders fell by half','From 19 in every 100 to about 10','bars-all','frame','Say the result before anyone has to ask for it.','Late orders fell by half this quarter. Here is every week.'],
+    [8,'When','It changed in week 9','That is when the second loading door opened.','bars-turn','frame','Keep each bar where it was. Fade them and mark one date.','Nothing moved for eight weeks. Then the second door opened.'],
+    [8,'Why','The queue disappeared','Wrong addresses and missing stock hardly moved.','bars-cause','frame','Split the same bars by cause. Colour one part.','Only one cause changed, and it is the one the door was meant to fix.'],
+    [7,'Decision','Keep the second door?','It costs $2,600 a month. These bars are our estimate.','bars-next','frame','Ask for one answer and show what each choice does.','With one door we expect twenty late orders in a hundred. With two, eight.']
+  ],{project:'Loading door',tags:'business quarterly review report data chart results update meeting decision numbers operations'})
+  add('swing','slides','Guess before the test','pine','swing-guess',
+    'Give a research talk or a lesson that starts with a vote.',
+    'Ask the question and collect guesses while nothing moves. Run one test at a time, draw the pattern, then say where it stops being true.',[
+    [6,'Question','Which one is slower?','Same string. One ball is four times heavier.','swing-guess','feature','Hold both still and take a show of hands.','Hands up if you think the heavy one swings slower.'],
+    [8,'Test','The weight did nothing','Both come back every 2.0 seconds.','swing-weight','frame','Run it live if you can. Count the returns out loud.','Watch the two lines. They return together every time.'],
+    [8,'Second test','Now shorten the string','A quarter of the length takes half the time.','swing-length','frame','Change one thing. Keep the same strip of paper.','The short one comes back twice for each return of the long one.'],
+    [8,'Pattern','Four times longer, twice as slow','The time grows with the square root of the length.','swing-curve','frame','Put your measurements on the curve as dots.','Each dot is one string we timed. The curve is what the theory says.'],
+    [8,'Limit','It breaks on big swings','From 60 degrees, each swing takes 7% longer.','swing-limit','frame','Say where your result fails before someone asks.','Pull it back too far and the rule stops working. The big swing falls behind.']
+  ],{project:'Two pendulums',tags:'research talk lecture lesson science physics experiment school university teaching results data'})
 
 
   function reel(id,project,hero,name,why,method,shots){
@@ -208,6 +235,7 @@ const guide=(()=>{
   const visual=id=>art.get(keyOf(id))
   for(const [id,name] of Object.entries({collision:'Room conflict',resolved:'Revised schedule',departures:'Evening timetable',label:'Parcel label'}))
     art.set(id,{name,group:'Demo',custom:id})
+  for(const [id,name] of Object.entries(deckArt.names))art.set(id,{name,group:'Slides',custom:id,deck:true})
   for(const d of library.filter(d=>d.film))for(const [i,b] of d.beats.entries()){
     for(const id of [b.art,b.second])art.set(id,{name:d.project+' / '+b.title+(id===b.second?' sketch':''),group:'Film',
       film:d.film,board:id===b.second,image:'../films/'+d.film+'/'+(id===b.second?'board':'shot')+'-'+(i+1)+'.webp'})

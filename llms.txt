@@ -1,6 +1,6 @@
 # No More Slop
 
-> A free library of 32 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
+> A free library of 43 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
 
 How to use this library when you design something:
 
@@ -17,6 +17,9 @@ How to use this library when you design something:
 - [Back on track?](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=mrt): Let the room predict the missing five years of Singapore MRT ridership before the actual figures appear.
 - [The cutaway](https://yoloizaac.github.io/no-more-slop/make/?ref=room): Help a roomful of people read a plan in three dimensions.
 - [Zoom into the evidence](https://yoloizaac.github.io/no-more-slop/make/?ref=scale): Start with a location and show why a single detail matters.
+- [Count it in cups](https://yoloizaac.github.io/no-more-slop/make/?ref=pitch): Pitch a startup with one object the investor can count on every slide.
+- [Answer first](https://yoloizaac.github.io/no-more-slop/make/?ref=review): Run a business review from one chart that stays on the screen.
+- [Guess before the test](https://yoloizaac.github.io/no-more-slop/make/?ref=swing): Give a research talk or a lesson that starts with a vote.
 
 ## Website design
 
@@ -32,6 +35,14 @@ How to use this library when you design something:
 - [Meridian 01](https://yoloizaac.github.io/no-more-slop/make/?ref=hour): Introduce a watch at full scale, inspect the dial and try the movement.
 - [Three Impressions](https://yoloizaac.github.io/no-more-slop/make/?ref=wave): Study three impressions of one print with a movable comparison divider.
 - [Side Room Radio](https://yoloizaac.github.io/no-more-slop/make/?ref=groove): Use a record sleeve as a listening interface with three short original loops.
+- [Nine Seats](https://yoloizaac.github.io/no-more-slop/make/?ref=seat): Turn the counter into the booking form. People choose where they will sit before they type anything.
+- [Larch Lane Clinic](https://yoloizaac.github.io/no-more-slop/make/?ref=larch): Ask for an appointment in one plain sentence. The three choices sit on sticking plasters inside it.
+- [Stub](https://yoloizaac.github.io/no-more-slop/make/?ref=stub): Print a month of spending as a receipt. A longer month needs a longer piece of paper.
+- [Crease Club](https://yoloizaac.github.io/no-more-slop/make/?ref=crease): Put the lesson on the homepage. Folding one sheet of paper teaches fractions before anyone signs up.
+- [Elm Row Fridge](https://yoloizaac.github.io/no-more-slop/make/?ref=gap): Show the need as an empty space on a shelf. People give by filling the shape that is missing.
+- [Flat Twelve](https://yoloizaac.github.io/no-more-slop/make/?ref=flat): Answer the question a photo cannot. Move the clock and watch the sun cross each room.
+- [Quay Baths](https://yoloizaac.github.io/no-more-slop/make/?ref=lane): Use the pool as its own timetable. Each lane shows who is in it at the time you choose.
+- [Common Lamp](https://yoloizaac.github.io/no-more-slop/make/?ref=chair): Show an open job as an empty chair in a real room. The filled chairs say who you would sit beside.
 
 ## Hackathon demo
 

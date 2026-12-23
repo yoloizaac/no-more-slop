@@ -20,7 +20,13 @@ def verify(browser, target):
             if request.url.startswith(('http:', 'https:')) else None)
     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.clip=v}})")
     page.goto(html.as_uri())
-    assert page.locator('.card').count() == 32
+    assert page.locator('.card').count() == 43
+    # The offline search reads a whole brief, as the website does.
+    for brief, ref in (('restaurant website','seat'), ('pitch deck for investors','pitch'), ('budgeting app','stub')):
+        page.locator('#search').fill(brief)
+        assert f'ref={ref}' in page.locator('#gallery .card a').first.get_attribute('href'), brief
+    page.locator('#search').fill('')
+    assert page.locator('#glass-link a').get_attribute('href') == 'https://yoloizaac.github.io/no-more-slop/make/glass/'
     page.locator('#open-audition').click()
     page.wait_for_selector('#style-picker button')
     assert page.locator('#style-picker button').count() == 6
@@ -37,10 +43,10 @@ def verify(browser, target):
         for(const img of imgs)img.loading='eager'
         await Promise.all(imgs.map(img=>img.decode()))
         return imgs.length
-    }""") == 239
+    }""") == 305
     page.locator('#sequences').click()
     page.locator('[data-mode=website]').click()
-    assert page.locator('.site-card').count() == 12
+    assert page.locator('.site-card').count() == 20
     assert not page.locator('#web-pack').count()
     page.locator('.site-card a[href*="ref=forma"]').click()
     page.locator('#web-next').click()
@@ -112,7 +118,7 @@ def verify(browser, target):
         assert package.testzip() is None
         assert len([name for name in package.namelist() if name.startswith('ppt/media/')]) == 22
     assert not errors, errors
-    print('Portable gallery, 239 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
+    print('Portable gallery, 305 images, live website, HTML, brief, PNG, 11 local frames, outlines, JSON and PPTX passed.')
     page.close()
 
 

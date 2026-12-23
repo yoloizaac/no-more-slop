@@ -17,9 +17,9 @@ mimetypes.add_type('font/woff2', '.woff2')
 
 def check_gallery(page):
     cards = page.locator('#gallery .card')
-    assert cards.count() == 32
+    assert cards.count() == 43
     labels = cards.locator('.purpose').all_text_contents()
-    assert len(labels) == 32
+    assert len(labels) == 43
     assert set(labels) == {'PowerPoint', 'Hackathon demo', 'Explainer', 'Product launch', 'Short video', 'Website design'}
     link = page.locator('.card a[href*="ref=night"]').first
     link.scroll_into_view_if_needed()
@@ -33,6 +33,24 @@ def check_gallery(page):
     assert page.evaluate('history.length') == length
     page.evaluate('window.scrollTo(0,0)')
 
+
+def check_decks(page):
+    """A paused slide shows its finished picture, so no chart waits for Play."""
+    unfinished = page.evaluate("""()=>Object.keys(deckArt.names).filter(id=>{
+        const {seconds} = guide.library.flatMap(d=>d.beats).find(b=>b.art===id)
+        const c = Object.assign(document.createElement('canvas'),{width:640,height:360})
+        const g = c.getContext('2d',{willReadFrequently:true})
+        const paint = t=>{
+            deckArt.draw(g,id,{t,seconds,width:640,height:360,paper:'#ffffff',ink:'#000000',accent:'#cc0000'})
+            return g.getImageData(0,0,640,360).data
+        }
+        const rest = paint(0), done = paint(.82)
+        // The pendulums keep moving. Everything else has to match its last picture.
+        const marks = d=>d.reduce((n,v,i)=>n+(i%4===1&&v<250),0)
+        if(id.startsWith('swing-'))return marks(rest) < marks(done)*.6
+        return rest.reduce((n,v,i)=>n+(Math.abs(v-done[i])>40),0) > rest.length*.01
+    })""")
+    assert not unfinished, unfinished
 
 def check_format(page):
     for value, ratio in [('vertical','9:16'), ('wide','16:9')]:
@@ -165,6 +183,7 @@ def check(browser, width, output):
     assert page.locator('#timeline button').count() == 3
     page.goto(HOST+'make/')
     check_gallery(page)
+    check_decks(page)
     for category in ('slides','launch','hackathon','explainer','video','website'):
         page.locator(f'[data-mode={category}]').click()
         assert page.locator('.card').count() >= 2, category

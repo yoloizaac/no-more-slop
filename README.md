@@ -125,7 +125,9 @@ Choose a recording or screenshots you can use. Pause on a design and select **Ke
 
 ## Website design
 
-[Browse 12 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
+[Browse 20 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
+
+Look for your subject first. There are sites for a restaurant, a clinic, a budget, a maths lesson, a community fridge, a flat to rent, a swimming pool and a careers page. You can [pick a seat at the counter](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=seat&screen=3&device=desktop), [mark what you spent on food](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=stub&screen=1&device=desktop) or [check whether the sofa fits](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=flat&screen=2&device=desktop).
 
 Choose **Try live site** to [mix a six-pack](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=pip&screen=2&device=phone), [compare two Hokusai prints](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=wave&screen=2&device=desktop) or [trace a checkout delay](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=trace&screen=3&device=desktop). The examples run locally with sample content. **Download HTML** gives you a single editable page with its styles, fonts, images and controls. Photo credits and artwork sources appear under **Image sources** and in the HTML.
 
@@ -137,15 +139,17 @@ To follow an example with your own images, open a site and choose **Use my scree
 
 **Make my project** keeps your pictures, the reference palette and the directions for each matched shot. PowerPoint puts the directions in speaker notes. Your original files stay on your device. Shared reference links contain no uploaded images. Exported projects include the pictures you chose.
 
-Use **Save site** for the whole sequence and **Save screen** for just the current view. In **Saved**, choose screens from several websites or compare two saved sites. **Show all saved** brings back your slide and film bookmarks. In any project, **Look** includes the 12 website palettes.
+Use **Save site** for the whole sequence and **Save screen** for just the current view. In **Saved**, choose screens from several websites or compare two saved sites. **Show all saved** brings back your slide and film bookmarks. In any project, **Look** includes the 20 website palettes.
 
 For a ready-made overview, **Reference sheet** puts all three desktop and phone views side by side. **Use all 3 screens** starts a project with the example images.
 
-[Download all 12 websites and 72 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
+[Download all 20 websites and 120 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
 
 ## Slide and video references
 
 Open a reference to watch the sequence and see what each shot does. **Copy prompt** gives you the timing, example lines and production directions. **Use this reference** opens an editable draft. Replace sample text and images with your material, then change the look or rearrange the shots.
+
+For a deck, start with [the startup pitch](https://yoloizaac.github.io/no-more-slop/make/?ref=pitch), [the quarterly review](https://yoloizaac.github.io/no-more-slop/make/?ref=review) or [the research talk](https://yoloizaac.github.io/no-more-slop/make/?ref=swing). Their pictures take the colours of the **Look** you pick. The charts show sample numbers, so draw your own before you present.
 
 To swap one picture, select a shot in the editor and return to **References**. Choose a visual and apply it to that shot. To restyle a sequence, pick another sequence and choose **Keep my words and visuals**. The editor changes the colours, orientation and compatible layouts, keeping your text, pictures and timing.
 
@@ -157,7 +161,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 20 slide and video plans, 12 websites and 239 visuals including 27 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 23 slide and video plans, 20 websites and 305 visuals including 30 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -215,7 +219,7 @@ Run `python tests/reel.py` after rebuilding the offline edition. It checks manua
 
 Run `python tests/reuse.py` with Python Playwright and Chrome to check screenshot mapping, draft recovery, saved selections, paired links and PowerPoint exports on phone and desktop layouts.
 
-Run `python tests/websites.py` to check gallery filters, sharing, downloaded HTML, live controls and all 72 image dimensions. Add `--capture` to rebuild the snapshots and website ZIP after a design change. Use `--build` to refresh the ZIP alone or `--sheets DIR` to save the 12 PNG reference sheets. Rebuild the offline library after changes.
+Run `python tests/websites.py` to check gallery filters, sharing, downloaded HTML, live controls and all 120 image dimensions. Add `--capture` to rebuild the snapshots and website ZIP after a design change. Name the sites to refresh only those, as in `--capture seat,larch`. Use `--build` to refresh the ZIP alone or `--sheets DIR` to save the 20 PNG reference sheets. Rebuild the offline library after changes.
 
 Run `python tests/make.py` with Playwright for Python and Google Chrome to test the reference picker, project files and PowerPoint packages. Run `python tests/release.py` to exercise bookmarks, links, playback and cut changes offline. Run `python tests/studio.py` with FFmpeg and ffprobe on the path to check the downloaded clips. The latter tests both the H.264 encoder and the recording fallback.
 

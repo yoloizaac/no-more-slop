@@ -1,5 +1,5 @@
 // Web references share the library's bookmarks, URL history and project editor.
-// Only the twelve authored examples run in the sandbox. User uploads stay images.
+// Only the authored examples run in the sandbox. User uploads stay images.
 const webView=(()=>{
   const {$,node,listen,query,route,copy,flash,bookmark}=desk
   const {sites,key}=siteKit

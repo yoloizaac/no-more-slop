@@ -5,7 +5,8 @@ const matcher=(()=>{
     make makes making made need needs want wants to of and or i im me we us you it some any please can could should would will just really
     help using use new good best cool nice great something someone thing things like what which how when where do does did build building
     create creating work works working idea project design designs designed show showing`))
-  const phrases=[[/\bdemo day\b/g,'hackathon'],[/\bhow (it|this|that|they) works?\b/g,'explainer'],[/\bhow (?:an? |the )?(\w+) works?\b/g,'$1 explainer'],[/\bsocial media\b/g,'reel'],[/\breal estate\b/g,'property'],[/\bcase study\b/g,'portfolio']]
+  const phrases=[[/\bdemo day\b/g,'hackathon'],[/\bhow (it|this|that|they) works?\b/g,'explainer'],[/\bhow (?:an? |the )?(\w+) works?\b/g,'$1 explainer'],[/\bsocial media\b/g,'reel'],[/\breal estate\b/g,'property'],[/\bfood bank\b/g,'foodbank charity'],
+    [/\bsales (?=deck|pitch|slides|presentation)/g,'pitch '],[/\b(marketing|business|project|launch) plan\b/g,'$1 strategy'],[/\bcase study\b/g,'portfolio']]
   const synonyms=new Map()
   const link=(from,to)=>{for(const w of words(from))synonyms.set(stem(w),[...new Set([...(synonyms.get(stem(w))||[]),...words(to)])])}
   function stem(w){
@@ -16,25 +17,37 @@ const matcher=(()=>{
     return w
   }
   const formats=['slides','website','hackathon','explainer','launch','video']
-  link('pitch deck presentation ppt pptx powerpoint keynote talk slide slideshow meeting','slides')
-  link('business quarterly review update proposal strategy board boss manager internship','slides report')
+  link('deck presentation ppt pptx powerpoint keynote slide slideshow','slides')
+  link('pitch investor seed funding fundraise fundraising','slides pitch business')
+  link('talk lecture seminar thesis','slides talk')
+  link('business quarterly review update proposal strategy board boss manager meeting internship','slides report review')
   link('landing homepage site web webpage page online','website')
   link('portfolio resume cv freelancer agency','website portfolio studio agency')
   link('judge mvp hack prototype sprint','hackathon demo prototype')
-  link('teach lesson tutorial course class learn explain education school student lecture lecturer university','explainer teaching')
+  link('explain tutorial','explainer teaching')
+  link('teach teacher lesson course class learn education school college student university homework','education teaching playful')
+  link('kids kid child children toddler family','kids family playful')
   link('reel tiktok short vlog youtube instagram clip film movie trailer','video reel film')
   link('release announce announcement teaser unveil reveal campaign ad advert commercial','launch campaign commercial')
-  link('food cafe coffee restaurant bakery bar tea snack menu kitchen drink','drink beverage shop packaging')
-  link('finance fintech bank banking payment money invest investor crypto accounting insurance','software data dashboard saas')
+  link('food cafe coffee restaurant bakery bar menu kitchen dinner lunch catering chef takeaway recipe cooking','restaurant food drink shop')
+  link('tea coffee snack drink beverage soda juice','drink beverage packaging')
+  link('finance fintech bank banking payment money budget savings expense tax invest crypto accounting insurance wallet','finance budget money dashboard data')
   link('startup saas app application ai tool api platform tech software developer code','software saas product developer')
-  link('health medical clinic hospital wellness fitness doctor','science data minimal')
+  link('health medical clinic hospital wellness doctor dentist nurse therapy therapist pharmacy vet','health clinic booking science')
+  link('fitness gym sport workout yoga pilates swim running football training athlete','sport fitness health schedule')
+  link('charity nonprofit ngo volunteer donate donation community church foundation fundraiser','charity community event')
+  link('job career hiring hire recruit recruitment vacancy','jobs careers studio')
+  link('salon barber spa hairdresser plumber electrician cleaner handyman repair pet dog groomer','booking appointment service')
+  link('law lawyer legal solicitor accountant consultant consulting','editorial minimal')
+  link('marketing','campaign business')
+  link('property estate apartment flat rent rental letting realtor housing landlord','property rent architecture interior')
   link('travel hotel tour trip holiday tourism','travel hotel guide map place')
   link('music band concert podcast dj song radio','music audio festival record')
   link('fashion clothing clothes jewellery jewelry beauty watch','luxury product shop editorial')
   link('shop store ecommerce sell merch retail buy','shop ecommerce product')
   link('data chart dashboard analytics statistic stats graph metric number forecast','data chart diagram dashboard')
   link('report research findings results insight','report research data evidence')
-  link('architecture architect building house home interior property office','architecture interior plan')
+  link('architecture architect building house home interior office','architecture interior plan')
   link('art artist gallery museum exhibition painting illustration','art museum illustration print')
   link('event conference festival party wedding meetup','event festival schedule')
   link('nature climate sustainability environment weather outdoor','nature ocean marine weather')
@@ -73,17 +86,20 @@ const matcher=(()=>{
     return prepared.get(d)
   }
   const starts=(tokens,w)=>tokens.some(t=>t.startsWith(w))
+  // While someone types one word, three letters are enough. Inside a brief, car should not find careers.
+  let least=3
   function grade(doc,word){
     const s=stem(word)
     if(doc.strongStems.has(s))return 3
-    if(word.length>2&&starts(doc.strong,word))return 2.2
+    if(word.length>=least&&starts(doc.strong,word))return 2.2
     if(doc.textStems.has(s))return 1.2
-    return word.length>2&&starts(doc.text,word)?.8:0
+    return word.length>=least&&starts(doc.text,word)?.8:0
   }
   function rank(query,docs){
     let source=String(query??'').toLowerCase()
     const raw=words(source)
     if(!raw.length)return docs.map(d=>({key:d.key,score:0,hits:[]}))
+    least=raw.length>1?4:3
     for(const [pattern,word] of phrases)source=source.replace(pattern,' '+word+' ')
     const all=[...new Set(words(source))],core=all.filter(w=>!filler.has(w))
     let terms=core.length?core:all

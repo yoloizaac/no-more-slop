@@ -1,7 +1,7 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
  "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.",
- "count": 32,
+ "count": 43,
  "references": [
   {
    "id": "fix",
@@ -1938,6 +1938,74 @@
    ]
   },
   {
+   "id": "seat",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Nine Seats",
+   "why": "Turn the counter into the booking form. People choose where they will sit before they type anything.",
+   "method": "Draw the room from above and keep that view on every screen. Let the bowls on the counter open the menu. Show taken places in the same drawing as the free ones, so a booking starts with a seat instead of a calendar.",
+   "tags": [
+    "website",
+    "restaurant",
+    "cafe",
+    "food",
+    "menu",
+    "noodle",
+    "ramen",
+    "bar",
+    "bakery",
+    "kitchen",
+    "dining",
+    "booking",
+    "table",
+    "reservation",
+    "illustration",
+    "red",
+    "hospitality",
+    "local",
+    "business"
+   ],
+   "palette": {
+    "background": "#c5301a",
+    "text": "#fff1d4",
+    "accent": "#ffc83a",
+    "colours": [
+     "#c5301a",
+     "#fff1d4",
+     "#ffc83a"
+    ]
+   },
+   "type": "Shrikhand and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=seat",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-seat-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The counter",
+     "layout": "Full image",
+     "cue": "Wrap the counter around the title. Leave one place empty so a visitor can see where they fit.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-seat-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Menu",
+     "layout": "Full image",
+     "cue": "Pair six short dish names with one large bowl. Let a diet filter cross out what does not suit.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-seat-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Pick a seat",
+     "layout": "Full image",
+     "cue": "Choose a time and a party size, then a stool. Keep the group together and say so when it cannot be done.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-seat-3.webp"
+    }
+   ]
+  },
+  {
    "id": "fold",
    "format": "launch",
    "formatName": "Product launch",
@@ -1997,6 +2065,73 @@
    ]
   },
   {
+   "id": "larch",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Larch Lane Clinic",
+   "why": "Ask for an appointment in one plain sentence. The three choices sit on sticking plasters inside it.",
+   "method": "Write the form as something a person would say. Mark each choice with the same plaster, then carry that shape through the timetable and the confirmation. Use native menus so the sentence works with a keyboard, a screen reader and a phone.",
+   "tags": [
+    "website",
+    "health",
+    "medical",
+    "clinic",
+    "doctor",
+    "hospital",
+    "dentist",
+    "pharmacy",
+    "patient",
+    "wellness",
+    "care",
+    "booking",
+    "appointment",
+    "form",
+    "calendar",
+    "friendly",
+    "accessible",
+    "service"
+   ],
+   "palette": {
+    "background": "#c6ebdd",
+    "text": "#0b3a3e",
+    "accent": "#eca67d",
+    "colours": [
+     "#c6ebdd",
+     "#0b3a3e",
+     "#eca67d"
+    ]
+   },
+   "type": "Alegreya Sans and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=larch",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-larch-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The sentence",
+     "layout": "Full image",
+     "cue": "Let people finish one sentence. Show how many times match while they are still choosing.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-larch-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Free times",
+     "layout": "Full image",
+     "cue": "Place each free time in its real hour. Empty space then shows how busy the day is.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-larch-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Your visit",
+     "layout": "Full image",
+     "cue": "Repeat the time at the largest size. Follow it with what to bring and how to cancel.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-larch-3.webp"
+    }
+   ]
+  },
+  {
    "id": "moon",
    "format": "video",
    "formatName": "Short video",
@@ -2052,6 +2187,634 @@
      "layout": "Caption below",
      "cue": "Return to the clearing after the subject has gone.",
      "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/33.webp"
+    }
+   ]
+  },
+  {
+   "id": "stub",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Stub",
+   "why": "Print a month of spending as a receipt. A longer month needs a longer piece of paper.",
+   "method": "Let one familiar object carry the numbers. Use a highlighter to mark a category on the receipt, then hang six receipts side by side so their length becomes the chart. Work out every total from the printed lines.",
+   "tags": [
+    "website",
+    "finance",
+    "money",
+    "budget",
+    "bank",
+    "banking",
+    "fintech",
+    "payment",
+    "spending",
+    "saving",
+    "invest",
+    "accounting",
+    "personal",
+    "app",
+    "product",
+    "chart",
+    "data",
+    "receipt",
+    "blue",
+    "bold",
+    "calculator"
+   ],
+   "palette": {
+    "background": "#2238d6",
+    "text": "#ffffff",
+    "accent": "#ffe14a",
+    "colours": [
+     "#2238d6",
+     "#ffffff",
+     "#ffe14a"
+    ]
+   },
+   "type": "Archivo Extra Condensed and Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=stub",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-stub-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The receipt",
+     "layout": "Full image",
+     "cue": "Let a visitor highlight a category on a real list before you explain the product.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-stub-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Six months",
+     "layout": "Full image",
+     "cue": "Hang the receipts from one line. Set each length by the amount spent, so the longest month stands out.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-stub-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Save up",
+     "layout": "Full image",
+     "cue": "Change three habits and print the result. Show the number of months instead of a percentage.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-stub-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "pitch",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "Count it in cups",
+   "why": "Pitch a startup with one object the investor can count on every slide.",
+   "method": "Pick one thing your customer touches. Draw a hundred of them once, then use the same hundred for the problem, the result and the money. Say where each number came from.",
+   "tags": [
+    "pitch",
+    "startup",
+    "investor",
+    "funding",
+    "fundraising",
+    "money",
+    "business",
+    "seed",
+    "numbers",
+    "product"
+   ],
+   "palette": {
+    "background": "#ff592e",
+    "text": "#191914",
+    "accent": "#fff7d6"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=pitch",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/pitch.webp",
+   "beats": [
+    {
+     "seconds": 5,
+     "role": "Cover",
+     "title": "Same Cup",
+     "layout": "Split page",
+     "cue": "Open on the thing you sell. Let it show what makes it different.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-one.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Problem",
+     "title": "94 of 100 go in the bin",
+     "layout": "Caption below",
+     "cue": "Count it yourself for a day and use that number.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-binned.webp"
+    },
+    {
+     "seconds": 9,
+     "role": "Product",
+     "title": "One cup, one day",
+     "layout": "Caption below",
+     "cue": "Follow the same object through one ordinary day.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-day.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Proof",
+     "title": "Now 71 come back",
+     "layout": "Caption below",
+     "cue": "Repeat the problem slide exactly. Change only the result.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-back.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Money",
+     "title": "10 cents left each time",
+     "layout": "Split page",
+     "cue": "Show what one use earns before you show a market.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-price.webp"
+    },
+    {
+     "seconds": 7,
+     "role": "Ask",
+     "title": "We are raising $400,000",
+     "layout": "Caption below",
+     "cue": "Divide the money into the same hundred, then stop talking.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/cup-ask.webp"
+    }
+   ]
+  },
+  {
+   "id": "crease",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Crease Club",
+   "why": "Put the lesson on the homepage. Folding one sheet of paper teaches fractions before anyone signs up.",
+   "method": "Choose an object a class already has. Let each press make one fold, then open the sheet to show the parts. Follow the demonstration with a task that can be answered wrong, and explain the mistake with a count.",
+   "tags": [
+    "website",
+    "education",
+    "school",
+    "teaching",
+    "course",
+    "lesson",
+    "class",
+    "student",
+    "teacher",
+    "learning",
+    "maths",
+    "math",
+    "kids",
+    "children",
+    "family",
+    "quiz",
+    "playful",
+    "yellow",
+    "paper",
+    "interactive",
+    "tutorial"
+   ],
+   "palette": {
+    "background": "#ffcb2e",
+    "text": "#1a1845",
+    "accent": "#2557ea",
+    "colours": [
+     "#ffcb2e",
+     "#1a1845",
+     "#2557ea"
+    ]
+   },
+   "type": "Geist Black and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=crease",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-crease-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The lesson",
+     "layout": "Full image",
+     "cue": "Start with something to do. Keep the sheet still while the fraction and the number of parts change.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-crease-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Practice",
+     "layout": "Full image",
+     "cue": "Ask for a fraction and let people shade it. Say how many parts are missing when the answer is wrong.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-crease-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Lesson plan",
+     "layout": "Full image",
+     "cue": "Let a teacher say how much time there is. Fill it with lessons in order and show the minutes used.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-crease-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "Answer first",
+   "why": "Run a business review from one chart that stays on the screen.",
+   "method": "Put the answer in the title. Keep the same bars, scale and order on every slide and change only what is coloured. End on one decision and its price.",
+   "tags": [
+    "business",
+    "quarterly",
+    "review",
+    "report",
+    "data",
+    "chart",
+    "results",
+    "update",
+    "meeting",
+    "decision",
+    "numbers",
+    "operations"
+   ],
+   "palette": {
+    "background": "#d5f0f0",
+    "text": "#102c46",
+    "accent": "#aa382a"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=review",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/review.webp",
+   "beats": [
+    {
+     "seconds": 6,
+     "role": "Answer",
+     "title": "Late orders fell by half",
+     "layout": "Caption below",
+     "cue": "Say the result before anyone has to ask for it.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/bars-all.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "When",
+     "title": "It changed in week 9",
+     "layout": "Caption below",
+     "cue": "Keep each bar where it was. Fade them and mark one date.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/bars-turn.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Why",
+     "title": "The queue disappeared",
+     "layout": "Caption below",
+     "cue": "Split the same bars by cause. Colour one part.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/bars-cause.webp"
+    },
+    {
+     "seconds": 7,
+     "role": "Decision",
+     "title": "Keep the second door?",
+     "layout": "Caption below",
+     "cue": "Ask for one answer and show what each choice does.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/bars-next.webp"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Elm Row Fridge",
+   "why": "Show the need as an empty space on a shelf. People give by filling the shape that is missing.",
+   "method": "Draw the real place and leave the missing things as dashed outlines. Let one tap turn an outline into a promise. Carry the promise into the shift list, then answer the rules one item at a time.",
+   "tags": [
+    "website",
+    "community",
+    "charity",
+    "volunteer",
+    "nonprofit",
+    "donation",
+    "donate",
+    "giving",
+    "foodbank",
+    "mutual",
+    "aid",
+    "neighbourhood",
+    "local",
+    "group",
+    "church",
+    "club",
+    "green",
+    "illustration",
+    "shift",
+    "signup"
+   ],
+   "palette": {
+    "background": "#0b6844",
+    "text": "#f4fbe4",
+    "accent": "#ffd94d",
+    "colours": [
+     "#0b6844",
+     "#f4fbe4",
+     "#ffd94d"
+    ]
+   },
+   "type": "Bodoni Moda Black and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=gap",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-gap-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The open fridge",
+     "layout": "Full image",
+     "cue": "Put the request inside the picture. A dashed shape says what is needed before the text does.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-gap-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Shifts",
+     "layout": "Full image",
+     "cue": "Set the times large and name who has each one. Let someone take a free shift from the same row.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-gap-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "House rules",
+     "layout": "Full image",
+     "cue": "Answer one item at a time with yes or no, then give the reason in a sentence.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-gap-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "swing",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "Guess before the test",
+   "why": "Give a research talk or a lesson that starts with a vote.",
+   "method": "Ask the question and collect guesses while nothing moves. Run one test at a time, draw the pattern, then say where it stops being true.",
+   "tags": [
+    "research",
+    "talk",
+    "lecture",
+    "lesson",
+    "science",
+    "physics",
+    "experiment",
+    "school",
+    "university",
+    "teaching",
+    "results",
+    "data"
+   ],
+   "palette": {
+    "background": "#123f37",
+    "text": "#f2f2cf",
+    "accent": "#ffbe3c"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=swing",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing.webp",
+   "beats": [
+    {
+     "seconds": 6,
+     "role": "Question",
+     "title": "Which one is slower?",
+     "layout": "Split page",
+     "cue": "Hold both still and take a show of hands.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing-guess.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Test",
+     "title": "The weight did nothing",
+     "layout": "Caption below",
+     "cue": "Run it live if you can. Count the returns out loud.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing-weight.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Second test",
+     "title": "Now shorten the string",
+     "layout": "Caption below",
+     "cue": "Change one thing. Keep the same strip of paper.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing-length.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Pattern",
+     "title": "Four times longer, twice as slow",
+     "layout": "Caption below",
+     "cue": "Put your measurements on the curve as dots.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing-curve.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Limit",
+     "title": "It breaks on big swings",
+     "layout": "Caption below",
+     "cue": "Say where your result fails before someone asks.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/swing-limit.webp"
+    }
+   ]
+  },
+  {
+   "id": "flat",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Flat Twelve",
+   "why": "Answer the question a photo cannot. Move the clock and watch the sun cross each room.",
+   "method": "Use one accurate floor plan for the whole visit. Work out the light from the window sizes and the hour. Then test furniture on the same plan, and offer viewing times when each room is at its brightest.",
+   "tags": [
+    "website",
+    "property",
+    "real",
+    "estate",
+    "home",
+    "house",
+    "apartment",
+    "flat",
+    "rent",
+    "letting",
+    "buy",
+    "sale",
+    "agent",
+    "architecture",
+    "floor",
+    "plan",
+    "room",
+    "interior",
+    "moving",
+    "light",
+    "calculator",
+    "tool"
+   ],
+   "palette": {
+    "background": "#c9d3df",
+    "text": "#17202d",
+    "accent": "#ffb21c",
+    "colours": [
+     "#c9d3df",
+     "#17202d",
+     "#ffb21c"
+    ]
+   },
+   "type": "Geist Light and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=flat",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-flat-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The light",
+     "layout": "Full image",
+     "cue": "Let the time of day be the only control. Name the rooms with sun so the drawing has a written answer.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-flat-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Will it fit?",
+     "layout": "Full image",
+     "cue": "Draw furniture at the scale of the plan. Give the gap to the nearest wall in centimetres.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-flat-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Cost and viewing",
+     "layout": "Full image",
+     "cue": "Add up the whole month. Show each viewing time as a small plan with its own light.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-flat-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "lane",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Quay Baths",
+   "why": "Use the pool as its own timetable. Each lane shows who is in it at the time you choose.",
+   "method": "Look straight down and keep six lanes in the same order everywhere. Answer the first question in the headline, then let the clock change it. Turn the same lanes into a timetable by laying the hours along them.",
+   "tags": [
+    "website",
+    "sport",
+    "fitness",
+    "gym",
+    "swimming",
+    "pool",
+    "class",
+    "workout",
+    "health",
+    "club",
+    "leisure",
+    "timetable",
+    "schedule",
+    "training",
+    "exercise",
+    "membership",
+    "blue",
+    "aqua",
+    "water",
+    "active"
+   ],
+   "palette": {
+    "background": "#eaf6f3",
+    "text": "#062a4d",
+    "accent": "#ff4d30",
+    "colours": [
+     "#eaf6f3",
+     "#062a4d",
+     "#ff4d30"
+    ]
+   },
+   "type": "Geist Black and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=lane",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-lane-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The pool now",
+     "layout": "Full image",
+     "cue": "Name the quietest lane in the headline. Change it when someone drags the time.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-lane-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Lane timetable",
+     "layout": "Full image",
+     "cue": "Lay the hours along the lanes. Pick a type of swim and fade the rest.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-lane-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Length counter",
+     "layout": "Full image",
+     "cue": "Give the hand a large target. Turn lengths into metres and name the next distance.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-lane-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Common Lamp",
+   "why": "Show an open job as an empty chair in a real room. The filled chairs say who you would sit beside.",
+   "method": "Give every job one object and keep it through the listing, the week and the application. Describe the work in hours. Put the pay beside the title and ask only what you will read.",
+   "tags": [
+    "website",
+    "careers",
+    "jobs",
+    "hiring",
+    "recruitment",
+    "vacancy",
+    "team",
+    "company",
+    "internship",
+    "intern",
+    "application",
+    "form",
+    "human",
+    "resources",
+    "lilac",
+    "illustration"
+   ],
+   "palette": {
+    "background": "#d6c8ff",
+    "text": "#211040",
+    "accent": "#ff5a2c",
+    "colours": [
+     "#d6c8ff",
+     "#211040",
+     "#ff5a2c"
+    ]
+   },
+   "type": "Big Shoulders Stencil and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=chair",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-chair-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The room",
+     "layout": "Full image",
+     "cue": "Draw the whole team in one row. Leave the open places empty and label only those.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-chair-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "The week",
+     "layout": "Full image",
+     "cue": "Show forty hours as forty squares. Put pay, hours and place where people look first.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-chair-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Three questions",
+     "layout": "Full image",
+     "cue": "Ask for three short answers. Count words up to a limit and say when it is enough.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-chair-3.webp"
     }
    ]
   }

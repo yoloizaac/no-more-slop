@@ -1,7 +1,8 @@
 """Test the website gallery and its real HTML downloads without a server.
 
 --build regenerates the ZIP. --capture also refreshes the published WebP files.
-Use --sheets DIR to retain the 12 full-size PNG references from the browser.
+Name the sites to refresh with --capture seat,larch or leave the names out for all.
+Use --sheets DIR to retain the 20 full-size PNG references from the browser.
 """
 import argparse
 from base64 import b64decode
@@ -127,6 +128,167 @@ def interact(page, key):
         page.wait_for_selector('body.playing')
         el('.toggle').first.click()
         assert not el('body.playing').count()
+    elif key == 'seat':
+        show(page, 1)
+        el('#diet button').first.click()
+        assert el('#dishes .off').count() == 2
+        assert 'Miso broth' in el('#inside').inner_text()
+        show(page, 2)
+        el('#party button').nth(3).click()
+        assert el('#said').inner_text() == 'No four seats together at 19:30. Try 21:00.'
+        assert el('#hold').is_disabled()
+        el('#times button').nth(2).click()
+        assert el('#map [aria-pressed=true]').count() == 4
+        el('#map button').nth(8).click()
+        assert el('#said').inner_text() == 'Seats 6, 7, 8 and 9 at 21:00.'
+        el('#hold').click()
+        assert 'held for 21:00' in el('#said').inner_text()
+        show(page, 0)
+        el('#bar .free').click()
+        assert el('body').get_attribute('data-screen') == '2'
+    elif key == 'larch':
+        show(page, 0)
+        before = el('#count').inner_text()
+        el('#when').select_option('today')
+        assert int(el('#count').inner_text()) < int(before)
+        el('#need').select_option('a vaccine')
+        el('#who').select_option('me')
+        el('#when').select_option('next week')
+        show(page, 1)
+        assert el('#again').inner_text() == 'A vaccine for me, next week'
+        assert el('#week .plaster').count() == int(el('#count').text_content())
+        slot = el('#week .plaster').nth(2)
+        name = slot.text_content()
+        slot.click()
+        assert el('body').get_attribute('data-screen') == '2'
+        assert el('#slot').inner_text().endswith(name)
+        el('#bring input').first.check()
+        el('#cancel').click()
+        assert el('#slot').inner_text() == 'No visit'
+        assert not el('.bring').is_visible()
+    elif key == 'stub':
+        show(page, 0)
+        el('.march .chips button').nth(3).click()
+        assert el('#share').inner_text() == 'Fun took $138.00. That is 12% of the month.'
+        assert el('#receipt .on').count() == 4
+        show(page, 1)
+        assert el('#range').inner_text() == 'Fun was highest in December at $323 and lowest in January at $34.'
+        heights = page.evaluate("[...document.querySelectorAll('#line .slip')].map(e=>e.getBoundingClientRect().height)")
+        assert max(heights) == heights[2] and min(heights) == heights[3]
+        show(page, 2)
+        assert el('#plan strong').inner_text() == '12'
+        el('#goals button').nth(2).click()
+        assert el('#plan strong').inner_text() == '19'
+        for i in range(3): el('#cuts input').nth(i).fill('0')
+        assert 'Move a slider' in el('#plan').inner_text()
+    elif key == 'crease':
+        show(page, 0)
+        assert el('#told').inner_text() == 'Three folds make 8 equal parts.'
+        for _ in range(3): el('#fold').click()
+        assert el('#told').inner_text() == 'Six folds make 64 equal parts.'
+        assert el('#fold').is_disabled()
+        for _ in range(6): el('#undo').click()
+        assert 'One whole' in el('#told').inner_text()
+        show(page, 1)
+        el('#check').click()
+        assert el('#hint').inner_text() == 'You shaded 2 of 8. Shade one more.'
+        el('#cells button').nth(6).click()
+        el('#check').click()
+        assert el('#hint').inner_text().startswith('Yes.')
+        el('#check').click()
+        assert el('#step').text_content() == 'Task 2 of 5'
+        for i in (0, 3, 5, 6): el('#cells button').nth(i).click()
+        el('#check').click()
+        assert 'same as 1 over 2' in el('#hint').inner_text()
+        show(page, 2)
+        assert el('#sum').inner_text() == 'Three lessons, 50 of 60 minutes. Bring 6 sheets for each person.'
+        el('#time button').first.click()
+        assert el('#lessons .out').count() == 3
+    elif key == 'gap':
+        show(page, 0)
+        assert el('#shelves button').count() == 4
+        el('#shelves button').nth(0).click()
+        el('#shelves button').nth(1).click()
+        assert el('#list').inner_text() == 'You will bring milk and eggs.'
+        show(page, 1)
+        el('#rows .btn').first.click()
+        assert el('#tally').inner_text() == 'You have 1 shift and milk and eggs to bring.'
+        el('#rows .btn').first.click()
+        assert el('#rows .you').count() == 0
+        show(page, 2)
+        assert el('#answer').inner_text().startswith('No.')
+        el('#things button').first.click()
+        assert el('#answer').inner_text().startswith('Yes.')
+        show(page, 0)
+        el('#shelves button').nth(0).click()
+        assert el('#list').inner_text() == 'You will bring eggs.'
+    elif key == 'flat':
+        show(page, 0)
+        el('#hour').fill('480')
+        assert el('#where').inner_text() == 'Sun in the living room, small bedroom and main bedroom.'
+        el('#hour').fill('960')
+        assert el('#time').inner_text() == '16:00'
+        assert el('#where').inner_text() == 'Sun in the living room, kitchen and main bedroom.'
+        show(page, 1)
+        assert 'fits in the living room' in el('#gap').inner_text()
+        el('#pieces button').nth(1).click()
+        assert 'main bedroom' in el('#gap').inner_text()
+        el('#piece').focus()
+        for _ in range(20): page.keyboard.press('ArrowUp')
+        assert 'crosses a wall' in el('#gap').inner_text()
+        el('#pieces button').first.click()
+        box = el('#piece rect.body').bounding_box()
+        page.mouse.move(box['x']+box['width']/2, box['y']+box['height']/2)
+        page.mouse.down()
+        page.mouse.move(box['x']+box['width']/2+30, box['y']+box['height']/2, steps=4)
+        page.mouse.up()
+        assert page.evaluate("+document.querySelector('#piece').getAttribute('transform').match(/[\\d.]+/)[0]") > 235
+        show(page, 2)
+        assert el('#bill .sum dd').inner_text() == '$1,665'
+        el('#share button').nth(1).click()
+        assert el('#bill .sum').inner_text().split() == ['Each', 'of', '2', '$833']
+        el('#visits button').nth(2).click()
+        assert '16:30' in el('#booked').inner_text()
+    elif key == 'lane':
+        show(page, 0)
+        first = el('#quiet').inner_text()
+        assert el('#pool .best').count() == 1
+        el('#hour').fill('990')
+        assert el('#time').inner_text() == '16:30'
+        assert el('#pool .shut').count() == 2
+        el('#hour').fill('1110')
+        assert el('#pool .shut').count() == 3
+        show(page, 1)
+        assert el('#when').inner_text() == 'Lanes 1 and 6, 6:00 to 9:00, 12:00 to 16:00 and 18:00 to 22:00.'
+        el('#kinds button').nth(3).click()
+        assert el('#when').inner_text() == 'Lanes 3, 4 and 5, 9:00 to 12:00 and 15:00 to 18:00.'
+        show(page, 2)
+        for _ in range(6): el('#more').click()
+        assert el('#number').inner_text() == '20'
+        assert el('#far').inner_text() == '500 metres. 20 more for a kilometre.'
+        el('#less').click()
+        assert el('#far').inner_text() == '475 metres. 1 more for 500 m.'
+        el('#zero').click()
+        assert el('#less').is_disabled()
+    elif key == 'chair':
+        show(page, 0)
+        el('#floor button').nth(1).click()
+        assert el('body').get_attribute('data-screen') == '1'
+        assert el('#title').inner_text().lower() == 'evening support'
+        assert el('#squares i').count() == 20
+        el('#pick button').nth(2).click()
+        assert el('#squares i').count() == 40
+        show(page, 2)
+        el('#form .btn').click()
+        assert el('#state').inner_text() == 'Question 2 is still empty.'
+        el('textarea').nth(1).fill('word ' * 61)
+        el('textarea').nth(2).fill('Tuesday')
+        assert el('#asks output').nth(1).inner_text() == '1 too many'
+        el('#form .btn').click()
+        assert el('#state').inner_text() == 'Question 2 is over 60 words.'
+        el('textarea').nth(1).fill('A longer cable')
+        el('#form .btn').click()
+        assert 'production lead are ready' in el('#state').inner_text()
     else:
         raise AssertionError('Missing interaction check for ' + key)
 
@@ -205,8 +367,8 @@ def check_pack(browser, target, files, build):
         package.extractall(target)
     page = browser.new_page(offline=True)
     page.goto((target / 'Start here.html').as_uri())
-    assert page.locator('article').count() == 12
-    assert page.locator('a').count() == 84
+    assert page.locator('article').count() == 20
+    assert page.locator('a').count() == 140
     assert page.evaluate("""async()=>{
         const shots = [...document.querySelectorAll('nav a')]
         return (await Promise.all(shots.map(async link=>{
@@ -225,7 +387,7 @@ def check_pack(browser, target, files, build):
 def check_gallery(page):
     page.goto(GALLERY)
     page.wait_for_selector('.site-card')
-    assert page.locator('.site-card').count() == 12
+    assert page.locator('.site-card').count() == 20
     page.locator('#web-style').select_option('Shop')
     assert page.locator('.site-card').count() == 3
     page.locator('#cover-size [data-size=phone]').click()
@@ -246,7 +408,7 @@ def check_gallery(page):
     page.locator('#website .back').click()
     page.locator('#search').fill('')
     page.locator('#web-style').select_option('')
-    assert page.locator('.phone-cover').count() == 36
+    assert page.locator('.phone-cover').count() == 60
     page.locator('.card a[href*="ref=pip"][href*="screen=2"]').click()
     page.wait_for_selector('#web-download[href]')
     page.locator('#web-custom summary').click()
@@ -295,7 +457,7 @@ def run(browser, target, args):
             page.locator('#web-download').click()
         file = target / (key + '.html')
         starter.value.save_as(file)
-        add_site(browser, site, file, files, args.capture)
+        add_site(browser, site, file, files, args.capture and (args.capture == 'all' or key in args.capture.split(',')))
         with page.expect_download() as png:
             page.locator('#web-sheet').click()
         sheet = sheets / png.value.suggested_filename
@@ -304,14 +466,14 @@ def run(browser, target, args):
         print(site['name'], 'desktop, phone, controls and sheet passed', flush=True)
     assert not errors, errors
     page.context.close()
-    check_pack(browser, target, files, args.build or args.capture)
-    print('Verified 12 standalone sites and 72 snapshots in', PACK.name, flush=True)
+    check_pack(browser, target, files, args.build or bool(args.capture))
+    print('Verified 20 standalone sites and 120 snapshots in', PACK.name, flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', action='store_true')
-    parser.add_argument('--capture', action='store_true')
+    parser.add_argument('--capture', nargs='?', const='all', default='')
     parser.add_argument('--sheets', type=Path)
     args = parser.parse_args()
     with TemporaryDirectory() as td, sync_playwright() as pw:

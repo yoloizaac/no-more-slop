@@ -15,6 +15,16 @@ for(const [format,briefs] of Object.entries(formats))for(const brief of briefs){
   const [top]=find(brief)
   assert.equal(top?.format,format,brief+' led to '+(top?.name||'nothing'))
 }
+// A brief that names its subject should open the reference made for it.
+const subjects={seat:['restaurant website','a site for my noodle bar','cafe booking page'],larch:['clinic booking page','dentist website','health app','hair salon website','plumber website'],
+  stub:['budgeting app','personal finance dashboard','fintech landing page'],crease:['maths lesson for kids','school website'],
+  gap:['charity website','volunteer sign up page','food bank website'],flat:['flat to rent','real estate listing page'],
+  lane:['gym website','swimming pool timetable','fitness app'],chair:['careers page','we are hiring'],
+  pitch:['startup pitch','seed round pitch deck','pitch deck for investors','sales deck'],review:['quarterly business review','quarterly review deck'],swing:['science talk','physics lecture']}
+for(const [id,briefs] of Object.entries(subjects))for(const brief of briefs){
+  const [top]=find(brief)
+  assert.equal(top?.id,id,brief+' led to '+(top?.name||'nothing'))
+}
 assert.equal(find('zzzzqq').length,0)
 assert.equal(find('').length,references.length)
 console.log('briefs match')

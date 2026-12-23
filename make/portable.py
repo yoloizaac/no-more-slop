@@ -38,7 +38,7 @@ def images():
         yield film+'.mp4', uri(HERE/(film+'.mp4'), 'video/mp4')
     # Website downloads embed their own fonts and licence so they work on their own.
     yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
-    for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800']:
+    for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800','shrikhand-400','archivo-extra-condensed-900','courier-prime-700','bodoni-moda-850']:
         yield '../shared/fonts/'+name+'.woff2', uri(FONTS/(name+'.woff2'), 'font/woff2')
 
 
@@ -57,6 +57,7 @@ def pack(full=False):
     html = re.sub(r'<a [^>]*id="web-pack"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'<a id="print-pack"[^>]*>[^<]+</a>', '', html)
     html = re.sub(r'<a class="text-link" id="aud-sample"[^>]*>[^<]+</a>', '', html)
+    html = html.replace('href="glass/"','href="'+BASE+'glass/"')
     html = re.sub(r'href="(\.\./[^"]*)"',lambda m:'href="'+urljoin(BASE,m[1])+'"',html)
     html = html.replace('</body>', '<!--\n'+escape(read(FONTS/'OFL.txt')).replace('--','- -')+'\n--></body>')
 
