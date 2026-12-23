@@ -149,6 +149,14 @@ For a ready-made overview, **Reference sheet** puts all three desktop and phone 
 
 [Download all 27 websites and 162 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
 
+## App styles
+
+[One app, 19 styles](https://yoloizaac.github.io/no-more-slop/styles/) shows one weather app drawn 19 ways: liquid glass, minimalism, skeuomorphism, tactile, neubrutalism, editorial, monochrome, illustrated, dark dashboard, 3D, full bleed, masonry, big type, gradient, warm neutral, maximalism, dot matrix, data dense and bento. The facts never change, so what you compare is the style.
+
+Slide the time at the bottom of the page and all 19 phones follow. If you do not know which one you need, press what your app is for, such as "Numbers" or "Pictures". Open a phone to use its own controls and read what makes the style work and what ruins it. **Copy code** gives you that screen as one web page. It loads its fonts and pictures from this site. **Copy prompt** gives you the same style in words for your AI.
+
+The list of names comes from a reel by [@nuhushaik](https://www.instagram.com/nuhushaik/). The screens were drawn for this library.
+
 ## Small animations
 
 [Moves](https://yoloizaac.github.io/no-more-slop/moves/) has 58 small animations for buttons, waits, menus, forms, headlines and switches. Press one to see it. Turn on **Slow motion** to see how it is timed. Each move says when to use it and which detail makes it work.

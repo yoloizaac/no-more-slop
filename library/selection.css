@@ -88,6 +88,7 @@
 #find-refs a{display:flex;align-items:center;min-height:44px;font-size:clamp(14px,1.11vw,17px);font-weight:510;letter-spacing:-.025em}
 #find-refs .lead{margin-right:auto;color:#a33418;font-weight:620}
 #find-refs a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:1321px) and (max-width:1860px){#find-refs{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:0 24px}#find-refs a{min-height:36px;white-space:nowrap}}
 #build-from-saved{margin:-6px 0 23px}
 @media(max-width:1320px){
  #find-refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 0 10px;gap:2px 7px;margin-bottom:7px}

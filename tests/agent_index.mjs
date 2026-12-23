@@ -74,6 +74,7 @@ const catalog=JSON.stringify({site,howToUse,count:references.length,references,p
 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
+const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
 
 const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
 const moving=[
@@ -100,6 +101,8 @@ const llms=[
     ...posters.filter(p=>p.series===s.name).map(p=>line(p.name,p.url,p.why)),'']),
   '## Posters: Fluted glass','','Three posters from one maker. Add a photo and save a poster, a slide or a story.','',
   ...posters.filter(p=>p.series==='Fluted glass').map(p=>line(p.name,p.url,p.why)),'',
+  '## App styles','','One weather app drawn in '+looks.length+' styles, all showing the same facts. Open one for its rules, its colours, and the code or a prompt to copy.','',
+  ...looks.map(s=>line(s.name,site+'styles/#'+s.id,s.when+' '+s.rules[0]+' Avoid: '+s.ruin)),'',
   '## Small animations','',small.moves.length+' small animations for buttons, waits, menus, forms, headlines and switches. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.','',
   ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see)),'']),
   '## Nine moving designs','',
