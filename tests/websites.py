@@ -389,7 +389,7 @@ def check_pack(browser, target, files, build, count):
 def check_gallery(page):
     page.goto(GALLERY)
     page.wait_for_selector('.site-card')
-    assert page.locator('.site-card').count() == 24
+    assert page.locator('.site-card').count() == 27
     page.locator('#web-style').select_option('Shop')
     assert page.locator('.site-card').count() == 3
     page.locator('#cover-size [data-size=phone]').click()
@@ -410,7 +410,7 @@ def check_gallery(page):
     page.locator('#website .back').click()
     page.locator('#search').fill('')
     page.locator('#web-style').select_option('')
-    assert page.locator('.phone-cover').count() == 72
+    assert page.locator('.phone-cover').count() == 81
     page.locator('.card a[href*="ref=pip"][href*="screen=2"]').click()
     page.wait_for_selector('#web-download[href]')
     page.locator('#web-custom summary').click()

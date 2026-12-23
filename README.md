@@ -125,11 +125,13 @@ Choose a recording or screenshots you can use. Pause on a design and select **Ke
 
 ## Website design
 
-[Browse 24 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
+[Browse 27 working examples](https://yoloizaac.github.io/no-more-slop/make/?for=website) or [flip through the snapshots](https://yoloizaac.github.io/no-more-slop/make/?for=website&tab=visuals). Each site has three screens in both desktop and phone layouts. Swipe or press the arrow keys to move through your results. **Copy screen link** opens the same screen and layout for someone else.
 
 Look for your subject first. There are sites for a restaurant, a clinic, a budget, a maths lesson, a community fridge, a flat to rent, a swimming pool and a careers page. You can [pick a seat at the counter](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=seat&screen=3&device=desktop), [mark what you spent on food](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=stub&screen=1&device=desktop) or [check whether the sofa fits](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=flat&screen=2&device=desktop).
 
 Four sites put one object on the screen and make it the menu. [Turn a tray of slides](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=tray&screen=1&device=desktop) to light a dark room with somebody's work. [Open a paper card](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=card&screen=1&device=desktop) and drag the sun through a wedding day. [Move a bar of light](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=corvid&screen=1&device=desktop) over a black car. [Walk a coat](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=nobody&screen=1&device=desktop) past its own headline. The idea of an object as the menu came from [a reel by @katarina.uxdesign](https://www.instagram.com/reel/DhQU-F0gxJV/), and one big moving subject per screen from [a post by @guigrigoletto_](https://www.instagram.com/p/Dg34bsXsCsk/). The words, drawings and code here are our own.
+
+Three more show how to sell one product with 3D pictures and a scroll. [Take a camera lens apart](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=fifty&screen=1&device=desktop) and stop at each piece of glass. [Burn a candle](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=late&screen=1&device=desktop) from the first hour to the last. [Type on a keyboard](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=clack&screen=1&device=desktop) and watch the headline change, then lift its layers apart. The products were modelled in Blender and drawn once as parts, so the page only moves pictures and needs no 3D engine. One big product with its name behind it came from the 3D templates at [Webild](https://www.webild.io/).
 
 Choose **Try live site** to [mix a six-pack](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=pip&screen=2&device=phone), [compare two Hokusai prints](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=wave&screen=2&device=desktop) or [trace a checkout delay](https://yoloizaac.github.io/no-more-slop/make/?for=website&ref=trace&screen=3&device=desktop). The examples run locally with sample content. **Download HTML** gives you a single editable page with its styles, fonts, images and controls. Photo credits and artwork sources appear under **Image sources** and in the HTML.
 
@@ -145,7 +147,7 @@ Use **Save site** for the whole sequence and **Save screen** for just the curren
 
 For a ready-made overview, **Reference sheet** puts all three desktop and phone views side by side. **Use all 3 screens** starts a project with the example images.
 
-[Download all 24 websites and 144 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
+[Download all 27 websites and 162 snapshots](https://yoloizaac.github.io/no-more-slop/make/web/starters.zip). Extract the ZIP and open **Start here.html**. Each folder contains one working site and its six WebP snapshots.
 
 ## Small animations
 
@@ -173,7 +175,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 23 slide and video plans, 24 websites and 329 visuals including 30 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 23 slide and video plans, 24 websites and 347 visuals including 30 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 

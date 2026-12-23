@@ -1,7 +1,7 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
  "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.",
- "count": 47,
+ "count": 50,
  "references": [
   {
    "id": "fix",
@@ -3111,6 +3111,224 @@
      "layout": "Full image",
      "cue": "Ask for a height and mark the hip, knee and ankle on the drawing. Say where the hem ends in a sentence.",
      "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-nobody-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "fifty",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Fifty",
+   "why": "Show what is inside. A product that comes apart as people scroll explains its price better than a list does.",
+   "method": "Draw every part once from the same parallel camera. Then moving a part on the page is exact, and one scroll can take the product apart, stop at each piece and put it back together. Keep the giant name behind it and the price in view.",
+   "tags": [
+    "website",
+    "product",
+    "launch",
+    "camera",
+    "lens",
+    "photography",
+    "photographer",
+    "gadget",
+    "device",
+    "hardware",
+    "electronics",
+    "tech",
+    "exploded",
+    "view",
+    "teardown",
+    "parts",
+    "3d",
+    "scroll",
+    "premium",
+    "dark",
+    "shop",
+    "buy",
+    "apple"
+   ],
+   "palette": {
+    "background": "#0b0c0e",
+    "text": "#f1efe8",
+    "accent": "#ff6a1f",
+    "colours": [
+     "#0b0c0e",
+     "#f1efe8",
+     "#ff6a1f"
+    ]
+   },
+   "type": "Chakra Petch and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=fifty",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-fifty-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Inside",
+     "layout": "Full image",
+     "cue": "Scroll to take the product apart. Stop at each piece, say one thing about it, then put it back.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-fifty-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Aperture",
+     "layout": "Full image",
+     "cue": "Let one control change the product and its result together, so the numbers mean something.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-fifty-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Order",
+     "layout": "Full image",
+     "cue": "Ask only what changes the box. Show the answer on the product and keep one total.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-fifty-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "late",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Late",
+   "why": "Tie the scroll to the one thing the product really does. This candle burns down as you read, so its 48 hours feel like something.",
+   "method": "Render the product at a few steps of its real life and blend between them as people scroll. Let its light change the whole page, from flat pink day to deep red night. Put the one number that matters next to it.",
+   "tags": [
+    "website",
+    "product",
+    "launch",
+    "candle",
+    "fragrance",
+    "perfume",
+    "scent",
+    "beauty",
+    "home",
+    "gift",
+    "shop",
+    "store",
+    "packaging",
+    "glass",
+    "jar",
+    "3d",
+    "scroll",
+    "burn",
+    "light",
+    "night",
+    "cosy",
+    "premium",
+    "buy",
+    "label"
+   ],
+   "palette": {
+    "background": "#ff8fb0",
+    "text": "#3a0514",
+    "accent": "#ffe9c9",
+    "colours": [
+     "#ff8fb0",
+     "#3a0514",
+     "#ffe9c9"
+    ]
+   },
+   "type": "Grenze Gotisch and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=late",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-late-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Burn",
+     "layout": "Full image",
+     "cue": "Scroll through the life of the product. Change the light of the page with it and say what happens at each hour.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-late-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Evenings",
+     "layout": "Full image",
+     "cue": "Turn a dull number into a date. Ask how often, then answer when it will run out.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-late-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Order",
+     "layout": "Full image",
+     "cue": "Offer the refill beside the first purchase and say plainly what it saves.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-late-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "clack",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Clack",
+   "why": "Let the product answer the visitor. Here every key on the page is a key on the desk, and what you type becomes the headline.",
+   "method": "Draw one keycap for each size from a parallel camera, then place, tint and press them on the page. Scroll lifts the layers apart. The same pictures give you every colour, so nobody has to photograph fifty versions.",
+   "tags": [
+    "website",
+    "product",
+    "launch",
+    "keyboard",
+    "gadget",
+    "device",
+    "hardware",
+    "electronics",
+    "tech",
+    "desk",
+    "setup",
+    "exploded",
+    "view",
+    "parts",
+    "3d",
+    "scroll",
+    "colorful",
+    "customise",
+    "configurator",
+    "shop",
+    "buy",
+    "gaming",
+    "typing",
+    "sound"
+   ],
+   "palette": {
+    "background": "#c9f03c",
+    "text": "#221440",
+    "accent": "#ff4b1f",
+    "colours": [
+     "#c9f03c",
+     "#221440",
+     "#ff4b1f"
+    ]
+   },
+   "type": "Archivo Extra Condensed and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=clack",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-clack-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Type",
+     "layout": "Full image",
+     "cue": "Turn the headline into whatever people type. Then lift the layers apart as they scroll.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-clack-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Paint",
+     "layout": "Full image",
+     "cue": "Let people colour the real thing one key at a time, with a few good sets to start from.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-clack-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Sound",
+     "layout": "Full image",
+     "cue": "Compare choices by using them. Show the feel as a small curve next to the thing itself.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-clack-3.webp"
     }
    ]
   }
