@@ -2,6 +2,16 @@
 
 **[Find a reference](https://yoloizaac.github.io/no-more-slop/make/)** for [a website](https://yoloizaac.github.io/no-more-slop/make/?for=website), [PowerPoint](https://yoloizaac.github.io/no-more-slop/make/?for=slides), a [hackathon demo](https://yoloizaac.github.io/no-more-slop/make/?for=hackathon), an [explainer](https://yoloizaac.github.io/no-more-slop/make/?for=explainer), a [launch](https://yoloizaac.github.io/no-more-slop/make/?for=launch) or a [short video](https://yoloizaac.github.io/no-more-slop/make/?for=video).
 
+## Use it with an AI agent
+
+Paste this into your AI agent, then add your brief underneath:
+
+```text
+Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
+```
+
+[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
+
 ## Make a slide, make a site
 
 **[Open the nine designs](https://yoloizaac.github.io/no-more-slop/motion/)**. Use the link icon beside a design to share the original example. To share your edits, send the file you download. Your media stays in your browser until you share the file.

@@ -76,6 +76,34 @@ const files=(()=>{
     })
     return lines.join('\n')
   }
+  // A finished message for any AI assistant. It carries the direction even if the links cannot be opened.
+  function shortlist(brief,refs){
+    const many=refs.length>1
+    const lines=['My brief','“'+brief+'”','',
+      (many?'These '+refs.length+' references from the No More Slop library fit it, closest first. ':'This reference from the No More Slop library fits it. ')+
+        'Open the '+(many?'links':'link')+' if you can. The notes below are enough if you cannot.']
+    refs.forEach((d,i)=>{
+      const [,paper,ink,accent,font]=guide.themes[d.theme]||guide.themes.linen
+      lines.push('',(many?(i+1)+'. ':'')+d.name+' ('+guide.formats[d.format]+')',
+        'https://yoloizaac.github.io/no-more-slop/make/?ref='+encodeURIComponent(d.id),
+        'Idea: '+d.why,'Method: '+d.method,
+        'Colours: background '+paper+', text '+ink+', accent '+accent,'Type: '+(d.site?.type||font))
+      if(d.site){
+        lines.push('Screens')
+        d.site.views.forEach(([title,cue],n)=>lines.push('  '+(n+1)+'. '+title+'. '+cue))
+      }else{
+        lines.push((d.format==='slides'?'Slides, ':'Shots, ')+fraction(stage.duration(d.beats))+' seconds in total')
+        d.beats.forEach((b,n)=>lines.push('  '+(n+1)+'. '+fraction(b.seconds)+' s, '+b.role+', '+guide.kinds[b.layout].toLowerCase()+'. '+b.cue))
+      }
+    })
+    lines.push('','What to do',
+      many?'Pick the one direction that suits the brief best and say why in one sentence. Do not blend them.':'Use this as the design direction and say in one sentence how it suits the brief.',
+      'Adapt its layout, pacing, type and motion to my subject. The colours are a starting point, so change them if my brand needs it.',
+      'Use my own content. If a fact, figure or picture is missing, ask me for it. Do not invent one.',
+      'Do not copy the sample names, headlines or numbers from the '+(many?'references.':'reference.'),
+      'Give each screen one clear focal point, keep the text easy to read and check it at phone and desktop sizes before you finish.')
+    return lines.join('\n')
+  }
   function subtitles(d){
     const stamp=t=>{
       const n=Math.round(t*1000),pad=k=>String(k).padStart(2,'0')
@@ -258,5 +286,5 @@ const files=(()=>{
   $('files').onclose=()=>active?.abort()
   $('files').oncancel=e=>{if(active){e.preventDefault();active.abort()}}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.abort()})
-  return {open,prompt,adapt,backup}
+  return {open,prompt,adapt,shortlist,backup}
 })()

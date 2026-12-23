@@ -1,0 +1,2412 @@
+{
+ "site": "https://yoloizaac.github.io/no-more-slop/",
+ "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.",
+ "count": 32,
+ "references": [
+  {
+   "id": "fix",
+   "format": "hackathon",
+   "formatName": "Hackathon demo",
+   "name": "Show the fix",
+   "why": "Reproduce one failure, run the build and show the same case passing.",
+   "method": "Keep the input and camera position identical in both runs. Leave the result visible while you say what changed. Label a simulation if you cannot run it live.",
+   "tags": [
+    "live",
+    "demo",
+    "before",
+    "after",
+    "test",
+    "proof",
+    "product",
+    "software",
+    "screenshot"
+   ],
+   "palette": {
+    "background": "#0e1524",
+    "text": "#faf4e7",
+    "accent": "#ff7348"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=fix",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/fix.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Problem",
+     "title": "A double booking",
+     "layout": "Split page",
+     "cue": "Show the two bookings on the same afternoon.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/collision.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Reproduce",
+     "title": "Where the times overlap",
+     "layout": "Caption below",
+     "cue": "Use a real failed input. Hold on the overlap so the audience can find it.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/collision.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Demo",
+     "title": "Move the second session",
+     "layout": "Caption below",
+     "cue": "Repeat the earlier view. Change just one field and show the response.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/resolved.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Proof",
+     "title": "One room, two rehearsals",
+     "layout": "Split page",
+     "cue": "Bring back the original input beside the result if it helps.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/resolved.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Close",
+     "title": "Try another conflict",
+     "layout": "Type only",
+     "cue": "Invite the judges to choose the next test."
+    }
+   ]
+  },
+  {
+   "id": "aphelion",
+   "format": "video",
+   "formatName": "Short video",
+   "name": "Storyboard to screen",
+   "why": "Pair the finished image with the sketch that planned it.",
+   "method": "Keep the finished shot and the drawing on the same clock. Match the direction of travel across the cut. A small circular detail in the opening becomes the shape of the final reveal.",
+   "tags": [
+    "cinematic",
+    "storyboard",
+    "process",
+    "sound",
+    "design",
+    "shot",
+    "list",
+    "sketch",
+    "before",
+    "after",
+    "final",
+    "split",
+    "screen",
+    "short",
+    "film",
+    "reel"
+   ],
+   "palette": {
+    "background": "#0a0b0e",
+    "text": "#f4f2eb",
+    "accent": "#ddac70"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion",
+   "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-9.webp",
+   "beats": [
+    {
+     "seconds": 2.8,
+     "role": "Shot 1",
+     "title": "The timepiece",
+     "layout": "Storyboard pair",
+     "cue": "Move towards one object. Use a narrow strip of light to locate it.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-1.webp"
+    },
+    {
+     "seconds": 3.6,
+     "role": "Shot 2",
+     "title": "Second hand",
+     "layout": "Storyboard pair",
+     "cue": "Cut closer on the tick. Shift focus across the marked surface.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-2.webp"
+    },
+    {
+     "seconds": 3.5,
+     "role": "Shot 3",
+     "title": "The last wire",
+     "layout": "Storyboard pair",
+     "cue": "Repeat the angle of the hand with the cables. Pass the nearest pole.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-3.webp"
+    },
+    {
+     "seconds": 2.9,
+     "role": "Shot 4",
+     "title": "The aperture",
+     "layout": "Storyboard pair",
+     "cue": "Let a thin opening carry the change from amber into blue.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-4.webp"
+    },
+    {
+     "seconds": 3.2,
+     "role": "Shot 5",
+     "title": "Cold skin",
+     "layout": "Storyboard pair",
+     "cue": "Tilt up the body of the vehicle. Keep the brightest edge on one side.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-5.webp"
+    },
+    {
+     "seconds": 2.7,
+     "role": "Shot 6",
+     "title": "Ignition",
+     "layout": "Storyboard pair",
+     "cue": "Let the light reach the edge of the frame before the cut.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-6.webp"
+    },
+    {
+     "seconds": 3.1,
+     "role": "Shot 7",
+     "title": "First stage",
+     "layout": "Storyboard pair",
+     "cue": "Pull back until the trail describes the movement.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-7.webp"
+    },
+    {
+     "seconds": 3.6,
+     "role": "Shot 8",
+     "title": "The arc",
+     "layout": "Storyboard pair",
+     "cue": "Carry the bright point over the curve of the horizon.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-8.webp"
+    },
+    {
+     "seconds": 4.2,
+     "role": "Shot 9",
+     "title": "The wheel",
+     "layout": "Storyboard pair",
+     "cue": "Return to the opening circle at a different scale.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-9.webp"
+    },
+    {
+     "seconds": 3.6,
+     "role": "Shot 10",
+     "title": "First light",
+     "layout": "Storyboard pair",
+     "cue": "Let the sun rise over the edge of the planet.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-10.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Shot 11",
+     "title": "Aphelion",
+     "layout": "Storyboard pair",
+     "cue": "Let the score fall away before the title disappears.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/aphelion/shot-11.webp"
+    }
+   ]
+  },
+  {
+   "id": "forma",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Forma Office",
+   "why": "Give each building a full screen, then let visitors scan the work by project.",
+   "method": "Set the project title on the quiet edge of the photograph. Keep the project index a click away. On phones, give the subject a taller crop and keep the controls clear of the caption.",
+   "tags": [
+    "website",
+    "portfolio",
+    "architecture",
+    "architect",
+    "interior",
+    "minimal",
+    "photography",
+    "curtain",
+    "full",
+    "bleed",
+    "agency",
+    "practice"
+   ],
+   "palette": {
+    "background": "#eae8e0",
+    "text": "#1e221e",
+    "accent": "#da4b20",
+    "colours": [
+     "#eae8e0",
+     "#1e221e",
+     "#da4b20"
+    ]
+   },
+   "type": "Geist with Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=forma",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-forma-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Selected work",
+     "layout": "Full image",
+     "cue": "Fill the viewport with one building. Put its name and a two-way gallery control on the lower edge.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-forma-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Project index",
+     "layout": "Full image",
+     "cue": "Give each project its own crop. Selecting one opens the same image in the large viewer.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-forma-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Practice",
+     "layout": "Full image",
+     "cue": "Shift to a quiet two-column essay and a vertical detail photograph.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-forma-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "story-tape",
+   "format": "launch",
+   "formatName": "Product launch",
+   "name": "Side A",
+   "why": "The shell lifts away from an illustrated cassette, revealing two moving spools and a continuous strip of tape.",
+   "method": "Use a product with a hidden path, such as the film in a camera or the cable inside a retractable charger. Each object needs its own drawing.",
+   "tags": [
+    "motion",
+    "studies",
+    "mechanics",
+    "exploded",
+    "three",
+    "dimensional",
+    "3d",
+    "audio",
+    "cassette",
+    "reels",
+    "product",
+    "diagram",
+    "rewind",
+    "layers"
+   ],
+   "palette": {
+    "background": "#1b32a4",
+    "text": "#fff8e2",
+    "accent": "#bdf879"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=tape",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/studies/tape.webp",
+   "beats": [
+    {
+     "seconds": 2,
+     "role": "Setup",
+     "title": "The case",
+     "layout": "Full image",
+     "cue": "Look through the two windows. Where does the tape go next?",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/tape.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Reveal",
+     "title": "The path",
+     "layout": "Full image",
+     "cue": "Follow the strip around the two guides as the case opens.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/tape.webp"
+    }
+   ]
+  },
+  {
+   "id": "field",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "A field guide",
+   "why": "Open a talk with an object, then examine one detail per slide.",
+   "method": "Keep the page edge, title position and margins fixed. Alternate a wide view with a detail. Use speaker notes for the explanation.",
+   "tags": [
+    "editorial",
+    "report",
+    "talk",
+    "research",
+    "presentation",
+    "book",
+    "print"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=field",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/field.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Cover",
+     "title": "Field notes",
+     "layout": "Editorial cover",
+     "cue": "Open on an object your audience will see again.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/book.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Context",
+     "title": "Where to stand",
+     "layout": "Caption below",
+     "cue": "Show the whole setting before asking anyone to inspect a detail.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/34.webp"
+    },
+    {
+     "seconds": 9,
+     "role": "Detail",
+     "title": "One bird in motion",
+     "layout": "Split page",
+     "cue": "Bring a single detail close enough to identify.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/print.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Takeaway",
+     "title": "A page from the walk",
+     "layout": "Caption below",
+     "cue": "Return to the opening object with one observation.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/postcards.webp"
+    }
+   ]
+  },
+  {
+   "id": "pip",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Pip Soda",
+   "why": "Make a flavour change visible in the packaging, palette and ingredients.",
+   "method": "Build the page around a single object. A selection should update the can and its label together. Put the pack builder one step away and keep its count visible as the order changes.",
+   "tags": [
+    "website",
+    "shop",
+    "drink",
+    "packaging",
+    "beverage",
+    "soda",
+    "colorful",
+    "playful",
+    "product",
+    "brand",
+    "commerce",
+    "can",
+    "pink",
+    "interaction",
+    "configurator",
+    "fruit"
+   ],
+   "palette": {
+    "background": "#ffbfd1",
+    "text": "#381428",
+    "accent": "#eb391d",
+    "colours": [
+     "#ffbfd1",
+     "#381428",
+     "#eb391d"
+    ]
+   },
+   "type": "Geist Black and Georgia Italic",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=pip",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-pip-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Flavour selector",
+     "layout": "Full image",
+     "cue": "Set an oversized word beside the can. Let the flavour buttons change both the product and the backdrop.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-pip-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Mix a pack",
+     "layout": "Full image",
+     "cue": "Give three flavours independent counters, a six-can limit and an immediate running total.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-pip-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Ingredients",
+     "layout": "Full image",
+     "cue": "Give the selected fruit a large illustration. Stack the ingredient list below it on phones.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-pip-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "format": "explainer",
+   "formatName": "Explainer",
+   "name": "Take it apart",
+   "why": "Use a single object to explain how a system fits together.",
+   "method": "Introduce the silhouette, separate the parts and follow one marked piece. Put the pieces back in the same orientation. Avoid spinning the camera during a label change.",
+   "tags": [
+    "3d",
+    "puzzle",
+    "system",
+    "mechanism",
+    "blocks",
+    "change",
+    "ii",
+    "parts"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=parts",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/parts.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Whole",
+     "title": "Inside the puzzle",
+     "layout": "Split page",
+     "cue": "Hold the assembled shape before it moves.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/cube.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Separate",
+     "title": "What moves together?",
+     "layout": "Caption below",
+     "cue": "Separate one layer. Keep a familiar mark visible.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/cube.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Detail",
+     "title": "A face has a direction",
+     "layout": "Split page",
+     "cue": "Crop in and hold the new orientation.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/cube.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Resolve",
+     "title": "Back in place",
+     "layout": "Caption below",
+     "cue": "Return to the same outline and scale.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/cube.webp"
+    }
+   ]
+  },
+  {
+   "id": "story-rain",
+   "format": "explainer",
+   "formatName": "Explainer",
+   "name": "Rain, in bloom",
+   "why": "Count rainy days in petals, then compare the rainfall in the same three months.",
+   "method": "Pair orders with revenue or support calls with minutes spent. Each petal represents one event, so keep the counts small.",
+   "tags": [
+    "motion",
+    "studies",
+    "singapore",
+    "weather",
+    "petals",
+    "flowers",
+    "rain",
+    "amount",
+    "calendar",
+    "frequency",
+    "botanical",
+    "chart",
+    "changi",
+    "poster"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=rain",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/studies/rain.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Setup",
+     "title": "Count the days",
+     "layout": "Full image",
+     "cue": "Read one petal as a rain day. Compare the three months before showing the totals.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/rain.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Reveal",
+     "title": "Measure the rain",
+     "layout": "Full image",
+     "cue": "Compare the cylinders on the same 0 to 500 mm scale. More wet days can still mean less total rain.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/rain.webp"
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Pelagic Index",
+   "why": "Let a visitor move through an illustrated dive by following a single light.",
+   "method": "Pin the name of the current scene to the left edge. Leave enough open water around the subject for annotation. Use an explicit control for camera changes so people can read at their own pace.",
+   "tags": [
+    "website",
+    "editorial",
+    "ocean",
+    "science",
+    "storytelling",
+    "conservation",
+    "underwater",
+    "immersive",
+    "cinematic",
+    "dark",
+    "jellyfish",
+    "nature",
+    "marine"
+   ],
+   "palette": {
+    "background": "#061d23",
+    "text": "#e2f6ed",
+    "accent": "#91ecdd",
+    "colours": [
+     "#061d23",
+     "#e2f6ed",
+     "#91ecdd"
+    ]
+   },
+   "type": "Georgia and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=tide",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tide-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The bell",
+     "layout": "Full image",
+     "cue": "Balance a large italic heading with a single illuminated subject. Let readers turn the annotations on and off.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tide-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "The bloom",
+     "layout": "Full image",
+     "cue": "Pull back to the group and tie the new view to the previous subject with a small editorial note.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tide-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Light above",
+     "layout": "Full image",
+     "cue": "Move the title nearer the waterline. Keep the strongest part of the beam free of text.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tide-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "launch",
+   "format": "launch",
+   "formatName": "Product launch",
+   "name": "The product close-up",
+   "why": "Turn one physical detail into a product reveal.",
+   "method": "Start on a familiar part of the product. Pull back to show the shape, then show the use. Reserve the last shot for the name and one next step.",
+   "tags": [
+    "commercial",
+    "3d",
+    "bright",
+    "contrast",
+    "product",
+    "object",
+    "camera",
+    "teaser",
+    "hardware"
+   ],
+   "palette": {
+    "background": "#ff592e",
+    "text": "#191914",
+    "accent": "#fff7d6"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=launch",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/launch.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Detail",
+     "title": "The shutter",
+     "layout": "Full image",
+     "cue": "Frame the part people will touch. Let its movement start the cut.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/camera.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Reveal",
+     "title": "A pocket camera",
+     "layout": "Caption below",
+     "cue": "Show the entire object against a quiet field.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/camera.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Use",
+     "title": "Out on a walk",
+     "layout": "Caption below",
+     "cue": "Replace this drawing with a real result from your product.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/print.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "Close",
+     "title": "Iris",
+     "layout": "Type only",
+     "cue": "Let the product name sit still through the end."
+    }
+   ]
+  },
+  {
+   "id": "trace",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Tracekit",
+   "why": "Show one failed checkout on the homepage and let a visitor trace it to the slow step.",
+   "method": "Make the same request recognisable in the introduction, request table and detail screen. Use one accent colour for elapsed time. Keep the error code in plain text, even when colour carries the same information.",
+   "tags": [
+    "website",
+    "software",
+    "developer",
+    "b2b",
+    "saas",
+    "product",
+    "hackathon",
+    "debugging",
+    "dashboard",
+    "dark",
+    "technical",
+    "monitor",
+    "performance"
+   ],
+   "palette": {
+    "background": "#101517",
+    "text": "#f1f4ee",
+    "accent": "#bffa72",
+    "colours": [
+     "#101517",
+     "#f1f4ee",
+     "#bffa72"
+    ]
+   },
+   "type": "Geist and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=trace",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-trace-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Product page",
+     "layout": "Full image",
+     "cue": "Put the problem beside a real, labelled example of the product output.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-trace-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Request list",
+     "layout": "Full image",
+     "cue": "Filter the sample log to show failed requests only. Keep the request name visible at phone width.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-trace-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Timing detail",
+     "layout": "Full image",
+     "cue": "Start every bar on a shared scale. Select a step to explain where the time went.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-trace-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "story-mrt",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "Back on track?",
+   "why": "Let the room predict the missing five years of Singapore MRT ridership before the actual figures appear.",
+   "method": "Try this with a real benchmark, adoption curve or measured recovery. Give everyone the same baseline and keep the estimate visible when the evidence arrives.",
+   "tags": [
+    "motion",
+    "studies",
+    "prediction",
+    "forecast",
+    "estimate",
+    "train",
+    "data",
+    "evidence",
+    "lta",
+    "ridership",
+    "subway",
+    "singapore",
+    "recovery",
+    "line",
+    "chart"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=mrt",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/studies/mrt.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Setup",
+     "title": "Make a prediction",
+     "layout": "Full image",
+     "cue": "Stop in 2020. Ask the audience which year they think first surpassed the 2019 daily average.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/mrt.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Reveal",
+     "title": "Show the record",
+     "layout": "Full image",
+     "cue": "Reveal 2024 and compare its 3.412 million daily rides with 3.384 million in 2019.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/mrt.webp"
+    }
+   ]
+  },
+  {
+   "id": "crossing",
+   "format": "explainer",
+   "formatName": "Explainer",
+   "name": "Follow one line",
+   "why": "Explain a chart by following one moving mark at a time.",
+   "method": "Start with a shared scale. Give each series one colour. Let the audience predict where the lines meet before revealing the answer.",
+   "tags": [
+    "diagram",
+    "data",
+    "teaching",
+    "railway",
+    "chart",
+    "timeline"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=crossing",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/crossing.webp",
+   "beats": [
+    {
+     "seconds": 5,
+     "role": "Question",
+     "title": "Where do they pass?",
+     "layout": "Full image",
+     "cue": "Introduce the endpoints before drawing the route.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/crossing.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Trace",
+     "title": "The first train",
+     "layout": "Caption below",
+     "cue": "Follow one series. Avoid moving the axes.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/crossing.webp"
+    },
+    {
+     "seconds": 7,
+     "role": "Intersection",
+     "title": "The crossing",
+     "layout": "Caption below",
+     "cue": "Hold on the intersection long enough to see both tracks.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/crossing.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Test",
+     "title": "A later departure",
+     "layout": "Split page",
+     "cue": "Change just one starting value. Keep the original scale.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/crossing.webp"
+    }
+   ]
+  },
+  {
+   "id": "north",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "North Works",
+   "why": "Let people browse an illustrator’s portfolio by picture or by project name.",
+   "method": "Make the grid feel like a stack of physical prints. Repeat one index number and project name in the list and detail view. Keep a quiet page behind the large artwork.",
+   "tags": [
+    "website",
+    "portfolio",
+    "illustration",
+    "studio",
+    "creative",
+    "agency",
+    "designer",
+    "graphic",
+    "branding",
+    "poster",
+    "collage",
+    "typographic",
+    "case",
+    "study",
+    "art"
+   ],
+   "palette": {
+    "background": "#fcf9ee",
+    "text": "#201a21",
+    "accent": "#ee432c",
+    "colours": [
+     "#fcf9ee",
+     "#201a21",
+     "#ee432c"
+    ]
+   },
+   "type": "Geist Bold and Big Shoulders Stencil",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=north",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-north-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Pinboard",
+     "layout": "Full image",
+     "cue": "Overlap three prints at different angles. Each opens a corresponding project.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-north-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Work list",
+     "layout": "Full image",
+     "cue": "Turn the same set into a compact name and medium index with small previews.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-north-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Case study",
+     "layout": "Full image",
+     "cue": "Show the selected print with a short note about its craft. Let the visitor advance without closing the detail.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-north-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "The cutaway",
+   "why": "Help a roomful of people read a plan in three dimensions.",
+   "method": "Show the footprint first. Choose a fixed landmark and keep it in view as the walls rise. Use the cutaway only where height explains something.",
+   "tags": [
+    "architecture",
+    "3d",
+    "design",
+    "critique",
+    "deck",
+    "plan",
+    "technical"
+   ],
+   "palette": {
+    "background": "#123f37",
+    "text": "#f2f2cf",
+    "accent": "#ffbe3c"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=room",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/room.webp",
+   "beats": [
+    {
+     "seconds": 5,
+     "role": "Cover",
+     "title": "Studio 02",
+     "layout": "Split page",
+     "cue": "Show the full subject before naming its parts.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/studio.webp"
+    },
+    {
+     "seconds": 7,
+     "role": "Plan",
+     "title": "The floor plan",
+     "layout": "Caption below",
+     "cue": "Start from above. Choose two landmarks.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/studio.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Section",
+     "title": "Behind the wall",
+     "layout": "Caption below",
+     "cue": "Lift the walls while the furniture stays still.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/studio.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Question",
+     "title": "Where would you sit?",
+     "layout": "Split page",
+     "cue": "End on a decision the group can make together.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/studio.webp"
+    }
+   ]
+  },
+  {
+   "id": "story-type",
+   "format": "video",
+   "formatName": "Short video",
+   "name": "Soundcheck",
+   "why": "A short name becomes a concert poster. Sixteen notes drive the letters and the score underneath.",
+   "method": "Try a festival title, app name or chapter break. Use three to six Latin letters or digits. A still keeps the stepped letterforms.",
+   "tags": [
+    "motion",
+    "studies",
+    "music",
+    "synthesizer",
+    "kinetic",
+    "typography",
+    "sound",
+    "reactive",
+    "title",
+    "card",
+    "bpm",
+    "word",
+    "concert",
+    "beats"
+   ],
+   "palette": {
+    "background": "#0e1524",
+    "text": "#faf4e7",
+    "accent": "#ff7348"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=type",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/studies/type.webp",
+   "beats": [
+    {
+     "seconds": 8,
+     "role": "Kinetic title",
+     "title": "Soundcheck",
+     "layout": "Full image",
+     "cue": "Try a festival title, app name or chapter break. Use three to six Latin letters or digits. A still keeps the stepped letterforms.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/studies/type.webp"
+    }
+   ]
+  },
+  {
+   "id": "ridge",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Berg Journal",
+   "why": "Pair a photographic travel journal with a route profile and a packing list.",
+   "method": "Use the photographs to establish place. Once a reader enters the route, switch to a shared distance scale. Keep the selected stop visible in both the diagram and caption.",
+   "tags": [
+    "website",
+    "editorial",
+    "travel",
+    "outdoor",
+    "alpine",
+    "mountains",
+    "hiking",
+    "guide",
+    "nature",
+    "map",
+    "field",
+    "trip",
+    "notebook",
+    "photography",
+    "cabin",
+    "hotel"
+   ],
+   "palette": {
+    "background": "#e7ebdf",
+    "text": "#173429",
+    "accent": "#c74b24",
+    "colours": [
+     "#e7ebdf",
+     "#173429",
+     "#c74b24"
+    ]
+   },
+   "type": "Georgia with Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=ridge",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-ridge-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Photo essay",
+     "layout": "Full image",
+     "cue": "Use a panorama as a masthead. Give each of the three small stops its own visual landmark.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-ridge-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Route profile",
+     "layout": "Full image",
+     "cue": "Keep a single line between stops. Link the selected point, distance and photograph.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-ridge-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Packing list",
+     "layout": "Full image",
+     "cue": "Set the list beside a full-height image. Update the pack count as a visitor checks each item.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-ridge-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "soundings",
+   "format": "video",
+   "formatName": "Short video",
+   "name": "Follow a light",
+   "why": "Carry one source of light through a change of setting.",
+   "method": "Let the beam lead the eye from shot to shot. Draw the path on the board. Let the light move first and the camera follow.",
+   "tags": [
+    "cinematic",
+    "storyboard",
+    "process",
+    "sound",
+    "design",
+    "shot",
+    "list",
+    "sketch",
+    "before",
+    "after",
+    "final",
+    "split",
+    "screen",
+    "short",
+    "film",
+    "reel"
+   ],
+   "palette": {
+    "background": "#0a0b0e",
+    "text": "#f4f2eb",
+    "accent": "#ddac70"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=soundings",
+   "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-7.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Shot 1",
+     "title": "The lens",
+     "layout": "Storyboard pair",
+     "cue": "Start close on the working part. Time the movement to the pulse.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-1.webp"
+    },
+    {
+     "seconds": 3.7,
+     "role": "Shot 2",
+     "title": "The headland",
+     "layout": "Storyboard pair",
+     "cue": "Reveal the source of the beam against a wide horizon.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-2.webp"
+    },
+    {
+     "seconds": 2.7,
+     "role": "Shot 3",
+     "title": "At the surface",
+     "layout": "Storyboard pair",
+     "cue": "Let the nearest wave hide the horizon.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-3.webp"
+    },
+    {
+     "seconds": 3.3,
+     "role": "Shot 4",
+     "title": "Below",
+     "layout": "Storyboard pair",
+     "cue": "Look up. Keep the bright surface in view as it recedes.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-4.webp"
+    },
+    {
+     "seconds": 3.6,
+     "role": "Shot 5",
+     "title": "The search",
+     "layout": "Storyboard pair",
+     "cue": "Follow two beams as the vessel approaches.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-5.webp"
+    },
+    {
+     "seconds": 2.9,
+     "role": "Shot 6",
+     "title": "A return",
+     "layout": "Storyboard pair",
+     "cue": "Mark the first sign of a reply on the circular display.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-6.webp"
+    },
+    {
+     "seconds": 3.9,
+     "role": "Shot 7",
+     "title": "The visitor",
+     "layout": "Storyboard pair",
+     "cue": "Follow one translucent shape into the light.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-7.webp"
+    },
+    {
+     "seconds": 3.4,
+     "role": "Shot 8",
+     "title": "The bloom",
+     "layout": "Storyboard pair",
+     "cue": "Pull back and repeat the shape across the water.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-8.webp"
+    },
+    {
+     "seconds": 3.5,
+     "role": "Shot 9",
+     "title": "Soundings",
+     "layout": "Storyboard pair",
+     "cue": "Return to the horizon and let the image settle under the title.",
+     "image": "https://yoloizaac.github.io/no-more-slop/films/soundings/shot-9.webp"
+    }
+   ]
+  },
+  {
+   "id": "glyph",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Counter Type",
+   "why": "Try a word in three typefaces and see how weight, width and spacing change the line.",
+   "method": "Use a single oversized specimen as the cover. Keep the word, face and settings when moving into the editor. Make the specimen fit the viewport as the visitor types.",
+   "tags": [
+    "website",
+    "tools",
+    "typography",
+    "design",
+    "tool",
+    "editor",
+    "font",
+    "foundry",
+    "tester",
+    "letter",
+    "glyph",
+    "stencil",
+    "blue",
+    "editorial"
+   ],
+   "palette": {
+    "background": "#cdd7fa",
+    "text": "#171737",
+    "accent": "#e3492c",
+    "colours": [
+     "#cdd7fa",
+     "#171737",
+     "#e3492c"
+    ]
+   },
+   "type": "Big Shoulders Stencil and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=glyph",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-glyph-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Specimen",
+     "layout": "Full image",
+     "cue": "Set one word to fill a ruled field and keep controls away from the strokes.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-glyph-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Type tester",
+     "layout": "Full image",
+     "cue": "Let the visitor change the sample, weight and tracking while the same word stays on screen.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-glyph-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Character set",
+     "layout": "Full image",
+     "cue": "Pair a selectable alphabet with one oversized glyph and its character code.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-glyph-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "format": "hackathon",
+   "formatName": "Hackathon demo",
+   "name": "The last bus",
+   "why": "Start a demo with a decision someone has to make tonight.",
+   "method": "Put the viewer in a place before showing the interface. Follow one user through a single path. Close on the choice that the result makes possible.",
+   "tags": [
+    "demo",
+    "prototype",
+    "user",
+    "story",
+    "public",
+    "transit",
+    "human",
+    "city"
+   ],
+   "palette": {
+    "background": "#0e1524",
+    "text": "#faf4e7",
+    "accent": "#ff7348"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=night",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/night.webp",
+   "beats": [
+    {
+     "seconds": 5,
+     "role": "Stakes",
+     "title": "The last bus",
+     "layout": "Full image",
+     "cue": "Start on a person facing a deadline.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/42.webp"
+    },
+    {
+     "seconds": 7,
+     "role": "Input",
+     "title": "One destination",
+     "layout": "Split page",
+     "cue": "Show a single input in your working build.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/41.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Run",
+     "title": "Which route still runs?",
+     "layout": "Caption below",
+     "cue": "Show the result rather than describing your architecture.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/departures.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Result",
+     "title": "The connection",
+     "layout": "Split page",
+     "cue": "Name the action the result unlocks.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/36.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Edge case",
+     "title": "What if she misses it?",
+     "layout": "Type only",
+     "cue": "Show what the product does when there is no good result."
+    }
+   ]
+  },
+  {
+   "id": "silt",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Silt Ceramics",
+   "why": "Move from a quiet still life to a collection and a working shortlist.",
+   "method": "Let the photograph carry the opening. Keep the object name and material outside the photograph on the collection page. Use the same list of pieces for both browsing and shortlisting.",
+   "tags": [
+    "website",
+    "shop",
+    "ceramic",
+    "craft",
+    "pottery",
+    "studio",
+    "design",
+    "home",
+    "objects",
+    "neutral",
+    "ecommerce",
+    "still",
+    "life",
+    "minimal",
+    "retail"
+   ],
+   "palette": {
+    "background": "#f1eee8",
+    "text": "#312a25",
+    "accent": "#954826",
+    "colours": [
+     "#f1eee8",
+     "#312a25",
+     "#954826"
+    ]
+   },
+   "type": "Georgia and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=silt",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-silt-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Lookbook",
+     "layout": "Full image",
+     "cue": "Balance the warm clay photograph with a short serif headline and one collection link.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-silt-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Objects",
+     "layout": "Full image",
+     "cue": "Lay out three matching photographs. Let someone save an object without leaving the collection.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-silt-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Object detail",
+     "layout": "Full image",
+     "cue": "Show one item at a time, with the glaze, dimensions and saved state next to the photograph.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-silt-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "ink",
+   "format": "launch",
+   "formatName": "Product launch",
+   "name": "A print in motion",
+   "why": "Launch a collection by showing the process behind one piece.",
+   "method": "Begin with a detail of the surface. Let the colour layers register one by one. Pull back to the whole edition only after the subject is clear.",
+   "tags": [
+    "art",
+    "illustration",
+    "vibrant",
+    "print",
+    "vivid",
+    "bright",
+    "campaign",
+    "collection"
+   ],
+   "palette": {
+    "background": "#1b32a4",
+    "text": "#fff8e2",
+    "accent": "#bdf879"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=ink",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/ink.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Texture",
+     "title": "First impression",
+     "layout": "Split page",
+     "cue": "Open on a close texture.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/print.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Process",
+     "title": "The last colour",
+     "layout": "Full image",
+     "cue": "Let the offset plates settle. Keep this shot clear of type.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/print.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Collection",
+     "title": "On the coast",
+     "layout": "Caption below",
+     "cue": "Expand from one image to a family of objects.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/postcards.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "Release",
+     "title": "Coastal prints",
+     "layout": "Type only",
+     "cue": "Keep the final instruction visible for a full breath."
+    }
+   ]
+  },
+  {
+   "id": "offset",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Offset Festival",
+   "why": "Turn a festival poster into a timetable that visitors can mark up.",
+   "method": "Use the headline and one custom mark to carry the identity. Keep the schedule on a strict grid, align start times and let visitors mark a set without leaving the lineup.",
+   "tags": [
+    "website",
+    "events",
+    "festival",
+    "poster",
+    "brutalist",
+    "kinetic",
+    "type",
+    "rave",
+    "schedule",
+    "music",
+    "conference",
+    "event",
+    "acid",
+    "bright",
+    "graphic"
+   ],
+   "palette": {
+    "background": "#e3ff45",
+    "text": "#11110d",
+    "accent": "#3736ff",
+    "colours": [
+     "#e3ff45",
+     "#11110d",
+     "#3736ff"
+    ]
+   },
+   "type": "Geist Black and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=offset",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-offset-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Poster",
+     "layout": "Full image",
+     "cue": "Let a coil of ink occupy the space under the name. Keep dates and location in a separate band.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-offset-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Lineup",
+     "layout": "Full image",
+     "cue": "Offer a single filter for each day with time, artist and room on the same row.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-offset-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "My sets",
+     "layout": "Full image",
+     "cue": "Build a personal running order. Let a visitor remove any set or return to the full bill.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-offset-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "format": "video",
+   "formatName": "Short video",
+   "name": "A word, an object",
+   "why": "Change the picture on the stressed word in a short voiceover.",
+   "method": "Keep the words on one baseline. Give each noun a physical action, then reunite the objects in the final frame. Time the cuts to the recorded words.",
+   "tags": [
+    "change",
+    "kinetic",
+    "typography",
+    "objects",
+    "voiceover",
+    "reel",
+    "social",
+    "animation"
+   ],
+   "palette": {
+    "background": "#f1bcce",
+    "text": "#391b33",
+    "accent": "#8d3321"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=voice",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/voice.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Question",
+     "title": "What would you keep?",
+     "layout": "Split page",
+     "cue": "Begin with a direct question.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orbit.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "First noun",
+     "title": "A photograph",
+     "layout": "Split page",
+     "cue": "Cut as the shutter turns.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/camera.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "Second noun",
+     "title": "A book",
+     "layout": "Split page",
+     "cue": "Match the position of the previous object.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/book.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "Third noun",
+     "title": "A record",
+     "layout": "Split page",
+     "cue": "Let a groove carry the rhythm.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/record.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Return",
+     "title": "Things we keep",
+     "layout": "Caption below",
+     "cue": "Bring the objects back into one composition.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orbit.webp"
+    }
+   ]
+  },
+  {
+   "id": "hour",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Meridian 01",
+   "why": "Introduce a watch at full scale, inspect the dial and try the movement.",
+   "method": "Stage the product first, then offer a closer view. Anchor the dial labels to one edge and let a visitor change the viewing scale. Use the final page to demonstrate what moves.",
+   "tags": [
+    "website",
+    "shop",
+    "luxury",
+    "product",
+    "watch",
+    "ecommerce",
+    "cinematic",
+    "photography",
+    "detail",
+    "clock",
+    "instrument",
+    "premium",
+    "industrial"
+   ],
+   "palette": {
+    "background": "#191712",
+    "text": "#f2ebda",
+    "accent": "#d8b477",
+    "colours": [
+     "#191712",
+     "#f2ebda",
+     "#d8b477"
+    ]
+   },
+   "type": "Georgia and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=hour",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-hour-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Timepiece",
+     "layout": "Full image",
+     "cue": "Place a single model name below the case and keep the close-up control easy to find.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-hour-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Dial inspection",
+     "layout": "Full image",
+     "cue": "Give the magnified dial its own frame. Let the visitor adjust magnification without resizing the page.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-hour-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Movement study",
+     "layout": "Full image",
+     "cue": "Draw the hour marks at equal angles. Let a thumb or arrow key move the hands.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-hour-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "contrast",
+   "format": "hackathon",
+   "formatName": "Hackathon demo",
+   "name": "One awkward case",
+   "why": "Show judges how your build handles an exception.",
+   "method": "Establish an ordinary case, then introduce one visible exception. Keep the output on screen and explain what still needs a person.",
+   "tags": [
+    "edge",
+    "case",
+    "demo",
+    "operations",
+    "logistics",
+    "prototype",
+    "problem",
+    "solution"
+   ],
+   "palette": {
+    "background": "#d5f0f0",
+    "text": "#102c46",
+    "accent": "#aa382a"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=contrast",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/contrast.webp",
+   "beats": [
+    {
+     "seconds": 5,
+     "role": "Cover",
+     "title": "Parcel check",
+     "layout": "Split page",
+     "cue": "Introduce the item to watch.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/label.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Happy path",
+     "title": "A readable label",
+     "layout": "Caption below",
+     "cue": "Record a normal run in the working build.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/50.webp"
+    },
+    {
+     "seconds": 10,
+     "role": "Stress test",
+     "title": "A torn label",
+     "layout": "Caption below",
+     "cue": "Change one input and keep the rest of the shot identical.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/label.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Handoff",
+     "title": "A person checks the address",
+     "layout": "Split page",
+     "cue": "Show the guardrail and the recovery action.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/posters/label.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Close",
+     "title": "Try a different label",
+     "layout": "Type only",
+     "cue": "Invite a specific repeatable test."
+    }
+   ]
+  },
+  {
+   "id": "wave",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Three Impressions",
+   "why": "Study three impressions of one print with a movable comparison divider.",
+   "method": "Scale the complete work to the available space. Use a single spot colour for navigation and point out the difference that matters. Include a keyboard alternative to dragging.",
+   "tags": [
+    "website",
+    "editorial",
+    "museum",
+    "japanese",
+    "woodblock",
+    "hokusai",
+    "art",
+    "culture",
+    "great",
+    "wave",
+    "prints",
+    "gallery",
+    "image",
+    "before",
+    "after",
+    "slider",
+    "comparison",
+    "archive"
+   ],
+   "palette": {
+    "background": "#f5f1e6",
+    "text": "#14263c",
+    "accent": "#ad2d15",
+    "colours": [
+     "#f5f1e6",
+     "#14263c",
+     "#ad2d15"
+    ]
+   },
+   "type": "Georgia and Geist Mono",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=wave",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-wave-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Exhibition",
+     "layout": "Full image",
+     "cue": "Set the artwork against a warm paper background. Give a simple name to the comparison.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-wave-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Print comparison",
+     "layout": "Full image",
+     "cue": "Put the same part of the two prints under a draggable split. Use the short labels above it to identify each side.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-wave-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Collection",
+     "layout": "Full image",
+     "cue": "Lay out all three impressions with their catalogue numbers and a link back to the comparison.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-wave-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "format": "slides",
+   "formatName": "PowerPoint",
+   "name": "Zoom into the evidence",
+   "why": "Start with a location and show why a single detail matters.",
+   "method": "Carry one landmark across scales. Keep north consistent until an explicit turn helps the viewer see the terrain. Finish with a choice tied to that location.",
+   "tags": [
+    "place",
+    "data",
+    "geography",
+    "map",
+    "report",
+    "3d",
+    "terrain",
+    "decision"
+   ],
+   "palette": {
+    "background": "#d5f0f0",
+    "text": "#102c46",
+    "accent": "#aa382a"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=scale",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/scale.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Cover",
+     "title": "A sheltered cove",
+     "layout": "Title over image",
+     "cue": "Introduce the place without the fine labels.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/relief.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Overview",
+     "title": "The coastline",
+     "layout": "Caption below",
+     "cue": "Keep one landmark in the same part of the frame.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/relief.webp"
+    },
+    {
+     "seconds": 8,
+     "role": "Detail",
+     "title": "Inside the bay",
+     "layout": "Caption below",
+     "cue": "Move closer and turn just far enough to see the other side.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/relief.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Decision",
+     "title": "A view from the water",
+     "layout": "Split page",
+     "cue": "End with a question the map alone cannot answer.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/35.webp"
+    }
+   ]
+  },
+  {
+   "id": "groove",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Side Room Radio",
+   "why": "Use a record sleeve as a listening interface with three short original loops.",
+   "method": "Carry the current selection across the sleeve, tracklist and notes. Treat the play button as a consent step. Keep the record still until playback starts and honour reduced-motion settings.",
+   "tags": [
+    "website",
+    "events",
+    "audio",
+    "radio",
+    "music",
+    "vinyl",
+    "album",
+    "design",
+    "record",
+    "event",
+    "sound",
+    "playlist",
+    "listen",
+    "original",
+    "looping",
+    "animation",
+    "interactive"
+   ],
+   "palette": {
+    "background": "#f7905b",
+    "text": "#291913",
+    "accent": "#411dd1",
+    "colours": [
+     "#f7905b",
+     "#291913",
+     "#411dd1"
+    ]
+   },
+   "type": "Geist, Geist Mono and Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=groove",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-groove-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "Listening room",
+     "layout": "Full image",
+     "cue": "Build the turntable from concentric grooves with a contrasting centre label. Start audio only when requested.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-groove-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Tracklist",
+     "layout": "Full image",
+     "cue": "Present the releases as an ordered list. Select a record to change the active cover and its sound.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-groove-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Liner notes",
+     "layout": "Full image",
+     "cue": "Pair the selected sleeve with a short production note and an explicit play control.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-groove-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "format": "explainer",
+   "formatName": "Explainer",
+   "name": "Move one variable",
+   "why": "Help someone understand cause and effect with a single change.",
+   "method": "Lock the camera. Give the viewer time to predict the next frame. Move one variable and hold the result, then return to the starting point.",
+   "tags": [
+    "light",
+    "physics",
+    "mechanism",
+    "single",
+    "variable",
+    "demo",
+    "3d"
+   ],
+   "palette": {
+    "background": "#0e1524",
+    "text": "#faf4e7",
+    "accent": "#ff7348"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=lamp",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/lamp.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Question",
+     "title": "How does an eye appear?",
+     "layout": "Caption below",
+     "cue": "Show the outcome before revealing its cause.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orrery.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Set-up",
+     "title": "Four separate pieces",
+     "layout": "Caption below",
+     "cue": "Give the audience time to inspect the parts.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orrery.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Change",
+     "title": "Move the lamp",
+     "layout": "Caption below",
+     "cue": "Slide the lamp without moving the lens.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orrery.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Result",
+     "title": "The shadows align",
+     "layout": "Caption below",
+     "cue": "Stop when the outline reads.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/orrery.webp"
+    }
+   ]
+  },
+  {
+   "id": "fold",
+   "format": "launch",
+   "formatName": "Product launch",
+   "name": "Unfold the name",
+   "why": "Give a new name a short, recognisable entrance.",
+   "method": "Place the lettering on the moving surface. Start close, hold the complete word and make one clean cut to a use case. Choose a short word for the fold.",
+   "tags": [
+    "typography",
+    "name",
+    "reveal",
+    "brand",
+    "identity",
+    "logo",
+    "paper",
+    "tactile"
+   ],
+   "palette": {
+    "background": "#1b32a4",
+    "text": "#fff8e2",
+    "accent": "#bdf879"
+   },
+   "type": "Arial",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=fold",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/fold.webp",
+   "beats": [
+    {
+     "seconds": 3,
+     "role": "Tease",
+     "title": "Lumen",
+     "layout": "Full image",
+     "cue": "Open with one crease. Use the project name as the folded word.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/fold.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Reveal",
+     "title": "Lumen",
+     "layout": "Caption below",
+     "cue": "Let the complete name settle before the next cut.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/fold.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Example",
+     "title": "The coast road",
+     "layout": "Split page",
+     "cue": "Show the name next to the product people can get.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/postcards.webp"
+    },
+    {
+     "seconds": 3,
+     "role": "Invitation",
+     "title": "Lumen",
+     "layout": "Type only",
+     "cue": "Let the end title hold."
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "format": "video",
+   "formatName": "Short video",
+   "name": "Paper theatre",
+   "why": "Give a short story depth with three moving planes.",
+   "method": "Pass a foreground edge across the cut, follow the subject and hold the horizon still. Let the nearest layer move fastest.",
+   "tags": [
+    "illustration",
+    "parallax",
+    "narrative",
+    "landscape",
+    "hand",
+    "drawn",
+    "multiplane"
+   ],
+   "palette": {
+    "background": "#f5f0e3",
+    "text": "#191e1b",
+    "accent": "#bb3826"
+   },
+   "type": "Georgia",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=moon",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/posters/moon.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Setting",
+     "title": "Before dusk",
+     "layout": "Caption below",
+     "cue": "Establish the direction of light.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/31.webp"
+    },
+    {
+     "seconds": 6,
+     "role": "Movement",
+     "title": "A crane takes flight",
+     "layout": "Full image",
+     "cue": "Move the nearest silhouettes through the frame.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/moon.webp"
+    },
+    {
+     "seconds": 5,
+     "role": "Distance",
+     "title": "Across the clearing",
+     "layout": "Caption below",
+     "cue": "Let the subject pass in front of the distant moon.",
+     "image": "https://yoloizaac.github.io/no-more-slop/studio/previews/moon.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "End",
+     "title": "After dark",
+     "layout": "Caption below",
+     "cue": "Return to the clearing after the subject has gone.",
+     "image": "https://yoloizaac.github.io/no-more-slop/stills/current/pack-gallery/33.webp"
+    }
+   ]
+  }
+ ],
+ "posters": [
+  {
+   "id": "afterlight",
+   "name": "Afterlight",
+   "series": "Poster studies",
+   "why": "Leave the upper half quiet. A fine circle ties the distant figure to the small mark above it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=afterlight",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/prints/afterlight.webp",
+   "colours": [
+    "#692737",
+    "#fff2db",
+    "#cd5a4a"
+   ]
+  },
+  {
+   "id": "night-run",
+   "name": "Night Run",
+   "series": "Poster studies",
+   "why": "Read the red gaps as words. The taxi stays whole in the centre while the edges break into tiles.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=night-run",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/prints/night-run.webp",
+   "colours": [
+    "#c62325",
+    "#fff1df",
+    "#100d10"
+   ]
+  },
+  {
+   "id": "ordinary-days",
+   "name": "Ordinary Days",
+   "series": "Poster studies",
+   "why": "Print the same scene twice. A field of dots above the photograph brings the gesture across the table into focus.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=ordinary-days",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/prints/ordinary-days.webp",
+   "colours": [
+    "#db3b16",
+    "#fff1dc",
+    "#291707"
+   ]
+  },
+  {
+   "id": "design-culture",
+   "name": "Design Culture",
+   "series": "Poster studies",
+   "why": "Set the second line in reverse. A red block, a line pattern and a few circles balance two very heavy words.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=design-culture",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/prints/design-culture.webp",
+   "colours": [
+    "#131112",
+    "#f4e9dc",
+    "#f3120b"
+   ]
+  },
+  {
+   "id": "make-space",
+   "name": "Make Space",
+   "series": "Poster studies",
+   "why": "An off-centre blur pulls against the right-aligned type. The small repeat on the left keeps the sentence readable at a glance.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=make-space",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/prints/make-space.webp",
+   "colours": [
+    "#e7dbd1",
+    "#211e1d",
+    "#ec160d"
+   ]
+  },
+  {
+   "id": "close",
+   "name": "Close",
+   "series": "Halftone poems",
+   "why": "Three bills turn towards the middle. Let the centre bird interrupt the word where the O opens.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/close.webp",
+   "colours": [
+    "#f9f2e1",
+    "#093d39",
+    "#4a8277"
+   ]
+  },
+  {
+   "id": "gather",
+   "name": "Gather",
+   "series": "Halftone poems",
+   "why": "Let the bouquet fill the space where a face would be. Keep enough of the first and last letters visible to read the word.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=gather",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/gather.webp",
+   "colours": [
+    "#f9f2e1",
+    "#514510",
+    "#857033"
+   ]
+  },
+  {
+   "id": "muse",
+   "name": "Muse",
+   "series": "Halftone poems",
+   "why": "Run the arch of the scarf through the centre letters. Pick the ink from the darker folds of the fabric.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=muse",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/muse.webp",
+   "colours": [
+    "#f9f2e1",
+    "#ac2230",
+    "#8f3934"
+   ]
+  },
+  {
+   "id": "graze",
+   "name": "Graze",
+   "series": "Halftone poems",
+   "why": "Keep the horizon low and the horse broad in the frame. The curve of its back takes the place of a straight underline.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=graze",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/graze.webp",
+   "colours": [
+    "#f9f2e1",
+    "#36482b",
+    "#637040"
+   ]
+  },
+  {
+   "id": "dawn",
+   "name": "Dawn",
+   "series": "Halftone poems",
+   "why": "Set the flower slightly off centre. Put the edges of the petals in front of the type, leaving the stem against a soft field.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=dawn",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/dawn.webp",
+   "colours": [
+    "#f9f2e1",
+    "#b32125",
+    "#843224"
+   ]
+  },
+  {
+   "id": "spring",
+   "name": "Spring",
+   "series": "Halftone poems",
+   "why": "Let the window disappear into the paper. Keep a thin rim of sunlight around the hair where it meets the headline.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=spring",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/spring.webp",
+   "colours": [
+    "#f9f2e1",
+    "#7c3723",
+    "#ab5b38"
+   ]
+  },
+  {
+   "id": "open",
+   "name": "Open",
+   "series": "Halftone poems",
+   "why": "Follow the three blooms up the diagonal. Let the highest flower cross the headline and leave the other two in full colour.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=open",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/poems/open.webp",
+   "colours": [
+    "#f9f2e1",
+    "#ad224c",
+    "#9e4960"
+   ]
+  },
+  {
+   "id": "press-night",
+   "name": "Press Night",
+   "series": "Neo-Swiss posters",
+   "why": "The slanted edge stays hard until the type is set. Then it dissolves, and one gradient ties black, red and paper together.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=press-night",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/press-night.webp",
+   "colours": [
+    "#efe3d0",
+    "#0c0a0a",
+    "#ff3b2c"
+   ]
+  },
+  {
+   "id": "blue-hour",
+   "name": "Blue Hour",
+   "series": "Neo-Swiss posters",
+   "why": "The gradient carries information. Left to right, it follows the sun from the horizon to 18 degrees below it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=blue-hour",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/blue-hour.webp",
+   "colours": [
+    "#f3f2ee",
+    "#08090f",
+    "#1a3cf0"
+   ]
+  },
+  {
+   "id": "high-ground",
+   "name": "High Ground",
+   "series": "Neo-Swiss posters",
+   "why": "A flat red disc behind a gritty black and white ridge puts two kinds of printing in one glance. The mountain dissolves so type can sit on paper.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=high-ground",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/high-ground.webp",
+   "colours": [
+    "#ebe5da",
+    "#100f0e",
+    "#ff4527"
+   ]
+  },
+  {
+   "id": "wild-forms",
+   "name": "Wild Forms",
+   "series": "Neo-Swiss posters",
+   "why": "Flip a plant photographed on white paper and it starts to glow. The headline inverts whatever it touches, so you can slide the plant behind it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=wild-forms",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/wild-forms.webp",
+   "colours": [
+    "#f4f1ea",
+    "#070708",
+    "#ff5a36"
+   ]
+  },
+  {
+   "id": "signal",
+   "name": "Signal",
+   "series": "Neo-Swiss posters",
+   "why": "Coarse grain keeps the glow from looking like a screen effect. The barcode is a real Code 128. In the full-size PNG it scans as the words you type.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=signal",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/signal.webp",
+   "colours": [
+    "#f3e4cf",
+    "#090707",
+    "#ff2a14"
+   ]
+  },
+  {
+   "id": "second-thoughts",
+   "name": "Second Thoughts",
+   "series": "Neo-Swiss posters",
+   "why": "Cut the head into bands and slide each one sideways. Keep the eye and mouth whole so the face still reads.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=second-thoughts",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/second-thoughts.webp",
+   "colours": [
+    "#e9e8e0",
+    "#0d0f0d",
+    "#12b45b"
+   ]
+  },
+  {
+   "id": "look-twice",
+   "name": "Look Twice",
+   "series": "Neo-Swiss posters",
+   "why": "At this size the etched lines become the texture. The red mark sits on the pupil, so the poster looks at you before you read it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=look-twice",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/swiss/look-twice.webp",
+   "colours": [
+    "#f3eee4",
+    "#0b0a0a",
+    "#ff3a20"
+   ]
+  },
+  {
+   "id": "maansteen",
+   "name": "Maansteen",
+   "series": "Style pairs",
+   "why": "A pearl and the Moon are the same drawing: one bright ball, lit from the left. Swap one for the other and the portrait changes scale.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=maansteen",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/pairs/maansteen.webp",
+   "colours": [
+    "#f2ead9",
+    "#080909",
+    "#ff4a2b"
+   ]
+  },
+  {
+   "id": "yudachi",
+   "name": "Yūdachi",
+   "series": "Style pairs",
+   "why": "Hiroshige drew rain as ruled lines. Swiss designers built letters from them. Here the same lines spell the word, then fall on the bridge.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=yudachi",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/pairs/yudachi.webp",
+   "colours": [
+    "#f0eadc",
+    "#15304d",
+    "#d9452f"
+   ]
+  },
+  {
+   "id": "cherry",
+   "name": "Cherry",
+   "series": "Style pairs",
+   "why": "A Bodoni r ends in a ball on a hairline. A cherry is a ball on a stalk. Put one in place of the other and the word grows its own fruit.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=cherry",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/pairs/cherry.webp",
+   "colours": [
+    "#f2b3ab",
+    "#1a0a0d",
+    "#4d7f35"
+   ]
+  },
+  {
+   "id": "two-thousandth",
+   "name": "1/2000",
+   "series": "Style pairs",
+   "why": "Muybridge’s wires, 27 inches apart, set the columns. Type 1/60 as the exposure and the horse blurs by the distance it would have moved.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=two-thousandth",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/pairs/two-thousandth.webp",
+   "colours": [
+    "#ffd21c",
+    "#0d0c09",
+    "#e32a12"
+   ]
+  },
+  {
+   "id": "low-tide",
+   "name": "Low Tide",
+   "series": "Pixel nights",
+   "why": "The helmet is the only shiny thing in the room, so the eye lands there first. The rest of the picture is three materials and one lamp outside.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=low-tide",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/nights/low-tide.webp",
+   "colours": [
+    "#ff9b3d",
+    "#8a5a88",
+    "#c8f135"
+   ]
+  },
+  {
+   "id": "moth-season",
+   "name": "Moth Season",
+   "series": "Pixel nights",
+   "why": "The wings go under the blanket and over the edge of the bed. Letting a shape leave its frame makes the bed look small.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=moth-season",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/nights/moth-season.webp",
+   "colours": [
+    "#f6e7c8",
+    "#8a5a88",
+    "#c8f135"
+   ]
+  },
+  {
+   "id": "knight-off",
+   "name": "Knight Off",
+   "series": "Pixel nights",
+   "why": "Steel, red feather, nothing else. Each plate slides under the next, so the light finds an edge every few pixels.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=knight-off",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/nights/knight-off.webp",
+   "colours": [
+    "#ff4d5a",
+    "#8a5a88",
+    "#c8f135"
+   ]
+  },
+  {
+   "id": "slow-honey",
+   "name": "Slow Honey",
+   "series": "Pixel nights",
+   "why": "You see the face through every other pixel of the veil. The joke is on the left: the jar tipped over hours ago.",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=slow-honey",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/nights/slow-honey.webp",
+   "colours": [
+    "#ffc62e",
+    "#8a5a88",
+    "#c8f135"
+   ]
+  }
+ ]
+}

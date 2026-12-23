@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/make/cover.jpg">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../favicon.svg">
+<link rel="alternate" type="application/json" href="../catalog.json" title="Reference catalogue">
 <link rel="stylesheet" href="../shared/type.css">
-<link rel="stylesheet" href="make.css?v=9">
+<link rel="stylesheet" href="make.css?v=10">
 <link rel="stylesheet" href="prints/studio.css?v=3">
 <link rel="stylesheet" href="audition/style.css">
 <link rel="stylesheet" href="studies/style.css">
@@ -59,7 +60,7 @@
         <button id="open-reel" hidden><svg><use href="#play-icon"/></svg>Posters</button>
         <button id="saved" aria-pressed="false"><svg><use href="#save-icon"/></svg>Saved <sup></sup></button>
       </div>
-      <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Search by name or technique"></label>
+      <label class="search"><svg><use href="#find-icon"/></svg><input type="search" id="search" aria-label="Search references" placeholder="Try “landing page for a cafe”"></label>
     </div>
     <div id="website-tools" hidden>
       <select id="web-style" aria-label="Filter website examples by purpose"><option value="">All website types</option></select>
@@ -75,6 +76,10 @@
       <button id="pick-saved" class="pill dark" hidden>Choose screens</button>
       <button id="use-saved" class="pill dark">Start with saved visuals</button>
       <button id="share-saved" class="pill">Copy selection link</button>
+    </div>
+    <div id="match-bar" hidden>
+      <p id="match-title" aria-live="polite"></p>
+      <button id="copy-matches" class="pill dark"></button>
     </div>
     <div id="gallery"></div>
     <div id="empty" hidden><h2 id="empty-heading">No matches</h2><p id="empty-copy"></p><button id="clear" class="pill">Show all references</button></div>
@@ -745,8 +750,9 @@
 <script src="powerpoint.js"></script>
 <script src="sheet.js?v=7"></script>
 <script src="capture.js?v=5"></script>
-<script src="files.js?v=10"></script>
-<script src="library.js?v=11"></script>
+<script src="files.js?v=11"></script>
+<script src="match.js"></script>
+<script src="library.js?v=12"></script>
 <script src="web/recording.js?v=8"></script>
 <script src="web/view.js?v=7"></script>
 <script src="web/compare.js"></script>

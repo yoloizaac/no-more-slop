@@ -1,0 +1,125 @@
+# No More Slop
+
+> A free library of 32 design references and 27 editable posters for websites, slides, demos, explainers, launches and short videos.
+
+How to use this library when you design something:
+
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference.
+2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
+3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
+4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.
+5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.
+6. A brand guide or a specific brief takes priority over anything here.
+
+## PowerPoint
+
+- [A field guide](https://yoloizaac.github.io/no-more-slop/make/?ref=field): Open a talk with an object, then examine one detail per slide.
+- [Back on track?](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=mrt): Let the room predict the missing five years of Singapore MRT ridership before the actual figures appear.
+- [The cutaway](https://yoloizaac.github.io/no-more-slop/make/?ref=room): Help a roomful of people read a plan in three dimensions.
+- [Zoom into the evidence](https://yoloizaac.github.io/no-more-slop/make/?ref=scale): Start with a location and show why a single detail matters.
+
+## Website design
+
+- [Forma Office](https://yoloizaac.github.io/no-more-slop/make/?ref=forma): Give each building a full screen, then let visitors scan the work by project.
+- [Pip Soda](https://yoloizaac.github.io/no-more-slop/make/?ref=pip): Make a flavour change visible in the packaging, palette and ingredients.
+- [Pelagic Index](https://yoloizaac.github.io/no-more-slop/make/?ref=tide): Let a visitor move through an illustrated dive by following a single light.
+- [Tracekit](https://yoloizaac.github.io/no-more-slop/make/?ref=trace): Show one failed checkout on the homepage and let a visitor trace it to the slow step.
+- [North Works](https://yoloizaac.github.io/no-more-slop/make/?ref=north): Let people browse an illustrator’s portfolio by picture or by project name.
+- [Berg Journal](https://yoloizaac.github.io/no-more-slop/make/?ref=ridge): Pair a photographic travel journal with a route profile and a packing list.
+- [Counter Type](https://yoloizaac.github.io/no-more-slop/make/?ref=glyph): Try a word in three typefaces and see how weight, width and spacing change the line.
+- [Silt Ceramics](https://yoloizaac.github.io/no-more-slop/make/?ref=silt): Move from a quiet still life to a collection and a working shortlist.
+- [Offset Festival](https://yoloizaac.github.io/no-more-slop/make/?ref=offset): Turn a festival poster into a timetable that visitors can mark up.
+- [Meridian 01](https://yoloizaac.github.io/no-more-slop/make/?ref=hour): Introduce a watch at full scale, inspect the dial and try the movement.
+- [Three Impressions](https://yoloizaac.github.io/no-more-slop/make/?ref=wave): Study three impressions of one print with a movable comparison divider.
+- [Side Room Radio](https://yoloizaac.github.io/no-more-slop/make/?ref=groove): Use a record sleeve as a listening interface with three short original loops.
+
+## Hackathon demo
+
+- [Show the fix](https://yoloizaac.github.io/no-more-slop/make/?ref=fix): Reproduce one failure, run the build and show the same case passing.
+- [The last bus](https://yoloizaac.github.io/no-more-slop/make/?ref=night): Start a demo with a decision someone has to make tonight.
+- [One awkward case](https://yoloizaac.github.io/no-more-slop/make/?ref=contrast): Show judges how your build handles an exception.
+
+## Explainer
+
+- [Take it apart](https://yoloizaac.github.io/no-more-slop/make/?ref=parts): Use a single object to explain how a system fits together.
+- [Rain, in bloom](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=rain): Count rainy days in petals, then compare the rainfall in the same three months.
+- [Follow one line](https://yoloizaac.github.io/no-more-slop/make/?ref=crossing): Explain a chart by following one moving mark at a time.
+- [Move one variable](https://yoloizaac.github.io/no-more-slop/make/?ref=lamp): Help someone understand cause and effect with a single change.
+
+## Product launch
+
+- [Side A](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=tape): The shell lifts away from an illustrated cassette, revealing two moving spools and a continuous strip of tape.
+- [The product close-up](https://yoloizaac.github.io/no-more-slop/make/?ref=launch): Turn one physical detail into a product reveal.
+- [A print in motion](https://yoloizaac.github.io/no-more-slop/make/?ref=ink): Launch a collection by showing the process behind one piece.
+- [Unfold the name](https://yoloizaac.github.io/no-more-slop/make/?ref=fold): Give a new name a short, recognisable entrance.
+
+## Short video
+
+- [Storyboard to screen](https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion): Pair the finished image with the sketch that planned it.
+- [Soundcheck](https://yoloizaac.github.io/no-more-slop/make/?for=studies&study=type): A short name becomes a concert poster. Sixteen notes drive the letters and the score underneath.
+- [Follow a light](https://yoloizaac.github.io/no-more-slop/make/?ref=soundings): Carry one source of light through a change of setting.
+- [A word, an object](https://yoloizaac.github.io/no-more-slop/make/?ref=voice): Change the picture on the stressed word in a short voiceover.
+- [Paper theatre](https://yoloizaac.github.io/no-more-slop/make/?ref=moon): Give a short story depth with three moving planes.
+
+## Posters: Poster studies
+
+Five editable interpretations with new photography.
+
+- [Afterlight](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=afterlight): Leave the upper half quiet. A fine circle ties the distant figure to the small mark above it.
+- [Night Run](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=night-run): Read the red gaps as words. The taxi stays whole in the centre while the edges break into tiles.
+- [Ordinary Days](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=ordinary-days): Print the same scene twice. A field of dots above the photograph brings the gesture across the table into focus.
+- [Design Culture](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=design-culture): Set the second line in reverse. A red block, a line pattern and a few circles balance two very heavy words.
+- [Make Space](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=make-space): An off-centre blur pulls against the right-aligned type. The small repeat on the left keeps the sentence readable at a glance.
+
+## Posters: Halftone poems
+
+Seven photographs, seven short poems.
+
+- [Close](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close): Three bills turn towards the middle. Let the centre bird interrupt the word where the O opens.
+- [Gather](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=gather): Let the bouquet fill the space where a face would be. Keep enough of the first and last letters visible to read the word.
+- [Muse](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=muse): Run the arch of the scarf through the centre letters. Pick the ink from the darker folds of the fabric.
+- [Graze](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=graze): Keep the horizon low and the horse broad in the frame. The curve of its back takes the place of a straight underline.
+- [Dawn](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=dawn): Set the flower slightly off centre. Put the edges of the petals in front of the type, leaving the stem against a soft field.
+- [Spring](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=spring): Let the window disappear into the paper. Keep a thin rim of sunlight around the hair where it meets the headline.
+- [Open](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=open): Follow the three blooms up the diagonal. Let the highest flower cross the headline and leave the other two in full colour.
+
+## Posters: Neo-Swiss posters
+
+Seven posters, built one printed layer at a time.
+
+- [Press Night](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=press-night): The slanted edge stays hard until the type is set. Then it dissolves, and one gradient ties black, red and paper together.
+- [Blue Hour](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=blue-hour): The gradient carries information. Left to right, it follows the sun from the horizon to 18 degrees below it.
+- [High Ground](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=high-ground): A flat red disc behind a gritty black and white ridge puts two kinds of printing in one glance. The mountain dissolves so type can sit on paper.
+- [Wild Forms](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=wild-forms): Flip a plant photographed on white paper and it starts to glow. The headline inverts whatever it touches, so you can slide the plant behind it.
+- [Signal](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=signal): Coarse grain keeps the glow from looking like a screen effect. The barcode is a real Code 128. In the full-size PNG it scans as the words you type.
+- [Second Thoughts](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=second-thoughts): Cut the head into bands and slide each one sideways. Keep the eye and mouth whole so the face still reads.
+- [Look Twice](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=look-twice): At this size the etched lines become the texture. The red mark sits on the pupil, so the poster looks at you before you read it.
+
+## Posters: Style pairs
+
+Four posters. Each joins two styles that already share a shape.
+
+- [Maansteen](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=maansteen): A pearl and the Moon are the same drawing: one bright ball, lit from the left. Swap one for the other and the portrait changes scale.
+- [Yūdachi](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=yudachi): Hiroshige drew rain as ruled lines. Swiss designers built letters from them. Here the same lines spell the word, then fall on the bridge.
+- [Cherry](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=cherry): A Bodoni r ends in a ball on a hairline. A cherry is a ball on a stalk. Put one in place of the other and the word grows its own fruit.
+- [1/2000](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=two-thousandth): Muybridge’s wires, 27 inches apart, set the columns. Type 1/60 as the exposure and the horse blurs by the distance it would have moved.
+
+## Posters: Pixel nights
+
+Four sleepers, one room. The ceiling fan changes who is in the bed.
+
+- [Low Tide](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=low-tide): The helmet is the only shiny thing in the room, so the eye lands there first. The rest of the picture is three materials and one lamp outside.
+- [Moth Season](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=moth-season): The wings go under the blanket and over the edge of the bed. Letting a shape leave its frame makes the bed look small.
+- [Knight Off](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=knight-off): Steel, red feather, nothing else. Each plate slides under the next, so the light finds an edge every few pixels.
+- [Slow Honey](https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=slow-honey): You see the face through every other pixel of the veil. The joke is on the left: the jar tipped over hours ago.
+
+## Nine moving designs
+
+See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).
+
+- [Motion studio](https://yoloizaac.github.io/no-more-slop/motion/studio/): Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.
+- [Cloth](https://yoloizaac.github.io/no-more-slop/motion/cloth/): One-page website for a wool mill.
+- [Plate](https://yoloizaac.github.io/no-more-slop/motion/plate/): One-page website for a studio that tunes rooms and speakers.
+- [Poster](https://yoloizaac.github.io/no-more-slop/motion/poster/): One-page website for a street market.
+- [Record](https://yoloizaac.github.io/no-more-slop/motion/record/): One-page website with a vinyl record visitors can drag.
+- [Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/): Edit any of the four websites and download it as a single HTML file.

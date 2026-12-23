@@ -27,18 +27,19 @@ const desk=(()=>{
   const video=$('watch'),canvas=$('preview')
   const query=()=>new URLSearchParams(guide.bundle?location.hash.slice(1):location.search)
   const base='https://yoloizaac.github.io/no-more-slop/make/'
-  const searchText=value=>value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s]/g,' ')
-  function search(value){
-    const terms=searchText(value).trim().split(/\s+/)
-    return text=>terms.every(word=>searchText(text).includes(word))
-  }
+  // Search by exact words or by a whole brief, with the closest references first.
+  const visualDocs=[...guide.art.keys()].map(id=>{
+    const v=guide.visual(id)
+    return {key:id,strong:[v.name,v.group,v.tags,v.site?.category,v.site?.tags].join(' '),text:[v.tip,id].join(' ')}
+  })
+  const visualMatches=value=>value.trim()?matcher.rank(value,visualDocs).map(r=>r.key):[...guide.art.keys()]
   function visualFilter(value){
-    const test=search(value)
-    return id=>{
-      const v=guide.visual(id)
-      return test([v.name,v.group,v.tip,v.tags,v.site?.category,v.site?.tags,id].join(' '))
-    }
+    const found=new Set(visualMatches(value))
+    return id=>found.has(id)
   }
+  const refDocs=new Map(guide.library.map(d=>[d,{key:d,
+    strong:[d.name,d.project,d.format,guide.formats[d.format],d.tags].join(' '),
+    text:[d.why,d.theme,d.method,...d.beats.flatMap(b=>[b.title,b.body,b.role])].join(' ')}]))
   let toastTimer, active, current, tab, mode, refs, cursor,playing=false,first,run,stamp=0,hover=0
   function flash(s){
     $('toast').textContent=s
@@ -264,16 +265,18 @@ const desk=(()=>{
     const web=mode==='website'
     $('open-reel').hidden=!web&&mode!=='video'
     webView.filter(web)
-    const test=search($('search').value)
-    const matchedVisual=visualFilter($('search').value)
-    refs=guide.library.filter(d=>(mode==='all'||d.format===mode)&&(!web||webView.includes(d.site)) && test([d.name,d.why,d.tags,d.theme,d.project,d.method,guide.formats[d.format],
-      ...d.beats.flatMap(b=>[b.title,b.body,b.role])].join(' ')))
+    if(!web)$('search').placeholder='Try “landing page for a cafe”'
+    const words=$('search').value.trim()
+    const visuals=tab==='sequences'?[]:visualMatches(words),found=new Set(visuals)
+    const matchedVisual=id=>found.has(id)
+    refs=guide.library.filter(d=>(mode==='all'||d.format===mode)&&(!web||webView.includes(d.site)))
+    if(words)refs=matcher.rank(words,refs.map(d=>refDocs.get(d))).map(r=>r.key)
     const matches=[]
     const showPlan=d=>matches.push(card(d,true))
     const showArt=id=>matches.push(card(item(id),false))
     if(tab==='sequences')refs.forEach(showPlan)
     if(tab==='visuals'){
-      const images=web?webView.screens:[...guide.art.keys()].filter(matchedVisual)
+      const images=web?webView.screens:visuals
       images.forEach(showArt)
     }
     if(tab==='saved'){
@@ -288,6 +291,13 @@ const desk=(()=>{
     for(const b of $('formats').children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
     for(const t of ['sequences','visuals','saved'])$(t).setAttribute('aria-pressed',String(tab===t))
     $('gallery').replaceChildren(...matches)
+    const top=tab==='sequences'&&words?refs.slice(0,3):[]
+    $('match-bar').hidden=!top.length
+    if(top.length){
+      $('match-title').textContent='Best matches for “'+words+'”'
+      $('copy-matches').replaceChildren(svg('copy'),top.length>1?'Copy top '+top.length+' for your AI':'Copy top match for your AI')
+      $('copy-matches').onclick=()=>copy(files.shortlist(words,top),'Brief and references copied. Paste them into your AI')
+    }
     $('shortlist').hidden=tab!=='saved'||(!web&&!pick.images.length&&!pick.recipes.length)
     if(tab==='saved'){
       const {images,recipes}=selection

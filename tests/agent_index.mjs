@@ -1,0 +1,115 @@
+// Writes catalog.json and llms.txt from the scripts that draw the library page,
+// so an AI agent reads the same references a visitor sees.
+//   node tests/agent_index.mjs           rebuild both files
+//   node tests/agent_index.mjs --check   exit 1 if either file is out of date
+import fs from 'node:fs'
+import path from 'node:path'
+import vm from 'node:vm'
+import {fileURLToPath} from 'node:url'
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
+const site='https://yoloizaac.github.io/no-more-slop/'
+const make=site+'make/'
+
+// Anything a drawing script touches while loading answers with this stand-in.
+const blank=new Proxy(function(){},{
+  get:(_,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:k==='then'?undefined:blank,
+  apply:()=>blank,construct:()=>blank,set:()=>true
+})
+const page={console,URL,URLSearchParams,structuredClone,performance,setTimeout,clearTimeout,TextEncoder,TextDecoder,
+  document:blank,navigator:blank,Image:blank,Path2D:blank,OffscreenCanvas:blank,matchMedia:()=>blank,
+  localStorage:{getItem:()=>null,setItem(){},removeItem(){}},
+  location:{search:'',hash:'',pathname:'/',href:make},history:{},
+  addEventListener(){},requestAnimationFrame(){},cancelAnimationFrame(){},fetch:()=>new Promise(()=>{})}
+page.window=page.self=page.globalThis=page
+vm.createContext(page)
+const html=fs.readFileSync(path.join(root,'make/index.html'),'utf8')
+const scripts=[...html.matchAll(/<script\b[^>]*\bsrc="([^"?]+)/g)].map(m=>m[1])
+const last=scripts.indexOf('catalog.js')
+if(last<0)throw Error('make/index.html no longer loads catalog.js')
+for(const src of scripts.slice(0,last+1)){
+  const file=path.join(root,'make',src)
+  vm.runInContext(fs.readFileSync(file,'utf8'),page,{filename:file})
+}
+const {guide,siteKit,posterKit,fieldGuide}=vm.runInContext('({guide,siteKit,posterKit,fieldGuide})',page)
+
+const missing=[]
+function picture(relative){
+  if(!relative)return
+  const url=new URL(relative,make)
+  const file=decodeURIComponent(url.href.slice(site.length).split(/[?#]/)[0])
+  if(!url.href.startsWith(site)||!fs.existsSync(path.join(root,file)))missing.push(relative)
+  return url.href
+}
+const words=text=>[...new Set(text.toLowerCase().split(/[\s,/]+/).filter(Boolean))]
+const beatImage=id=>{
+  const v=guide.visual(id)
+  return picture(v?.custom?'posters/'+v.custom+'.webp':v?.image)
+}
+function cover(d){
+  if(d.site)return siteKit.url(d.site,0)
+  if(d.film||d.field!=null)return guide.visual(d.hero).image
+  return 'posters/'+d.id+'.webp'
+}
+const references=guide.library.map(d=>{
+  const [,background,text,accent,font]=guide.themes[d.theme]
+  const palette=d.site?{background:d.site.palette[0],text:d.site.palette[1],accent:d.site.palette[2],colours:[...d.site.palette]}:
+    {background,text,accent}
+  return {id:d.id,format:d.format,formatName:guide.formats[d.format],name:d.name,why:d.why,method:d.method,
+    tags:words(d.site?['website',d.site.category,d.site.tags].join(' '):d.tags),
+    palette,type:d.site?d.site.type:font,
+    url:make+'?'+(d.field!=null?new URLSearchParams(fieldGuide.params(d.field)):'ref='+encodeURIComponent(d.id)),
+    image:picture(cover(d)),
+    beats:d.beats.map(b=>({seconds:Math.round(b.seconds*100)/100,role:b.role,title:b.title,layout:guide.kinds[b.layout],
+      cue:b.cue,image:b.layout==='type'?undefined:beatImage(b.art)}))}
+})
+const posters=posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.name,series:s.name,why:d.why,
+  url:make+'?for=poster&poster='+encodeURIComponent(d.id),image:picture(posterKit.thumb(d)),colours:[...d.colours]})))
+if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
+
+const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
+  'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.'
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters},null,1)+'\n'
+
+const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
+const moving=[
+  ['Motion studio','motion/studio/','Five moving slides to edit and export: Fox & Owl, Still Points, Ticket Office, Selvedge and Full Circle.'],
+  ['Cloth','motion/cloth/','One-page website for a wool mill.'],
+  ['Plate','motion/plate/','One-page website for a studio that tunes rooms and speakers.'],
+  ['Poster','motion/poster/','One-page website for a street market.'],
+  ['Record','motion/record/','One-page website with a vinyl record visitors can drag.'],
+  ['Site studio','motion/site/','Edit any of the four websites and download it as a single HTML file.']
+]
+const llms=[
+  '# No More Slop','',
+  '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
+  'How to use this library when you design something:','',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference.',
+  '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
+  '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
+  '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.',
+  '5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.',
+  '6. A brand guide or a specific brief takes priority over anything here.','',
+  ...Object.entries(guide.formats).flatMap(([id,name])=>['## '+name,'',
+    ...references.filter(r=>r.format===id).map(r=>line(r.name,r.url,r.why)),'']),
+  ...posterKit.series.flatMap(s=>['## Posters: '+s.name,'',s.about,'',
+    ...posters.filter(p=>p.series===s.name).map(p=>line(p.name,p.url,p.why)),'']),
+  '## Nine moving designs','',
+  'See all nine in the [gallery]('+site+'motion/).','',
+  ...moving.map(([name,url,note])=>line(name,site+url,note)),''
+].join('\n')
+
+const outputs={'catalog.json':catalog,'llms.txt':llms}
+const read=file=>fs.existsSync(file)?fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'):null
+if(process.argv.includes('--check')){
+  const stale=Object.keys(outputs).filter(name=>read(path.join(root,name))!==outputs[name])
+  if(stale.length){console.error('Out of date: '+stale.join(', ')+'. Run node tests/agent_index.mjs');process.exit(1)}
+  console.log('catalog.json and llms.txt match the library')
+}else{
+  for(const [name,text] of Object.entries(outputs)){
+    fs.writeFileSync(path.join(root,name),text)
+    console.log(name,Buffer.byteLength(text)+' bytes')
+  }
+  const counts=Object.keys(guide.formats).map(f=>f+' '+references.filter(r=>r.format===f).length)
+  console.log(references.length+' references ('+counts.join(', ')+'), '+posters.length+' posters')
+}
