@@ -41,7 +41,7 @@ def check_import(page, folder):
     draft = page.evaluate('project.draft')
     assert draft['ref'] == 'pip' and draft['format'] == 'vertical'
     assert draft['theme'] == 'web-pip' and el('#theme').input_value() == 'web-pip'
-    assert el('#theme optgroup option').count() == 20
+    assert el('#theme optgroup option').count() == 24
     assert draft['beats'][0]['photo'] == swapped
     assert page.evaluate("stage.slide(project.draft.beats[0], project.draft).paper") == '#ffbfd1'
     assert page.evaluate("files.prompt(project.draft).includes('#ffbfd1')")

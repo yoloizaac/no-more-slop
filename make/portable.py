@@ -38,7 +38,7 @@ def images():
         yield film+'.mp4', uri(HERE/(film+'.mp4'), 'video/mp4')
     # Website downloads embed their own fonts and licence so they work on their own.
     yield '../shared/fonts/OFL.txt', read(FONTS/'OFL.txt')
-    for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800','shrikhand-400','archivo-extra-condensed-900','courier-prime-700','bodoni-moda-850']:
+    for name in ['geist-var','geist-mono-var','bs-stencil-var','alegreya-sans-800','shrikhand-400','archivo-extra-condensed-900','courier-prime-700','bodoni-moda-850','bodoni-moda-400','alegreya-sans-500','archivo-condensed-850','courier-prime-400']:
         yield '../shared/fonts/'+name+'.woff2', uri(FONTS/(name+'.woff2'), 'font/woff2')
 
 

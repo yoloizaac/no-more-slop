@@ -1,7 +1,7 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
  "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here.",
- "count": 43,
+ "count": 47,
  "references": [
   {
    "id": "fix",
@@ -2815,6 +2815,302 @@
      "layout": "Full image",
      "cue": "Ask for three short answers. Count words up to a limit and say when it is enough.",
      "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-chair-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "tray",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Juno Abara",
+   "why": "Let people turn through your work with an object they already know. A full tray shows how much there is before anyone opens a project.",
+   "method": "Put one real object in the room and make it the menu. Let the work light the room, so every project changes the colour of everything around it. Keep the words short and leave them outside the picture.",
+   "tags": [
+    "website",
+    "portfolio",
+    "designer",
+    "art",
+    "director",
+    "illustrator",
+    "photographer",
+    "studio",
+    "freelance",
+    "creative",
+    "work",
+    "projects",
+    "case",
+    "study",
+    "personal",
+    "slides",
+    "projector",
+    "carousel",
+    "tray",
+    "dark",
+    "room",
+    "cinematic",
+    "3d",
+    "light",
+    "table",
+    "loupe",
+    "contact",
+    "form",
+    "resume"
+   ],
+   "palette": {
+    "background": "#0a0c12",
+    "text": "#eef1f6",
+    "accent": "#ffb03a",
+    "colours": [
+     "#0a0c12",
+     "#eef1f6",
+     "#ffb03a"
+    ]
+   },
+   "type": "Bodoni Moda and Courier Prime",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=tray",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tray-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The tray",
+     "layout": "Full image",
+     "cue": "Turn the tray to change the picture. The whole room takes on the colours of the work.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tray-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "The light table",
+     "layout": "Full image",
+     "cue": "Lay everything out at once. Give people a loupe for the details and one button to go back to the big picture.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tray-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "The blank slide",
+     "layout": "Full image",
+     "cue": "Make the contact form part of the show. The words appear on the wall while someone types them.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tray-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Ines and Obi",
+   "why": "Give people something to open. A card you unfold yourself feels like it was sent to you.",
+   "method": "Stand flat paper pieces on a floor sheet and let the lid pull them up. Use one light for everything, then let the visitor drag that light from the afternoon to midnight. The slider is the schedule, so reading the plan and playing with the card are the same thing.",
+   "tags": [
+    "website",
+    "wedding",
+    "invitation",
+    "invite",
+    "marriage",
+    "couple",
+    "party",
+    "celebration",
+    "event",
+    "rsvp",
+    "reply",
+    "schedule",
+    "day",
+    "map",
+    "travel",
+    "paper",
+    "pop-up",
+    "card",
+    "craft",
+    "cutout",
+    "shadow",
+    "lantern",
+    "garden",
+    "summer",
+    "names"
+   ],
+   "palette": {
+    "background": "#ff5a47",
+    "text": "#3b1046",
+    "accent": "#ffd61c",
+    "colours": [
+     "#ff5a47",
+     "#3b1046",
+     "#ffd61c"
+    ]
+   },
+   "type": "Big Shoulders Stencil and Alegreya Sans",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=card",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-card-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The day",
+     "layout": "Full image",
+     "cue": "Open the card, then drag the sun. Shadows, sky and lanterns follow the hour and one sentence says what happens.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-card-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Getting there",
+     "layout": "Full image",
+     "cue": "Unfold a paper map. Pick train, boat or car and the route draws itself with the times next to it.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-card-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Reply",
+     "layout": "Full image",
+     "cue": "Write your own place card and pick a plate. After the reply the card stands on the long table.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-card-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "corvid",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Corvid",
+   "why": "Give the visitor the light, not a slideshow. A dark shape makes them look for the lines themselves.",
+   "method": "Start with a black car in a black room and one bar of light. Paint the name on the wall behind it, so the same bar lights both. Then use that light to judge the paint, and let the headlamps find the figures on road signs.",
+   "tags": [
+    "website",
+    "cars",
+    "car",
+    "automotive",
+    "vehicle",
+    "motor",
+    "electric",
+    "coupe",
+    "launch",
+    "reveal",
+    "configurator",
+    "paint",
+    "colour",
+    "studio",
+    "light",
+    "reflection",
+    "3d",
+    "webgl",
+    "dark",
+    "night",
+    "road",
+    "test",
+    "drive",
+    "dealer",
+    "showroom",
+    "motorbike"
+   ],
+   "palette": {
+    "background": "#0a0a0b",
+    "text": "#f1f0ec",
+    "accent": "#e8281c",
+    "colours": [
+     "#0a0a0b",
+     "#f1f0ec",
+     "#e8281c"
+    ]
+   },
+   "type": "Archivo Condensed and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=corvid",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-corvid-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The light",
+     "layout": "Full image",
+     "cue": "Move one bar of light over the car. Turn the car to see the rear, the side or the front.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-corvid-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "Paint",
+     "layout": "Full image",
+     "cue": "Change the colour under the same light. Write its name on the wall and keep the price next to the choice.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-corvid-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Night road",
+     "layout": "Full image",
+     "cue": "Put each figure on the road sign people already know for it. Let the headlamps show them one at a time.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-corvid-3.webp"
+    }
+   ]
+  },
+  {
+   "id": "nobody",
+   "format": "website",
+   "formatName": "Website design",
+   "name": "Nobody",
+   "why": "Show clothes in motion. A walk tells you more about a coat than a flat picture does.",
+   "method": "Keep one figure in the middle and move the world past it. Give each word of the headline its own colour and its own outfit. Let the outfit change exactly at the colour line, so a visitor can stop halfway and compare two looks.",
+   "tags": [
+    "website",
+    "fashion",
+    "clothing",
+    "clothes",
+    "apparel",
+    "lookbook",
+    "runway",
+    "coat",
+    "outfit",
+    "style",
+    "shop",
+    "boutique",
+    "label",
+    "brand",
+    "streetwear",
+    "model",
+    "walk",
+    "scroll",
+    "character",
+    "portfolio"
+   ],
+   "palette": {
+    "background": "#dfe4df",
+    "text": "#17181c",
+    "accent": "#e2330d",
+    "colours": [
+     "#dfe4df",
+     "#17181c",
+     "#e2330d"
+    ]
+   },
+   "type": "Archivo Condensed and Geist",
+   "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=nobody",
+   "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-nobody-1.webp",
+   "beats": [
+    {
+     "seconds": 4,
+     "role": "Page 1",
+     "title": "The walk",
+     "layout": "Full image",
+     "cue": "Move the world, not the model. Walk, run or stop, and change the outfit at the colour line.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-nobody-1.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 2",
+     "title": "One look",
+     "layout": "Full image",
+     "cue": "Take pieces off and change their colours on the figure. Keep the total next to it.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-nobody-2.webp"
+    },
+    {
+     "seconds": 4,
+     "role": "Page 3",
+     "title": "Length",
+     "layout": "Full image",
+     "cue": "Ask for a height and mark the hip, knee and ankle on the drawing. Say where the hem ends in a sentence.",
+     "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-nobody-3.webp"
     }
    ]
   }

@@ -17,9 +17,9 @@ mimetypes.add_type('font/woff2', '.woff2')
 
 def check_gallery(page):
     cards = page.locator('#gallery .card')
-    assert cards.count() == 43
+    assert cards.count() == 47
     labels = cards.locator('.purpose').all_text_contents()
-    assert len(labels) == 43
+    assert len(labels) == 47
     assert set(labels) == {'PowerPoint', 'Hackathon demo', 'Explainer', 'Product launch', 'Short video', 'Website design'}
     link = page.locator('.card a[href*="ref=night"]').first
     link.scroll_into_view_if_needed()

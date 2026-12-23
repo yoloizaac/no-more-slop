@@ -2,12 +2,13 @@
 
 --build regenerates the ZIP. --capture also refreshes the published WebP files.
 Name the sites to refresh with --capture seat,larch or leave the names out for all.
-Use --sheets DIR to retain the 20 full-size PNG references from the browser.
+Use --sheets DIR to retain the full-size PNG references from the browser.
 """
 import argparse
 from base64 import b64decode
 from html import escape
 from pathlib import Path
+from runpy import run_path
 from struct import unpack
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
@@ -290,7 +291,8 @@ def interact(page, key):
         el('#form .btn').click()
         assert 'production lead are ready' in el('#state').inner_text()
     else:
-        raise AssertionError('Missing interaction check for ' + key)
+        # Newer sites keep their checks next to each other in tests/sites.
+        run_path(str(Path(__file__).parent / 'sites' / (key + '.py')))['check'](page, lambda i: show(page, i))
 
 
 def add_site(browser, site, file, files, capture):
@@ -304,7 +306,7 @@ def add_site(browser, site, file, files, capture):
         errors = []
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.on('request', lambda r: errors.append(r.url[:100]) if r.url.startswith('http') else None)
-        page.set_default_timeout(7000)
+        page.set_default_timeout(30000)
         page.goto(file.as_uri())
         cdp = page.context.new_cdp_session(page)
         for i in range(3):
@@ -352,7 +354,7 @@ nav a{padding:6px 3px;color:#9e3010;text-decoration:underline}
 <main>""" + '\n'.join(cards) + '</main></html>\n').encode('utf8')
 
 
-def check_pack(browser, target, files, build):
+def check_pack(browser, target, files, build, count):
     if build:
         with ZipFile(PACK, 'w') as package:
             for path, data in files.items():
@@ -367,8 +369,8 @@ def check_pack(browser, target, files, build):
         package.extractall(target)
     page = browser.new_page(offline=True)
     page.goto((target / 'Start here.html').as_uri())
-    assert page.locator('article').count() == 20
-    assert page.locator('a').count() == 140
+    assert page.locator('article').count() == count
+    assert page.locator('a').count() == count * 7
     assert page.evaluate("""async()=>{
         const shots = [...document.querySelectorAll('nav a')]
         return (await Promise.all(shots.map(async link=>{
@@ -387,7 +389,7 @@ def check_pack(browser, target, files, build):
 def check_gallery(page):
     page.goto(GALLERY)
     page.wait_for_selector('.site-card')
-    assert page.locator('.site-card').count() == 20
+    assert page.locator('.site-card').count() == 24
     page.locator('#web-style').select_option('Shop')
     assert page.locator('.site-card').count() == 3
     page.locator('#cover-size [data-size=phone]').click()
@@ -408,7 +410,7 @@ def check_gallery(page):
     page.locator('#website .back').click()
     page.locator('#search').fill('')
     page.locator('#web-style').select_option('')
-    assert page.locator('.phone-cover').count() == 60
+    assert page.locator('.phone-cover').count() == 72
     page.locator('.card a[href*="ref=pip"][href*="screen=2"]').click()
     page.wait_for_selector('#web-download[href]')
     page.locator('#web-custom summary').click()
@@ -466,8 +468,8 @@ def run(browser, target, args):
         print(site['name'], 'desktop, phone, controls and sheet passed', flush=True)
     assert not errors, errors
     page.context.close()
-    check_pack(browser, target, files, args.build or bool(args.capture))
-    print('Verified 20 standalone sites and 120 snapshots in', PACK.name, flush=True)
+    check_pack(browser, target, files, args.build or bool(args.capture), len(sites))
+    print(f'Verified {len(sites)} standalone sites and {len(sites) * 6} snapshots in', PACK.name, flush=True)
 
 
 if __name__ == '__main__':

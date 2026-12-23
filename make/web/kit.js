@@ -19,22 +19,45 @@ const siteKit=(()=>{
     'wave-3':["web/images/wave-3.jpg","Katsushika Hokusai","https://www.metmuseum.org/art/collection/search/36491"],
     'watch':["../films/aphelion/shot-1.webp"],
     'dial':["../films/aphelion/shot-2.webp"],
+    'corvid-light':["web/images/corvid-light.webp"],
+    'corvid-paint':["web/images/corvid-paint.webp"],
+    'corvid-road':["web/images/corvid-road.webp"],
+    'fifty-parts':["web/images/fifty-parts.webp"],
+    'fifty-face':["web/images/fifty-face.webp"],
+    'fifty-glow':["web/images/fifty-glow.webp"],
+    'clack-parts':["web/images/clack-parts.webp"],
+    'late-day':["web/images/late-day.webp"],
+    'late-lid':["web/images/late-lid.webp"],
+    'late-burn':["web/images/late-burn.webp"],
     'jelly':["../films/soundings/shot-7.webp"],
     'shoal':["../films/soundings/shot-8.webp"],
     'shafts':["../films/soundings/shot-4.webp"],
     'bird':["../stills/current/pack-gallery/67.webp"],
     'crane':["../stills/current/pack-gallery/72.webp"],
-    'music':["../stills/current/pack-gallery/70.webp"]
+    'music':["../stills/current/pack-gallery/70.webp"],
+    'tray-base':["web/images/tray-base.webp"],
+    'tray-bounce':["web/images/tray-bounce.webp"],
+    'tray-mask':["web/images/tray-mask.webp"],
+    'eyes':["../stills/current/pack-gallery/68.webp"],
+    'cards':["../stills/current/pack-gallery/69.webp"],
+    'cove':["../stills/current/pack-gallery/61.webp"],
+    'studio':["../stills/current/pack-gallery/57.webp"],
+    'folded':["../stills/current/pack-gallery/04.webp"],
   }
   const fonts={
     sans:['geist-var','Geist','100 900'],
     mono:['geist-mono-var','Geist Mono','100 900'],
     display:['bs-stencil-var','BS Stencil','100 900'],
     soft:['alegreya-sans-800','Alegreya Sans','800'],
+    warm:['alegreya-sans-500','Alegreya Sans','500'],
     fat:['shrikhand-400','Shrikhand','400'],
     tall:['archivo-extra-condensed-900','Archivo Tall','900'],
+    plate:['archivo-condensed-850','Archivo Condensed','850'],
     slip:['courier-prime-700','Courier Prime','700'],
-    grocer:['bodoni-moda-850','Bodoni Fat','850']
+    typed:['courier-prime-400','Courier Prime','400'],
+    grocer:['bodoni-moda-850','Bodoni Fat','850'],
+    tech:['chakra-petch-700','Chakra Petch','700'],
+    gothic:['grenze-gotisch-800','Grenze Gotisch','800']
   }
   const base=`
 *{box-sizing:border-box}
