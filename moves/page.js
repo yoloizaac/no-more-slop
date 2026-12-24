@@ -11,7 +11,7 @@
     return `<div class="${name.slice(1)}">\n${m.html}\n</div>\n\n<style>\n${name}{${vars}}\n${m.css}\n@media(prefers-reduced-motion:reduce){${name} *,${name} *:before,${name} *:after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}}\n</style>`+
       (m.js?`\n\n<script>\n(root=>{\nconst $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)]\n${m.js}\n})(document.querySelector('${name}'))\n<\/script>`:'')+'\n'
   }
-  const prompt=m=>`Add this move to my project: ${m.name}.\n\nUse it to: ${m.use}\nKeep this detail: ${m.see}\n\nMatch my own colours, type and components. Keep the keyboard, screen reader and reduced motion behaviour. Do not add a library for it. Here is a working example:\n\n${code(m)}`
+  const prompt=m=>`Add this move to my project: ${m.name}.\n\nUse it to: ${m.use}\nKeep this detail: ${m.see}\n${m.touch?`On a touch screen: ${m.touch}\n`:''}\nMatch my own colours, type and components. Keep the keyboard, screen reader and reduced motion behaviour. Do not add a library for it. Here is a working example:\n\n${code(m)}`
 
   // The label changes and the button keeps its width, so nothing beside it moves.
   async function copy(button,text,done){
@@ -41,8 +41,8 @@
     const again=e('button',{textContent:'Play',onclick(){mount(stage,m);live.get(m.id)()}}),
       get=e('button',{textContent:'Copy code',onclick(){copy(get,code(m),'Code copied')}}),
       ask=e('button',{textContent:'Copy prompt',onclick(){copy(ask,prompt(m),'Prompt copied')}})
-    const box=e('article',{id:m.id},stage,e('h3',{},e('a',{href:'#'+m.id,textContent:m.name})),e('p',{className:'use',textContent:m.use}),e('p',{textContent:m.see}),e('div',{className:'do'},again,get,ask))
-    box.words=[m.name,m.use,m.see,label[m.group][1]].join(' ').toLowerCase()
+    const box=e('article',{id:m.id},stage,e('h3',{},e('a',{href:'#'+m.id,textContent:m.name})),e('p',{className:'use',textContent:m.use}),e('p',{textContent:m.see}),...m.touch?[e('p',{className:'touch'},e('b',{textContent:'Touch: '}),m.touch)]:[],e('div',{className:'do'},again,get,ask))
+    box.words=[m.name,m.use,m.see,m.touch,label[m.group][1]].join(' ').toLowerCase()
     near.observe(stage)
     return box
   }

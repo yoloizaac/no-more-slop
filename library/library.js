@@ -125,11 +125,14 @@
     for (const {isIntersecting, target} of list) if (isIntersecting) { near.unobserve(target); (target.dataset.move ? play : explain)(target) }
   }, {rootMargin:'200px'})
   async function play(stage) {
-    examples ??= Promise.all(['tap','change','headline','around','fields'].map(f => fetch('moves/' + f + '.js').then(r => r.text())))
+    examples ??= Promise.all(['tap','change','headline','around','fields','point'].map(f => fetch('moves/' + f + '.js').then(r => r.text())))
       .then(files => new Function(files.join('\n') + '\nreturn moves')())
     const move = (await examples).find(m => m.id === stage.dataset.move)
+    // Pointer moves fill their whole card. The others sit in the middle, a little smaller.
+    const fill = move.group === 'point'
+    if (fill) Object.assign(stage.style, {zoom:1, placeContent:'stretch'})
     const root = stage.attachShadow({mode:'open'}), one = s => root.querySelector(s), all = s => [...root.querySelectorAll(s)]
-    root.innerHTML = '<style>:host{--ink:#14284f;--font:Geist,system-ui,sans-serif;--out:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.3,1.6,.5,1)}[hidden]{display:none!important}' + move.css + '</style>' + move.html
+    root.innerHTML = '<style>:host{--ink:#14284f;--font:Geist,system-ui,sans-serif;--out:cubic-bezier(.2,.9,.25,1);--spring:cubic-bezier(.3,1.6,.5,1)}[hidden]{display:none!important}' + move.css + (fill ? '.scene{height:100%}' : '') + '</style>' + move.html
     new Function('root','$','$$',move.js)(root,one,all)
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
     const go = () => move.play?.({root, $:one, $$:all})

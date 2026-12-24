@@ -169,7 +169,7 @@ One weather app drawn in 19 styles, all showing the same facts. Open one for its
 
 ## Small animations
 
-58 small animations for buttons, waits, menus, forms, headlines and switches. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.
+70 small animations for buttons, waits, menus, forms, headlines, switches and pointers. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.
 
 ### Answer a tap
 
@@ -268,6 +268,23 @@ Both ends should be readable without colour. Keep the switch quick and let the s
 - [Egg that hatches](https://yoloizaac.github.io/no-more-slop/moves/#egg): Publish a draft. The egg rolls, stops, waits a beat and only then cracks. The wait is the joke.
 - [Cat on a cushion](https://yoloizaac.github.io/no-more-slop/moves/#cat): Wake a device or set yourself as away. One eye opens before the other. The tail starts last.
 - [Zip that opens](https://yoloizaac.github.io/no-more-slop/moves/#zip): Show the details of a price or a plan. The two sides part behind the slider, never ahead of it.
+
+### Pointer
+
+A mouse can hover and a finger cannot. Each card says what happens on a touch screen, or that the move is for desktop only.
+
+- [Magnifier](https://yoloizaac.github.io/no-more-slop/moves/#magnifier): Read the small print on a map, a plan or a product photo. The lens draws the map again at a larger size, so the letters stay sharp. Touch: Drag the lens. It sits above the finger, so the hand never covers what you are reading.
+- [Spotlight](https://yoloizaac.github.io/no-more-slop/moves/#spotlight): Let people look around a picture and find things. The eyes stay visible in the dark. They give people a reason to move the light. Touch: Tap to move the light, or drag it sideways. It stays where you leave it.
+- [Invert circle](https://yoloizaac.github.io/no-more-slop/moves/#invert): Give one headline or link a strong hover. The circle is small over empty space and opens over the words, so it also says what can be pressed. Touch: Tap the words and the circle opens under the finger. It stays there after you let go.
+- [Crosshair](https://yoloizaac.github.io/no-more-slop/moves/#crosshair): Read exact values from a chart. The lines jump from hour to hour, and the reading stays in one place so it is easy to follow. Touch: Drag sideways anywhere on the chart. The reading is at the top, clear of the finger.
+- [Magnetic](https://yoloizaac.github.io/no-more-slop/moves/#magnetic): Draw the eye to the one main button on a page. Only the drawing moves. The area you can press stays put, so the button never runs from a click. Touch: Desktop only. A finger gets a normal button.
+- [Snap to button](https://yoloizaac.github.io/no-more-slop/moves/#snap): Make a small toolbar easier to aim at. The pointer turns into the shape of the button. When the mouse leaves, it goes back to the tool in use. Touch: Tap a tool and the shape slides over to it. The keyboard does the same.
+- [View label](https://yoloizaac.github.io/no-more-slop/moves/#label): Say what a click will do on a picture. The word names the action, so a film says Play and an open picture says Close. Touch: There is no pointer to follow, so the label sits in the corner of every picture.
+- [Hold to fill](https://yoloizaac.github.io/no-more-slop/moves/#holdfill): Turn a full-screen picture or story without showing a button. The ring fills around the pointer and the new scene opens from that same spot. Touch: Press and hold anywhere. The ring is wider than a fingertip, so you can see it fill.
+- [Drag select](https://yoloizaac.github.io/no-more-slop/moves/#marquee): Choose several days, photos or files at once. Days light up while the box grows, and touching a corner is enough. Nobody has to wrap a day completely. Touch: Tap days one by one, or start sideways to draw the box. An upward swipe still scrolls the page.
+- [Rubber band](https://yoloizaac.github.io/no-more-slop/moves/#band): Pull down to check for something new. Each extra pull gives a little less, so the hand feels the end before it gets there. Touch: Works the same. Pull the ball with a finger.
+- [Compass field](https://yoloizaac.github.io/no-more-slop/moves/#compass): Fill an empty page, such as a missing page, and still show the way out. The needles follow you, then swing back to the button. Each one takes the short way round. Touch: Touch the field and the needles turn to your finger. Let go and they point home again.
+- [Repel dots](https://yoloizaac.github.io/no-more-slop/moves/#repel): Give a waiting page or a short word something to play with. Dots jump away fast and come back slowly. The word is always readable again when you stop. Touch: Press or drag sideways and the dots make room for your finger. They return when you lift it.
 
 ## Nine moving designs
 

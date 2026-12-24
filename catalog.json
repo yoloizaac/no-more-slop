@@ -4515,6 +4515,126 @@
    "detail": "The two sides part behind the slider, never ahead of it.",
    "url": "https://yoloizaac.github.io/no-more-slop/moves/#zip",
    "colour": "#14284f"
+  },
+  {
+   "id": "magnifier",
+   "name": "Magnifier",
+   "group": "Pointer",
+   "use": "Read the small print on a map, a plan or a product photo.",
+   "detail": "The lens draws the map again at a larger size, so the letters stay sharp.",
+   "touch": "Drag the lens. It sits above the finger, so the hand never covers what you are reading.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#magnifier",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "spotlight",
+   "name": "Spotlight",
+   "group": "Pointer",
+   "use": "Let people look around a picture and find things.",
+   "detail": "The eyes stay visible in the dark. They give people a reason to move the light.",
+   "touch": "Tap to move the light, or drag it sideways. It stays where you leave it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#spotlight",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "invert",
+   "name": "Invert circle",
+   "group": "Pointer",
+   "use": "Give one headline or link a strong hover.",
+   "detail": "The circle is small over empty space and opens over the words, so it also says what can be pressed.",
+   "touch": "Tap the words and the circle opens under the finger. It stays there after you let go.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#invert",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "crosshair",
+   "name": "Crosshair",
+   "group": "Pointer",
+   "use": "Read exact values from a chart.",
+   "detail": "The lines jump from hour to hour, and the reading stays in one place so it is easy to follow.",
+   "touch": "Drag sideways anywhere on the chart. The reading is at the top, clear of the finger.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#crosshair",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "magnetic",
+   "name": "Magnetic",
+   "group": "Pointer",
+   "use": "Draw the eye to the one main button on a page.",
+   "detail": "Only the drawing moves. The area you can press stays put, so the button never runs from a click.",
+   "touch": "Desktop only. A finger gets a normal button.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#magnetic",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "snap",
+   "name": "Snap to button",
+   "group": "Pointer",
+   "use": "Make a small toolbar easier to aim at.",
+   "detail": "The pointer turns into the shape of the button. When the mouse leaves, it goes back to the tool in use.",
+   "touch": "Tap a tool and the shape slides over to it. The keyboard does the same.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#snap",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "label",
+   "name": "View label",
+   "group": "Pointer",
+   "use": "Say what a click will do on a picture.",
+   "detail": "The word names the action, so a film says Play and an open picture says Close.",
+   "touch": "There is no pointer to follow, so the label sits in the corner of every picture.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#label",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "holdfill",
+   "name": "Hold to fill",
+   "group": "Pointer",
+   "use": "Turn a full-screen picture or story without showing a button.",
+   "detail": "The ring fills around the pointer and the new scene opens from that same spot.",
+   "touch": "Press and hold anywhere. The ring is wider than a fingertip, so you can see it fill.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#holdfill",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "marquee",
+   "name": "Drag select",
+   "group": "Pointer",
+   "use": "Choose several days, photos or files at once.",
+   "detail": "Days light up while the box grows, and touching a corner is enough. Nobody has to wrap a day completely.",
+   "touch": "Tap days one by one, or start sideways to draw the box. An upward swipe still scrolls the page.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#marquee",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "band",
+   "name": "Rubber band",
+   "group": "Pointer",
+   "use": "Pull down to check for something new.",
+   "detail": "Each extra pull gives a little less, so the hand feels the end before it gets there.",
+   "touch": "Works the same. Pull the ball with a finger.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#band",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "compass",
+   "name": "Compass field",
+   "group": "Pointer",
+   "use": "Fill an empty page, such as a missing page, and still show the way out.",
+   "detail": "The needles follow you, then swing back to the button. Each one takes the short way round.",
+   "touch": "Touch the field and the needles turn to your finger. Let go and they point home again.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#compass",
+   "colour": "#8fd3ff"
+  },
+  {
+   "id": "repel",
+   "name": "Repel dots",
+   "group": "Pointer",
+   "use": "Give a waiting page or a short word something to play with.",
+   "detail": "Dots jump away fast and come back slowly. The word is always readable again when you stop.",
+   "touch": "Press or drag sideways and the dots make room for your finger. They return when you lift it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/moves/#repel",
+   "colour": "#8fd3ff"
   }
  ],
  "templates": [

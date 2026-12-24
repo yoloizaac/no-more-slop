@@ -73,7 +73,7 @@ const howToUse='Choose up to three references that fit the brief and open their 
   'Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it.'
 
 const motion=vm.createContext({window:{},console})
-const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
+const small=vm.runInContext(['tap','change','headline','around','fields','point'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
 const {terms,termGroups}=vm.runInContext(fs.readFileSync(path.join(root,'terms/words.js'),'utf8')+'\n;({terms,termGroups})',vm.createContext({}))
 const {signs,signGroups,signFaults}=vm.runInContext(fs.readFileSync(path.join(root,'signs/words.js'),'utf8')+'\n;({signs,signGroups,signFaults})',vm.createContext({}))
@@ -90,7 +90,7 @@ const moving=[
   ['Site studio','motion/site/','Edit any of the four websites and download it as a single HTML file.','card']
 ]
 const styles=looks.map(s=>({id:s.id,name:s.name,when:s.when,rules:[...s.rules],avoid:s.ruin,type:s.type,url:site+'styles/#'+s.id,image:picture('../styles/shots/'+s.id+'.webp')}))
-const moves=small.moves.map(m=>{const [,group,colour]=small.groups.find(g=>g[0]===m.group);return {id:m.id,name:m.name,group,use:m.use,detail:m.see,url:site+'moves/#'+m.id,colour}})
+const moves=small.moves.map(m=>{const [,group,colour]=small.groups.find(g=>g[0]===m.group);return {id:m.id,name:m.name,group,use:m.use,detail:m.see,touch:m.touch,url:site+'moves/#'+m.id,colour}})
 const templates=moving.map(([name,url,why,clip])=>({name,why,format:name==='Motion studio'?'slides':'website',url:site+url,image:picture('../motion/clips/'+clip+'.jpg')}))
 const films=[['Change','change/','One question breaks into a dozen objects. Four cuts, 20 seconds.','change/shot-2.webp'],
   ['Change II','change/ii/','A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.','change/ii/shot-2.webp'],
@@ -127,8 +127,8 @@ const llms=[
   ...posters.filter(p=>p.series==='Fluted glass').map(p=>line(p.name,p.url,p.why)),'',
   '## App styles','','One weather app drawn in '+looks.length+' styles, all showing the same facts. Open one for its rules, its colours, and the code or a prompt to copy.','',
   ...looks.map(s=>line(s.name,site+'styles/#'+s.id,s.when+' '+s.rules[0]+' Avoid: '+s.ruin)),'',
-  '## Small animations','',small.moves.length+' small animations for buttons, waits, menus, forms, headlines and switches. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.','',
-  ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see)),'']),
+  '## Small animations','',small.moves.length+' small animations for buttons, waits, menus, forms, headlines, switches and pointers. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.','',
+  ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see+(m.touch?' Touch: '+m.touch:''))),'']),
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),'',

@@ -173,13 +173,15 @@ The list of names comes from a reel by [@nuhushaik](https://www.instagram.com/nu
 
 ## Small animations
 
-[Moves](https://yoloizaac.github.io/no-more-slop/moves/) has 58 small animations for buttons, waits, menus, forms, headlines and switches. Press one to see it. Turn on **Slow motion** to see how it is timed. Each move says when to use it and which detail makes it work.
+[Moves](https://yoloizaac.github.io/no-more-slop/moves/) has 70 small animations for buttons, waits, menus, forms, headlines, switches and pointers. Press one to see it. Turn on **Slow motion** to see how it is timed. Each move says when to use it and which detail makes it work.
 
 **Copy code** gives you the HTML, CSS and script on their own, with nothing to install. **Copy prompt** gives you the same move in words for your AI. If you do not know the name of a move, type what needs to happen, such as "delete" or "chart".
 
+The **Pointer** group has 12 moves that follow the mouse, such as a magnifier, a crosshair and a rubber band. Each card says what a finger does instead. Magnetic is for desktop only.
+
 At the bottom, four common screens are fixed: a sign-in code, a paywall, a product card and a dashboard. Switch between before and after, and read what changed.
 
-The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. We drew and wrote every move again from scratch.
+The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. The idea for the Pointer group came from @awe0_io. We drew and wrote every move again from scratch.
 
 ## Backgrounds
 
