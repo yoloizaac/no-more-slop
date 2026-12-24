@@ -7,8 +7,8 @@ from make import HOST, ROOT, local_page
 
 PAGES = {'': None, 'make/': None, 'make/?for=website': 'website', 'make/glass/': 'poster', 'styles/': 'app',
          'moves/': 'animation', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
-         'terms/': 'term', 'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
-KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video', 'term')
+         'terms/': 'term', 'signs/': 'sign', 'backgrounds/': 'background', 'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
+KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video', 'background', 'term', 'sign')
 FOCUS = 'document.activeElement.shadowRoot?.activeElement?.tagName'
 
 
@@ -65,7 +65,8 @@ def check(browser, width):
     header.locator('.find').click()
     assert page.evaluate(FOCUS) == 'INPUT'
     for words, link in (('bento', 'styles/#bento'), ('hold to', 'moves/#hold'), ('cherry', 'poster=cherry'),
-                        ('swarm', 'v5-swarm/'), ('corvid', 'ref=corvid'), ('record', 'motion/record/'), ('line height', 'terms/#leading')):
+                        ('swarm', 'v5-swarm/'), ('corvid', 'ref=corvid'), ('record', 'motion/record/'), ('line height', 'terms/#leading'),
+                        ('purple', 'signs/#purple-and-black'), ('grass', 'backgrounds/#grass')):
         page.keyboard.press('Control+A')
         page.keyboard.type(words)
         header.locator(f'.list a[href*="{link}"]').first.wait_for()

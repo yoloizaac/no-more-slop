@@ -1,5 +1,6 @@
 siteKit.add({
-  id:'flat',name:'Flat Twelve',category:'Property',type:'Geist Light and Geist Mono',palette:['#c9d3df','#17202d','#ffb21c'],images:[],
+  id:'flat',name:'Flat Twelve',category:'Property',type:'Dosis Light and Geist Mono',fonts:['drafted'],palette:['#c9d3df','#17202d','#ffb21c'],images:[],
+  about:'Flat Twelve has two bedrooms and 76 m². See where the sun lands, whether your furniture fits and what it costs each month.',
   why:'Answer the question a photo cannot. Move the clock and watch the sun cross each room.',
   method:'Use one accurate floor plan for the whole visit. Work out the light from the window sizes and the hour. Then test furniture on the same plan, and offer viewing times when each room is at its brightest.',
   tags:'property real estate home house apartment flat rent letting buy sale agent architecture floor plan room interior moving light calculator tool',
@@ -33,9 +34,9 @@ siteKit.add({
   css:`
 body{--sky:#c9d3df;--wall:#17202d;--floor:#e8edf3;--sun:#ffc23d;background:var(--sky);transition:background .25s}
 header{height:clamp(64px,6vw,98px);padding:0 4vw}
-.logo{font-weight:640;font-size:clamp(19px,1.7vw,29px);letter-spacing:-.05em;white-space:nowrap;min-height:44px}
-h1,h2{font-weight:330;letter-spacing:-.07em;line-height:.93}
-h1{font-size:min(7.9vw,14.4svh)}h2{font-size:min(6.6vw,12svh)}
+.logo{font-weight:600;font-size:clamp(21px,1.9vw,33px);white-space:nowrap;min-height:44px}
+.logo,h1,h2,h3{font-family:Dosis,Arial,sans-serif;letter-spacing:-.02em}h1,h2{font-weight:300;line-height:.95}
+h1{font-size:min(8.5vw,15.4svh)}h2{font-size:min(7.2vw,13svh)}
 .light,.fit{display:grid;grid-template-columns:1fr min(55vw,94svh);gap:4vw;padding:0 4vw 2vw;align-items:center;min-height:calc(100svh - clamp(64px,6vw,98px))}
 .plan svg{width:100%;overflow:visible}
 .clock{margin:min(3vw,4.6svh) 0 min(1.4vw,2.2svh)}
@@ -64,7 +65,7 @@ dl div{display:flex;justify-content:space-between;border-top:1px solid #17202d73
 dd,dt{font-weight:520}dd{font-family:"Geist Mono";letter-spacing:-.06em}
 dl .sum{border-top:3px solid;font-size:1.5em;padding-top:.45em}.sum dt{font-size:.67em;align-self:center;font-weight:600}
 .share{gap:8px;margin-top:min(1.4vw,2.2svh);flex-wrap:wrap}.share [aria-pressed=true]{background:var(--ink);color:#fff}
-h3{font-weight:560;font-size:clamp(20px,1.9vw,33px);letter-spacing:-.05em;line-height:1.1;margin-top:min(1.2vw,2svh)}
+h3{font-weight:500;font-size:clamp(22px,2.1vw,36px);line-height:1.1;margin-top:min(1.2vw,2svh)}
 #visits{display:grid;align-items:start;grid-template-columns:repeat(3,1fr);gap:1.5vw;margin-top:min(3vw,4.6svh)}
 #visits button{text-align:left;display:block}
 #visits svg{background:var(--mood);padding:9% 8%;outline:0 solid var(--ink);transition:outline-width .15s}
@@ -75,8 +76,8 @@ h3{font-weight:560;font-size:clamp(20px,1.9vw,33px);letter-spacing:-.05em;line-h
 @media(max-width:820px) and (orientation:portrait){
  header{height:60px;padding:0 5vw}nav{gap:15px}nav button{font-size:14px}
  .light,.fit{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:min(8px,1svh) 5vw 26px;min-height:0}
- h1{font-size:min(16vw,9.4svh)}h2{font-size:min(14.6vw,8.8svh)}
- .light .plan{order:-1}.light{gap:14px}.light h1{font-size:min(17vw,9.6svh)}.jump button{flex:1}
+ h1{font-size:min(16vw,9.4svh)}h2{font-size:min(15.6vw,9.4svh)}
+ .light .plan{order:-1}.light{gap:14px}.light h1{font-size:min(18vw,10.2svh)}.jump button{flex:1}
  .plan{width:min(100%,58svh);margin:auto}svg text{font-size:31px}svg .dim{font-size:25px}
  .clock{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:min(14px,1.8svh) 0 4px}#time{font-size:min(15.6vw,8.6svh)}#where{margin:0;font-size:clamp(15px,4.1vw,24px)}
  .day{max-width:none;gap:10px}.small{margin-top:6px;font-size:14px;max-width:none}

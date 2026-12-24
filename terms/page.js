@@ -20,6 +20,7 @@
   let bare=false
   const cards=terms.map(t=>{
     const scene=e('div',{className:'scene'}),live=termScenes[t.id].live
+    scene.dataset.vibeSkip=''
     // Pictures that only show something are skipped by screen readers, because the words below say the same. A tap flips them.
     if(!live){scene.setAttribute('aria-hidden','true');scene.onclick=()=>{clearTimeout(box.timer);show(!box.shown)}}
     else scene.style.cursor='auto'

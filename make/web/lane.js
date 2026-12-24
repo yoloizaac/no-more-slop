@@ -1,7 +1,9 @@
 siteKit.add({
-  id:'lane',name:'Quay Baths',category:'Sport',type:'Geist Black and Geist Mono',palette:['#eaf6f3','#062a4d','#ff4d30'],images:[],
+  id:'lane',name:'Quay Baths',category:'Sport',type:'Gabarito Black and Geist Mono',fonts:['baths'],palette:['#eaf6f3','#062a4d','#ff4d30'],images:[],
+  about:'Which lane is quiet at Quay Baths, when each kind of swim is on, and a counter for your lengths.',
   why:'Use the pool as its own timetable. Each lane shows who is in it at the time you choose.',
   method:'Look straight down and keep six lanes in the same order everywhere. Answer the first question in the headline, then let the clock change it. Turn the same lanes into a timetable by laying the hours along them.',
+  keep:'dot-grids',
   tags:'fitness gym sport swimming pool class workout health club leisure timetable schedule training exercise membership blue aqua water active',
   views:[
     ['The pool now','Name the quietest lane in the headline. Change it when someone drags the time.'],
@@ -13,7 +15,7 @@ siteKit.add({
 <main>
 <section data-view class="now">
  <div class="deck"><h1 id="quiet" aria-live="polite"></h1>
-  <div class="clock"><p id="detail"></p><label><output id="time"></output><input id="hour" type="range" min="360" max="1310" step="10" value="1100" aria-label="Time today"></label></div></div>
+  <div class="clock"><p id="detail"></p><label for="hour"><output id="time"></output><input id="hour" type="range" min="360" max="1310" step="10" value="1100" aria-label="Time today"></label></div></div>
  <div class="pool" id="pool"></div>
 </section>
 <section data-view class="table" hidden>
@@ -30,7 +32,7 @@ siteKit.add({
   css:`
 body{--water:#19bcd6;--deep:#0a8fb4;--tile:#cfe6e1;--net:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.013 .021' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -11 0 0 0 1.55'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23a)' opacity='.62'/%3E%3C/svg%3E");background:linear-gradient(#cfe6e1 2px,#0000 2px) 0 0/62px 62px,linear-gradient(90deg,#cfe6e1 2px,#0000 2px) 0 0/62px 62px,var(--paper)}
 header{height:clamp(62px,5.6vw,92px);padding:0 4vw}
-.logo,h1,h2,#number{font-weight:900;letter-spacing:-.07em;line-height:.86}
+.logo,h1,h2,#number,.lane strong,.tap b{font-family:Gabarito,Arial,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.9}
 .logo{font-size:clamp(22px,2.1vw,36px);white-space:nowrap;min-height:44px}
 nav button{font-weight:640}
 .pool{position:relative;display:grid;background:var(--net) 0 0/520px,linear-gradient(#ffffff2e,#0000 26%),var(--water);border-top:min(1vw,14px) solid #fff;box-shadow:inset 0 16px 22px -8px #04587e85;overflow:hidden}
@@ -47,7 +49,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:34px;border-radius:9px;bac
 .lane{position:relative;display:grid;grid-template-columns:min(8.6vw,13svh) min(20vw,280px) 1fr;align-items:center;padding-left:4vw;min-width:0}
 .lane:before{content:"";position:absolute;left:0;right:0;top:50%;height:max(7px,.8vw);transform:translateY(-50%);background:#0a5f8a59}
 .lane:not(:last-child):after,.hours .lane:not(:last-child):after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-6px;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 21px,#fff 21px 42px);box-shadow:0 4px 5px #04587e59}
-.lane strong{font-weight:900;font-size:min(5.6vw,8.8svh);letter-spacing:-.06em;line-height:1;position:relative}
+.lane strong{font-size:min(5.6vw,8.8svh);line-height:1;position:relative}
 .lane p{position:relative;font-size:clamp(16px,1.5vw,26px);font-weight:680;line-height:1.1}
 .lane small{display:block;font-size:.74em;font-weight:560;margin-top:.16em}
 .swim{position:relative;height:100%;min-width:0}
@@ -65,8 +67,8 @@ h2{font-size:min(6.6vw,11.8svh)}
 #grid .lane{display:block;padding:0 4vw 0 calc(4vw + 3.4em)}
 #grid .lane strong{position:absolute;left:4vw;top:50%;transform:translateY(-50%);font-size:min(3.6vw,5.8svh)}
 .track{position:relative;height:100%;isolation:isolate}
-.track span{position:absolute;top:18%;bottom:18%;left:calc((var(--a) - 6)*6.25%);width:calc((var(--b) - var(--a))*6.25% - 5px);background:var(--c);color:var(--t,#062a4d);border-radius:9px;font-weight:680;font-size:clamp(12px,1.12vw,20px);display:flex;align-items:center;padding:0 .7em;overflow:hidden;white-space:nowrap;transition:opacity .2s;box-shadow:0 5px 8px #04587e47}
-.track .off{opacity:.2;box-shadow:none}
+.track span{position:absolute;top:18%;bottom:18%;left:calc((var(--a) - 6)*6.25%);width:calc((var(--b) - var(--a))*6.25% - 5px);background:var(--c);color:var(--t,#062a4d);border-radius:6px;font-weight:680;font-size:clamp(12px,1.12vw,20px);display:flex;align-items:center;padding:0 .7em;overflow:hidden;white-space:nowrap;transition:background .2s;box-shadow:0 5px 8px #04587e47}
+.track .off{background:#ffffff24;color:var(--ink);box-shadow:inset 0 0 0 2px #062a4d30}
 .track:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:4px;background:var(--ink);left:calc((var(--now) - 6)*6.25%)}
 #when{padding:min(1.4vw,2.2svh) 4vw min(1.7vw,2.6svh);font-size:clamp(17px,1.7vw,29px);font-weight:640;line-height:1.25;letter-spacing:-.035em}
 .count{display:grid;grid-template-columns:.86fr 1fr;min-height:calc(100svh - clamp(62px,5.6vw,92px))}
@@ -75,7 +77,7 @@ h2{font-size:min(6.6vw,11.8svh)}
 #far{font-size:clamp(20px,2.1vw,36px);font-weight:640;line-height:1.2;min-height:2.4em;max-width:17ch;letter-spacing:-.045em}
 .acts{gap:10px;margin-top:min(2vw,3.2svh)}
 .tap{border-top:0;border-left:min(1vw,14px) solid #fff;box-shadow:inset 16px 0 22px -8px #04587e85;width:100%;grid-template-rows:1fr auto;gap:min(2.4vw,4svh);padding:min(3vw,5svh);touch-action:manipulation}
-.tap b{position:relative;font-weight:900;font-size:min(6vw,11svh);letter-spacing:-.065em;background:var(--ink);color:#fff;border-radius:.24em;padding:.36em .7em .42em;transition:transform .1s}
+.tap b{position:relative;font-size:min(6vw,11svh);line-height:1.2;background:var(--ink);color:#fff;border-radius:.24em;padding:.36em .7em .42em;transition:transform .1s}
 .tap:hover b{background:#0a3d6d}.tap:active b{transform:scale(.96)}
 #rope{display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);gap:min(.9vw,1.5svh) 5px;min-height:200px}
 #rope i{border-radius:min(.8vw,11px);background:#ffffff52;transition:background .15s}
@@ -90,7 +92,7 @@ h2{font-size:min(6.6vw,11.8svh)}
  .swim svg{width:min(21vw,12svh)}.swim svg:nth-child(n+3){display:none}.lane:not(:last-child):after,.hours .lane:not(:last-child):after{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 15px,#fff 15px 30px)}
  .deck2{display:block;padding:8px 5vw 14px}h2{font-size:min(12.6vw,7.8svh)}.kinds{gap:6px;margin-top:12px}.kinds button{padding:.45em .8em;font-size:15px}
  .hours,#grid .lane{padding-left:calc(5vw + 1.5em);padding-right:3vw}.scale{grid-template-columns:repeat(4,1fr);font-size:13px}.scale span:nth-child(even){display:none}#grid .lane strong{left:4vw;font-size:22px}
- .track span{font-size:12.5px;padding:0 .4em;letter-spacing:-.05em;border-radius:7px;width:calc((var(--b) - var(--a))*6.25% - 3px)}.track .short{font-size:0}
+ .track span{font-size:12.5px;padding:0 .4em;letter-spacing:-.05em;width:calc((var(--b) - var(--a))*6.25% - 3px)}.track .short{font-size:0}
  #when{padding:12px 5vw 16px;font-size:clamp(16px,4.4vw,27px)}
  .count{grid-template-columns:1fr;grid-template-rows:auto 1fr}.deck3{padding:4px 5vw 16px}#number{font-size:min(44vw,25svh)}#far{font-size:clamp(19px,5.2vw,32px);min-height:2.4em;max-width:none}.acts{margin-top:8px}.line{font-size:15px}
  .tap{border-left:0;border-top:10px solid #fff;box-shadow:inset 0 16px 22px -8px #04587e85;min-height:260px}.tap b{font-size:min(10vw,6svh)}.tap{padding:22px 5vw 20px;gap:16px}#rope{gap:7px 5px}#rope i{border-radius:6px}

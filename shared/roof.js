@@ -4,7 +4,7 @@
   // The offline copy carries this script inside the page, so its links go to the website.
   const root=src?new URL('../',src).href:live
   const here=src?location.href.split(/[?#]/)[0].slice(root.length).replace(/index\.html$/,''):'make/'
-  const kinds={slides:'Slides',website:'Websites',poster:'Posters',app:'App styles',animation:'Animations',video:'Videos',term:'Design terms'}
+  const kinds={slides:'Slides',website:'Websites',poster:'Posters',app:'App styles',animation:'Animations',video:'Videos',background:'Backgrounds',term:'Design terms',sign:'AI signs'}
   const formats={slides:'slides',website:'website',poster:'poster',hackathon:'video',explainer:'video',launch:'video',video:'video'}
   const host=document.createElement('no-more-slop'),shadow=host.attachShadow({mode:'open'}),$=c=>shadow.querySelector(c)
   const safe=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')
@@ -34,8 +34,8 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
 .whole i{display:grid;place-items:center;background:#1d1e1b;color:#ff9b7a;font:italic 24px/1 Georgia,serif}
 .none{padding:16px 10px}
 .quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1100px){.brand{font-size:22px;gap:9px}.brand svg{width:32px}.bar{gap:18px}nav{gap:18px}:host{font-size:15px}.find{width:44px;padding:0;justify-content:center}.find span{display:none}}
-@media(max-width:900px){
+@media(max-width:1380px){.brand{font-size:22px;gap:9px}.brand svg{width:32px}.bar{gap:18px}nav{gap:18px}:host{font-size:15px}.find{width:44px;padding:0;justify-content:center}.find span{display:none}}
+@media(max-width:1130px){
  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}
  nav{order:3;flex:0 0 100vw;margin-inline:-4.5vw;padding-inline:4.5vw 40px;gap:clamp(14px,4vw,26px);overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 40px),#0000)}
 }
@@ -44,7 +44,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
 <div class="bar"><a class="brand" href="${root}"><svg viewBox="0 0 51 36" aria-hidden="true"><path d="M0 35 13 1h10L10 35zm14 0L27 1h10L24 35zm14 0L41 1h10L38 35z"/></svg>No More Slop</a>
 <nav aria-label="What are you making?">${Object.entries(kinds).map(([id,name])=>`<a href="${root}?show=${id}" data-kind="${id}">${name}</a>`).join('')}</nav>
 <button class="find" aria-label="Search everything">${glass}<span>Search</span></button></div>
-<dialog aria-label="Search No More Slop"><div class="field">${glass}<input type="search" aria-label="Search everything" placeholder="Try bento, wedding, heart or poster" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="shut">Close</button></div><div class="kinds" role="group" aria-label="Show only"></div><div class="list"></div><p class="quiet" role="status"></p></dialog>`
+<dialog aria-label="Search No More Slop"><div class="field">${glass}<input type="search" aria-label="Search everything" placeholder="Try wedding, felt, bento or gradient" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="shut">Close</button></div><div class="kinds" role="group" aria-label="Show only"></div><div class="list"></div><p class="quiet" role="status"></p></dialog>`
 
   const box=$('dialog'),input=$('input'),list=$('.list')
   let items,only='All',loading,from
@@ -59,7 +59,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
       ...c.moves.map(x=>item('animation',x.group,x,x.use,'move motion')),
       ...c.templates.map(x=>item(x.format,'Ready to edit',x,x.why,'template download')),
       ...c.films.map(x=>item('video','Short film',x,x.why)),
+      ...(c.backgrounds??[]).map(x=>item('background',x.group,x,x.what,[x.when,'texture',...x.tags].join(' '))),
       ...c.terms.map(x=>item('term',x.group,x,x.what,[x.check,...x.tags].join(' '))),
+      ...(c.signs??[]).map(x=>item('sign',x.group,x,x.why,[x.fix,'fix mistake',...x.tags].join(' '))),
       ...c.collection.map(x=>({...item('slides',x.group,x,'Animated slides, '+x.group.toLowerCase(),x.type+' motion animation'),deck:true}))
     ]
   }).catch(()=>{loading=null;return items=null})
@@ -104,7 +106,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
     const q=new URLSearchParams(location.search)
     const now=!here?q.get('show')??(q.has('group')&&!q.has('view')?'slides':null):here==='make/'?formats[q.get('for')]:
       /^styles\//.test(here)?'app':/^moves\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^motion\/site/.test(here)?'website':
-      /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':/^terms\//.test(here)?'term':null
+      /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':/^terms\//.test(here)?'term':/^signs\//.test(here)?'sign':/^backgrounds\//.test(here)?'background':null
     for(const a of shadow.querySelectorAll('nav a')){if(a.dataset.kind===now){a.setAttribute('aria-current',here?'true':'page');$('nav').scrollLeft=a.offsetLeft-$('nav').clientWidth/2}else a.removeAttribute('aria-current')}
   }
   addEventListener('popstate',mark);addEventListener('click',()=>setTimeout(mark))

@@ -1,6 +1,7 @@
 siteKit.add({
-  id:'silt',name:'Silt Ceramics',category:'Shop',type:'Georgia and Geist',palette:['#f1eee8','#312a25','#954826'],
-  images:['stone','milk','reed'],
+  id:'silt',name:'Silt Ceramics',category:'Shop',type:'Gelasio and Geist',palette:['#f1eee8','#312a25','#954826'],
+  images:['stone','milk','reed'],fonts:['book','slant'],
+  about:'Silt makes stoneware cups and vessels by hand. See the three pieces of collection no. 3.',
   why:'Move from a quiet still life to a collection and a working shortlist.',
   method:'Let the photograph carry the opening. Keep the object name and material outside the photograph on the collection page. Use the same list of pieces for both browsing and shortlisting.',
   tags:'ceramic craft pottery studio shop design home objects neutral ecommerce still life minimal retail',
@@ -37,12 +38,12 @@ siteKit.add({
   css:`
 body{--edge:5vw;--rule:#302b213b}
 header{height:clamp(73px,7vw,108px);padding:0 var(--edge);border-bottom:1px solid var(--rule)}
-.logo{font:400 clamp(41px,4vw,72px)/.8 Georgia;letter-spacing:-.092em}
+.logo{font:400 clamp(41px,4vw,72px)/.8 Gelasio,Georgia,serif;letter-spacing:-.092em}
 .logo sup{font:500 .23em Geist;margin-left:12px;vertical-align:top}
 .two{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - clamp(73px,7vw,108px))}
 .intro{padding:4.3vw var(--edge);position:relative}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:7px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:.93;letter-spacing:-.074em}
+h1,h2,h3{font-family:Gelasio,Georgia,serif;font-weight:400;line-height:.93;letter-spacing:-.074em}
 h1{font-size:8.52vw;margin:3.1vw 0 2.6vw}
 h1 i{color:var(--accent);letter-spacing:-.086em}
 p{font-size:clamp(16px,1.36vw,24px);max-width:33ch}
@@ -76,7 +77,7 @@ dt,dd{padding:12px 0;border-bottom:1px solid var(--rule)}dd{text-align:right}
  figure{height:46svh;min-height:295px}.cover figure{flex:1 0 40svh}figure img{object-position:50% 64%}
  .intro,.object .intro{width:100%;padding:31px 6% 36px}
  h1{font-size:16vw;margin:25px 0 16px}h1 br{display:none}h1 i:before{content:" "}
- .action{margin-top:20px;gap:24px}h2{font-size:11vw}
+ .action{margin-top:11px;gap:24px;padding:15px 0 6px}.back{min-height:44px;margin-block:-11px}h2{font-size:11vw}
  .store{padding-top:36px}.store>.row{gap:18px}#everything{font-size:13px;white-space:nowrap}
  .objects{grid-template-columns:1fr 1fr;gap:27px 14px;margin-top:27px}
  article img{height:29svh}article h3{font-size:24px;margin-top:13px}article p{font-size:14px}

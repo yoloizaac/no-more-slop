@@ -262,8 +262,8 @@ body:has(dialog[open]){overflow:hidden}
  #storage{order:5;flex-basis:100%;text-align:left;max-width:none;margin:-10px 0 9px}
  .subtitle{margin:20px 0 15px;padding-top:18px}
  .subtitle p{font-size:11px}
- footer.wrap{gap:10px;margin-top:38px}
- footer a{font-size:13px}
+ footer.wrap{gap:0 18px;margin-top:38px}
+ footer a{font-size:13px;display:inline-flex;align-items:center;min-height:44px}
  .project-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:13px;gap:9px}
  .project-controls label:first-child{grid-column:1/-1}
  #beats strong{font-size:16px}

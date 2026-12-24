@@ -1,6 +1,7 @@
 siteKit.add({
-  id:'forma',name:'Forma Office',category:'Portfolio',type:'Geist with Georgia',palette:['#eae8e0','#1e221e','#da4b20'],
+  id:'forma',name:'Forma Office',category:'Portfolio',type:'Jost with Gelasio',fonts:['modern','book','slant'],palette:['#eae8e0','#1e221e','#da4b20'],
   images:['court','wall','hall','light'],inverse:[0],
+  about:'Førma is an architecture office that plans rooms around daylight. See three of its projects.',
   why:'Give each building a full screen, then let visitors scan the work by project.',
   method:'Set the project title on the quiet edge of the photograph. Keep the project index a click away. On phones, give the subject a taller crop and keep the controls clear of the caption.',
   tags:'architecture architect interior minimal photography curtain full bleed agency practice',
@@ -24,7 +25,7 @@ siteKit.add({
     <div class="controls row"><span id="count" class="mono" aria-live="polite"></span><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
   </section>
   <section data-view class="index" hidden>
-    <div class="row space"><h2 class="serif">Project index</h2><span class="mono">01 — 03</span></div>
+    <div class="row space"><h2 class="serif">Project index</h2><span class="mono">01 to 03</span></div>
     <div id="works"></div>
   </section>
   <section data-view class="practice" hidden>
@@ -37,7 +38,7 @@ siteKit.add({
   css:`
 body{--edge:4.1vw}
 header{position:absolute;inset:0 0 auto;padding:2.3vw var(--edge);z-index:2}
-.logo{font-size:clamp(28px,3vw,52px);font-weight:720;letter-spacing:-.08em;line-height:1}
+.logo{font:500 clamp(28px,3vw,52px)/1 Jost,Arial,sans-serif;letter-spacing:-.035em}
 .logo span{font-size:.33em;vertical-align:top;letter-spacing:0}
 body[data-screen="0"] header{color:white}
 nav button{font-weight:520}
@@ -49,7 +50,7 @@ nav button{font-weight:520}
 .caption,.controls{position:absolute;bottom:7%;z-index:1}
 .caption{left:var(--edge)}
 .caption p{margin-bottom:1.5vw}
-h1{font-weight:470;font-size:clamp(60px,9.5vw,165px)}
+h1{font-family:Jost,Arial,sans-serif;font-weight:300;font-size:clamp(60px,9.5vw,165px)}
 .controls{right:var(--edge);gap:9px}
 .controls span{margin-right:20px}
 .controls button{font-size:28px;border:1px solid #ffffff90;border-radius:100%;width:clamp(48px,4.2vw,78px);aspect-ratio:1}
@@ -58,7 +59,7 @@ h1{font-weight:470;font-size:clamp(60px,9.5vw,165px)}
 .index h2,.practice h2{font-size:clamp(56px,6.9vw,108px);letter-spacing:-.066em;line-height:1.04}
 .index>div:first-child{align-items:end;padding-bottom:2.8vw;border-bottom:1px solid #232520}
 #works{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5vw;margin-top:2vw}
-#works button{text-align:left;font-size:clamp(18px,1.64vw,30px);font-weight:550;letter-spacing:-.03em}
+#works button{text-align:left;font:400 clamp(19px,1.8vw,33px)/1.45 Jost,Arial,sans-serif;letter-spacing:-.01em}
 #works img{width:100%;height:44svh;margin-bottom:14px;transition:filter .3s}
 #works button:hover img{filter:brightness(.8)}
 #works span{float:right}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grass texture</title>
+<!-- Grass texture, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#grass -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Archivo Extra Condensed"; font-weight: 900; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/archivo-extra-condensed-900.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #071e04 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #fffdf6; font: 400 1px/0.86 "Archivo Extra Condensed", system-ui, sans-serif; text-transform: uppercase; text-wrap: balance; left: 4%; bottom: 6%; width: 92%; font-size: min(14.1cqw, 25cqh); text-align: center }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 10%; bottom: auto; width: 86%; font-size: min(24.1cqw, 13.5cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Boots on by ten</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#071e04','#153f0b','#2a5d04','#618a02','#f2f3e8']
+// Where the subject sits in a wide and in a tall box.
+const spot = { wide: [889,368,262], tall: [500,1290,335] }
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const put=(spot,w,h)=>{const wide=w>h,[x,y,z]=wide?spot.wide:spot.tall,k=frame(w,h);return [x*w/k*(wide?.5625:1),y*h/k*(wide?1:.5625),z]}
+const dice=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const hills=(x,y)=>{
+    const r=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},i=Math.floor(x),j=Math.floor(y),s=t=>t*t*(3-2*t),a=s(x-i),b=s(y-j)
+    return (r(i,j)*(1-a)+r(i+1,j)*a)*(1-b)+(r(i,j+1)*(1-a)+r(i+1,j+1)*a)*b
+  }
+const blend=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')
+// The drawing.
+const scene={
+  draw(g,w,h,ink,pic,time,spot){
+    const [cx,cy,R]=spot,d=dice(7),short=frame(w,h),q=Math.min(1.35,Math.sqrt(2.1e6/(w*h))),X=Math.round(w*q),Y=Math.round(h*q),u=short*q/1000,W=X/u,H=Y/u
+    // Two hundred thousand blades. As lines that would take seconds, so they are written straight into the pixels.
+    const out=new ImageData(X,Y),px=new Uint32Array(out.data.buffer),pack=v=>parseInt('ff'+v.slice(5)+v.slice(3,5)+v.slice(1,3),16)
+    const ramp=Array.from({length:128},(_,n)=>{const t=n/127;return pack(t<.35?blend(ink[0],ink[1],t/.35):t<.7?blend(ink[1],ink[2],(t-.35)/.35):blend(ink[2],ink[3],(t-.7)/.3))}),chalk=Array.from({length:128},(_,n)=>pack(blend(ink[2],ink[4],Math.min(1,.45+n/150))))
+    px.fill(ramp[0])
+    const blade=(x,y,lean,long,tone,set)=>{
+      const n=long*u,curl=(d()-.5)*.03/u;let a=x*u,b=y*u
+      for(let i=0;i<n;i++){const t=i/n,c=set[Math.max(0,Math.min(127,(tone-.16+t*.34)*127|0))],k=(b|0)*X+(a|0);if(a>1&&a<X-2&&b>0&&b<Y){px[k]=c;if(t<.75)px[k+1]=c;if(t<.3&&u>.8)px[k-1]=c}a+=Math.sin(lean);b-=Math.cos(lean);lean+=curl}
+    }
+    // Is there line paint on this spot? A circle, a line through it and the centre mark.
+    const lined=(x,y)=>{const r=Math.hypot(x-cx,y-cy);return Math.abs(r-R)<14||Math.abs(y-cy)<14||r<34}
+    for(let layer=0;layer<7;layer++)for(let n=W*H/(layer<2?66:58);n>0;n--){
+      const x=d()*(W+40)-20,y=d()*(H+30),band=Math.floor(x/178)&1,lean=(band?-.5:.65)+(d()-.5)*1.7
+      const white=layer>2&&lined(x+(d()-.5)*8,y+(d()-.5)*8)&&d()<.95,tone=layer/6*.46+(band?.2:.02)+(hills(x/130,y/130)-.5)*.28+(d()-.5)*.3
+      blade(x,y,lean,(layer<2?22:14)+d()*15,white?tone+.25:tone,white?chalk:ramp)
+    }
+    const c=document.createElement('canvas');c.width=X;c.height=Y;c.getContext('2d').putImageData(out,0,0);g.imageSmoothingQuality='high';g.drawImage(c,3,3,X-6,Y-6,0,0,w,h)
+    // The ball, worked out dot by dot: each point belongs to the nearest of its 32 patches.
+    const z=short/1000,r=84,k=(1+Math.sqrt(5))/2,five=[],six=[],size=Math.ceil(r*2*z),ball=document.createElement('canvas'),b=ball.getContext('2d'),shot=b.createImageData(ball.width=ball.height=size,size)
+    for(const a of [-1,1])for(const c of [-k,k])five.push([0,a,c],[a,c,0],[c,0,a])
+    for(const a of [-1,1])for(const c of [-1,1]){for(const e of [-1,1])six.push([a,c,e]);six.push([0,a/k,c*k],[a/k,c*k,0],[a*k,0,c/k])}
+    const turn=v=>{const n=Math.hypot(...v),[x,y,q]=v.map(e=>e/n),A=.5,B=.42,y1=y*Math.cos(A)-q*Math.sin(A),z1=y*Math.sin(A)+q*Math.cos(A);return [x*Math.cos(B)+z1*Math.sin(B),y1,z1*Math.cos(B)-x*Math.sin(B)]},F=five.map(turn),S=six.map(turn)
+    for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+      const x=(i+.5)/size*2-1,y=(j+.5)/size*2-1,q=x*x+y*y;if(q>1)continue
+      const t=Math.sqrt(1-q),near=l=>{let a=-1,c=-1;for(const v of l){const e=v[0]*x+v[1]*y+v[2]*t;if(e>a){c=a;a=e}else if(e>c)c=e}return [Math.acos(a),Math.acos(c)]},[p]=near(F),[s,s2]=near(S)
+      const black=p*1.16<s,seam=!black&&Math.min(p*1.16-s,s2-s)<.045,light=Math.max(0,-.5*x-.62*y+.6*t),v=(black?26:seam?120:236)*(.42+.66*light)+light**26*46
+      shot.data.set([v,v*.99,v*.95,255*Math.min(1,(1-Math.sqrt(q))*r*z)],(j*size+i)*4)
+    }
+    b.putImageData(shot,0,0);g.scale(z,z)
+    const dark=g.createRadialGradient(cx+38,cy+50,20,cx+38,cy+50,126);dark.addColorStop(0,'#000c');dark.addColorStop(.6,'#0006');dark.addColorStop(1,'#0000');g.fillStyle=dark;g.fillRect(cx-140,cy-120,330,330)
+    g.drawImage(ball,cx-r,cy-r,r*2,r*2)
+    // A few blades in front, so it sits in the grass and not on top of it.
+    g.lineCap='round';for(let n=0;n<170;n++){const a=d()*Math.PI,x=cx+Math.cos(a)*(r-3),y=cy+Math.sin(a)*(r-3)+12;g.lineWidth=2.4;g.strokeStyle=blend(ink[1],ink[3],d());g.beginPath();g.moveTo(x,y);g.lineTo(x+(d()-.5)*14,y-9-d()*15);g.stroke()}
+  }
+}
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), g = canvas.getContext('2d')
+let pic, time = 0
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k)
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  g.save(); scene.draw(g, w, h, ink, pic, time, put(spot, w, h), { photo: null, headline: box.textContent.trim() }); g.restore()
+}
+let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+</script>
+</html>

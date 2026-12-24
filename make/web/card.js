@@ -1,5 +1,6 @@
 siteKit.add({
   id:'card',name:'Ines and Obi',category:'Wedding',type:'Big Shoulders Stencil and Alegreya Sans',palette:['#ff5a47','#3b1046','#ffd61c'],images:[],fonts:['display','soft','warm','fat'],
+  about:'Ines and Obi get married on Saturday 12 June 2027 on Ilha Figueira. How to get there, where to sleep and how to reply.',
   why:'Give people something to open. A card you unfold yourself feels like it was sent to you.',
   method:'Stand flat paper pieces on a floor sheet and let the lid pull them up. Use one light for everything, then let the visitor drag that light from the afternoon to midnight. The slider is the schedule, so reading the plan and playing with the card are the same thing.',
   tags:'wedding invitation invite marriage couple party celebration event rsvp reply schedule day map travel paper pop-up card craft cutout shadow lantern garden summer names',
@@ -30,7 +31,7 @@ siteKit.add({
   <div><fieldset><legend>What will you eat?</legend><div id="plates"></div></fieldset><p class="help" id="plate-help" role="alert"></p></div>
   <div class="pair"><fieldset><legend>Who is coming?</legend><div class="tabs" id="party"></div></fieldset>
   <div id="plus" hidden><label class="field">Their name<input id="other" maxlength="22" aria-describedby="other-help"></label><p class="help" id="other-help" role="alert"></p></div></div>
-  <label class="field">A song that gets you up<input id="song" maxlength="40"></label><button class="solid send">Send your reply</button></div>
+  <label class="field">A song that gets you up<input id="song" maxlength="40"></label><div class="end"><button class="solid send">Send your reply</button><div class="fine"><details><summary>Privacy</summary><p>Only Ines and Obi read the replies. They delete the list after the wedding.</p></details></div></div></div>
   <div id="done" hidden><p id="thanks" aria-live="polite"></p><p class="row"><button type="button" class="solid" id="seat">See your place</button><button type="button" class="line" id="change">Change it</button></p></div>
  </form>
  <div class="window"></div>
@@ -80,7 +81,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:
 #fields{display:grid;gap:min(1vw,1.6svh);margin-top:min(1.2vw,1.9svh)}
 #plates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#plates button{display:grid;justify-items:center;align-content:start;gap:4px;padding:6px 4px;border:2px solid #0000;font-size:16px;line-height:1.12}
 #plates canvas{width:min(100%,15svh,136px)}#plates [aria-pressed=true]{border-color:var(--ink);font-weight:800}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.send{justify-self:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.end{display:flex;align-items:flex-start;gap:22px}.end .fine{flex:1}.end summary{min-height:48px}
 #thanks{font-size:clamp(20px,1.7vw,28px);line-height:1.25;margin:18px 0 22px;max-width:26ch}#done .row{gap:18px}
 @media(hover:hover){.solid:hover{background:#5a1d69}.tabs button:hover:not([aria-pressed=true]){background:#ffe25a}#plates button:hover{background:#eef6ff}}
 @media(max-width:820px) and (orientation:portrait),(max-width:600px){

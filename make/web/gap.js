@@ -1,5 +1,6 @@
 siteKit.add({
   id:'gap',name:'Elm Row Fridge',category:'Community',type:'Bodoni Moda Black and Geist',palette:['#0b6844','#f4fbe4','#ffd94d'],images:[],fonts:['grocer'],
+  about:'The fridge on Elm Row is open all night. See what has run out, choose a shift and check what you can leave.',
   why:'Show the need as an empty space on a shelf. People give by filling the shape that is missing.',
   method:'Draw the real place and leave the missing things as dashed outlines. Let one tap turn an outline into a promise. Carry the promise into the shift list, then answer the rules one item at a time.',
   tags:'community charity volunteer nonprofit donation donate giving foodbank mutual aid neighbourhood local group church club green illustration shift signup',
@@ -72,7 +73,7 @@ h2{font-size:min(8.6vw,15.6svh);line-height:.95}
 #rows .you{color:var(--accent)}#rows .you button{background:var(--dark);color:var(--accent)}
 .rules{display:grid;grid-template-columns:1fr 1.02fr;gap:5vw;align-items:center;min-height:calc(100svh - clamp(64px,6vw,98px))}
 #things{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:min(2.2vw,3.4svh)}
-#things button{background:#ffffff1f;border-radius:14px;padding:12px 8px 10px;display:grid;justify-items:center;align-content:end;gap:9px;font-weight:600;font-size:clamp(14px,1.1vw,19px);line-height:1.1;height:min(11.6vw,20.4svh)}
+#things button{background:#ffffff1f;border-radius:3px;padding:12px 8px 10px;display:grid;justify-items:center;align-content:end;gap:9px;font-weight:600;font-size:clamp(14px,1.1vw,19px);line-height:1.1;height:min(11.6vw,20.4svh)}
 #things svg{width:auto;height:min(6vw,10.6svh);max-width:92%}
 #things button:hover{background:#ffffff38}
 #things [aria-pressed=true]{background:var(--ice);color:var(--dark)}
@@ -91,7 +92,7 @@ h2{font-size:min(8.6vw,15.6svh);line-height:.95}
  .fridge{margin:calc(8*var(--u)) 0 0;align-self:center}.box{border-radius:calc(28*var(--u)) calc(28*var(--u)) 0 0}.door{display:none}.open{padding-bottom:calc(150*var(--u))}
  .shifts,.rules{padding:8px 5vw 26px}h2{font-size:min(16.4vw,10svh)}.shifts .row{display:block}#tally{text-align:left;max-width:none;margin-top:8px}
  #rows article{grid-template-columns:1fr auto;gap:3px 12px;padding:min(15px,1.8svh) 0;min-height:0}#rows strong{font-size:min(14vw,8.4svh)}#rows p{grid-column:1/-1;grid-row:2;font-size:clamp(17px,4.7vw,28px)}#rows span{padding:0}#rows .btn{font-size:15px}
- .rules{display:flex;flex-direction:column;align-items:stretch;gap:20px;min-height:0}#things{gap:6px;margin-top:12px}#things button{height:auto;padding:9px 3px 8px;font-size:13px;gap:7px;border-radius:10px}#things svg{height:min(12vw,6.4svh)}
+ .rules{display:flex;flex-direction:column;align-items:stretch;gap:20px;min-height:0}#things{gap:6px;margin-top:12px}#things button{height:auto;padding:9px 3px 8px;font-size:13px;gap:7px}#things svg{height:min(12vw,6.4svh)}
  .reply{padding-top:4px}#thing{height:min(34vw,17svh)}.glass{height:8px}#answer{margin-top:18px;font-size:clamp(17px,4.7vw,28px);min-height:6.4em}#answer b{font-size:min(19vw,11svh)}
 }
 @media(max-width:374px){nav{gap:10px}nav button{font-size:13px}.logo{font-size:17px}}

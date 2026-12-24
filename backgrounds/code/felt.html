@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felt texture</title>
+<!-- Felt texture, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#felt -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Kettle Lane"; font-weight: 400; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/kettle-lane-400.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #e9ae34 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #06233a; font: 400 1px/0.92 "Kettle Lane", system-ui, sans-serif; text-wrap: balance; left: 5%; top: 17%; width: 33%; font-size: min(7.2cqw, 12.9cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 11%; width: 86%; font-size: min(18.9cqw, 10.6cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Borrow a train</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#e9ae34','#c13d31','#0e5180','#328758','#f4ead5','#523524','#06233a']
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+// The drawing.
+const scene={
+  sheetSize:(w,h)=>[w*2,h],
+  art(g,w,h,ink){
+    // The left half holds the colours. The right half says how high each piece of felt lies.
+    const W=w/2,wide=W>h,u=frame(W,h)/1000,grey=v=>'rgb('+Array(3).fill(Math.round(v*255))+')'
+    const rect=(x,y,a,b,r)=>i=>g.roundRect(x+i,y+i,a-2*i,b-2*i,Math.max(3,r-i)),ball=(x,y,r)=>i=>g.arc(x,y,r-i,0,7)
+    const poly=(...p)=>i=>{const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length;p.forEach(([x,y],n)=>{const d=Math.hypot(x-cx,y-cy),k=(d-i*1.9)/d;g[n?'lineTo':'moveTo'](cx+(x-cx)*k,cy+(y-cy)*k)});g.closePath()}
+    g.lineJoin='round'
+    const half=n=>{g.save();g.beginPath();g.rect(n*W,0,W,h);g.clip();g.translate(n*W,0);g.scale(u,u);if(wide)g.translate((W/u-1778)*.4,(h/u-1000)*.72);else g.transform(.82,0,0,.82,-400,h/u*.461)}
+    const piece=(shape,colour,high,thread)=>{for(const n of [0,1]){
+      half(n);g.beginPath();shape(0);g.fillStyle=n?grey(high):colour;g.fill()
+      if(thread){g.beginPath();shape(8);g.setLineDash([5.5,18]);g.lineWidth=22;g.strokeStyle=n?grey(high+.28):thread;g.stroke()}
+      g.restore()
+    }}
+    for(const n of [0,1]){g.fillStyle=n?'#000':ink[0];g.fillRect(n*W,0,W,h)}
+    const [,red,blue,green,cream,brown]=ink,wheel=(x,r)=>{piece(ball(x,872-r,r),brown,.62,cream);piece(ball(x,872-r,r*.36),cream,.7)}
+    piece(rect(-900,868,6000,30,10),brown,.34)
+    piece(ball(742,352,46),cream,.4,blue);piece(ball(832,268,62),cream,.4,blue);piece(ball(962,196,48),cream,.4,blue)
+    piece(poly([596,716],[492,842],[620,842]),blue,.38,cream)
+    piece(rect(664,452,74,140,8),blue,.38,cream);piece(rect(636,420,130,46,16),brown,.5)
+    piece(rect(570,556,330,230,70),red,.5,cream);piece(rect(852,410,220,376,24),blue,.56,cream);piece(rect(816,372,292,56,20),red,.64,cream)
+    piece(rect(904,474,116,116,14),cream,.68,blue);piece(ball(574,664,34),cream,.62,red);piece(rect(690,556,30,228,4),cream,.58);piece(rect(780,556,30,228,4),cream,.58)
+    piece(rect(1066,770,110,24,6),brown,.36);piece(rect(1466,770,110,24,6),brown,.36)
+    piece(poly([1206,618],[1282,478],[1358,618]),red,.4,cream);piece(ball(1420,558,62),blue,.44,cream);piece(rect(1156,606,336,180,22),green,.54,cream)
+    piece(rect(1594,470,136,136,14),cream,.4,blue);piece(rect(1556,606,336,180,22),red,.54,cream)
+    wheel(664,60);wheel(808,60);wheel(976,74);wheel(1236,58);wheel(1412,58);wheel(1640,58)
+  }
+}
+// This part runs on the graphics chip. The short side of the frame is 1 and the middle is 0, 0.
+const shader = `precision highp float;
+uniform vec2 size;uniform float time;uniform vec3 ink[6],spot;uniform sampler2D pic;
+#define frame min(min(size.x,size.y),max(size.x,size.y)*.5625)
+float rnd(vec2 p){vec3 q=fract(p.xyx*vec3(.1381,.1097,.1213));q+=dot(q,q.yzx+27.31);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}
+float cloud(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+vec3 flatly(vec2 u){return texture2D(pic,vec2(clamp(u.x,.001,.999)*.5,u.y)).rgb;}
+float high(vec2 u){return texture2D(pic,vec2(.5+clamp(u.x,.001,.999)*.5,u.y)).r;}
+vec3 paint(vec2 p){
+  // Loose hairs, lying in every direction.
+  float hair=0.;
+  for(int i=0;i<7;i++){
+    float f=float(i),a=f*.9+3.2*noise(p*4.+f*5.3);
+    vec2 d=vec2(cos(a),sin(a)),q=vec2(dot(p,d),dot(p,vec2(-d.y,d.x)));
+    float n=noise(vec2(q.x*34.+f*17.,q.y*300.));
+    hair+=smoothstep(.68,1.,n)-smoothstep(.3,0.,n);
+  }
+  float lump=cloud(p*19.);
+  // The hairs fray every edge a little.
+  vec2 px=frame/size,u=gl_FragCoord.xy/size+(vec2(noise(p*190.),noise(p*190.+40.))-.5)*.0062*px+(vec2(noise(p*60.),noise(p*60.+9.))-.5)*.0022*px;
+  vec3 c=flatly(u);
+  // Light from the upper left, a soft shadow to the lower right.
+  vec2 l=vec2(-.55,.83);
+  float h=high(u),edge=0.,shade=0.;
+  for(int i=1;i<8;i++){float f=float(i);edge+=high(u-l*f*.0019*px)-high(u+l*f*.0019*px);shade+=clamp((high(u+l*f*.0052*px)-h)*2.2-f*.03,0.,1.);}
+  c*=1.+.075*hair+.34*(lump-.5);
+  c*=1.-.62*(1.-exp(-shade*.55));
+  return c*(1.+.15*max(edge,-1.6)*smoothstep(.02,.3,h))+.018*hair;
+}
+void main(){gl_FragColor=vec4(paint((gl_FragCoord.xy-.5*size)/frame),1.);}`
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), gl = canvas.getContext('webgl', { antialias: false, depth: false })
+let pic, texture, program, time = 0
+function start() {
+  program = gl.createProgram()
+  for (const [kind, text] of [[gl.VERTEX_SHADER, 'attribute vec2 at;void main(){gl_Position=vec4(at,0,1);}'], [gl.FRAGMENT_SHADER, shader]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s) }
+  gl.bindAttribLocation(program, 0, 'at'); gl.linkProgram(program); gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+}
+const at = name => gl.getUniformLocation(program, name), rgb = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255)
+function draw() {
+  if (!gl) return // Without WebGL the plain colour stays.
+  if (!program) start()
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k), here = [0, 0, 1]
+  if (canvas.width !== w || canvas.height !== h || !canvas.ready) {
+    canvas.width = w; canvas.height = h; canvas.ready = true; gl.viewport(0, 0, w, h)
+    // The picture the shader reads.
+    const [a, b] = (scene.sheetSize ?? ((x, y) => [x, y]))(w, h), s = document.createElement('canvas'), fit = Math.min(1, 2600 / Math.max(a, b))
+    s.width = Math.round(a * fit); s.height = Math.round(b * fit); scene.art(s.getContext('2d'), s.width, s.height, ink, pic, false)
+    texture ??= gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s)
+    const even = !(s.width & s.width - 1 || s.height & s.height - 1); if (even) gl.generateMipmap(gl.TEXTURE_2D)
+    for (const [name, value] of [[gl.TEXTURE_MIN_FILTER, even ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, name, value)
+  }
+  gl.uniform2f(at('size'), w, h); gl.uniform1f(at('time'), time); gl.uniform3fv(at('spot'), here)
+  gl.uniform3fv(at('ink'), Array.from({ length: 6 }, (_, n) => rgb(ink[n] ?? '#000000')).flat()); gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+</script>
+</html>

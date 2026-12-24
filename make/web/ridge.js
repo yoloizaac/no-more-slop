@@ -1,6 +1,7 @@
 siteKit.add({
- id:'ridge',name:'Berg Journal',category:'Editorial',type:'Georgia with Geist Mono',palette:['#e7ebdf','#173429','#c74b24'],
- images:['ridge','climb','dawn','lake'],
+ id:'ridge',name:'Berg Journal',category:'Editorial',type:'Gelasio with Geist Mono',palette:['#e7ebdf','#173429','#c74b24'],
+ images:['ridge','climb','dawn','lake'],fonts:['book','slant'],
+ about:'A day walk on the high route: the stops, the climb and what to pack if you bring a camera.',
  why:'Pair a photographic travel journal with a route profile and a packing list.',
  method:'Use the photographs to establish place. Once a reader enters the route, switch to a shared distance scale. Keep the selected stop visible in both the diagram and caption.',
  tags:'travel editorial outdoor alpine mountains hiking guide nature map field trip notebook photography cabin hotel',
@@ -51,13 +52,13 @@ siteKit.add({
  css:`
 header,main{width:91%;margin:auto}
 header{height:clamp(76px,6.4vw,105px)}
-.brand{font:550 clamp(34px,3.4vw,51px)/1 Georgia;letter-spacing:-.08em;gap:10px}
+.brand{font:550 clamp(34px,3.4vw,51px)/1 Gelasio,Georgia,serif;letter-spacing:-.08em;gap:10px}
 .brand svg{width:1em}
 nav button{font-weight:550}
 .mast{position:relative;height:54svh;min-height:330px;background:#112d21;color:#faf5da;display:flex;align-items:flex-end;justify-content:space-between;padding:3.04vw;isolation:isolate;overflow:hidden}
 .mast img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-position:50% 58%;mix-blend-mode:luminosity;opacity:.89}
 .mast:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#14271922 37%,#11231ece);z-index:-1}
-h1,h2{font:400 10.5vw/.91 Georgia;letter-spacing:-.085em}
+h1,h2{font:400 10.5vw/.91 Gelasio,Georgia,serif;letter-spacing:-.085em}
 h1{margin-top:1.4vw}h2{font-size:6.22vw;margin:2.1vw 0 1.4vw}
 .round{background:#efe4a2;color:var(--ink);width:6.1vw;aspect-ratio:1;font-size:3.06vw;line-height:1.1;border-radius:50%;flex:none}
 .round:hover{background:#fff}
@@ -65,8 +66,8 @@ h1{margin-top:1.4vw}h2{font-size:6.22vw;margin:2.1vw 0 1.4vw}
 .stops button{display:flex;align-items:center;gap:1.45vw;text-align:left;padding-left:2vw;border-left:1px solid #15382957}
 .stops button:first-child{padding-left:0;border-left:0}
 .stops img{height:17.2svh;max-height:12vw;aspect-ratio:.855}
-.stops small{display:block;font:500 13px "Geist Mono";margin-bottom:1vw;color:var(--accent)}
-.stops span{font:400 clamp(20px,2.11vw,41px)/1 Georgia;letter-spacing:-.049em}
+.stops small{display:block;font:500 13px "Geist Mono";margin-bottom:1vw;color:#a83a17}
+.stops span{font:400 clamp(20px,2.11vw,41px)/1 Gelasio,Georgia,serif;letter-spacing:-.049em}
 .stops button:hover span{color:var(--accent)}
 .height,.pack{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:2.4vw 0 3vw;border-top:1px solid var(--ink)}
 figure img{width:100%;height:75svh}
@@ -74,7 +75,7 @@ section p:not(.mono){font-size:clamp(18px,1.46vw,25px);max-width:35ch}
 .map svg{width:100%;margin-top:2.7vw}
 circle.active{fill:var(--accent);stroke:var(--accent)}
 #distance button{padding:12px 0;font:540 16px "Geist Mono"}
-#distance [aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+#distance [aria-pressed=true]{color:#a83a17;text-decoration:underline;text-underline-offset:5px}
 .checks{margin:2.6vw 0 2vw}
 label{border-top:1px solid #17342966;padding:12px 0;display:flex;align-items:center;gap:14px;cursor:pointer;font-size:clamp(16px,1.38vw,25px)}
 input{accent-color:var(--ink);width:21px;height:21px}
@@ -83,7 +84,7 @@ label:has(:checked){text-decoration:line-through;color:#526453}
 @media(max-width:780px){
  .mast{height:45svh;min-height:285px;padding:7vw 5vw}
  h1{font-size:16vw;max-width:7ch;line-height:.91;margin-top:3vw}h2{font-size:14vw;margin:20px 0}
- .round{width:52px;font-size:25px}
+ .round{width:52px;font-size:25px}.clear{padding:18px 0 4px;margin-top:-14px}
  .stops{grid-template-columns:1fr;margin:17px 0}
  .stops button,.stops button:first-child{padding:9px 0;gap:18px;border:none;border-bottom:1px solid #1734294d}
  .stops img{width:27%;height:9.5svh;max-height:25vw}.stops small{font-size:11px;margin-bottom:7px}.stops span{font-size:25px}

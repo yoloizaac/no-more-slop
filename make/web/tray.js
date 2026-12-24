@@ -1,6 +1,7 @@
 siteKit.add({
   id:'tray',name:'Juno Abara',category:'Portfolio',type:'Bodoni Moda and Courier Prime',palette:['#0a0c12','#eef1f6','#ffb03a'],
   images:['tray-base','tray-bounce','tray-mask','cards','music','cove','bird','studio','eyes','folded','crane'],fonts:['grocer','slip','typed'],
+  about:'Slides from the work of Juno Abara, art director. Hold them up to the light, then write to Juno.',
   why:'Let people turn through your work with an object they already know. A full tray shows how much there is before anyone opens a project.',
   method:'Put one real object in the room and make it the menu. Let the work light the room, so every project changes the colour of everything around it. Keep the words short and leave them outside the picture.',
   tags:'portfolio designer art director illustrator photographer studio freelance creative work projects case study personal website slides projector carousel tray dark room cinematic 3d light table loupe contact form resume',
@@ -33,6 +34,7 @@ siteKit.add({
   <label>Your name<input id="name" autocomplete="name" maxlength="40" aria-describedby="name-note"></label><p class="wrong" id="name-note"></p>
   <label>Your email<input id="email" type="email" autocomplete="email" maxlength="80" aria-describedby="email-note"></label><p class="wrong" id="email-note"></p>
   <button class="lamp">Drop it in the tray</button>
+  <div class="fine"><details><summary>Privacy</summary><p>Your name and email go to Juno and to nobody else. If nothing comes of it, Juno deletes them after a year.</p></details></div>
  </form>
  <div class="sent" id="sent" tabindex="-1" hidden><h2>It is in the tray.</h2><p>Juno looks through new slides every morning and answers within two days.</p><button class="lamp" id="see">Show it in the tray</button><button class="plain" id="again">Write another one</button></div>
 </section>
@@ -58,7 +60,7 @@ h2{font:850 clamp(32px,3.1vw,56px)/.95 "Bodoni Fat";letter-spacing:-.025em;text-
 #ray,#dust{position:absolute;left:0;top:0;pointer-events:none}#ray{width:100%;height:100%;mix-blend-mode:screen}
 #machine{position:absolute;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}#machine.in{opacity:1}
 #machine.over{cursor:pointer}#machine.held{cursor:grabbing}
-#mounts button{position:absolute;left:0;top:0;pointer-events:none;outline:0!important}
+#mounts button{position:absolute;left:0;top:0;pointer-events:none;outline:0!important}#mounts button[aria-current]:focus-visible{outline:3px solid #ffb03a!important;border-radius:4px}
 #tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;background:var(--accent);color:#1a1206;font:700 15px/1 "Courier Prime";padding:.42em .6em .34em;white-space:nowrap}
 .pane{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;container-type:inline-size;background:var(--c)}
 .pane img{position:absolute;inset:0;width:100%;height:100%;object-position:var(--at,50%) 50%}
@@ -259,7 +261,7 @@ button.card:focus-visible{outline:4px solid #10131a;outline-offset:3px}
         const f=geometry(+b.dataset.slot).face,x=f.map(p=>p[0]),y=f.map(p=>p[1]),l=Math.min(...x),t=Math.min(...y),w=Math.max(44,Math.max(...x)-l),h=Math.max(44,Math.max(...y)-t)
         b.style.cssText='width:'+w.toFixed(0)+'px;height:'+h.toFixed(0)+'px;transform:translate('+l.toFixed(1)+'px,'+t.toFixed(1)+'px)'
       })
-      const tag=$('#tag'),show=over>=0&&!held&&over!==now;tag.hidden=!show
+      const tag=$('#tag'),show=over>=0&&!held&&(over!==now||ring);tag.hidden=!show
       if(show){const f=geometry(over).face;tag.textContent=(slots[over].i+1)+'. '+slides[slots[over].i].name;tag.style.transform='translate('+clamp((f[0][0]+f[1][0])/2-tag.offsetWidth/2,8,W-tag.offsetWidth-8).toFixed(1)+'px,'+(Math.min(f[0][1],f[1][1])-tag.offsetHeight-8).toFixed(1)+'px)'}
     }
     function buttons(){

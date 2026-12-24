@@ -1,5 +1,6 @@
 siteKit.add({
-  id:'crease',name:'Crease Club',category:'Education',type:'Geist Black and Geist Mono',palette:['#ffcb2e','#1a1845','#2557ea'],images:[],
+  id:'crease',name:'Crease Club',category:'Education',type:'Rowdies and Geist',fonts:['folded'],palette:['#ffcb2e','#1a1845','#2557ea'],images:[],
+  about:'Crease Club teaches fractions with one sheet of paper. Fold it, shade it and check your answer.',
   why:'Put the lesson on the homepage. Folding one sheet of paper teaches fractions before anyone signs up.',
   method:'Choose an object a class already has. Let each press make one fold, then open the sheet to show the parts. Follow the demonstration with a task that can be answered wrong, and explain the mistake with a count.',
   tags:'education school teaching course lesson class student teacher learning maths math kids children family quiz playful yellow paper interactive tutorial',
@@ -32,13 +33,13 @@ siteKit.add({
   css:`
 body{--blue:#2557ea;--deep:#1a41bd}
 header{height:clamp(64px,6vw,98px);padding:0 4vw}
-.logo{font-weight:850;font-size:clamp(21px,2vw,34px);letter-spacing:-.065em;white-space:nowrap;min-height:44px}
+.logo{font-size:clamp(20px,1.9vw,32px);white-space:nowrap;min-height:44px}
 nav button{font-weight:620}
-h1,h2{font-weight:850;letter-spacing:-.062em;line-height:.92}
+.logo,h1,h2,h3,.frac{font-family:Rowdies,Arial,sans-serif;font-weight:700;letter-spacing:-.03em}h1,h2{line-height:.98}
 .fold,.shade{display:grid;grid-template-columns:1fr min(43vw,76svh);gap:4vw;padding:0 6vw 0 4vw;align-items:center;min-height:calc(100svh - clamp(64px,6vw,98px) - 2vw)}
-h1{font-size:min(7.7vw,14svh)}
+h1{font-size:min(7.2vw,13.2svh)}
 .now{display:flex;align-items:center;gap:2vw;margin:min(3.2vw,5svh) 0 min(2.7vw,4.2svh)}
-.frac{display:inline-grid;text-align:center;font-weight:850;line-height:.88;letter-spacing:-.07em;font-size:min(6.7vw,12svh);min-width:1.35em;color:var(--blue)}
+.frac{display:inline-grid;text-align:center;line-height:.88;font-size:min(6.7vw,12svh);min-width:1.35em;color:var(--blue)}
 .frac b{font-weight:inherit;padding:0 .1em .06em}.frac b+b{border-top:.085em solid;padding-top:.1em}
 #told,#hint{text-wrap:balance}
 #told{font-size:clamp(18px,1.8vw,31px);line-height:1.25;font-weight:580;max-width:18ch}
@@ -65,7 +66,7 @@ h1{font-size:min(7.7vw,14svh)}
 .sheet.fold-now .b{animation:shut .95s cubic-bezier(.5,0,.3,1)}
 @keyframes shut{45%,58%{transform:var(--shut)}}
 .wide{--shut:rotateY(-179deg)}.tall{--shut:rotateX(179deg)}
-.shade h2{font-size:min(7.4vw,13.4svh);line-height:1.02;margin:1.6vw 0 0}
+.shade h2{font-size:min(6.5vw,12svh);line-height:1.04;margin:1.6vw 0 0}
 .shade h2 .frac{font-size:.68em;vertical-align:middle;margin:0 .04em}
 #hint{font-size:clamp(18px,1.8vw,31px);line-height:1.25;font-weight:580;margin:min(2vw,3svh) 0 min(2.4vw,3.6svh);min-height:2.5em;max-width:23ch}
 #cells{display:grid;aspect-ratio:1;transform:rotate(-2.5deg);box-shadow:0 18px 30px #8d640052;background:#fff}
@@ -82,7 +83,7 @@ h1{font-size:min(7.7vw,14svh)}
 #lessons .face2{aspect-ratio:1;display:grid;grid-template:repeat(var(--r),1fr)/repeat(var(--c),1fr);background:var(--p);transform:rotate(var(--a));box-shadow:0 10px 16px #8d640045;margin-bottom:1.5vw}
 #lessons .face2 i{box-shadow:inset 1px 1px 0 #ffffff75,inset -1px -1px 0 #0000002b;background:linear-gradient(118deg,#ffffff30,#0000 50%,#00000017)}
 #lessons .face2 i.on{background:#fff}
-h3{font-size:clamp(19px,1.75vw,30px);line-height:1.05;font-weight:780;letter-spacing:-.055em}
+h3{font-size:clamp(18px,1.6vw,28px);line-height:1.1;letter-spacing:-.015em}
 #lessons p{margin-top:7px;font-size:clamp(15px,1.1vw,19px);line-height:1.35}
 #lessons .mono{margin-top:auto;padding-top:9px;text-transform:none;letter-spacing:0}
 #lessons .out .face2{opacity:.24;box-shadow:none}#lessons .out h3{text-decoration:line-through 2px}#lessons .out>*{color:#4d4319}
@@ -90,7 +91,7 @@ h3{font-size:clamp(19px,1.75vw,30px);line-height:1.05;font-weight:780;letter-spa
 @media(max-width:800px) and (orientation:portrait){
  header{height:62px;padding:0 5vw}nav{gap:14px}nav button{font-size:14px}
  .fold,.shade{display:flex;flex-direction:column;align-items:stretch;padding:min(14px,1.8svh) 5vw 24px;gap:0;min-height:0}
- h1{font-size:min(13.4vw,8svh)}.now{margin:min(16px,2svh) 0;gap:14px}.frac{font-size:min(15vw,8.6svh)}#told{font-size:clamp(16px,4.4vw,28px)}
+ h1{font-size:min(12.6vw,7.6svh)}.now{margin:min(16px,2svh) 0;gap:14px}.frac{font-size:min(15vw,8.6svh)}#told{font-size:clamp(16px,4.4vw,28px)}
  .desk{width:min(82vw,47svh);margin:min(22px,2.6svh) auto 0}
  .solid,.line,#time button{padding:.55em 1.3em}
  .shade h2{font-size:min(14vw,8.4svh);margin-top:6px}#hint{margin:10px 0 12px;font-size:clamp(16px,4.4vw,28px);max-width:none}

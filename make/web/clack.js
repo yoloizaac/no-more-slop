@@ -1,5 +1,6 @@
 siteKit.add({
   id:'clack',name:'Clack',category:'Product',type:'Archivo Extra Condensed and Geist',palette:['#c9f03c','#221440','#ff4b1f'],images:['clack-parts'],fonts:['tall'],
+  about:'Clack is an aluminium keyboard for $189. Type on it, colour every key and hear the switches before you order.',
   why:'Let the product answer the visitor. Here every key on the page is a key on the desk, and what you type becomes the headline.',
   method:'Draw one keycap for each size from a parallel camera, then place, tint and press them on the page. Scroll lifts the layers apart. The same pictures give you every colour, so nobody has to photograph fifty versions.',
   tags:'product launch keyboard gadget device hardware electronics tech desk setup exploded view parts 3d scroll colorful customise configurator shop buy gaming typing sound',
@@ -39,7 +40,7 @@ siteKit.add({
  <div class="pick"><h2>Choose a sound.</h2>
   <div class="kinds" id="kinds" role="group" aria-label="Switch"></div>
   <figure><svg id="curve" viewBox="0 0 420 150" role="img"><path class="axis" d="M8 8v128h404"/><path id="force" class="force"/><circle id="dot" r="8"/></svg><figcaption id="feel"></figcaption></figure>
-  <div class="last"><b id="price">$189</b><button class="buy" id="order">Order this one</button></div><p id="done" role="status"></p></div>
+  <div class="last"><b id="price">$189</b><button class="buy" id="order">Order this one</button></div><p id="done" role="status"></p><div class="fine"><details><summary>Terms</summary><p>Try it for 30 days and send it back if you do not like it. The keyboard is guaranteed for three years, and so are its switches.</p></details><details><summary>Privacy</summary><p>We keep your address and your colours, so that a spare cap matches. Ask us and we delete both.</p></details></div></div>
 </section>
 </main>`,
   css:`

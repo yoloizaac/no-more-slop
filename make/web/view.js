@@ -51,17 +51,17 @@ const webView=(()=>{
     return [
       'Build a responsive, working website for '+(words? 'this brief.':'a '+site.category.toLowerCase()+' project in the style of '+site.name+'.'),
       words||site.why,
-      '', 'Reference — '+site.name,viewURL(site,index,phone),
+      '', 'Reference: '+site.name,viewURL(site,index,phone),
       'Use the visual hierarchy and interactions as a starting point. Write fresh copy for the subject and use approved images.',
       site.method,
-      'Typography — '+site.type+'.',
-      'Colour — '+background+' background, '+ink+' text and '+accent+' accent.',
+      'Typography: '+site.type+files.ownFont(site.type)+'.',
+      'Colour: '+background+' background, '+ink+' text and '+accent+' accent.',
       '', 'Views and behaviour',
       ...site.views.map(([title,cue],i)=>(i+1)+'. '+title+'. '+cue),
       '', 'Start with '+site.views[index][0].toLowerCase()+'. Show desktop and phone versions. Keep labels readable, preserve the main subject when cropping and avoid horizontal page scrolling.',
       'Connect every control to a working state. Include keyboard focus and reduced motion support. Mark sample content and leave out unsupported claims.',
       'Deliver the HTML, CSS and JavaScript in a single working file.',
-      ...termChecks()
+      ...termChecks(),...signChecks()
     ].join('\n')
   }
   function resetFrame(){

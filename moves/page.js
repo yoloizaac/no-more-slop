@@ -37,7 +37,7 @@
 
   function card(m){
     const stage=e('div',{className:'stage'+(m.tall?' tall':'')})
-    stage.move=m
+    stage.move=m;stage.dataset.vibeSkip=''
     const again=e('button',{textContent:'Play',onclick(){mount(stage,m);live.get(m.id)()}}),
       get=e('button',{textContent:'Copy code',onclick(){copy(get,code(m),'Code copied')}}),
       ask=e('button',{textContent:'Copy prompt',onclick(){copy(ask,prompt(m),'Prompt copied')}})
@@ -56,6 +56,7 @@
   for(const f of fixes){
     const host=e('div',{className:'screen'}),root=host.attachShadow({mode:'open'}),buttons=['Before','After'].map((t,n)=>e('button',{textContent:t,onclick:()=>set(n)}))
     root.innerHTML=`<style>:host{${vars}}*{box-sizing:border-box}.v{position:absolute;inset:0;overflow:hidden;color:var(--ink);font-family:var(--font);transition:clip-path .55s cubic-bezier(.5,0,.2,1)}.v+.v{clip-path:inset(0 0 0 100%)}.on .v+.v{clip-path:inset(0)}@media(prefers-reduced-motion:reduce){.v{transition:none}}\n${f.css}</style><main><div class="v" aria-hidden="true">${f.before}</div><div class="v" aria-hidden="true">${f.after}</div></main>`
+    host.dataset.vibeSkip=''
     const set=n=>{root.querySelector('main').className=n?'on':'';buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));box.classList.toggle('after',!!n)}
     const box=e('article',{id:'fix-'+f.id},host,e('div',{className:'do'},...buttons),e('h3',{textContent:f.name}),e('ol',{},...f.changes.map(t=>e('li',{textContent:t}))))
     $('#fixes .pairs').append(box);set(0)

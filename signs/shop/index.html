@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low Gear, bicycle repairs at 14 Kettle Lane</title>
+<meta name="description" content="Press the part of the bicycle that is playing up and see the price and the time. A flat tyre is $12 and takes 20 minutes.">
+<meta property="og:title" content="Low Gear, bicycle repairs at 14 Kettle Lane">
+<meta property="og:description" content="Press the part that is playing up and see the price and the time.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/signs/shop/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An orange bicycle on green with a paper repair tag on its handlebar. The headline says What’s wrong with it?">
+<meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/signs/shop/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5d45">
+<link rel="canonical" href="https://yoloizaac.github.io/no-more-slop/signs/shop/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%2317181a' stroke='%23ff6a1f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/kettle-lane-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../shared/fonts/overpass-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Kettle Lane";src:url("../../shared/fonts/kettle-lane-400.woff2") format("woff2");font-display:block}
+@font-face{font-family:Overpass;src:url("../../shared/fonts/overpass-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+/* The colours come off a puncture repair tin. Orange has one job: it is what you press. */
+:root{--green:#0b5d45;--orange:#ff6a1f;--black:#17181a;--cream:#f6ecd6;--rust:#8a4420;--pad:clamp(20px,3.5vw,56px);--h:clamp(60px,min(11.2vw,21svh),184px)}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+html{font:500 20px/1.45 Overpass,Arial,sans-serif;background:var(--black);color:var(--cream);scroll-behavior:smooth}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:5px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--cream);outline-offset:4px}
+.cream :focus-visible,.tag :focus-visible{outline-color:var(--black)}.line :focus-visible{outline-width:3px;outline-offset:0}
+h1,h2,.sign,.job,.price{font-family:"Kettle Lane",Impact,sans-serif;font-weight:400;letter-spacing:-.012em}
+h2{font-size:clamp(50px,8.6vw,132px);line-height:.88;text-wrap:balance}
+.press{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:3px 26px 0;border:0;background:var(--orange);color:var(--black);font-weight:800;text-decoration:none;cursor:pointer}
+.press:hover{background:var(--cream)}.tag .press:hover{background:var(--black);color:var(--cream)}
+.wrap{max-width:1640px;margin:auto;padding-inline:var(--pad)}
+
+.top{display:flex;align-items:center;gap:clamp(18px,3vw,44px);height:84px;font-weight:700}
+.sign{font-size:30px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap}
+.top a{display:flex;align-items:center;min-height:44px;white-space:nowrap}.top nav{display:flex;gap:clamp(18px,3vw,44px)}
+
+header,.hero{background:var(--green)}.hero{position:relative;display:flow-root}
+h1{font-size:var(--h);line-height:.86;margin:10px 0 0 -.03em}h1 span{white-space:nowrap}
+.say{font-size:24px;font-weight:650;line-height:1.2;margin-top:20px}
+.stage{position:relative;width:min(76vw,123svh,1240px);margin:calc(var(--h)*-1.25) 0 0 auto;container-type:inline-size}
+.ride{position:relative}.ride svg{display:block;width:100%}
+.where{position:absolute;left:var(--pad);bottom:34px;font-weight:700;line-height:1.35;font-style:normal}
+.road{height:66px;background:linear-gradient(90deg,var(--cream) 54%,#0000 0) 40px 50%/150px 5px repeat-x,var(--black)}
+
+.patch{position:absolute;translate:-50% -50%;min-width:46px;height:46px;padding:3px 17px 0;border:4px solid var(--orange);border-radius:99px;background:var(--black);color:var(--cream);font-weight:750;font-size:17.5px;line-height:1;white-space:nowrap;cursor:pointer;z-index:2}
+.patch:hover{background:#000;border-color:var(--cream)}
+.patch[aria-pressed=true]{background:var(--orange);color:var(--black)}
+.bell-press{position:absolute;left:67.7%;top:9.2%;width:44px;height:44px;translate:-50% -50%;border:0;background:none;border-radius:99px;cursor:pointer;z-index:2}
+
+.lower{position:absolute;inset:0;pointer-events:none}
+.hang{position:absolute;left:58.65%;top:14.4%;width:clamp(204px,21cqw,248px);margin-left:calc(clamp(204px,21cqw,248px)/-2);transform-origin:50% 0;transition:translate .5s;pointer-events:auto}
+.string{display:block;width:3px;height:64px;margin:0 auto -30px;background:var(--cream);position:relative;z-index:1}
+.string:after{content:"";position:absolute;left:50%;bottom:-13px;width:26px;height:26px;translate:-50% 0;border:6px solid var(--rust);border-radius:50%}
+.tag{color:var(--black);background:var(--cream);padding:58px 20px 20px;clip-path:polygon(24% 0,76% 0,100% 40px,100% 100%,0 100%,0 40px);-webkit-mask:radial-gradient(circle 9px at 50% 30px,#0000 96%,#000);mask:radial-gradient(circle 9px at 50% 30px,#0000 96%,#000);font-size:17px;line-height:1.35}
+.job{font-size:32px;line-height:.95}.does{margin-top:8px;min-height:2.7em;text-wrap:pretty}
+.tag .price{font-size:74px;line-height:.86;margin:16px 0 8px}.tag .price small{display:block;font:700 17px Overpass,Arial,sans-serif;letter-spacing:0;margin-top:5px}
+.time{font-weight:750;text-wrap:balance}.tag .press{width:100%;margin-top:14px;min-height:50px}
+
+/* What each fault does to the bicycle. The moving part plays once, the result stays. */
+.bike{transform-origin:1022px 340px;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.rear{transform-origin:0 0}.front{transform-origin:1022px 0}.crank{transform-origin:424px 66px}.lever{transform-origin:810px -669px;transition:transform .3s}.slack{transform-origin:200px 40px}
+.bulge,.slack{opacity:0}
+[data-fault=tyre] .bike{transform:rotate(-1.3deg)}[data-fault=tyre] .bulge{opacity:1;transition:opacity .2s .15s}[data-fault=tyre] .hang{translate:-1.26cqw .47cqw}
+[data-fault=all] .bike{transform:translateY(-36px)}[data-fault=all] .hang{translate:0 -2cqw}
+[data-fault=chain] .run{opacity:0}[data-fault=chain] .slack{opacity:1}
+[data-fault=brakes] .lever{transform:rotate(10deg)}
+[data-fault=wheel] .front{transform:scale(.95,1.012)}
+@media(prefers-reduced-motion:no-preference){
+ .act[data-fault=chain] .slack{animation:drop .9s cubic-bezier(.3,1.7,.5,1)}
+ .act[data-fault=brakes] .lever{animation:pull 1.5s ease-in-out}
+ .act[data-fault=wheel] .front{animation:bent 2.6s cubic-bezier(.2,.3,.4,1)}
+ .act[data-fault=gears] .crank{animation:slip 2.2s linear}.act[data-fault=gears] .run{animation:jump 2.2s linear}
+ .act:is([data-fault=all],[data-fault=look]) :is(.rear,.front){animation:turn 1.8s cubic-bezier(.3,.1,.3,1)}
+ .act .hang{animation:swing 1.5s ease-out}
+}
+@keyframes drop{from{transform:scaleY(.1)}}
+@keyframes pull{0%,40%,80%{transform:none}22%,62%,to{transform:rotate(10deg)}}
+@keyframes bent{from{transform:rotate(0) scale(.95,1.012)}to{transform:rotate(720deg) scale(.95,1.012)}}
+@keyframes slip{0%{transform:none}22%{transform:rotate(80deg)}27%{transform:rotate(58deg)}50%{transform:rotate(160deg)}55%{transform:rotate(136deg)}100%{transform:rotate(360deg)}}
+@keyframes jump{0%,20%,30%,48%,58%,to{transform:none}25%,53%{transform:translateY(-15px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes swing{15%{rotate:3.4deg}40%{rotate:-2.4deg}65%{rotate:1.2deg}85%{rotate:-.5deg}}
+
+.cream{background:var(--cream);color:var(--black)}
+.band{padding-block:clamp(64px,7.4vw,124px)}
+.head{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:clamp(30px,4vw,60px)}
+.head p{max-width:32ch;text-wrap:pretty}
+table{width:100%;border-collapse:collapse;text-align:left}
+.prices thead th,.day thead th{font-size:17px;font-weight:650;padding-bottom:10px}
+.prices tbody tr{border-top:3px solid var(--black)}.prices tbody tr:last-child{border-bottom:3px solid var(--black)}
+.prices tbody th{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1;width:25%}
+.prices tbody th a{display:inline-flex;align-items:center;min-height:76px;padding-top:4px}
+.prices td{padding:6px 24px 0 0}.prices td:nth-child(3){width:21%}
+.prices .price{font-size:34px;line-height:1;text-align:right;padding-right:0;white-space:nowrap;width:17%}.prices thead th:last-child{text-align:right}
+.prices .price small{font:650 17px Overpass,Arial,sans-serif;letter-spacing:0}
+
+.day{--l:#f6ecd63d}
+.day thead span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.day thead i{font-style:normal;width:0;display:flex;justify-content:center;white-space:nowrap}
+.day tbody tr{border-top:1px solid var(--l)}.day tbody th{font-weight:750;font-size:22px;line-height:1.15;width:21%;padding:14px 20px 11px 0}
+.day tbody td{padding:14px 20px 11px 0;width:23%;line-height:1.25}
+.day .strip{width:auto;padding:0;height:62px;background:repeating-linear-gradient(90deg,var(--l) 0 1px,#0000 1px 10%);border-right:1px solid var(--l)}
+.strip span{position:relative;display:flex;align-items:center;height:100%;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.strip b{position:absolute;left:calc(var(--a)*10%);width:calc((var(--b) - var(--a))*10%);height:30px;background:var(--cream)}
+.strip em{font-style:normal;position:absolute;left:calc(var(--b)*10% + 12px);padding-top:3px;background:var(--black)}
+.strip .in em{left:calc(var(--a)*10% + 14px);color:var(--black);background:none}.strip .back em{left:auto;right:calc(100% - var(--a)*10% + 12px)}
+.strip .free b{background:none;box-shadow:inset 0 0 0 3px var(--cream);min-width:9px}
+
+.bring{background:var(--green)}
+.bring h2{margin-bottom:clamp(28px,3.4vw,52px)}
+.line{font-size:clamp(28px,4vw,60px);font-weight:750;letter-spacing:-.03em;line-height:1.52;max-width:23em}
+.line select,.line input{min-height:44px;height:1.22em;border:0;border-bottom:.1em solid var(--orange);border-radius:0;background:none;letter-spacing:inherit;font-weight:inherit;line-height:1.1;max-width:100%;vertical-align:baseline}
+.line select{-webkit-appearance:none;appearance:none;field-sizing:content;cursor:pointer;padding-right:.78em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M1 1h18L10 11z' fill='%23ff6a1f'/%3E%3C/svg%3E") 100% 42%/.46em no-repeat}
+.line select option{font-size:18px;color:#17181a;background:#fff}.line input{width:6.4em}
+.line input[aria-invalid=true]{border-color:var(--cream);background:#0004}
+.why{margin-top:22px;max-width:56ch}.bad{margin-top:14px;font-weight:800}
+.end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}.end .press{min-height:62px;font-size:22px}.end a{display:inline-flex;align-items:center;min-height:44px}
+output,.done p{font-size:24px;font-weight:650;text-wrap:balance}
+.done p{max-width:34ch;margin-bottom:26px}.done:focus{outline:none}
+[hidden]{display:none!important}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(36px,6vw,110px)}
+.rules h2{font-size:clamp(40px,5vw,76px);margin-bottom:24px}
+.rules li{list-style:none;border-top:3px solid var(--black);padding:16px 0 14px;text-wrap:pretty;max-width:40em}
+footer{padding-block:clamp(44px,5vw,80px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 60px;align-items:end;justify-content:space-between}
+footer .sign{font-size:min(15.4vw,210px);line-height:.8;flex:1 1 100%;margin:0 0 18px -.03em}
+footer p{line-height:1.5}footer p:last-child{max-width:27em;text-wrap:balance}.links a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1199px){
+ .patch{width:44px;min-width:0;height:44px;padding:0;border:0;background:none}
+ .patch:hover{background:none}.patch:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--black);border:5px solid var(--orange)}
+ .patch[aria-pressed=true]{background:none}.patch[aria-pressed=true]:before{background:var(--orange)}
+ .patch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .stage{width:min(72vw,123svh)}.hang{width:214px;margin-left:-107px}.tag{padding:54px 16px 16px;font-size:16px}.job{font-size:28px}.tag .price{font-size:62px;margin-top:12px}
+}
+@media(max-width:899px){
+ :root{--h:11.2vw}
+ html{font-size:18.5px}
+ .top{height:72px}.sign{font-size:27px}.top nav a:nth-child(2){display:none}
+ .say{font-size:clamp(17px,5.25vw,24px);margin-top:18px}
+ .stage{width:100vw;margin:26px calc(var(--pad)*-1) 0}
+ .road{display:none}
+ .lower{position:relative;background:var(--black);padding:16px var(--pad) 40px;pointer-events:auto}
+ .hang{--w:min(100vw - var(--pad)*2,430px);--x:min(58.65vw - var(--pad),var(--w)*.62);position:relative;left:calc(58.65vw - var(--pad) - var(--x));top:0;width:var(--w);margin:0;transform-origin:var(--x) -54vw}
+ .string{position:absolute;left:calc(var(--x) - 1.5px);bottom:calc(100% - 30px);height:calc(54.7vw + 46px);margin:0}
+ .tag{padding:52px 24px 24px;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%,0 26px);-webkit-mask-image:radial-gradient(circle 9px at var(--x) 30px,#0000 96%,#000);mask-image:radial-gradient(circle 9px at var(--x) 30px,#0000 96%,#000);display:grid;grid-template-columns:1fr auto;column-gap:20px;font-size:18px}
+ .tag .words{display:contents}.job{font-size:31px;grid-area:1/1;align-self:center}.tag .price{font-size:62px;margin:0;text-align:right;grid-area:1/2;align-self:center}
+ .does{grid-area:2/1/3/3;min-height:0;margin-top:14px}.time{grid-area:3/1/4/3;margin-top:4px}.tag .press{grid-column:1/-1}
+ .where{position:static;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 36px;background:var(--black)}
+ .head,.rules{grid-template-columns:1fr}
+ .prices thead,.day thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .prices,.prices tbody,.day,.day tbody{display:block}
+ .prices tbody tr{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 0 16px}
+ .prices tbody th{width:auto}.prices tbody th a{min-height:48px}.prices .price{width:auto;grid-area:1/2;align-self:center}.prices td:not(.price){grid-column:1/-1;width:auto;padding:0}.prices td:nth-child(3){font-weight:750}
+ .day tbody tr{display:block;padding:14px 0 16px}.day tbody th,.day tbody td{display:block;width:auto;padding:0}.day .strip{height:40px;margin-top:10px}
+ .line{line-height:1.62}
+}
+@media(max-width:599px){:root{--h:20.4vw}h1{line-height:1.12}h1 span{display:block;white-space:normal;line-height:.86}}
+@media(max-width:359px){.top nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="sign" href="./">Low Gear</a><nav aria-label="On this page"><a href="#prices">Prices</a><a href="#book">The book</a><a href="#bring">Book it in</a></nav></div></header>
+<main>
+<div class="hero">
+<section class="wrap" style="position:relative">
+ <h1><span>What’s wrong</span> with it?</h1>
+ <p class="say">Press the part that is playing up.</p>
+ <div class="stage" data-fault="tyre">
+  <div class="ride"><svg viewBox="-380 -800 1784 1140" aria-hidden="true"><clipPath id="ground"><path d="M-380-800h1784V340H-380z"/></clipPath><g clip-path="url(#ground)"><path class="bulge" d="M-152 340q6-30 52-30H94q46 0 52 30z" fill="#17181a"/><g class="bike"><g class="rear"><circle cx="0" cy="0" r="324" fill="none" stroke="#17181a" stroke-width="32"/><circle cx="0" cy="0" r="303" fill="none" stroke="#f6ecd6" stroke-width="11"/><path d="M6.6 -23.1L298 0M2 23.9L292.3 58.1M14.9 -18.8L275.3 114M-7.3 22.9L247.8 165.6M21 -11.6L210.7 210.7M-15.5 18.3L165.6 247.8M23.8 -2.7L114 275.3M-21.3 11L58.1 292.3M23.1 6.6L0 298M-23.9 2L-58.1 292.3M18.8 14.9L-114 275.3M-22.9 -7.3L-165.6 247.8M11.6 21L-210.7 210.7M-18.3 -15.5L-247.8 165.6M2.7 23.8L-275.3 114M-11 -21.3L-292.3 58.1M-6.6 23.1L-298 0M-2 -23.9L-292.3 -58.1M-14.9 18.8L-275.3 -114M7.3 -22.9L-247.8 -165.6M-21 11.6L-210.7 -210.7M15.5 -18.3L-165.6 -247.8M-23.8 2.7L-114 -275.3M21.3 -11L-58.1 -292.3M-23.1 -6.6L-0 -298M23.9 -2L58.1 -292.3M-18.8 -14.9L114 -275.3M22.9 7.3L165.6 -247.8M-11.6 -21L210.7 -210.7M18.3 15.5L247.8 -165.6M-2.7 -23.8L275.3 -114M11 21.3L292.3 -58.1" stroke="#f6ecd6" stroke-width="2.6" opacity=".85"/><circle cx="0" cy="0" r="26" fill="#f6ecd6"/><circle cx="0" cy="0" r="9" fill="#17181a"/><path d="M139 261.4 L118.3 222.5" stroke="#17181a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="front"><circle cx="1022" cy="0" r="324" fill="none" stroke="#17181a" stroke-width="32"/><circle cx="1022" cy="0" r="303" fill="none" stroke="#f6ecd6" stroke-width="11"/><path d="M1028.6 -23.1L1320 0M1024 23.9L1314.3 58.1M1036.9 -18.8L1297.3 114M1014.7 22.9L1269.8 165.6M1043 -11.6L1232.7 210.7M1006.5 18.3L1187.6 247.8M1045.8 -2.7L1136 275.3M1000.7 11L1080.1 292.3M1045.1 6.6L1022 298M998.1 2L963.9 292.3M1040.8 14.9L908 275.3M999.1 -7.3L856.4 247.8M1033.6 21L811.3 210.7M1003.7 -15.5L774.2 165.6M1024.7 23.8L746.7 114M1011 -21.3L729.7 58.1M1015.4 23.1L724 0M1020 -23.9L729.7 -58.1M1007.1 18.8L746.7 -114M1029.3 -22.9L774.2 -165.6M1001 11.6L811.3 -210.7M1037.5 -18.3L856.4 -247.8M998.2 2.7L908 -275.3M1043.3 -11L963.9 -292.3M998.9 -6.6L1022 -298M1045.9 -2L1080.1 -292.3M1003.2 -14.9L1136 -275.3M1044.9 7.3L1187.6 -247.8M1010.4 -21L1232.7 -210.7M1040.3 15.5L1269.8 -165.6M1019.3 -23.8L1297.3 -114M1033 21.3L1314.3 -58.1" stroke="#f6ecd6" stroke-width="2.6" opacity=".85"/><circle cx="1022" cy="0" r="26" fill="#f6ecd6"/><circle cx="1022" cy="0" r="9" fill="#17181a"/><path d="M1161 261.4 L1140.3 222.5" stroke="#17181a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="guards"><path d="M323.2 -171.8A366 366 0 0 0 -351.8 100.9" stroke="#f6ecd6" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M1361.3 -137.1A366 366 0 0 0 698.8 -171.8" stroke="#f6ecd6" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M0 0 L-358 -76.1" stroke="#f6ecd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M1022 0 L1302.4 -235.3" stroke="#f6ecd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="rack"><path d="M-232 -412 L196 -412" stroke="#f6ecd6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-150 -412 L-14 -20" stroke="#f6ecd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M30 -412 L-6 -24" stroke="#f6ecd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M196 -412 L294.4 -392" stroke="#f6ecd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="chain"><circle cx="0" cy="0" r="40" fill="none" stroke="#17181a" stroke-width="11"/></g><g class="slack"><path d="M1.3 -40Q200 32 427 -26M-10.9 38.5C60 262 300 330 398.9 154.5" stroke="#17181a" stroke-width="11" fill="none"/><path d="M1.3 -40Q200 32 427 -26M-10.9 38.5C60 262 300 330 398.9 154.5" stroke="#8d8676" stroke-width="3.4" fill="none" stroke-dasharray="7 7"/></g><g class="run"><path d="M1.3 -40 L427 -26" stroke="#17181a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M1.3 -40 L427 -26" stroke="#8d8676" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke-dasharray="7 7"/><path d="M-10.9 38.5 L398.9 154.5" stroke="#17181a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-10.9 38.5 L398.9 154.5" stroke="#8d8676" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="round" fill="none" stroke-dasharray="7 7"/></g><g class="frame"><path d="M0 0 L424 66" stroke="#ff6a1f" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M0 0 L283.4 -394" stroke="#ff6a1f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L270.5 -436.1" stroke="#ff6a1f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L843.9 -430.5" stroke="#ff6a1f" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M286.3 -384.4 L811.7 -529.4" stroke="#ff6a1f" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M859.3 -382.9 L919.9 -196.5 L1022 0" stroke="#ff6a1f" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M850 -411.4 L804.9 -550.3" stroke="#ff6a1f" stroke-width="46" stroke-linecap="butt" stroke-linejoin="round" fill="none"/><path d="M849.4 -413.3 L852.2 -404.8" stroke="#f6ecd6" stroke-width="54" stroke-linecap="butt" stroke-linejoin="round" fill="none"/><path d="M805.5 -548.4 L802.4 -557.9" stroke="#f6ecd6" stroke-width="54" stroke-linecap="butt" stroke-linejoin="round" fill="none"/></g><g class="cables"><path d="M870.4 -601.4C956.4 -537.4 916.4 -417.4 880.1 -406.7" stroke="#17181a" stroke-width="7" fill="none" stroke-linecap="round"/></g><g class="seat"><path d="M276.4 -416.9 L249.5 -504.9" stroke="#f6ecd6" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round" fill="none"/><path d="M272.3 -430.3 L268.8 -441.8" stroke="#17181a" stroke-width="46" stroke-linecap="butt" stroke-linejoin="round" fill="none"/><path d="M121.5 -534.9c-8-26 14-42 44-38 44 6 78 14 120 14 34 0 74-6 98 2 18 6 12 24-6 26-60 8-108 6-150 24-30 13-60 18-84 8-12-5-18-18-22-36z" fill="#8a4420"/><path d="M165.5 -498.9 L301.5 -516.9" stroke="#f6ecd6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="bars"><path d="M804.9 -550.3 L785.8 -609.3" stroke="#f6ecd6" stroke-width="24" stroke-linecap="butt" stroke-linejoin="round" fill="none"/><path d="M786.4 -607.4L878.4 -619.4C914.4 -629.4 904.4 -673.4 860.4 -677.4C796.4 -681.4 746.4 -663.4 678.4 -655.4" stroke="#f6ecd6" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M746.4 -664.4 L648.4 -651.4" stroke="#17181a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g class="lever"><path d="M810.4 -669.4C776.4 -637.4 726.4 -629.4 674.4 -615.4" stroke="#f6ecd6" stroke-width="9" fill="none" stroke-linecap="round"/></g><g class="bell"><path d="M802.4 -685.4a26 26 0 0 1 52 -4z" fill="#f6ecd6"/><circle cx="828.4" cy="-715.4" r="5" fill="#f6ecd6"/></g><g class="lamp"><path d="M858.1 -386.7 L910.1 -418.7" stroke="#f6ecd6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M890.1 -446.7h52l22-14v84l-22-14h-52a28 28 0 0 1 0-56z" fill="#17181a"/><path d="M964.1 -460.7q17 42 0 84z" fill="#ffd98a"/></g><g class="brakes"><circle cx="135.9" cy="-305.1" r="15" fill="#17181a"/><circle cx="865.2" cy="-294.9" r="15" fill="#17181a"/></g><g class="crank"><circle cx="424" cy="66" r="87" fill="none" stroke="#f6ecd6" stroke-width="13"/><path d="M424 66 L502 40.7" stroke="#f6ecd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L424 -16" stroke="#f6ecd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L346 40.7" stroke="#f6ecd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L375.8 132.3" stroke="#f6ecd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L472.2 132.3" stroke="#f6ecd6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L559.5 171.9" stroke="#f6ecd6" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M515.5 171.9 L603.5 171.9" stroke="#17181a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M424 66 L288.5 -39.9" stroke="#f6ecd6" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M244.5 -39.9 L332.5 -39.9" stroke="#17181a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="424" cy="66" r="21" fill="#f6ecd6"/><circle cx="424" cy="66" r="8" fill="#17181a"/></g><g class="tail"><rect x="-262" y="-438" width="34" height="52" rx="8" fill="#e5342a"/></g><g class="loop"><path d="M659.4 -672.4 L662.4 -634.4" stroke="#f6ecd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M671.4 -672.4 L674.4 -634.4" stroke="#f6ecd6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g></g></svg>
+  <button class="patch" data-job="look" style="left:24%;top:31.2%"><span>Not sure</span></button>
+  <button class="patch" data-job="all" style="left:38.6%;top:43%"><span>Everything</span></button>
+  <button class="patch" data-job="gears" style="left:21.3%;top:70.2%"><span>Gears</span></button>
+  <button class="patch" data-job="tyre" style="left:6.42%;top:86.5%"><span>Flat tyre</span></button>
+  <button class="patch" data-job="chain" style="left:36.3%;top:80.5%"><span>Chain</span></button>
+  <button class="patch" data-job="brakes" style="left:79.5%;top:41.5%"><span>Brakes</span></button>
+  <button class="patch" data-job="wheel" style="left:92.3%;top:86.9%"><span>Wobbly wheel</span></button>
+  <button class="bell-press" aria-label="Ring the bell"></button></div>
+  <div class="lower"><div class="hang"><i class="string"></i><div class="tag"><div class="words" aria-live="polite">
+   <p class="job">Flat tyre</p><p class="does">New tube, and we look for what caused it.</p><p class="price">$12</p><p class="time">20 minutes, while you wait</p></div>
+   <a class="press" href="#bring">Book it in</a></div></div></div>
+ </div>
+ <address class="where">14 Kettle Lane<br>Tuesday to Saturday<br>8 to 6</address>
+</section>
+<div class="road"></div>
+</div>
+
+<section class="cream band" id="prices"><div class="wrap">
+ <div class="head"><h2>What it costs</h2><p>Parts are included, except tyres. If the bike needs more than this, we call you first.</p></div>
+ <table class="prices"><thead><tr><th scope="col">Job</th><th scope="col">What we do</th><th scope="col">How long</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr data-job="tyre" data-min="20"><th scope="row"><a href="#bring">Flat tyre</a></th><td>New tube, and we look for what caused it.</td><td>20 minutes, while you wait</td><td class="price">$12</td></tr>
+  <tr data-job="brakes" data-min="40"><th scope="row"><a href="#bring">Brakes</a></th><td>New cable and pads, set so they bite early.</td><td>40 minutes</td><td class="price">$18 <small>a wheel</small></td></tr>
+  <tr data-job="gears" data-min="40"><th scope="row"><a href="#bring">Gears</a></th><td>New cable, then every gear tried on the stand.</td><td>40 minutes</td><td class="price">$25</td></tr>
+  <tr data-job="chain" data-min="30"><th scope="row"><a href="#bring">Chain</a></th><td>New chain, cut to length. We measure the cogs too.</td><td>30 minutes</td><td class="price">$30</td></tr>
+  <tr data-job="wheel" data-min="60"><th scope="row"><a href="#bring">Wobbly wheel</a></th><td>We tighten the spokes until it runs straight.</td><td>1 hour</td><td class="price">$20</td></tr>
+  <tr data-job="all" data-min="0"><th scope="row"><a href="#bring">Full service</a></th><td>Taken apart, cleaned, oiled and set. Cables and tubes are new.</td><td>Ready by 6 if you come before 11</td><td class="price">$85</td></tr>
+  <tr data-job="look" data-min="5"><th scope="row"><a href="#bring">A look</a></th><td>We tell you what it needs and what that costs.</td><td>5 minutes, while you wait</td><td class="price">Free</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" id="book"><div class="wrap">
+ <div class="head"><h2>Last Tuesday</h2><p>One day from the repair book. Every bike that came in, and when it went home.</p></div>
+ <table class="day"><thead><tr><th scope="col">Bike</th><th scope="col">Job</th><th scope="col" aria-label="In and out"><span><i>8 am</i><i>10</i><i>12</i><i>2 pm</i><i>4</i><i>6</i></span></th></tr></thead><tbody>
+  <tr><th scope="row">Blue, with a child seat</th><td>Flat tyre. A thorn.</td><td class="strip"><span style="--a:.08;--b:.42"><b></b><em>8:05 to 8:25</em></span></td></tr>
+  <tr><th scope="row">White racer</th><td>Full service</td><td class="strip"><span class="in" style="--a:.17;--b:9.33"><b></b><em>8:10 to 5:20</em></span></td></tr>
+  <tr><th scope="row">Black city bike</th><td>Brakes, both wheels</td><td class="strip"><span style="--a:.67;--b:1.92"><b></b><em>8:40 to 9:55</em></span></td></tr>
+  <tr><th scope="row">Grey mountain bike</th><td>Wobbly wheel. It met a kerb.</td><td class="strip"><span style="--a:2.25;--b:3.25"><b></b><em>10:15 to 11:15</em></span></td></tr>
+  <tr><th scope="row">Red folding bike</th><td>Gears</td><td class="strip"><span style="--a:3.5;--b:4.17"><b></b><em>11:30 to 12:10</em></span></td></tr>
+  <tr><th scope="row">Yellow cargo bike</th><td>New chain</td><td class="strip"><span style="--a:5.08;--b:5.58"><b></b><em>1:05 to 1:35</em></span></td></tr>
+  <tr><th scope="row">Green tricycle</th><td>A look. Nothing wrong with it.</td><td class="strip"><span class="free back" style="--a:6.33;--b:6.42"><b></b><em>2:20 to 2:25</em></span></td></tr>
+  <tr><th scope="row">Orange, with a basket</th><td>Flat tyre. Glass this time.</td><td class="strip"><span class="back" style="--a:8.17;--b:8.5"><b></b><em>4:10 to 4:30</em></span></td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="bring band" id="bring"><div class="wrap">
+ <form novalidate>
+  <h2>Book it in</h2>
+  <p class="line">My bike has <select id="what" aria-label="What is wrong"><option value="tyre">a flat tyre</option><option value="brakes">bad brakes</option><option value="gears">slipping gears</option><option value="chain">a worn chain</option><option value="wheel">a wobbly wheel</option><option value="all">earned a full service</option><option value="look">something wrong</option></select>. I’ll bring it on <select id="day" aria-label="Day"><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select> at <select id="hour" aria-label="Time"><option value="8">8 am</option><option value="9" selected>9 am</option><option value="10">10 am</option><option value="12">12 noon</option><option value="14">2 pm</option><option value="16">4 pm</option></select>. Text <input id="phone" type="tel" autocomplete="tel" aria-label="Your phone number" aria-describedby="why bad" size="10"> when it’s done.</p>
+  <p class="why" id="why">We use your number to text you that the bike is ready. We delete it 30 days after you pick it up. <a href="#privacy">What we keep</a></p>
+  <p class="bad" id="bad" role="alert"></p>
+  <div class="end"><button class="press">Book it in</button><output for="what day hour"></output><a href="#terms">Our terms</a></div>
+ </form>
+ <div class="done" tabindex="-1" hidden><h2></h2><p></p><button class="press" type="button">Change it</button></div>
+</div></section>
+
+<div class="cream band"><div class="wrap rules">
+ <section id="terms"><h2>Our terms</h2><ul>
+  <li>The price on the tag is the price you pay. If the bike needs more, we call before we touch it.</li>
+  <li>If the same repair fails within 30 days, we do it again for free.</li>
+  <li>You pay when you pick the bike up, by card or in cash.</li>
+  <li>We keep a finished bike for 60 days. Then we text you again, and a week later it goes to a charity.</li></ul></section>
+ <section id="privacy"><h2>What we keep</h2><ul>
+  <li>Your phone number, until 30 days after you pick the bike up. We only use it for this repair.</li>
+  <li>What the bike was and what we did to it, so we know next time. Your name is not on it.</li>
+  <li>Nobody else gets any of this. The page sets no cookies and counts no visitors.</li>
+  <li>If you want your number gone sooner, tell us at the counter.</li></ul></section>
+</div></div>
+</main>
+<footer><div class="wrap"><div class="sign">Low Gear</div>
+ <p>14 Kettle Lane<br>Tuesday to Saturday, 8 to 6<br>Closed on Sunday and Monday</p>
+ <p class="links"><a href="#terms">Our terms</a><br><a href="#privacy">What we keep</a><br><a href="#prices">Prices</a></p>
+ <p>Low Gear is an example shop. It was made for No More Slop to show <a href="../">30 signs of a page made by AI</a> and how to do without them.</p></div></footer>
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],stage=$('.stage'),what=$('#what'),day=$('#day'),hour=$('#hour'),phone=$('#phone'),form=$('form')
+  // The price table is the only list of jobs. The tag and the form read from it.
+  const jobs=Object.fromEntries($$('.prices tbody tr').map(r=>[r.dataset.job,{min:+r.dataset.min,name:r.cells[0].textContent,does:r.cells[1].textContent,time:r.cells[2].textContent,price:r.cells[3].innerHTML}]))
+  const clock=m=>{const h=Math.floor(m/60);return (h%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(h<12?' am':' pm')}
+  const ready=()=>{
+    if(what.value!=='all')return 'ready about '+clock(hour.value*60+jobs[what.value].min)
+    return +hour.value<11?'ready by 6 pm':day.value==='Saturday'?'ready on Tuesday morning':'ready the next morning'
+  }
+  const sum=()=>{const j=jobs[what.value];$('output').innerHTML=(j.price==='Free'?'Free':j.price.replace(/<\/?small>/g,''))+', '+ready()}
+
+  let timer
+  function choose(id,act){
+    const j=jobs[id];what.value=id
+    for(const b of $$('.patch'))b.setAttribute('aria-pressed',b.dataset.job===id)
+    if(act){
+      $('.job').textContent=j.name;$('.does').textContent=j.does;$('.time').textContent=j.time;$('.tag .price').innerHTML=j.price
+      stage.classList.remove('act');stage.dataset.fault=id;void stage.offsetWidth;stage.classList.add('act')
+      clearTimeout(timer);timer=setTimeout(()=>stage.classList.remove('act'),2800)
+    }
+    sum()
+  }
+  for(const b of $$('.patch'))b.onclick=()=>choose(b.dataset.job,true)
+  for(const a of $$('.prices tbody a'))a.onclick=()=>choose(a.closest('tr').dataset.job,true)
+  what.onchange=()=>choose(what.value,true);day.onchange=hour.onchange=sum
+
+  // Two partials of a small brass bell.
+  let sound
+  $('.bell-press').onclick=()=>{
+    sound??=new AudioContext
+    for(const [hz,loud,long] of [[2093,.16,1.5],[5776,.05,.6]]){
+      const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime
+      o.frequency.value=hz;g.gain.setValueAtTime(loud,t);g.gain.exponentialRampToValueAtTime(.0001,t+long);o.connect(g).connect(sound.destination);o.start(t);o.stop(t+long)
+    }
+  }
+
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const short=phone.value.replace(/\D/g,'').length<6
+    phone.toggleAttribute('aria-invalid',short);if(short)phone.setAttribute('aria-invalid','true')
+    $('#bad').textContent=short?'We need a phone number, so we can tell you when it’s ready.':''
+    if(short)return phone.focus()
+    const j=jobs[what.value]
+    $('.done h2').textContent=day.value+' at '+hour.selectedOptions[0].textContent
+    $('.done p').textContent=j.name+', '+(j.price==='Free'?'free':j.price.replace(/<\/?small>/g,''))+', '+ready()+'. This is an example shop, so nothing was sent and your number stayed on this page.'
+    form.hidden=true;$('.done').hidden=false;$('.done').focus({preventScroll:true});$('#bring').scrollIntoView({block:'start'})
+  }
+  $('.done button').onclick=()=>{$('.done').hidden=true;form.hidden=false;what.focus({preventScroll:true})}
+  choose('tyre')
+})()
+</script>
+</body>
+</html>

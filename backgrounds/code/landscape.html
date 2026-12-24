@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-hue landscapes</title>
+<!-- Single-hue landscapes, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#landscape -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Gloock"; font-weight: 400; src: url(https://yoloizaac.github.io/no-more-slop/backgrounds/fonts/gloock-400.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #fddfe1 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #3b0b15; font: 400 1px/0.98 "Gloock", system-ui, sans-serif; text-wrap: balance; left: 8%; top: 14.5%; width: 84%; font-size: min(8.8cqw, 15.6cqh); text-align: center }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 8%; width: 86%; font-size: min(14.8cqw, 8.3cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Asleep by the border</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#fddfe1','#efa7ae','#3b0b15','#fff4f4']
+// Where the subject sits in a wide and in a tall box.
+const spot = { wide: [0.33,0.1,0.105], tall: [0.16,0.17,0.11] }
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const put=(spot,w,h)=>{const wide=w>h,[x,y,z]=wide?spot.wide:spot.tall,k=frame(w,h);return [x*w/k*(wide?.5625:1),y*h/k*(wide?1:.5625),z]}
+// This part runs on the graphics chip. The short side of the frame is 1 and the middle is 0, 0.
+const shader = `precision highp float;
+uniform vec2 size;uniform float time;uniform vec3 ink[6],spot;uniform sampler2D pic;
+#define frame min(min(size.x,size.y),max(size.x,size.y)*.5625)
+float sq(float x){return x*x;}
+float rnd(vec2 p){vec3 q=fract(p.xyx*vec3(.1381,.1097,.1213));q+=dot(q,q.yzx+27.31);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}
+float cloud(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+// A row of firs: every tree is a jagged triangle of its own height.
+float firs(float x,float f){
+  float i=floor(x),t=0.;
+  for(int n=-1;n<2;n++){float k=i+float(n),o=k+.5+.7*(rnd(vec2(k,f))-.5),high=.35+.65*rnd(vec2(k,f+4.)),d=abs(x-o);t=max(t,high*(1.-d*(1.5+.6*rnd(vec2(k,f+9.))))-.06*fract(high*(1.-d)*9.));}
+  return max(t,0.);
+}
+vec3 paint(vec2 p){
+  float px=1.3/frame;
+  vec3 c=mix(ink[0],ink[1],smoothstep(-.12,.62,p.y));
+  float sun=length(p-spot.xy);c=mix(c,ink[3],smoothstep(spot.z+px,spot.z-px,sun)*.92+.30*exp(-max(sun-spot.z,0.)*7.));
+  float deck=-.135;
+  for(int i=0;i<8;i++){
+    float f=float(i),near=f/7.;
+    // Far ridges are pale and smooth. Near ones are dark and carry trees.
+    float line=.115-.078*f+(.055+.030*f)*(cloud(vec2(p.x*(1.15+.22*f)+f*7.3,f*3.1))-.5)*2.;
+    if(i==5)line-=.10*exp(-sq((p.x-.36)/.55));
+    float hill=line;if(i>3)line+=firs(p.x*(66.-6.4*f),f*13.)*(.012+.0145*(f-3.));
+    float d=line-p.y;
+    vec3 tone=mix(ink[1],ink[2],pow(near,.82)*.98+.02);
+    // Mist gathers in the valleys, so every ridge fades towards its foot.
+    tone=mix(tone,mix(ink[0],tone,.30+.5*near),(1.-exp(-max(hill-p.y,0.)*(7.5-3.2*near)))*(1.-.78*near));
+    c=mix(c,tone,smoothstep(-px,px,d));
+    if(i==3){
+      // The viaduct, and the night train on it.
+      vec3 stone=mix(ink[1],ink[2],.66);
+      float a=(fract(p.x/.092)-.5)*.092,pier=smoothstep(-px,px,abs(a)-.0375),arch=length(vec2(a,p.y-deck+.054))-.0375,open_=p.y<deck-.054?1.-pier:smoothstep(px,-px,arch);
+      float wall=smoothstep(px,-px,p.y-deck)*(1.-open_);
+      c=mix(c,mix(stone,mix(ink[0],stone,.45),clamp((deck-p.y)*2.6,0.,.75)),wall);
+      float head=mod(time*.028+1.82,3.2)-1.35,s=head-p.x,car=fract(s/.128),y=p.y-deck;
+      float on=step(0.,s)*step(s,.896);
+      float roof=.0335-.012*smoothstep(.022,0.,s);
+      float body=on*smoothstep(-px,px,y-.003)*smoothstep(px,-px,y-roof)*step(.028,car);
+      c=mix(c,ink[2]*.92,body);
+      float pane=step(.10,car)*step(car,.95)*step(.24,fract(car*8.))*smoothstep(-px,px,y-.0145)*smoothstep(px,-px,y-.0250);
+      c=mix(c,ink[3],pane*on*step(.028,car));
+    }
+  }
+  return c+(rnd(gl_FragCoord.xy)-.5)*.010;
+}
+void main(){gl_FragColor=vec4(paint((gl_FragCoord.xy-.5*size)/frame),1.);}`
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), gl = canvas.getContext('webgl', { antialias: false, depth: false })
+let pic, texture, program, time = 0
+function start() {
+  program = gl.createProgram()
+  for (const [kind, text] of [[gl.VERTEX_SHADER, 'attribute vec2 at;void main(){gl_Position=vec4(at,0,1);}'], [gl.FRAGMENT_SHADER, shader]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s) }
+  gl.bindAttribLocation(program, 0, 'at'); gl.linkProgram(program); gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+}
+const at = name => gl.getUniformLocation(program, name), rgb = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255)
+function draw() {
+  if (!gl) return // Without WebGL the plain colour stays.
+  if (!program) start()
+  const k = Math.min(devicePixelRatio || 1, 1.25), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k), here = put(spot, w, h)
+  if (canvas.width !== w || canvas.height !== h || !canvas.ready) {
+    canvas.width = w; canvas.height = h; canvas.ready = true; gl.viewport(0, 0, w, h)
+  }
+  gl.uniform2f(at('size'), w, h); gl.uniform1f(at('time'), time); gl.uniform3fv(at('spot'), here)
+  gl.uniform3fv(at('ink'), Array.from({ length: 6 }, (_, n) => rgb(ink[n] ?? '#000000')).flat()); gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+// It moves only while somebody can see it, and holds still for people who ask for less motion.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'); let seen = false, asked, last = 0
+const ask = () => { asked ??= requestAnimationFrame(tick) }, tick = now => { asked = null; if (!seen || calm.matches) return; if (now - last > 30) { time += Math.min(0.05, (now - last) / 1000); last = now; draw() } ask() }
+new IntersectionObserver(l => { seen = l[0].isIntersecting; ask() }).observe(box)
+</script>
+</html>

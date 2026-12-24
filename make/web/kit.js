@@ -57,7 +57,16 @@ const siteKit=(()=>{
     typed:['courier-prime-400','Courier Prime','400'],
     grocer:['bodoni-moda-850','Bodoni Fat','850'],
     tech:['chakra-petch-700','Chakra Petch','700'],
-    gothic:['grenze-gotisch-800','Grenze Gotisch','800']
+    gothic:['grenze-gotisch-800','Grenze Gotisch','800'],
+    soda:['bagel-fat-one-400','Bagel Fat One','400'],
+    cockpit:['b612-700','B612','700'],
+    festival:['dela-gothic-one-400','Dela Gothic One','400'],
+    folded:['rowdies-700','Rowdies','700'],
+    drafted:['dosis-var','Dosis','200 800'],
+    baths:['gabarito-900','Gabarito','900'],
+    modern:['jost-var','Jost','100 900'],
+    book:['gelasio-var','Gelasio','400 700'],
+    slant:['gelasio-italic-var','Gelasio','400 700','italic']
   }
   const base=`
 *{box-sizing:border-box}
@@ -69,18 +78,24 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 a{color:inherit}
 button,input,select,a{touch-action:manipulation}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 button:disabled{cursor:default;opacity:.45}
 img,svg{display:block;max-width:100%}
 img{object-fit:cover}
 header,nav,.row{display:flex;align-items:center}
 header,.space{justify-content:space-between}
 nav{gap:clamp(14px,2.7vw,44px)}
-nav button{min-height:44px;font-size:clamp(13px,1.15vw,18px)}
+header button,nav button{min-height:44px}
+nav button{font-size:clamp(13px,1.15vw,18px)}
 nav button[aria-current=page],nav button:hover{text-decoration:underline;text-underline-offset:6px}
 .mono{font:500 clamp(11px,.91vw,15px)/1.45 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.055em}
-.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.serif{font-family:Gelasio,Georgia,serif;font-weight:400}
 .tight{line-height:.93;letter-spacing:-.065em}
+.fine{display:flex;flex-wrap:wrap;gap:0 24px;font:500 15px/1.4 Geist,Arial,sans-serif;letter-spacing:-.01em;text-align:left}
+.fine summary{display:flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.fine summary::-webkit-details-marker{display:none}
+.fine [open]{flex-basis:100%}
+.fine details p{font:inherit;letter-spacing:inherit;max-width:52ch;min-height:0;margin:0;padding:0 0 10px}
 @media(prefers-reduced-motion:no-preference){[data-view]:not([hidden]){animation:enter .35s ease-out both}@keyframes enter{from{opacity:.36;transform:translateY(4px)}}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}`
   // This runs inside a stand-alone example. Only local buttons change its state.
@@ -124,14 +139,21 @@ nav button[aria-current=page],nav button:hover{text-decoration:underline;text-un
     }
     return pending.get(path)
   }
+  // Everything the head of a page needs. The title, the words, the picture and the icon are examples too, so change them with the rest.
+  const said=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
+  const head=({id,name,about,palette:[paper,ink]})=>{
+    const icon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="'+ink+'"/><text x="16" y="23.5" font-family="Arial,sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="'+paper+'">'+name[0]+'</text></svg>'
+    return '<title>'+said(name)+'</title>\n<meta name="description" content="'+said(about)+'">\n<meta property="og:title" content="'+said(name)+'">\n<meta property="og:description" content="'+said(about)+
+      '">\n<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/make/'+url({id},0)+'">\n<meta name="theme-color" content="'+paper+'">\n<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(icon)+'">'
+  }
   const sources=site=>site.images.map(k=>credits[k]).filter(x=>x[1])
   async function build(site,screen=0){
     const links=sources(site).map(([,artist,url])=>artist+' '+url).join('\n')
     const [faces,ofl,images]=await Promise.all([
       Promise.all(['sans','mono',...(site.fonts||[])].map(async k=>{
-        const [file,family,weight]=fonts[k]
+        const [file,family,weight,style]=fonts[k]
         const data=await resource('../shared/fonts/'+file+'.woff2')
-        return '@font-face{font-family:"'+family+'";src:url("'+data+'") format("woff2");font-weight:'+weight+';font-display:swap}'
+        return '@font-face{font-family:"'+family+'";src:url("'+data+'") format("woff2");font-weight:'+weight+(style?';font-style:'+style:'')+';font-display:swap}'
       })),
       resource('../shared/fonts/OFL.txt'),
       Promise.all(site.images.map(async k=>[k,await resource(credits[k][0])]))
@@ -143,8 +165,8 @@ nav button[aria-current=page],nav button:hover{text-decoration:underline;text-un
     })
     const [paper,ink,accent]=site.palette
     const first=Number.isInteger(screen)&&site.views[screen]?screen:0
-    return '<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-      '<title>'+site.name+'</title>\n<style>\n/* '+links+'\n'+ofl+' */\n'+faces.join('\n')+
+    return '<!doctype html>\n<html lang="en"'+(site.keep?' data-vibe-keep="'+site.keep+'"':'')+'><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+      '\n'+head(site)+'\n<style>\n/* '+links+'\n'+ofl+' */\n'+faces.join('\n')+
       '\n:root{--paper:'+paper+';--ink:'+ink+';--accent:'+accent+'}'+base+'\n'+site.css+
       '\n</style></head>\n<body data-start="'+first+'">\n'+body+'\n<script>('+start.toString()+')('+first+','+(site.setup||function(){}).toString()+')<'+
       '/script>\n</body></html>'

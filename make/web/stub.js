@@ -1,5 +1,6 @@
 siteKit.add({
   id:'stub',name:'Stub',category:'Finance',type:'Archivo Extra Condensed and Courier Prime',palette:['#2238d6','#ffffff','#ffe14a'],images:[],fonts:['tall','slip'],
+  about:'Stub prints your spending as a receipt. See where March went and how long it takes to save for the next thing.',
   why:'Print a month of spending as a receipt. A longer month needs a longer piece of paper.',
   method:'Let one familiar object carry the numbers. Use a highlighter to mark a category on the receipt, then hang six receipts side by side so their length becomes the chart. Work out every total from the printed lines.',
   tags:'finance money budget bank banking fintech payment spending saving invest accounting personal app product chart data receipt blue bold calculator',
@@ -42,7 +43,7 @@ h2{font-size:min(9.6vw,17.6svh)}
 #share,#range{font-size:clamp(20px,2vw,36px);line-height:1.22;text-wrap:balance;font-weight:540;max-width:24ch;min-height:2.5em}
 .paper{filter:drop-shadow(0 1.1vw 0 #101f93);position:relative;z-index:3;margin-top:calc(clamp(64px,6vw,98px)*-1)}
 .slip{background:var(--slip);color:var(--print);font:700 clamp(15px,min(1.24vw,2.15svh),23px)/1.62 "Courier Prime","Courier New",monospace;letter-spacing:-.02em;padding:min(2.4vw,3.4svh) 1.7vw 3.6vw;--tooth:15px;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--tooth)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--tooth)*2) var(--tooth) repeat-x}
-.slip h3{font:900 2.5em/.9 "Archivo Tall";text-transform:uppercase;letter-spacing:0}
+.slip :is(h2,h3){font:900 2.5em/.9 "Archivo Tall";text-transform:uppercase;letter-spacing:0}
 .slip .row{justify-content:space-between;gap:10px}
 .slip hr{border:0;border-top:2px dashed #1d212c;margin:.55em 0}
 .item{display:grid;grid-template-columns:2.2em 1fr auto;position:relative;isolation:isolate;padding:0 .3em;margin:0 -.3em}
@@ -98,7 +99,7 @@ h2{font-size:min(9.6vw,17.6svh)}
     const box=(tag,cls,html='')=>{const el=document.createElement(tag);el.className=cls;el.innerHTML=html;return el}
 
     const slip=$('#receipt')
-    slip.append(box('div','row','<h3>March</h3><span>'+lines.length+' payments</span>'),box('hr',''))
+    slip.append(box('div','row','<h2>March</h2><span>'+lines.length+' payments</span>'),box('hr',''))
     lines.forEach(([day,what,c,amount],i)=>{
       const row=box('div','item','<span>'+String(day).padStart(2,'0')+'</span><span>'+what+'</span><span>'+cash(amount)+'</span>')
       row.dataset.c=c;row.style.setProperty('--n',i);slip.append(row)
@@ -147,9 +148,9 @@ h2{font-size:min(9.6vw,17.6svh)}
     goals.forEach(([name,price],i)=>{
       const b=box('button','','a '+name.toLowerCase()+', $'+price.toLocaleString('en-US'));b.onclick=()=>{goal=i;plan()};$('#goals').append(b)
     })
-    cuts.forEach(([name,start,max])=>{
+    cuts.forEach(([name,start,max],i)=>{
       const label=box('label','','<span>'+name+'</span><output></output>'),input=document.createElement('input')
-      Object.assign(input,{type:'range',min:0,max,step:5,value:start});input.oninput=plan
+      Object.assign(input,{type:'range',min:0,max,step:5,value:start,id:'cut-'+i});input.oninput=plan;label.htmlFor=input.id
       label.append(input);$('#cuts').append(label)
     })
     plan()

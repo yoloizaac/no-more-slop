@@ -1,5 +1,6 @@
 siteKit.add({
   id:'late',name:'Late',category:'Product',type:'Grenze Gotisch and Geist',palette:['#ff8fb0','#3a0514','#ffe9c9'],images:['late-day','late-lid','late-burn'],fonts:['gothic'],
+  about:'Late is a candle in red glass that lasts 48 hours. It smells of fig, smoke and wet stone. $46, or $26 for a refill.',
   why:'Tie the scroll to the one thing the product really does. This candle burns down as you read, so its 48 hours feel like something.',
   method:'Render the product at a few steps of its real life and blend between them as people scroll. Let its light change the whole page, from flat pink day to deep red night. Put the one number that matters next to it.',
   tags:'product launch candle fragrance perfume scent beauty home gift shop store packaging glass jar 3d scroll burn light night cosy premium buy label',
@@ -44,7 +45,7 @@ siteKit.add({
    <label><input type="radio" name="k" value="26"><span><b>Refill only</b>For a glass you already have</span><strong>$26</strong></label>
   </fieldset>
   <label class="note" for="note">A line for the gift card</label><input id="note" maxlength="48" placeholder="Stay up" autocomplete="off">
-  <button class="buy">Buy for <span id="sum">$46</span></button><p id="done" role="status"></p>
+  <button class="buy">Buy for <span id="sum">$46</span></button><p id="done" role="status"></p><div class="fine"><details><summary>Terms</summary><p>Send back an unlit candle within 30 days for your money. If the glass arrives broken, send a photo and we send another.</p></details><details><summary>Privacy</summary><p>We keep your address until the parcel arrives, and the order itself for as long as the tax office asks. Nobody else gets either.</p></details></div>
  </form>
 </section>
 </main>`,

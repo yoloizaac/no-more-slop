@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halftone</title>
+<!-- Halftone, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#halftone -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Bodoni Moda Fat"; font-weight: 850; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/bodoni-moda-850.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #2fb5a4 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #00181c; font: 850 1px/0.92 "Bodoni Moda Fat", system-ui, sans-serif; text-wrap: balance; left: 43%; top: 18%; width: 52%; font-size: min(11.1cqw, 19.7cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 12.5%; width: 86%; font-size: min(17cqw, 9.5cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Cats were here first</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#2fb5a4','#00181c','#03745f']
+// To use your own picture, put it beside this page, write its file name here and set own to true.
+const photo = 'https://yoloizaac.github.io/no-more-slop/backgrounds/pictures/cat.webp', own = false
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const sheet=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c.getContext('2d',{willReadFrequently:true})}
+const cover=(g,pic,x,y,w,h,ax=.5,ay=.5)=>{
+    let W=pic.naturalWidth||pic.width,H=pic.naturalHeight||pic.height;const {a,b}=g.getTransform(),fit=()=>Math.max(w/W,h/H)
+    // Some browsers skip dots when they make a picture much smaller in one go, so a large one is halved first.
+    while(W>1&&fit()*Math.hypot(a,b)<.5){const c=document.createElement('canvas');c.width=W=Math.ceil(W/2);c.height=H=Math.ceil(H/2);c.getContext('2d').drawImage(pic,0,0,W,H);pic=c}
+    const s=fit();g.drawImage(pic,(W-w/s)*ax,(H-h/s)*ay,w/s,h/s,x,y,w,h)
+  }
+// The drawing.
+const scene={
+  draw(g,w,h,ink,pic,time,spot,state){
+    const u=frame(w,h)/1000,W=w/u,H=h/u,wide=W>H,q=.4,s=sheet(W*q,H*q);s.scale(q,q);s.fillStyle='#fff';s.fillRect(0,0,W,H)
+    if(state.photo)cover(s,pic,0,wide?0:H*.36,wide?W*.50:W,wide?H:H*.64);else{const a=wide?1.09:1.36;cover(s,pic,W*(wide?.0461:.17),H-pic.height*a+4,pic.width*a,pic.height*a)}
+    const X=s.canvas.width,Y=s.canvas.height,v=s.getImageData(0,0,X,Y).data,dark=(x,y)=>{const i=x*q|0,j=y*q|0;if(i<0||j<0||i>=X||j>=Y)return 0;const o=(j*X+i)*4;return 1-(v[o]*.3+v[o+1]*.59+v[o+2]*.11)/255}
+    // Two plates, as a printer would do it. Each has its own angle, and the dots grow where the photo is dark.
+    // There are thousands of dots, so they go straight into the pixels: each pixel asks the four nearest dots how much of it they cover.
+    const part=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),out=g.createImageData(w,h),px=out.data,paper=part(ink[0]);for(let o=0;o<px.length;o+=4){px[o]=paper[0];px[o+1]=paper[1];px[o+2]=paper[2];px[o+3]=255}
+    const plate=(angle,step,colour,tone,shift)=>{
+      const c=Math.cos(angle)/step,n=Math.sin(angle)/step,far=Math.ceil(Math.hypot(W,H)/step/2)+2,N=2*far,size=new Float32Array(N*N),[r,e,b]=part(colour)
+      for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i-far+.5)*step*step,y=(j-far+.5)*step*step,v=.76*Math.sqrt(Math.max(0,Math.min(1,tone(dark(x*c-y*n+W/2,x*n+y*c+H/2)))));size[i*N+j]=v>.1?v:0}
+      for(let y=0,o=0;y<h;y++)for(let x=0;x<w;x++,o+=4){
+        const X=(x+.5)/u-W/2-shift,Y=(y+.5)/u-H/2-shift,a=X*c+Y*n+far-.5,b1=Y*c-X*n+far-.5,i=Math.floor(a),j=Math.floor(b1);let on=0
+        for(let k=0;k<4;k++){const p=i+(k&1),q=j+(k>>1),z=size[p*N+q];if(z)on=Math.max(on,(z-Math.sqrt((a-p)**2+(b1-q)**2))*step*u+.5)}
+        if(on>0){on=Math.min(1,on);px[o]+=(r-px[o])*on;px[o+1]+=(e-px[o+1])*on;px[o+2]+=(b-px[o+2])*on}
+      }
+    }
+    plate(1.309,16,ink[2],t=>t*1.15,6);plate(.785,13.5,ink[1],t=>t*1.32-.30,0);g.putImageData(out,0,0)
+  }
+}
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), g = canvas.getContext('2d')
+let pic, time = 0
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k)
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  g.save(); scene.draw(g, w, h, ink, pic, time, [0, 0, 1], { photo: own && pic, headline: box.textContent.trim() }); g.restore()
+}
+pic = new Image; pic.crossOrigin = 'anonymous'; pic.src = photo; pic.onload = () => {
+  let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+}
+</script>
+</html>

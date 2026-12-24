@@ -250,7 +250,7 @@ dialog::backdrop{background:#151914b0;backdrop-filter:blur(6px)}
   .byline .compare-button{font-size:13px;gap:5px;width:auto;margin-right:0}
   .compare-button .icon{width:17px}
   .byline h3{font-size:21px}
-  .end{font-size:12px;align-items:flex-start;gap:12px;flex-direction:column;margin-top:42px}
+  .end{font-size:12px;align-items:flex-start;gap:4px;flex-direction:column;margin-top:42px}.end a{display:inline-flex;align-items:center;min-height:44px}
   #entries{grid-template-columns:1fr}
   #review-title{font-size:clamp(41px,11vw,64px)}
   .mark{grid-template-columns:90px 1fr 23px 15px 24px;gap:9px;font-size:13px}

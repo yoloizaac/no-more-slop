@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-vibe-keep="default-fonts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 AI signs · No More Slop</title>
+<meta name="description" content="30 things that make a website look AI made, each drawn next to its fix. A checker finds them on your own page.">
+<meta property="og:title" content="30 AI signs · No More Slop">
+<meta property="og:description" content="Each one drawn next to its fix, with a checker for your own page.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/signs/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../shared/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/type.css">
+<style>
+:root{--ink:#1d1e1b;--paper:#f8f7f2;--muted:#62645f;--line:#1d1e1b33;--edge:clamp(18px,3.4vw,54px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;font:500 17px/1.45 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.018em}
+body{margin:0}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1500px;margin:auto;padding:0 var(--edge)}
+.hero{padding-block:clamp(20px,2.6vw,42px) clamp(34px,4vw,60px)}
+h1{margin:0 0 0 -.045em;font-size:clamp(86px,13.1vw,196px);font-weight:800;line-height:.92;letter-spacing:-.075em;text-wrap:balance}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-top:clamp(18px,2.4vw,38px)}
+.lead>p{margin:0;font-size:clamp(21px,2.15vw,33px);line-height:1.16;letter-spacing:-.045em;max-width:27ch;text-wrap:balance}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools label{flex:1 1 100%;display:grid;gap:6px;font-weight:600;font-size:16px}
+.tools input{width:100%;height:56px;border:0;border-radius:14px;padding:0 18px;background:#fff;font-size:18px;font-weight:550}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.tools button,.go>*{flex:1 1 auto;min-height:56px;border:0;border-radius:99px;background:#fff;padding:0 20px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tools button:hover,.go>:hover{background:#ecebe2}
+#switch,#switch:hover,#go,#go:hover{background:var(--ink);color:#fff}
+#now{flex:1 1 100%;margin:0;min-height:1.45em;color:var(--muted)}
+h2{margin:0;font-size:clamp(34px,4.1vw,64px);line-height:.96;letter-spacing:-.065em;font-weight:750;text-wrap:balance}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 40px;align-items:end;margin-bottom:26px}
+.top p{margin:0;max-width:46ch;text-wrap:pretty}
+.pick{display:flex;background:#ebeae2;border-radius:99px}
+.pick button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:620;cursor:pointer}
+.pick [aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* The shop made twice, in a real frame */
+.shop,.own{padding-bottom:clamp(64px,7vw,120px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:14px}.bar p{margin:0 auto 0 0;font-weight:650}.bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+.frame{height:min(76vh,800px);border-radius:6px;overflow:hidden;background:#e6e5dd}.frame iframe,.sheet iframe{display:block;width:100%;height:100%;border:0}
+/* A frame that scrolls would hold a thumb, so on touch the numbers below move it. */
+@media(pointer:coarse){.frame iframe{pointer-events:none}}
+#strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+#strip button{height:44px;padding:0;border:0;border-radius:99px;background:#fff;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer}#strip button:hover{background:#ecebe2}
+#strip .gone{background:none;color:var(--muted);text-decoration:line-through}#strip [aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:none}
+#spot{margin:0;min-height:3em;max-width:80ch}#spot b{font-weight:680}#spot a{text-underline-offset:5px}
+
+/* Your own page */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px clamp(28px,4vw,72px);align-items:start}
+.two label{font-weight:600;font-size:16px}
+textarea{display:block;width:100%;height:250px;margin:6px 0 10px;border:0;border-radius:14px;padding:16px 18px;background:#fff;font:500 14.5px/1.5 "Geist Mono",ui-monospace,monospace;letter-spacing:-.02em;resize:vertical}
+.over textarea{outline:3px dashed var(--ink);outline-offset:-3px}
+.go{display:flex;flex-wrap:wrap;gap:10px}.go label{display:grid;place-items:center;font-size:17px;position:relative}.go input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.go label:focus-within{outline:3px solid;outline-offset:4px}
+h3{margin:0;font-size:27px;line-height:1.06;letter-spacing:-.05em;font-weight:730;text-wrap:balance}
+.own h3{margin-bottom:8px}.own p{margin:0 0 12px;max-width:52ch;text-wrap:pretty}.own .left>h3{margin-top:38px}
+.drag{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;cursor:grab}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.link{border:0;background:none;padding:0;min-height:44px;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--line)}.link:hover{text-decoration-color:currentColor}
+/* The empty shapes are as big as the two pages that come, so nothing moves when they arrive. */
+.sheets{display:grid;grid-template-columns:1280fr 390fr;gap:12px;margin-bottom:22px}.sheet{position:relative;overflow:hidden;border-radius:6px;padding:12px 14px;background:#e6e5dd;font-weight:600;font-size:16px;line-height:1.2}.sheet:first-child{aspect-ratio:1280/800}.sheet iframe{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+#tell{margin-bottom:14px}#found{list-style:none;margin:18px 0 0;padding:0}
+#found li{display:grid;grid-template-columns:42px minmax(0,1fr);padding:15px 0 13px;border-top:1px solid var(--line)}#found i{font:650 17px/1.3 Geist,sans-serif;font-variant-numeric:tabular-nums}
+#found b{font-weight:680}#found a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}#found p{margin:0;max-width:60ch}#found .seen{color:var(--muted);overflow-wrap:anywhere}#found .part{display:block;padding-top:26px;border:0;font-weight:730;font-size:21px;letter-spacing:-.04em}
+
+/* The 30 */
+.body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:start}
+#side{position:sticky;top:20px;font-weight:600;font-size:16px}
+#side a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:4px 12px;margin-left:-12px;border-radius:10px;text-decoration:none;line-height:1.15}
+#side a:hover{background:#fff}#side>a[aria-current]{background:var(--ink);color:#fff}
+#side i{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+#side ul{list-style:none;margin:4px 0 10px;padding:0}#side li a{font-weight:500;padding-left:24px}
+.group{margin-bottom:clamp(64px,7vw,120px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:58px 26px}
+article{min-width:0}
+/* Hold the space until the cards are drawn, so the footer never jumps. */
+#all:empty{min-height:200vh}
+.scene{cursor:pointer;aspect-ratio:16/9;border-radius:6px;margin-bottom:18px;background:#e6e5dd}
+.name{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:8px}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h3 span{color:var(--muted);font-weight:560;margin-right:.18em}
+article p{margin:0 0 9px;max-width:48ch;text-wrap:pretty}
+.what{font-weight:680}.note{color:var(--muted)}
+.do{display:flex;flex-wrap:wrap;gap:0 22px}
+footer{margin-top:clamp(40px,5vw,80px);background:var(--ink);color:#fff}
+footer .wrap{padding-block:46px 56px;display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+footer p{margin:0;max-width:54ch;text-wrap:pretty}footer p+p{margin-top:12px}
+.quiet{position:absolute;margin:-1px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:701px){h1{white-space:nowrap}}
+@media(min-width:901px){
+ .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:26px}
+ .wide .scene{grid-row:1/-1;margin:0}.wide>:not(.scene){grid-column:2}.wide .name{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:1100px){
+ .body{display:block}
+ #side{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--edge)*-1) 34px;padding:10px var(--edge);background:var(--paper)}
+ #side a{white-space:nowrap;background:#fff;margin:0;padding:0 14px}#side i,#side ul{display:none}
+ html{scroll-padding-top:78px}
+ #strip{grid-template-columns:repeat(15,minmax(0,1fr))}
+}
+@media(max-width:900px){.lead,.top,footer .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ h1{font-size:clamp(64px,20.4vw,150px);line-height:.88}
+ .name{flex-direction:column-reverse;align-items:stretch;gap:16px}.pick button{flex:1}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .scene,.frame{border-radius:0;margin-inline:calc(var(--edge)*-1)}.frame{height:min(62vh,560px)}
+ .bar .pick{flex:1 1 100%}#strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The page itself with some of the signs on. The switch keeps its shape so nobody loses the way back. */
+.slop{--paper:#fff;font-family:Inter,sans-serif;letter-spacing:-.01em}
+.slop h1,.slop h2{padding-bottom:.16em;margin-bottom:-.16em;background:linear-gradient(95deg,#6d28d9,#ec4899 55%,#fb923c);-webkit-background-clip:text;background-clip:text;color:#0000}
+.slop h1{letter-spacing:-.065em}.slop h2{letter-spacing:-.05em}
+.slop article{background:#fff;border-left:4px solid #8b5cf6;border-radius:20px;box-shadow:0 12px 34px #1d1e1b24;padding:0 0 12px;transition:transform .25s}.slop article>:not(.scene){margin-inline:20px}.slop article:hover{transform:translateY(-6px)}
+.slop .tools button,.slop .go>*,.slop #strip button{border-radius:14px}.slop .scene{border-radius:20px 20px 0 0;margin-inline:0}.slop .tools :is(input,#list),.slop textarea,.slop .go>:not(#go),.slop #strip button{box-shadow:0 0 0 1px #e2e8f0,0 4px 14px #1d1e1b14}.slop .pick [aria-pressed=true],.slop #side>a[aria-current]{background:linear-gradient(95deg,#6d28d9,#ec4899)}
+</style>
+</head>
+<body>
+<script src="../shared/roof.js"></script>
+<main>
+<section class="wrap hero">
+ <h1>30 AI signs</h1>
+ <div class="lead">
+  <p>Things that make people say “AI made this”, each one drawn next to its fix. The checker finds them on your page too.</p>
+  <div class="tools"><label>Which one do you want to fix?<input id="find" type="search" placeholder="gradient, icons, reviews" autocomplete="off"></label><button id="switch">Put all 30 on</button><button id="list">Copy all 30 as a checklist</button><p id="now">Watch what the switch does to this page.</p></div>
+ </div>
+</section>
+
+<section class="wrap shop" id="shop">
+ <header class="top"><h2>One shop, made twice</h2><p>Low Gear repairs bicycles. Both pages have the same prices and opening times. The checker reads the page in the frame and draws the red numbers while you watch.</p></header>
+ <div class="bar"><p id="count" role="status">The page is loading</p><a id="alone" href="shop/vibe.html">Open it on its own</a><div class="pick" role="group" aria-label="Which page"><button aria-pressed="true">With all 30</button><button aria-pressed="false">Fixed</button></div></div>
+ <div class="frame" data-vibe-skip><iframe id="frame" title="Low Gear, a bicycle repair shop"></iframe></div>
+ <div id="strip" role="group" aria-label="Find a sign on the page"></div>
+ <p id="spot" role="status" data-vibe-skip>Press a number to find it in the frame.</p>
+</section>
+
+<section class="wrap own" id="check">
+ <header class="top"><h2>Check your own page</h2><p>It runs on your device in a sealed frame, and nothing is uploaded. Fonts and pictures the page links to still load, as in any browser.</p></header>
+ <div class="two">
+  <div class="left">
+   <label for="paste">Your page as HTML</label>
+   <textarea id="paste" spellcheck="false" autocomplete="off" placeholder="Paste it here, or drop the file on this box"></textarea>
+   <div class="go"><button id="go">Check it</button><label>Open a file<input id="file" type="file" accept=".html,.htm,text/html"></label><button id="try">Use a sample</button></div>
+   <h3>A page that is already open</h3>
+   <p>Drag this button to your bookmarks bar, open a page and press it. It is the better way for a page with separate style files or one that needs its own server.</p>
+   <p>On a phone, copy it and save it as the address of a bookmark.</p>
+   <div class="line"><a class="drag" id="book" href="#check" data-vibe-skip>Find AI signs</a><button class="link" id="copybook">Copy the bookmark</button></div>
+  </div>
+  <div class="right">
+   <div class="sheets" id="sheets" data-vibe-skip><div class="sheet">On a laptop</div><div class="sheet">On a phone</div></div>
+   <h3 id="tell">What it looks for</h3>
+   <p id="about">The 30 signs, on a laptop and on a phone. It also reports what is wrong on any page, such as faint text, dead links, fields with no label, pictures with no description and pages that scroll sideways.</p>
+   <p>It cannot tell whether your prices, quotes and claims are true. You can.</p>
+   <button class="link" id="jobs" hidden>Copy as a job list</button>
+   <ol id="found"></ol>
+  </div>
+ </div>
+</section>
+
+<div class="wrap body">
+ <nav id="side" aria-label="Kinds of sign"></nav>
+ <div>
+  <div id="all"></div>
+  <p id="none" hidden>Nothing matches yet. Try a plainer word, such as colour, card, icon or button.</p>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><div><p>One sign on its own proves nothing, because people made all of these by hand before AI did. Look again when several turn up together.</p><p>This library sets its own pages in Geist, which is sign 10. It is a choice: the letters stay plain so that the references stand out.</p></div>
+<div><p>The 30 signs come from <a href="https://www.instagram.com/reel/DepDOSDt1bD/">a reel by @nataindata</a>. The shop, the pictures, the fixes and the checker were made for this page.</p><p>The US rule on made-up reviews is explained by the <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">Federal Trade Commission</a>.</p></div></div></footer>
+<p id="said" class="quiet" role="status"></p>
+<script src="words.js"></script>
+<script src="check.js"></script>
+<script src="../shared/scene.js"></script>
+<script src="scenes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

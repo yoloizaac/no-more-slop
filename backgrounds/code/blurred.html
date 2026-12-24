@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blurred photos</title>
+<!-- Blurred photos, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#blurred -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/alegreya-sans-800.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #1b2305 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #fef4e2; font: 800 1px/0.92 "Alegreya Sans", system-ui, sans-serif; text-wrap: balance; left: 5%; bottom: 20%; width: 47%; font-size: min(11.3cqw, 20cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 9%; bottom: auto; width: 86%; font-size: min(17.9cqw, 10.1cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Go slowly, look closely</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#1b2305','#fef4e2','#eeb234']
+// Where the subject sits in a wide and in a tall box.
+const spot = { wide: [1300,520,318], tall: [540,1190,350] }
+// To use your own picture, put it beside this page, write its file name here and set own to true.
+const photo = 'https://yoloizaac.github.io/no-more-slop/backgrounds/pictures/poppies.webp', own = false
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const put=(spot,w,h)=>{const wide=w>h,[x,y,z]=wide?spot.wide:spot.tall,k=frame(w,h);return [x*w/k*(wide?.5625:1),y*h/k*(wide?1:.5625),z]}
+const cover=(g,pic,x,y,w,h,ax=.5,ay=.5)=>{
+    let W=pic.naturalWidth||pic.width,H=pic.naturalHeight||pic.height;const {a,b}=g.getTransform(),fit=()=>Math.max(w/W,h/H)
+    // Some browsers skip dots when they make a picture much smaller in one go, so a large one is halved first.
+    while(W>1&&fit()*Math.hypot(a,b)<.5){const c=document.createElement('canvas');c.width=W=Math.ceil(W/2);c.height=H=Math.ceil(H/2);c.getContext('2d').drawImage(pic,0,0,W,H);pic=c}
+    const s=fit();g.drawImage(pic,(W-w/s)*ax,(H-h/s)*ay,w/s,h/s,x,y,w,h)
+  }
+const sheet=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c.getContext('2d',{willReadFrequently:true})}
+// The drawing.
+const scene={
+  draw(g,w,h,ink,pic,time,spot){
+    // Shrink the photo to a few dots, then let it grow back in small steps. That is a very wide, very smooth blur.
+    let s=sheet(w>h?30:17,w>h?17:30);cover(s,pic,0,0,s.canvas.width,s.canvas.height)
+    while(s.canvas.width<w/3){const b=sheet(s.canvas.width*1.6,s.canvas.height*1.6);b.imageSmoothingQuality='high';b.drawImage(s.canvas,0,0,b.canvas.width,b.canvas.height);s=b}
+    g.imageSmoothingQuality='high';g.drawImage(s.canvas,0,0,w,h)
+    // A tint of one dark colour, so words can sit on it.
+    const tint=w>h?g.createLinearGradient(0,0,w*.86,0):g.createLinearGradient(0,0,0,h*.94);tint.addColorStop(0,ink[0]+'e0');tint.addColorStop(.45,ink[0]+'9c');tint.addColorStop(w>h?1:.8,ink[0]+'14');if(w<h)tint.addColorStop(1,ink[0]+'d8');g.fillStyle=tint;g.fillRect(0,0,w,h)
+    // The hand lens shows what the blur is made of.
+    const u=frame(w,h)/1000,[x,y,r]=spot;g.scale(u,u)
+    const dark=g.createRadialGradient(x+26,y+40,r*.9,x+26,y+40,r*1.22);dark.addColorStop(0,'#0008');dark.addColorStop(1,'#0000');g.fillStyle=dark;g.beginPath();g.arc(x+26,y+40,r*1.25,0,7);g.fill()
+    g.save();g.translate(x,y);g.rotate(.72);const wood=g.createLinearGradient(0,-26,0,26);wood.addColorStop(0,'#7a4a24');wood.addColorStop(.4,'#a86a35');wood.addColorStop(1,'#4c2a12');g.fillStyle=wood;g.beginPath();g.roundRect(r+34,-26,520,52,24);g.fill();g.fillStyle='#c9c4b6';g.fillRect(r-4,-19,48,38);g.restore()
+    g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();cover(g,pic,x-r*1.62,y-r,r*3.24,r*2,.62,.9)
+    const glass=g.createRadialGradient(x-r*.2,y-r*.25,r*.4,x,y,r);glass.addColorStop(0,'#fff0');glass.addColorStop(.86,'#0000');glass.addColorStop(1,'#0007');g.fillStyle=glass;g.fillRect(x-r,y-r,2*r,2*r);g.restore()
+    const metal=g.createConicGradient(-.8,x,y);['#f7f4ea','#8d897c','#e9e5d8','#75715f','#fffdf5','#96917f','#f7f4ea'].forEach((c,n)=>metal.addColorStop(n/6,c));g.strokeStyle=metal;g.lineWidth=19;g.beginPath();g.arc(x,y,r+6,0,7);g.stroke()
+    g.strokeStyle='#0005';g.lineWidth=2;for(const o of [-4,16]){g.beginPath();g.arc(x,y,r+o,0,7);g.stroke()}
+  }
+}
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), g = canvas.getContext('2d')
+let pic, time = 0
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k)
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  g.save(); scene.draw(g, w, h, ink, pic, time, put(spot, w, h), { photo: own && pic, headline: box.textContent.trim() }); g.restore()
+}
+pic = new Image; pic.crossOrigin = 'anonymous'; pic.src = photo; pic.onload = () => {
+  let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+}
+</script>
+</html>

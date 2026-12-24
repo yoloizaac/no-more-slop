@@ -101,6 +101,7 @@ ${s.tick?"if(!still)requestAnimationFrame(function loop(ms){show(ms);requestAnim
   for(const s of styles){
     const host=e('div',{className:'phone',inert:true}),open=e('button',{className:'open',onclick(){show(s)}}),box=e('div',{className:'box'},host,open)
     open.setAttribute('aria-label','Open '+s.name);host.look=s
+    box.dataset.vibeSkip=''
     $('#wall').append(e('article',{id:'at-'+s.id},box,e('h2',{textContent:s.name}),e('p',{textContent:s.when})))
     fit.observe(box);near.observe(host)
   }

@@ -2,17 +2,18 @@
 
 > A free library of 50 design references and 30 editable posters for websites, slides, demos, explainers, launches and short videos.
 
-It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) lists everything and filters it by slides, websites, posters, app styles, animations, videos and design terms.
+It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) lists everything and filters it by slides, websites, posters, app styles, animations, videos, backgrounds, design terms and AI signs.
 
 How to use this library when you design something:
 
-1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, design terms (terms) and animated slides (collection).
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs) and animated slides (collection).
 2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
 3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
-4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.
+4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.
 5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.
-6. Before you finish, check the work against the 20 design terms at the end of this file and fix what fails.
-7. A brand guide or a specific brief takes priority over anything here.
+6. Before you finish, check the work against the 20 design terms and the 30 signs of AI-made work at the end of this file and fix what fails.
+7. A website can be checked by a program too. Load https://yoloizaac.github.io/no-more-slop/signs/check.js in the finished page and call vibeCheck(). It returns the signs and faults it found and where they are. Nothing leaves the page.
+8. A brand guide or a specific brief takes priority over anything here.
 
 ## PowerPoint
 
@@ -279,6 +280,47 @@ See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).
 - [Record](https://yoloizaac.github.io/no-more-slop/motion/record/): One-page website with a vinyl record visitors can drag.
 - [Site studio](https://yoloizaac.github.io/no-more-slop/motion/site/): Edit any of the four websites and download it as a single HTML file.
 
+## Backgrounds
+
+22 backgrounds, each drawn for a subject it belongs to. Open one to try your own words, colour and photo, then copy its code. The same code is a page of its own at https://yoloizaac.github.io/no-more-slop/backgrounds/code/NAME.html, with the name that follows # in the links below. A background needs a reason, so choose the one your subject brings along.
+
+### Materials
+
+- [Felt texture](https://yoloizaac.github.io/no-more-slop/backgrounds/#felt): Pieces of wool felt, sewn onto a sheet of felt. For: Toy libraries, nurseries, craft kits, costumes and anything sewn by hand. Careful: In pale colours it turns into sign 30, basic pastels. Use full colours, show the stitches and let the pieces make a picture.
+- [Grass texture](https://yoloizaac.github.io/no-more-slop/backgrounds/#grass): Thousands of single blades, mown in stripes. For: Football clubs, parks, gardens, golf, picnics and dog walks. Careful: Plain green noise looks like carpet. Blades need light tips, dark roots and a direction, and something real has to sit on them.
+- [Paper texture](https://yoloizaac.github.io/no-more-slop/backgrounds/#paper): An old sheet with folds, spots and fibres, and ink that has sunk in. For: Print rooms, archives, letters, recipes, maps and anything that was on paper first. Careful: Faint noise over beige is not paper yet. Give it folds, uneven edges and stains, and break the print where the fold is.
+- [Speckled graphite](https://yoloizaac.github.io/no-more-slop/backgrounds/#graphite): Dark, rough metal with bright specks where the light hits. For: Cast iron, tools, climbing, engines, pencils and coffee roasting. Careful: A black page with one glowing accent is sign 29, neon colours. Here a single lamp makes everything bright, and the specks follow it.
+
+### Light and glass
+
+- [Water ripples](https://yoloizaac.github.io/no-more-slop/backgrounds/#water): The floor of a pool through moving water, with the light it bends. For: Swimming, surfing, spas, ferries and aquariums. Careful: Waves behind a form pull the eyes away from it. Keep them slow, keep the tiles so people see a place, and stop them when they leave the screen.
+- [Fluted glass](https://yoloizaac.github.io/no-more-slop/backgrounds/#fluted): Ribbed glass that cuts whatever stands behind it into strips. For: Juice bars, kitchens, bathrooms, hotels and any place with a door like that. Careful: Glass over a purple blur is sign 8, liquid glass. Put something real behind the ribs and keep the words off the strips.
+- [Lens distortion](https://yoloizaac.github.io/no-more-slop/backgrounds/#lens): A photo bent round by a very wide lens. For: Cameras, skating, concerts, rooms for rent and anything filmed up close. Careful: Bent words cannot be read, and a page that bends everywhere looks broken. Bend one round picture and leave the type straight.
+- [Iridescent shapes](https://yoloizaac.github.io/no-more-slop/backgrounds/#iridescent): A soap film that changes colour with its thickness. For: Science museums, soap, shells, beetles and oil on a wet street. Careful: A soft pink and blue ball is sign 22, the radial orb. Take the colours from real soap film, keep most of the shape dark and show a window reflected in it.
+- [Blurred photos](https://yoloizaac.github.io/no-more-slop/backgrounds/#blurred): A photo so blurred that only its colours are left. For: Walks, restaurants, markets, concerts and photos with good colours and too much detail. Careful: With nothing sharp in it, a blur turns into sign 1, a harsh gradient. Keep one part sharp and lay a dark tint from the photo under the words.
+
+### Colour that changes
+
+- [Thermal gradients](https://yoloizaac.github.io/no-more-slop/backgrounds/#thermal): The view of a heat camera, where colour means temperature. For: Insulation, heating, baking, forges, running and volcanoes. Careful: Orange into blue without a meaning is sign 1, a harsh gradient. Let every colour stand for a temperature and show the scale beside it.
+- [Grainy gradients](https://yoloizaac.github.io/no-more-slop/backgrounds/#grainy): A soft change of colour with visible grain, as on fast film. For: Fruit, sunsets, records, lampshades and anything round and ripe. Careful: Grain does not rescue sign 1, the harsh gradient. Blend neighbours on the colour wheel, and let the blend follow a shape such as the side of a peach.
+- [Stippled gradients](https://yoloizaac.github.io/no-more-slop/backgrounds/#stippled): A shade made of grains that thin out towards one side. For: Cocoa, sand, flour, spices, pollen and spray paint. Careful: Even dots in rows are sign 23, the dot grid. Powder falls at random, in several sizes, and stops where something covered the plate.
+
+### Lines and dots
+
+- [Blueprint grids](https://yoloizaac.github.io/no-more-slop/backgrounds/#blueprint): White lines on blue, over a grid that has a scale. For: Boat building, model planes, furniture plans, bridges and repair guides. Careful: A grid with nothing on it is decoration. Draw something that could be built, let one square mean a length and write one measurement down.
+- [Contour lines](https://yoloizaac.github.io/no-more-slop/backgrounds/#contour): Lines that join places of equal height, as on a hiking map. For: Mountain huts, trail runs, ski clubs, vineyards and weather. Careful: Random wavy lines are filler. Give the land a summit and a lake, make every fifth line thicker and mark the place you are talking about.
+- [Halftone](https://yoloizaac.github.io/no-more-slop/backgrounds/#halftone): A photo printed in dots of different sizes, so one ink gives many shades. For: Museums, gigs, newspapers, zines and record sleeves. Careful: Dots without a picture in them are sign 23, the dot grid. Start with a photo in strong light and print the second ink slightly out of line.
+- [Dithered images](https://yoloizaac.github.io/no-more-slop/backgrounds/#dithered): A photo in four colours, mixed by scattering dots in a fixed pattern. For: Stargazing, old computers, handheld games and night photos. Careful: It says old computer, so it needs a reason. Keep the dots large enough to see, stay with one hue and never resize the finished picture.
+- [ASCII and pixels](https://yoloizaac.github.io/no-more-slop/backgrounds/#ascii): A moving picture typed in letters. For: Film nights, typewriters, coding clubs, poetry and zines. Careful: Green letters on black in a small window are sign 14, the terminal window. Print it dark on pale like a page, and spell something with the letters.
+- [Square-dot grids](https://yoloizaac.github.io/no-more-slop/backgrounds/#squares): A grid of small squares that switch on and off. For: City nights, bus arrivals, uptime, seat plans and calendars. Careful: A grey grid behind a headline is sign 23. Let every square be something people could count, such as a window, a seat or a day.
+- [Pixel mosaics](https://yoloizaac.github.io/no-more-slop/backgrounds/#mosaic): A picture laid in tiles, small where there is detail and large where there is none. For: Tile makers, swimming baths, museums, quilts and metro stations. Careful: Plain pixels look like a photo that failed to load. Add grout, tilt the tiles a little and leave one edge unfinished.
+
+### Views
+
+- [Single-hue landscapes](https://yoloizaac.github.io/no-more-slop/backgrounds/#landscape): Ridges behind ridges in one colour, paler the further away they are. For: Night trains, cabins, camping, tea and long stories. Careful: In purple it turns into sign 20. Take the hue from the subject, and give people one thing to find, such as a train on a bridge.
+- [Cloud sky](https://yoloizaac.github.io/no-more-slop/backgrounds/#cloud): Heaped summer clouds in a blue sky. For: Laundry, kites, flying, mattresses, weather and holidays. Careful: White haze on pale blue is sign 30, and white words vanish in it. Use a strong blue, give the clouds a dark foot and hang the words on something solid.
+- [Impressionist paintings](https://yoloizaac.github.io/no-more-slop/backgrounds/#painting): A view in short strokes that come together from a distance. For: Hotels by the sea, gardens, wine, galleries and travel. Careful: A famous painting fights with the words on top of it. Use one that is free to use, say who painted it, and give the type a wall of its own.
+
 ## Design terms
 
 20 details to check in the finished work. Each link shows the same picture without the detail and with it. Those marked for the web only suit websites and apps.
@@ -314,3 +356,85 @@ See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).
 - [Stagger (web)](https://yoloizaac.github.io/no-more-slop/terms/#stagger): Things arriving one after another, a few hundredths of a second apart. Leave 30 to 60 ms between items. Stop adding time after about eight, so nobody waits for the last one.
 - [Interruptible animation (web)](https://yoloizaac.github.io/no-more-slop/terms/#interruptible-animation): Movement you can turn around halfway. Use a transition or a spring for anything a person can reverse. A keyframe animation always starts from its first frame.
 - [Shared element transition (web)](https://yoloizaac.github.io/no-more-slop/terms/#shared-element-transition): The thing you pressed grows into the next page. Carry one thing across, usually the picture, and let the rest fade in after it. Keep it under 400 ms.
+
+## Signs of AI-made work
+
+30 things that make people say a machine made this, each with what to do instead. One on its own proves nothing. Those marked for the web only show up on websites and apps.
+
+### Colour and light
+
+- [Harsh gradients](https://yoloizaac.github.io/no-more-slop/signs/#harsh-gradients): It fills an empty banner without deciding anything, so every site that does it looks alike. Use one flat colour. For depth, blend two neighbours on the colour wheel and add a little grain. Keep gradients out of the letters. Fine when the blend shows something real, such as heat, dusk or deep water.
+- [Pure white background](https://yoloizaac.github.io/no-more-slop/signs/#pure-white): #ffffff is what a page has before anybody picks a colour. Give the page a paper colour with a trace of your main hue in it, and set the text in near black. Fine behind product photos that were shot on white, and on anything that will be printed.
+- [Rainbow colouring](https://yoloizaac.github.io/no-more-slop/signs/#rainbow-colouring): Every label gets its own colour, so no colour means anything. Pick one accent and give it one job, such as marking what is ready. Everything else stays in the text colour. Fine when the colour is the information, as on a train map or a chart with a key.
+- [Purple and black](https://yoloizaac.github.io/no-more-slop/signs/#purple-and-black): Violet on near black is the look a tool falls back on when nobody describes the product. Take the colours from something real in the subject. These come from the lid of a puncture repair tin. Fine for a nightclub, a planetarium or a brand that already owns purple.
+- [Radial orbs](https://yoloizaac.github.io/no-more-slop/signs/#radial-orbs): Blurred glows float behind the headline, and nothing on the page gives off light. Let the light come from something: a lamp, a window or a screen. Or leave the background flat. Fine when the glow is the subject, such as a lamp shop or the northern lights.
+- [Dot grids](https://yoloizaac.github.io/no-more-slop/signs/#dot-grids): It is wallpaper borrowed from drawing apps, where the dots are there to line things up. Make every dot stand for something people can count, or take the pattern out. Fine in a tool where things snap to the grid.
+- [Neon colours](https://yoloizaac.github.io/no-more-slop/signs/#neon-colours): Lime and cyan that glow on black look like the menu of a game, whatever the page sells. Turn the strength down, use the brightest colour once on each screen and keep glow off the letters. Fine for an arcade, a bar or a real neon sign.
+- [Basic pastel colours](https://yoloizaac.github.io/no-more-slop/signs/#basic-pastels): Pink, mint, lilac and baby blue turn up together when a page should feel friendly and nobody chose a colour. Take one tint from your subject and set it against something strong. Fine for sweets, baby clothes and anything else that comes in these colours.
+
+### Boxes
+
+- [Drop shadows](https://yoloizaac.github.io/no-more-slop/signs/#drop-shadows): The same soft blur sits under every box, so everything floats and nothing comes first. Separate things with space, a line or a tint. Save shadows for what really lies on top, such as a menu or a dialog. Fine under one open menu, or under the thing you are dragging.
+- [Three feature cards in a row](https://yoloizaac.github.io/no-more-slop/signs/#three-cards): Three equal boxes with an icon, a title and two lines is what most templates put under the first screen. Make the thing most people came for big, with its price or its proof. Put the rest in a plain list. Fine when there are three equal choices, such as three class times.
+- [Liquid glass](https://yoloizaac.github.io/no-more-slop/signs/#liquid-glass): It borrows Apple’s 2025 look, and the words on it get harder to read with every new picture behind them. Put words on a solid panel. Keep glass for small controls over a picture, and measure the contrast at the worst spot. Fine for a play button on a film, where the picture matters more than the button.
+- [Coloured left stripe](https://yoloizaac.github.io/no-more-slop/signs/#left-stripe): A rounded box with one coloured edge is the stock way to say look here. Write a short heading and let space or a tint set the note apart. Put anything urgent at the top of the page. Fine for quotes in a long article, and for added and removed lines in a code tool.
+- [Bento grids](https://yoloizaac.github.io/no-more-slop/signs/#bento-grids): Rounded boxes in mixed sizes look designed, while their sizes say nothing about what matters. Show one big picture with labels on it. For many small facts, use a list or a table. Fine for a dashboard where every box holds a live number.
+- [Terminal window](https://yoloizaac.github.io/no-more-slop/signs/#terminal-window): Three coloured dots and some green text make any business look like a developer tool. Show what your customer will really see: the ticket, the receipt or the screen they get. Fine for command line tools, because there the terminal is the product.
+- [Three pricing tiers](https://yoloizaac.github.io/no-more-slop/signs/#pricing-tiers): Basic, Pro and Enterprise turn up even where people pay for something else entirely. Show what you really charge, in the unit people pay in: by job, by seat or by month. Fine when you do sell three plans, and one line can say who each of them is for.
+- [Soft corner radius](https://yoloizaac.github.io/no-more-slop/signs/#soft-corners): Every box, photo and button shares the same corner, so the page looks poured from one mould. Give corners a job. Paper is square, buttons are round, and a box inside a box gets the outer corner minus the gap. Fine when the product itself is round and soft, such as a toy or a pillow.
+
+### Letters and icons
+
+- [Lucide icons](https://yoloizaac.github.io/no-more-slop/signs/#lucide-icons): The set comes with a kit many AI builders start from, so the same thin wrench, clock and shield turn up everywhere. Leave the icon out when the word already says it. Where a picture helps, draw or photograph the real thing. Fine for small tools people know by sight, such as search, play and close.
+- [Emojis](https://yoloizaac.github.io/no-more-slop/signs/#emojis): An emoji in front of every heading is how chatbots lay out an answer. Take them out of headings, buttons and lists. If a line then looks weak, put a number in it. Fine in chat, in comments and wherever a person typed one.
+- [Inter, Geist or Space Grotesk](https://yoloizaac.github.io/no-more-slop/signs/#default-fonts): Geist comes with a new Next.js project, and Inter came with it before that. They tell people that nobody chose a font. Pick a headline font that suits the subject, and test it with your own name and prices. The small text can stay plain. Fine when it is the brand’s own font, or inside a busy tool where the letters should disappear.
+- [Checkmark bullets](https://yoloizaac.github.io/no-more-slop/signs/#checkmark-bullets): A tick in front of “Quality service” dresses up a line that says nothing. Write plain lines with a fact in each: a time, a price or a part. Keep ticks for comparing. Fine in a table that compares two things, and in a list people tick off themselves.
+- [Sparkle icons](https://yoloizaac.github.io/no-more-slop/signs/#sparkle-icons): The four-pointed star says that there is AI inside, and leaves out what the button does. Name what people get when they press. “Get my price” needs no star. Fine on something that sparkles, such as a ring or a clean car.
+
+### Words and proof
+
+- [Em dashes](https://yoloizaac.github.io/no-more-slop/signs/#em-dashes): Chatbots lean on the long dash so much that readers now look for it. Use a full stop, a comma or a colon. Search everything for long dashes before you publish, buttons and page titles included. Fine in a quote from a book, and in the work of people who have always written that way.
+- [Fake testimonials](https://yoloizaac.github.io/no-more-slop/signs/#fake-testimonials): Five stars, a first name and nothing to check it against. Quote real people with their full name, the date and a link to where they said it. If you have no quotes yet, show the work. Never fine. In the US, made-up reviews are against a federal rule, AI-written ones included.
+- [“It’s not X, it’s Y”](https://yoloizaac.github.io/no-more-slop/signs/#not-x-its-y): It knocks down something nobody said, so that the second half sounds deep. Delete the first half. Put a fact in the second. Fine when people do mix the two up, such as a brake cable and a gear cable.
+- [No real product demo](https://yoloizaac.github.io/no-more-slop/signs/#no-demo): Vague shapes and a Get started button leave people guessing what they would get. Put the real thing on the first screen: a part that works, a recording or an honest photo. Fine before launch if you say so, with a date and a sketch.
+- [No terms page (web)](https://yoloizaac.github.io/no-more-slop/signs/#no-terms): The page takes orders and never says what was agreed. Write one short page in plain words and link it before people pay: what it costs, when they pay and what happens if something goes wrong. Fine on a page that sells nothing and has no accounts.
+- [No privacy policy (web)](https://yoloizaac.github.io/no-more-slop/signs/#no-privacy): The form asks for a phone number and nothing says what happens to it. Say it next to the field: what you use it for and when you delete it. Link a page with the rest. Fine when a page has no form and counts nobody.
+
+### Waiting and moving
+
+- [No skeleton loaders (web)](https://yoloizaac.github.io/no-more-slop/signs/#no-skeletons): Generated pages are built around the finished screen, so the wait gets a spinner and then everything jumps. Hold the space with grey shapes in the size of what is coming. When it arrives, nothing moves. Fine to leave out when the answer comes at once. A flash of grey is worse than a short wait.
+- [Animated arrows (web)](https://yoloizaac.github.io/no-more-slop/signs/#animated-arrows): The arrow keeps nudging because “Learn more” does not say where it goes. Name the next page in the link, underline it and leave the arrow out. Fine once, when something is off the screen and easy to miss.
+- [Hover animations (web)](https://yoloizaac.github.io/no-more-slop/signs/#hover-animations): Every card lifts under the mouse, even the ones that do nothing when you press them. React only where a press does something. A change of colour or an underline within 150 ms is enough. Fine when the movement shows what a thing does, such as a cover that opens.
+
+### Other faults on websites
+
+The checker reports these too.
+
+- Open the page in a browser and read the console. A script stopped, or a file is missing.
+- Find the widest part, let it wrap or shrink, and check again at 390 px.
+- Give each part a place of its own at this width. Let the text wrap and the box grow with it.
+- Let the words wrap, or make them smaller at this width.
+- Put text-wrap: balance on the headline, or change a word.
+- Write &nbsp; between the number and its unit.
+- Darken the text or lighten what is behind it until it reaches 4.5 to 1, or 3 to 1 for big text.
+- Point each link at a real page, or take it out.
+- Replace it with the real words, or leave the line out.
+- Add what is missing to the head of the page, with words written for this page.
+- Take user-scalable=no and maximum-scale=1 out of the viewport tag.
+- Say what each picture shows. Write alt="" when it is only decoration.
+- Fix the address, or take the picture out.
+- Give every picture its width and height, so nothing jumps when it loads.
+- Make everything a thumb presses at least 44 px high.
+- Give the page one h1 that says what it is about.
+- Go down one heading level at a time.
+- Put a label above every field and keep it there while people type.
+- Give every button words, or an aria-label that says what it does.
+- Set body text at 16 px or more.
+- Stop endless movement when a device asks for less motion.
+- Show every part from the start, and let the movement be extra.
+- Write this year, or take the year out.
+- Show where the number comes from, or take it out.
+- Say what the thing does, for whom and for how much.
+- Line text up on the left. Centre only one or two short lines.
+- Let the headline start the page.
+- Cut the small label. The heading can stand alone.

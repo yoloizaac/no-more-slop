@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contour lines</title>
+<!-- Contour lines, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#contour -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/alegreya-sans-800.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #af2d16 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #fffdf6; font: 800 1px/0.9 "Alegreya Sans", system-ui, sans-serif; text-wrap: balance; left: 62%; top: 19%; width: 33%; font-size: min(9cqw, 16cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 9%; width: 86%; font-size: min(17.3cqw, 9.7cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><h1>Sleep above the trees</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#af2d16','#f1eed7','#b0c794','#82583b','#9bc5db','#3977a8']
+// Where the subject sits in a wide and in a tall box.
+const spot = { wide: [-0.4,0.12,1], tall: [0.06,-0.22,1] }
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const put=(spot,w,h)=>{const wide=w>h,[x,y,z]=wide?spot.wide:spot.tall,k=frame(w,h);return [x*w/k*(wide?.5625:1),y*h/k*(wide?1:.5625),z]}
+// The drawing.
+const scene={
+  over(g,w,h,ink,time,spot){
+    const u=frame(w,h)/1000,W=w/u,H=h/u,wide=W>H;g.scale(u,u)
+    // The way up, and the hut at the end of it. Both stay on the same slope when the land moves.
+    g.save();g.translate(W/2+spot[0]*1000-(wide?489:560),H/2-spot[1]*1000-(wide?380:1109))
+    const [x,y]=wide?[330,640]:[330,1420];g.lineCap='round';g.lineJoin='round';const path=()=>{g.beginPath();if(wide){g.moveTo(690,1560);g.bezierCurveTo(640,1380,500,1130,560,1010);g.bezierCurveTo(600,930,470,900,500,830);g.bezierCurveTo(530,760,390,740,x,y)}else{g.moveTo(690,2340);g.bezierCurveTo(640,2160,500,1910,560,1790);g.bezierCurveTo(600,1710,470,1680,500,1610);g.bezierCurveTo(530,1540,390,1520,x,y)}}
+    path();g.strokeStyle='#fffb';g.lineWidth=13;g.stroke();path();g.strokeStyle=ink[0];g.lineWidth=6.5;g.setLineDash([19,13]);g.stroke();g.setLineDash([])
+    g.fillStyle='#fff';g.beginPath();g.arc(x,y,37,0,7);g.fill();g.strokeStyle=ink[0];g.lineWidth=6;g.stroke();g.fillStyle='#1d1e1b';g.beginPath();g.moveTo(x-22,y+1);g.lineTo(x,y-20);g.lineTo(x+22,y+1);g.lineTo(x+16,y+1);g.lineTo(x+16,y+18);g.lineTo(x+5,y+18);g.lineTo(x+5,y+6);g.lineTo(x-5,y+6);g.lineTo(x-5,y+18);g.lineTo(x-16,y+18);g.lineTo(x-16,y+1);g.closePath();g.fill();g.restore()
+    // The cover of a folded map keeps the words off the lines.
+    g.fillStyle=ink[0];if(wide)g.fillRect(W*.575,0,W,H);else g.fillRect(0,0,W,H*.40)
+    const edge=wide?g.createLinearGradient(W*.575,0,W*.55,0):g.createLinearGradient(0,H*.40,0,H*.415);edge.addColorStop(0,'#0006');edge.addColorStop(1,'#0000');g.fillStyle=edge;if(wide)g.fillRect(W*.545,0,W*.03,H);else g.fillRect(0,H*.40,W,H*.02)
+  }
+}
+// This part runs on the graphics chip. The short side of the frame is 1 and the middle is 0, 0.
+const shader = `precision highp float;
+uniform vec2 size;uniform float time;uniform vec3 ink[6],spot;uniform sampler2D pic;
+#define frame min(min(size.x,size.y),max(size.x,size.y)*.5625)
+float rnd(vec2 p){vec3 q=fract(p.xyx*vec3(.1381,.1097,.1213));q+=dot(q,q.yzx+27.31);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}
+float cloud(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+float rough(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.42;}return s;}
+// The height of the land at p, between 0 and about 1.
+float land(vec2 p){
+  vec2 q=p-spot.xy,b=q-vec2(.33,-.42);q+=.17*vec2(rough(p*2.2)-.42,rough(p*2.2+7.)-.42);
+  // Spurs run down from the top like the ribs of an umbrella, with valleys between them.
+  float d=length(q*vec2(1.,1.1)),spur=.5+.5*cos(atan(q.y,q.x)*5.+5.*(rough(p*1.3+5.)-.42)+1.6*d);
+  float h=.93*exp(-d*(1.45+1.15*(1.-spur)*smoothstep(0.,.22,d)))+.20*(rough(p*3.1+2.)-.42);
+  // A bowl at the foot of the mountain has filled with water.
+  return h-.22*exp(-dot(b,b)*38.);
+}
+vec3 paint(vec2 p){
+  float e=.0022,h=land(p),k=frame;
+  vec2 s=vec2(land(p+vec2(e,0.))-h,land(p+vec2(0.,e))-h)/e;
+  float steep=length(s);
+  // Green valleys, pale slopes, ice on top.
+  vec3 c=mix(ink[2],ink[1],smoothstep(.14,.44,h+.04*(noise(p*26.)-.5)));
+  c=mix(c,ink[2]*vec3(.84,.92,.78),.8*smoothstep(.36,.30,h+.05*(noise(p*9.)-.5))*smoothstep(.40,.47,rough(p*4.6+2.)));
+  c=mix(c,vec3(.985,.99,1.),smoothstep(.655,.675,h));
+  // Light from the upper left, the way maps have always done it.
+  float light=dot(normalize(vec3(-s*.75,1.)),normalize(vec3(-.6,.65,.75)))/.647;
+  c*=mix(vec3(.60,.63,.74),vec3(1.),clamp(.18+.80*light,0.,1.))*(1.+.10*clamp(light-1.,0.,1.));
+  // A line at every step in height, a thick one at every fifth.
+  float v=h*42.,near=abs(fract(v+.5)-.5)/max(steep*42.,.001),fifth=1.-step(.5,mod(floor(v+.5),5.)),wide=(.55+.85*fifth)/760.;
+  vec3 tone=mix(ink[3],ink[5],smoothstep(.655,.675,h));
+  c=mix(c,tone,smoothstep(wide+1./k,wide-.4/k,near)*(.55+.35*fifth));
+  float lake=.115,shore=abs(h-lake)/max(steep,.02),wet=smoothstep(lake+.001,lake-.001,h);
+  c=mix(c,ink[4]*(1.-.10*smoothstep(lake,lake-.10,h)),wet);
+  return mix(c,ink[5],smoothstep(2.1/760.,.7/760.,shore));
+}
+void main(){gl_FragColor=vec4(paint((gl_FragCoord.xy-.5*size)/frame),1.);}`
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), gl = canvas.getContext('webgl', { antialias: false, depth: false })
+let pic, texture, program, time = 0
+function start() {
+  program = gl.createProgram()
+  for (const [kind, text] of [[gl.VERTEX_SHADER, 'attribute vec2 at;void main(){gl_Position=vec4(at,0,1);}'], [gl.FRAGMENT_SHADER, shader]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s) }
+  gl.bindAttribLocation(program, 0, 'at'); gl.linkProgram(program); gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+}
+const at = name => gl.getUniformLocation(program, name), rgb = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255)
+function draw() {
+  if (!gl) return // Without WebGL the plain colour stays.
+  if (!program) start()
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k), here = put(spot, w, h)
+  if (canvas.width !== w || canvas.height !== h || !canvas.ready) {
+    canvas.width = w; canvas.height = h; canvas.ready = true; gl.viewport(0, 0, w, h)
+  }
+  gl.uniform2f(at('size'), w, h); gl.uniform1f(at('time'), time); gl.uniform3fv(at('spot'), here)
+  gl.uniform3fv(at('ink'), Array.from({ length: 6 }, (_, n) => rgb(ink[n] ?? '#000000')).flat()); gl.drawArrays(gl.TRIANGLES, 0, 3)
+  const front = box.querySelectorAll('canvas')[1], g = front.getContext('2d'); front.width = w; front.height = h; scene.over(g, w, h, ink, time, here)
+}
+let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+</script>
+</html>

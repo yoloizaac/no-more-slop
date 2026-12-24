@@ -1,5 +1,6 @@
 siteKit.add({
   id:'chair',name:'Common Lamp',category:'Careers',type:'Big Shoulders Stencil and Geist',palette:['#d6c8ff','#211040','#ff5a2c'],images:[],fonts:['display'],
+  about:'Common Lamp makes lamps that can be repaired. Three jobs are open. See the pay, the hours and the week, then answer three questions.',
   why:'Show an open job as an empty chair in a real room. The filled chairs say who you would sit beside.',
   method:'Give every job one object and keep it through the listing, the week and the application. Describe the work in hours. Put the pay beside the title and ask only what you will read.',
   tags:'jobs careers hiring recruitment vacancy team company internship intern application form human resources lilac illustration',
@@ -40,7 +41,7 @@ h1{font-size:min(12.35vw,25svh);white-space:nowrap}
 .spot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
 .spot>svg{height:min(23.5vw,41svh);width:auto;max-width:100%;overflow:visible;transition:transform .25s}
 .spot:after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-.7vw;height:2vw;border-radius:50%;background:#6d4fc93d}
-button.spot:hover>svg{transform:translateY(-3%) rotate(-1.5deg)}
+
 .tag{position:absolute;bottom:calc(min(23.5vw,41svh) + 12px);background:#fff;color:var(--dark);padding:.55em .8em .6em;border-radius:7px;text-align:left;font-size:clamp(14px,1.08vw,18px);line-height:1.25;font-weight:560;width:max-content;max-width:14.4em}
 .tag:after{content:"";position:absolute;left:50%;top:100%;border:9px solid #0000;border-top-color:#fff;transform:translateX(-50%)}
 .tag b{display:block;font-size:1.62em;line-height:.95;margin-bottom:.14em;letter-spacing:0}
@@ -135,7 +136,7 @@ textarea.miss{box-shadow:inset 0 0 0 4px var(--accent)}
     const words=s=>s.trim()?s.trim().split(/\s+/).length:0
     asks.forEach((text,i)=>{
       const label=document.createElement('label')
-      label.innerHTML='<strong><span>'+text+'</span><output></output></strong><textarea rows="2"></textarea>'
+      label.innerHTML='<strong><span>'+text+'</span><output></output></strong><textarea rows="2" id="answer-'+i+'"></textarea>';label.htmlFor='answer-'+i
       const field=label.querySelector('textarea'),out=label.querySelector('output')
       if(!i)field.value='My kettle. The switch had a burnt contact, so I cleaned it and put it back together.'
       const tell=()=>{const n=words(field.value);out.textContent=n>limit?n-limit+' too many':n>=12?'That is enough':n+' of '+limit+' words';field.classList.remove('miss')}

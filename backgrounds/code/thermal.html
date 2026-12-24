@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal gradients</title>
+<!-- Thermal gradients, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#thermal -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/geist-var.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #001024 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #fff6cc; font: 780 1px/0.94 "Geist", system-ui, sans-serif; text-wrap: balance; left: 5%; top: 18%; width: 38%; font-size: min(9.7cqw, 17.2cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 9%; width: 74%; font-size: min(17.8cqw, 10cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Find the leaks</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#001024','#033450','#6b2622','#dd420c','#fea938','#fff6cc']
+// Put a picture beside this page and write its file name here to draw that instead.
+const photo = '', own = !!photo
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const sheet=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c.getContext('2d',{willReadFrequently:true})}
+const cover=(g,pic,x,y,w,h,ax=.5,ay=.5)=>{
+    let W=pic.naturalWidth||pic.width,H=pic.naturalHeight||pic.height;const {a,b}=g.getTransform(),fit=()=>Math.max(w/W,h/H)
+    // Some browsers skip dots when they make a picture much smaller in one go, so a large one is halved first.
+    while(W>1&&fit()*Math.hypot(a,b)<.5){const c=document.createElement('canvas');c.width=W=Math.ceil(W/2);c.height=H=Math.ceil(H/2);c.getContext('2d').drawImage(pic,0,0,W,H);pic=c}
+    const s=fit();g.drawImage(pic,(W-w/s)*ax,(H-h/s)*ay,w/s,h/s,x,y,w,h)
+  }
+const hills=(x,y)=>{
+    const r=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},i=Math.floor(x),j=Math.floor(y),s=t=>t*t*(3-2*t),a=s(x-i),b=s(y-j)
+    return (r(i,j)*(1-a)+r(i+1,j)*a)*(1-b)+(r(i,j+1)*(1-a)+r(i+1,j+1)*a)*b
+  }
+const blend=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')
+// The drawing.
+const scene={
+  draw(g,w,h,ink,pic,time,spot,state){
+    // A heat camera has only a few thousand dots, so this is drawn small and enlarged.
+    const wide=w>h,k=.18,u=frame(w,h)/1000,W=w/u,H=h/u,X=Math.round(W*k),Y=Math.round(H*k),s=sheet(X,Y),own=!!state.photo,z=wide?1:.93,left=wide?W-1778:W/2-1140,down=wide?H-1000:H-978
+    if(own)cover(s,state.photo,0,0,X,Y)
+    else{
+      const fill=(v,shape)=>{v=Math.round(v*255);s.fillStyle=`rgb(${v},${v},${v})`;s.beginPath();shape();s.fill()},box=(v,x,y,a,b)=>fill(v,()=>s.rect(x,y,a,b))
+      // Heat that soaks through from behind.
+      const soak=(v,x,y,a,b)=>{s.save();s.globalCompositeOperation='lighter';s.translate(x,y);s.scale(a,b);const r=s.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,`rgba(255,255,255,${v})`);r.addColorStop(1,'rgba(255,255,255,0)');s.fillStyle=r;s.fillRect(-1,-1,2,2);s.restore()}
+      const sky=s.createLinearGradient(0,0,0,Y);sky.addColorStop(0,'#060606');sky.addColorStop(1,'#222');s.fillStyle=sky;s.fillRect(0,0,X,Y);s.scale(k,k);s.transform(z,0,0,z,left,down)
+      box(.15,-4000,900,9000,600);soak(.16,1210,905,520,60)
+      box(.66,1416,170,66,200);box(.95,1406,156,86,26)
+      fill(.24,()=>{s.moveTo(792,456);s.lineTo(1210,150);s.lineTo(1628,456)});soak(.62,1210,196,60,70);soak(.42,1010,372,110,52)
+      box(.36,862,448,696,454);box(.56,850,440,720,13);soak(.20,1210,470,420,70)
+      for(const [x,y] of [[930,520],[1330,520],[1330,712]]){soak(.34,x+80,y+178,120,46);box(.47,x-12,y-12,184,154);box(.70,x,y,76,130);box(.70,x+84,y,76,130)}
+      box(.99,1330,644,160,9)
+      box(.5,940,690,136,212);box(.95,936,686,8,216);box(1,936,894,144,12);soak(.35,1008,905,140,40)
+      // The cat has found the warm window sill.
+      fill(1,()=>{s.ellipse(1010,618,30,36,0,0,7);s.moveTo(1034,572);s.arc(1014,572,21,0,7);s.moveTo(995,562);s.lineTo(996,532);s.lineTo(1012,552);s.moveTo(1016,552);s.lineTo(1032,532);s.lineTo(1034,562);s.rect(960,646,54,9)})
+      s.setTransform(1,0,0,1,0,0);const b=sheet(X/2,Y/2);b.drawImage(s.canvas,0,0,X/2,Y/2);s.imageSmoothingQuality='high';s.globalAlpha=.55;s.drawImage(b.canvas,0,0,X,Y);s.globalAlpha=1
+    }
+    const dots=s.getImageData(0,0,X,Y),v=dots.data,at=[0,.19,.34,.58,.80,1]
+    const ramp=Array.from({length:256},(_,n)=>{const t=n/255;let i=0;while(i<4&&t>at[i+1])i++;const c=blend(ink[i],ink[i+1],(t-at[i])/(at[i+1]-at[i]));return [1,3,5].map(j=>parseInt(c.slice(j,j+2),16))})
+    const cx=(1449*z+left)*k,cy=(150*z+down)*k
+    for(let y=0,o=0;y<Y;y++)for(let x=0;x<X;x++,o+=4){
+      let t=(v[o]*.3+v[o+1]*.59+v[o+2]*.11)/255
+      // Smoke from the chimney: it widens, cools and drifts.
+      if(!own&&y<cy){const up=(cy-y)/Y,mid=cx+up*X*.10+(hills(up*7-time*.7,3)-.5)*up*46,far=2.2+up*26;t+=.75*Math.exp(-(((x-mid)/far)**2))*Math.exp(-up*4.4)*(.55+.9*hills(x*.16,y*.12+time*1.6))}
+      t+=(Math.abs(Math.sin(x*12.9898+y*78.233+Math.floor(time*9))*43758.5453)%1-.5)*.022
+      const c=ramp[Math.max(0,Math.min(255,t*255|0))];v[o]=c[0];v[o+1]=c[1];v[o+2]=c[2]
+    }
+    s.putImageData(dots,0,0);g.imageSmoothingQuality='high';g.drawImage(s.canvas,0,0,w,h)
+    // The key every heat picture needs.
+    g.scale(u,u);if(wide)g.translate(0,H/2-500);const key=g.createLinearGradient(0,270,0,730),kx=W-(wide?86:70);at.forEach((t,n)=>key.addColorStop(1-t,ink[n]));g.fillStyle=ink[5];g.fillRect(kx-4,266,34,468);g.fillStyle=key;g.fillRect(kx,270,26,460)
+    g.fillStyle=ink[5];g.font='700 34px Overpass, sans-serif';g.textAlign='right';g.fillText('Warm',kx+28,248);g.fillText('Cold',kx+28,776)
+  }
+}
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), g = canvas.getContext('2d')
+let pic, time = 0
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 1), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k)
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  g.save(); scene.draw(g, w, h, ink, pic, time, [0, 0, 1], { photo: own && pic, headline: box.textContent.trim() }); g.restore()
+}
+const first = async () => { if (photo) { pic = new Image; pic.src = photo; await pic.decode() }
+  let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+  // It moves only while somebody can see it, and holds still for people who ask for less motion.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'); let seen = false, asked, last = 0
+  const ask = () => { asked ??= requestAnimationFrame(tick) }, tick = now => { asked = null; if (!seen || calm.matches) return; if (now - last > 67) { time += Math.min(0.1, (now - last) / 1000); last = now; draw() } ask() }
+  new IntersectionObserver(l => { seen = l[0].isIntersecting; ask() }).observe(box)
+}
+first()
+</script>
+</html>

@@ -1,5 +1,6 @@
 siteKit.add({
- id:'groove',name:'Side Room Radio',category:'Events',type:'Geist, Geist Mono and Georgia',palette:['#f7905b','#291913','#411dd1'],images:[],
+ id:'groove',name:'Side Room Radio',category:'Events',type:'Gelasio and Geist Mono',palette:['#f7905b','#291913','#411dd1'],images:[],fonts:['book','slant'],
+ about:'Three records from Side Room FM. Play each one and read the notes from its sleeve.',
  why:'Use a record sleeve as a listening interface with three short original loops.',
  method:'Carry the current selection across the sleeve, tracklist and notes. Treat the play button as a consent step. Keep the record still until playback starts and honour reduced-motion settings.',
  tags:'audio radio music vinyl album design record event sound playlist listen original looping animation interactive',
@@ -21,7 +22,7 @@ siteKit.add({
  </div>
 </section>
 <section data-view hidden class="releases">
- <div class="row space"><h2>Records</h2><span class="mono">01 — 03</span></div>
+ <div class="row space"><h2>Records</h2><span class="mono">01 to 03</span></div>
  <div id="releases"></div>
 </section>
 <section data-view hidden class="notes">
@@ -46,11 +47,11 @@ header{width:91%;margin:auto;padding:1.8vw 0;border-bottom:1px solid}
 .sleeve{position:relative;aspect-ratio:1;isolation:isolate;background:#fcf5db;color:var(--tone);overflow:hidden;border:1px solid #22111826;container-type:inline-size;box-shadow:6px 6px 16px #240c0d47}
 .deck>.sleeve{position:absolute;width:71%;transform:rotate(-5deg)}
 .sleeve:before{content:"";position:absolute;inset:26% -2% -2%;z-index:-1;background:repeating-radial-gradient(ellipse at 11% 117%,var(--tone) 0 5%,transparent 5.4% 10%);transform:rotate(-17deg) scale(1.25)}
-.sleeve span{font:italic 900 50cqw/.56 Georgia;letter-spacing:-.13em;margin-left:3%;color:#211a12}
+.sleeve span{font:italic 900 50cqw/.56 Gelasio,Georgia,serif;letter-spacing:-.13em;margin-left:3%;color:#211a12}
 .sleeve .serial{position:absolute;right:5%;top:4%;font:600 4.4cqw "Geist Mono";color:var(--ink)}
 .sleeve i{width:29%;aspect-ratio:1;position:absolute;bottom:16%;right:11%;border-radius:50%;background:var(--sleeve);border:2px solid var(--tone)}
 .info{padding-top:20px;border-top:1px solid}
-h1,h2{font:400 8.9vw/.91 Georgia;letter-spacing:-.085em}
+h1,h2{font:400 8.9vw/.91 Gelasio,Georgia,serif;letter-spacing:-.085em}
 h1{margin:2.3vw 0;max-width:7ch}
 .player{gap:9px;margin-top:3.6vw}
 .player button,.notes button{font-size:clamp(16px,1.55vw,29px);letter-spacing:-.04em;padding:13px 21px;border-radius:70px;font-weight:560}
@@ -61,7 +62,7 @@ h1{margin:2.3vw 0;max-width:7ch}
 .releases>.row{align-items:end;margin-bottom:3vw}
 #releases button{width:100%;display:grid;grid-template-columns:10% 1fr 18% 6%;gap:1.5vw;align-items:center;padding:1.24vw 0;text-align:left;border-top:1px solid}
 #releases button:hover{background:#ffffff1f}
-#releases strong{font-size:4vw;font-weight:540;letter-spacing:-.068em}
+#releases strong{font:400 4.4vw/1.1 Gelasio,Georgia,serif;letter-spacing:-.075em}
 #releases em{font-size:3.6vw;text-align:right}
 #releases .sleeve{width:93%;box-shadow:none}
 .notes{grid-template-columns:.8fr 1fr;gap:8vw}.notes .sleeve{transform:rotate(6deg);width:90%;margin:auto}
@@ -79,7 +80,7 @@ h1{margin:2.3vw 0;max-width:7ch}
  h1{font-size:17vw;margin:26px 0 18px;max-width:100%}.player{margin-top:35px}
  .releases{margin:9vw auto}.releases h2{font-size:17vw}
  #releases{margin-top:42px}#releases button{grid-template-columns:25% 1fr 10%;gap:5px 17px;padding:21px 0}
- #releases .sleeve{grid-row:span 2}#releases strong{font-size:6.2vw}#releases .mono{grid-column:2}
+ #releases .sleeve{grid-row:span 2}#releases strong{font-size:7vw}#releases .mono{grid-column:2}
  #releases em{grid-column:3;grid-row:1/3;font-size:6.5vw}
  .notes .sleeve{width:min(63vw,35svh)}.notes h2{font-size:12vw}.notes p{margin:22px 0}
 }

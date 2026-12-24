@@ -1,6 +1,7 @@
 siteKit.add({
-  id:'offset',name:'Offset Festival',category:'Events',type:'Geist Black and Geist Mono',
+  id:'offset',name:'Offset Festival',category:'Events',type:'Dela Gothic One and Geist Mono',fonts:['festival'],
   palette:['#e3ff45','#11110d','#3736ff'],images:[],inverse:[2],
+  about:'Offset is a weekend of sound and code in Singapore on 7 and 8 September. See the lineup and keep your own list of sets.',
   why:'Turn a festival poster into a timetable that visitors can mark up.',
   method:'Use the headline and one custom mark to carry the identity. Keep the schedule on a strict grid, align start times and let visitors mark a set without leaving the lineup.',
   tags:'festival poster brutalist kinetic type rave schedule music conference event acid bright graphic',
@@ -31,27 +32,27 @@ siteKit.add({
   css:`
 body{font-weight:570}
 header{padding:0 3.6vw;height:clamp(73px,6vw,102px);border-bottom:2px solid}
-.logo{font-weight:830;font-size:clamp(19px,2vw,34px);letter-spacing:-.06em}
+.logo{font-family:"Dela Gothic One",Arial,sans-serif;font-weight:400;font-size:clamp(18px,1.8vw,31px);letter-spacing:-.02em}
 nav button{font-weight:640}
 .poster{min-height:calc(100svh - clamp(73px,6vw,102px));position:relative;overflow:hidden;isolation:isolate}
-h1,h2{letter-spacing:-.065em;line-height:.86;font-weight:820}
-h1{font-size:25.2vw;margin:2.2vw 0 0 2.8vw;letter-spacing:-.077em}
+h1,h2,.entry b,.foot p{font-family:"Dela Gothic One",Arial,sans-serif;font-weight:400}h1,h2{letter-spacing:-.045em;line-height:.9}
+h1{font-size:21vw;margin:1.6vw 0 0 2.8vw;letter-spacing:-.06em}
 h1 span{color:var(--accent);display:inline-block;transform:scale(.7,1.05);margin:0 -.037em}
 #edition{font-size:1.59vw;letter-spacing:-.06em;line-height:1.05;text-align:right;position:absolute;top:3.5vw;right:3.6vw}
 .coil{position:absolute;z-index:-1;width:62%;height:69%;top:31%;left:21%;transform:rotate(-9deg)}
 .foot{display:flex;align-items:end;justify-content:space-between;position:absolute;bottom:6%;left:3.6vw;right:3.6vw}
-.foot p{font-size:clamp(22px,2.6vw,52px);letter-spacing:-.06em;line-height:1.03}
+.foot p{font-size:clamp(18px,2vw,40px);letter-spacing:-.03em;line-height:1.15}
 .foot p:last-child{text-align:right}
 .enter{padding:.74em 1.56em;border-radius:100px;background:var(--accent);color:white;font-weight:600;font-size:clamp(17px,1.75vw,29px);border:2px solid var(--paper)}
 .enter:hover{background:var(--ink)}
 .bill{padding:3vw 4vw 2vw}
-h2{font-size:10vw;margin-bottom:3vw}
+h2{font-size:8.4vw;margin-bottom:3vw}
 .switch{gap:4px;border:2px solid;padding:3px}
 .switch button{min-height:46px;padding:9px 22px;font-size:clamp(16px,1.5vw,25px)}
 .switch [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .entry{width:100%;display:grid;grid-template-columns:20% 50% 23% 7%;padding:1vw 0;border-top:2px solid;text-align:left;align-items:center}
 .entry:hover{color:var(--accent)}
-.entry b{font-size:clamp(30px,3.3vw,70px);letter-spacing:-.063em;font-weight:600}
+.entry b{font-size:clamp(26px,2.7vw,58px);letter-spacing:-.03em}
 .entry small{font-family:"Geist Mono";font-size:clamp(15px,1.3vw,26px)}
 .entry i{border-radius:50%;border:1.5px solid;text-align:center;font:400 clamp(21px,2vw,36px)/1 Geist;width:1.96em;height:1.96em;display:grid;place-items:center;justify-self:end}
 .entry[aria-pressed=true] i{background:var(--accent);color:white;border-color:var(--accent)}
@@ -63,17 +64,17 @@ body[data-screen="2"]{color:var(--paper);background:var(--ink)}
 @media(max-width:690px){
  header{padding:0 4%}.logo{font-size:16px}nav{gap:12px}nav button{font-size:12px}
  .poster{min-height:max(600px,calc(100svh - 73px))}
- h1{font-size:34vw;margin:13svh 0 0 3.7vw}
+ h1{font-size:28.4vw;margin:13svh 0 0 3.7vw}
  #edition{left:6%;right:auto;top:5%;font-size:20px;text-align:left}#edition br{display:none}
  .coil{width:114%;left:-7%;top:31%;height:45%}
  .foot{bottom:6%;flex-wrap:wrap;gap:36px 0;left:5%;right:5%}
- .foot p{font-size:5.5vw}.foot button{order:3;width:100%;font-size:21px}
+ .foot p{font-size:4.6vw}.foot button{order:3;width:100%;font-size:21px}
  .bill{padding:8vw 5% 4vw}.bill>.row{display:block}
- h2{font-size:21vw;margin-bottom:31px}
+ h2{font-size:17.4vw;margin-bottom:31px}
  .switch{display:inline-flex;margin-bottom:30px}
  .entry{grid-template-columns:1fr 1fr auto;gap:5px 12px;padding:17px 0}
  .entry small{font-size:13px}.entry small:nth-of-type(2){text-align:right}
- .entry b{grid-column:1/3;grid-row:2;font-size:31px}.entry i{grid-column:3;grid-row:1/3}
+ .entry b{grid-column:1/3;grid-row:2;font-size:26px}.entry i{grid-column:3;grid-row:1/3}
 }
 @media(max-width:360px){.logo{font-size:14px}nav{gap:9px}nav button{font-size:11px}}
 `,

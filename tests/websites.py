@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 
 from playwright.sync_api import sync_playwright
-from make import ROOT, HOST, local_page
+from make import ROOT, HOST, checks, local_page
 
 WEB = ROOT / 'make/web'
 PACK = WEB / 'starters.zip'
@@ -31,7 +31,9 @@ def show(page, index):
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
     }""")
     assert page.locator('[data-view]:visible').count() == 1
-    assert page.evaluate('document.documentElement.scrollWidth<=screen.width+1')
+    # Taking a picture makes the browser forget screen.width, so ask the test for the size.
+    width, size = page.evaluate('document.documentElement.scrollWidth'), page.viewport_size['width']
+    assert width <= size + 1, (page.url, index + 1, width, size)
 
 
 def interact(page, key):
@@ -419,8 +421,9 @@ def check_gallery(page):
     page.locator('#web-adapt').click()
     brief = page.evaluate('window.clip')
     assert 'rehearsal calendar' in brief
-    # A website gets all 20 design terms to check. Slides, posters and films get the nine that suit them.
-    assert brief.split('Before you finish, check these details')[1].count('\n- ') == 20
+    # A website gets all 20 design terms and all 30 signs to check. Slides, posters and films get the ones that suit them.
+    assert checks(brief) == [20, 30]
+    assert 'Geist' not in brief or 'Geist is only what this library is set in' in brief
     page.locator('#web-copy').click()
     assert page.evaluate('window.clip').endswith('?for=website&ref=pip&screen=2&device=phone&tab=visuals')
     page.keyboard.press('ArrowRight')

@@ -1,5 +1,6 @@
 siteKit.add({
- id:'hour',name:'Meridian 01',category:'Shop',type:'Georgia and Geist Mono',palette:['#191712','#f2ebda','#d8b477'],images:['watch','dial'],
+ id:'hour',name:'Meridian 01',category:'Shop',type:'Gelasio and Geist Mono',palette:['#191712','#f2ebda','#d8b477'],images:['watch','dial'],fonts:['book','slant'],
+ about:'Meridian 01 is a watch in steel and leather. Look closely at the dial and set the hands yourself.',
  why:'Introduce a watch at full scale, inspect the dial and try the movement.',
  method:'Stage the product first, then offer a closer view. Anchor the dial labels to one edge and let a visitor change the viewing scale. Use the final page to demonstrate what moves.',
  tags:'luxury product watch ecommerce cinematic photography detail clock instrument premium industrial',
@@ -40,13 +41,13 @@ siteKit.add({
  css:`
 body{--edge:5vw}
 header{position:absolute;inset:0 0 auto;z-index:2;padding:2vw var(--edge)}
-.mark{font:500 clamp(16px,1.53vw,29px) Georgia;letter-spacing:.28em}
-nav button{font-size:clamp(14px,1.26vw,20px);font-weight:450}
+.mark{font:500 clamp(16px,1.53vw,29px) Gelasio,Georgia,serif;letter-spacing:.28em}
+nav button{font-size:clamp(14px,1.26vw,20px);font-weight:450;min-width:28px}
 .product{position:relative;min-height:100svh;isolation:isolate}
 .product img,.product:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .product:after{content:"";background:linear-gradient(#0d0a077c,transparent 37% 56%,#0e0904b5 92%)}
 .intro{position:absolute;left:var(--edge);bottom:7%}
-h1,h2{font:400 8.9vw/.93 Georgia;letter-spacing:-.068em;margin-top:1.5vw}
+h1,h2{font:400 8.9vw/.93 Gelasio,Georgia,serif;letter-spacing:-.068em;margin-top:1.5vw}
 h1 i,h2 i,label output{color:var(--accent)}
 .link{display:inline-flex;align-items:center;gap:22px;font-size:clamp(16px,1.37vw,24px);padding:8px 0;border-bottom:1px solid var(--accent)}
 .link span{font-weight:300;font-size:1.45em}
@@ -61,7 +62,7 @@ h2+p{font-size:clamp(17px,1.37vw,22px);line-height:1.57;color:#d1c9ba;max-width:
 input{width:100%;margin:8px 0 2vw;accent-color:var(--accent);min-height:40px;cursor:ew-resize}
 .clockface{width:min(44vw,71svh);justify-self:center;aspect-ratio:1;position:relative;isolation:isolate;border-radius:50%;background:radial-gradient(circle at 32% 20%,#42423e,#131416 72%);box-shadow:inset 0 0 0 3px #a9966e,inset 0 0 26px 4px #070706,0 24px 60px #0006;outline:1px solid var(--accent);outline-offset:8px}
 .ticks{position:absolute;inset:3%;background:repeating-conic-gradient(var(--accent) 0 .38deg,transparent .38deg 6deg);border-radius:50%;mask:radial-gradient(circle,transparent 66%,black 66.4%)}
-.number{position:absolute;transform:translate(-50%,-50%);font:400 min(3.44vw,5.3svh) Georgia}
+.number{position:absolute;transform:translate(-50%,-50%);font:400 min(3.44vw,5.3svh) Gelasio,Georgia,serif}
 .hand{position:absolute;left:50%;top:50%;transform-origin:50% 100%;width:2.15%;height:24%;background:linear-gradient(90deg,#dba764,#fff5d3);clip-path:polygon(0 19%,50% 0,100% 19%,73% 100%,27% 100%)}
 #long{height:34%;width:1.6%}
 #sec{transform:translate(-50%,-100%) rotate(193deg);height:43%;background:#e6772c;width:.64%;clip-path:none}

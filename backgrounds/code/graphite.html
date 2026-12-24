@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speckled graphite</title>
+<!-- Speckled graphite, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#graphite -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "BS Stencil"; font-weight: 100 900; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/bs-stencil-var.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #110f0e }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #fffdf6; font: 800 1px/0.86 "BS Stencil", system-ui, sans-serif; text-transform: uppercase; text-wrap: balance; left: 59%; top: 20%; width: 36%; font-size: min(12.7cqw, 22.6cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 9%; width: 86%; font-size: min(22.7cqw, 12.8cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Better every year</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#110f0e','#55524f','#eae7e5']
+// Where the subject sits in a wide and in a tall box.
+const spot = { wide: [-0.43,0.1,0.94], tall: [-0.06,-0.24,0.9] }
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const put=(spot,w,h)=>{const wide=w>h,[x,y,z]=wide?spot.wide:spot.tall,k=frame(w,h);return [x*w/k*(wide?.5625:1),y*h/k*(wide?1:.5625),z]}
+// This part runs on the graphics chip. The short side of the frame is 1 and the middle is 0, 0.
+const shader = `precision highp float;
+uniform vec2 size;uniform float time;uniform vec3 ink[6],spot;uniform sampler2D pic;
+#define frame min(min(size.x,size.y),max(size.x,size.y)*.5625)
+float sq(float x){return x*x;}
+float rnd(vec2 p){vec3 q=fract(p.xyx*vec3(.1381,.1097,.1213));q+=dot(q,q.yzx+27.31);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}
+float cloud(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
+// How high the pan stands at q: a lip, a sloping wall, a flat base and a handle with a hole.
+float pan(vec2 q){
+  float r=length(q),a=atan(q.y,q.x),lip=.40+.028*(exp(-sq((a-2.35)/.13))+exp(-sq((a+.79)/.13)));
+  float h=smoothstep(lip+.004,lip-.008,r)*(1.-.72*smoothstep(lip-.022,lip-.082,r));
+  vec2 t=mat2(.7071,.7071,-.7071,.7071)*q;t.x-=.38;
+  float wide=mix(.040,.052,smoothstep(0.,.36,t.x)),d=max(length(vec2(t.x-clamp(t.x,0.,.34),t.y))-wide,-(length(vec2((t.x-.315)*.62,t.y))-.021));
+  float grip=smoothstep(.004,-.016,d)*(.86-.20*smoothstep(-.014,-.034,d)*smoothstep(.0,.04,t.x)*smoothstep(.27,.23,t.x));
+  return max(h,grip*smoothstep(-.022,.004,t.x+.0*t.y));
+}
+vec3 paint(vec2 p){
+  vec2 q=(p-spot.xy)/spot.z;
+  float k=frame;
+  // Sand grain at three sizes, as iron comes out of a mould.
+  float grain=noise(p*430.)*.5+noise(p*190.)*.3+noise(p*75.)*.2;
+  float e=.0024;
+  float h=pan(q),g=.0035*grain;
+  vec2 slope=vec2(pan(q+vec2(e,0.))-pan(q-vec2(e,0.)),pan(q+vec2(0.,e))-pan(q-vec2(0.,e)))/(2.*e)*.052;
+  float b=.0026;
+  float on=smoothstep(.02,.06,h),base=smoothstep(.325,.31,length(q));
+  slope+=mix(.55,.20,base)*(vec2(noise((p+vec2(b,0.))*300.)-noise((p-vec2(b,0.))*300.),noise((p+vec2(0.,b))*300.)-noise((p-vec2(0.,b))*300.)));
+  slope+=base*.075*sin(length(q)*330.)*q/max(length(q),.01);
+  vec3 n=normalize(vec3(-slope,1.));
+  // One low lamp at the upper left.
+  vec3 lamp=normalize(vec3(-.55,1.05,.86)-vec3(p*.5,0.)),half_=normalize(lamp+vec3(0.,0.,1.));
+  float near=exp(-sq(length((p-vec2(spot.x-.22,spot.y+.30))*vec2(.78,1.))*1.15));
+  float lit=max(dot(n,lamp),0.),shine=pow(max(dot(n,half_),0.),26.);
+  float shade=0.;for(int i=1;i<9;i++)shade+=max(0.,pan(q+vec2(-.70,.72)*float(i)*.0088)-h-float(i)*.055);
+  shade=exp(-shade*.75);
+  float speck=pow(rnd(floor(gl_FragCoord.xy/max(1.,k/760.))),9.);
+  vec3 c=mix(ink[0]*.55,ink[1],clamp((lit*.95*(.22+1.05*near)+.015)*shade,0.,1.35)*(.50+.80*grain))*(1.-.30*on);
+  c+=ink[2]*base*.10*pow(max(dot(n,half_),0.),5.)*(.25+near)*shade;
+  c+=ink[2]*(shine*(.04+.95*near)*(.40+speck*2.6)*shade*(.30+.70*grain)+speck*.10*near*shade);
+  return c;
+}
+void main(){gl_FragColor=vec4(paint((gl_FragCoord.xy-.5*size)/frame),1.);}`
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), gl = canvas.getContext('webgl', { antialias: false, depth: false })
+let pic, texture, program, time = 0
+function start() {
+  program = gl.createProgram()
+  for (const [kind, text] of [[gl.VERTEX_SHADER, 'attribute vec2 at;void main(){gl_Position=vec4(at,0,1);}'], [gl.FRAGMENT_SHADER, shader]]) { const s = gl.createShader(kind); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s) }
+  gl.bindAttribLocation(program, 0, 'at'); gl.linkProgram(program); gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+}
+const at = name => gl.getUniformLocation(program, name), rgb = v => [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16) / 255)
+function draw() {
+  if (!gl) return // Without WebGL the plain colour stays.
+  if (!program) start()
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k), here = put(spot, w, h)
+  if (canvas.width !== w || canvas.height !== h || !canvas.ready) {
+    canvas.width = w; canvas.height = h; canvas.ready = true; gl.viewport(0, 0, w, h)
+  }
+  gl.uniform2f(at('size'), w, h); gl.uniform1f(at('time'), time); gl.uniform3fv(at('spot'), here)
+  gl.uniform3fv(at('ink'), Array.from({ length: 6 }, (_, n) => rgb(ink[n] ?? '#000000')).flat()); gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+</script>
+</html>

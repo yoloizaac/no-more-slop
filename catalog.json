@@ -1,6 +1,6 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
- "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. Before you finish, check the work against every entry in terms that suits it.",
+ "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it.",
  "count": 50,
  "references": [
   {
@@ -226,7 +226,7 @@
      "#da4b20"
     ]
    },
-   "type": "Geist with Georgia",
+   "type": "Jost with Gelasio",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=forma",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-forma-1.webp",
    "beats": [
@@ -400,7 +400,7 @@
      "#eb391d"
     ]
    },
-   "type": "Geist Black and Georgia Italic",
+   "type": "Bagel Fat One and Geist",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=pip",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-pip-1.webp",
    "beats": [
@@ -572,7 +572,7 @@
      "#91ecdd"
     ]
    },
-   "type": "Georgia and Geist Mono",
+   "type": "Gelasio and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=tide",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-tide-1.webp",
    "beats": [
@@ -668,7 +668,7 @@
    "formatName": "Website design",
    "name": "Tracekit",
    "why": "Show one failed checkout on the homepage and let a visitor trace it to the slow step.",
-   "method": "Make the same request recognisable in the introduction, request table and detail screen. Use one accent colour for elapsed time. Keep the error code in plain text, even when colour carries the same information.",
+   "method": "Make the same request recognisable in the introduction, request table and detail screen. Give a colour to the problem and to nothing else, so the eye goes straight to it. Write the error code out as well, because some people cannot tell the colour apart.",
    "tags": [
     "website",
     "software",
@@ -687,14 +687,14 @@
    "palette": {
     "background": "#101517",
     "text": "#f1f4ee",
-    "accent": "#bffa72",
+    "accent": "#ff8d73",
     "colours": [
      "#101517",
      "#f1f4ee",
-     "#bffa72"
+     "#ff8d73"
     ]
    },
-   "type": "Geist and Geist Mono",
+   "type": "B612 and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=trace",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-trace-1.webp",
    "beats": [
@@ -867,7 +867,7 @@
      "#ee432c"
     ]
    },
-   "type": "Geist Bold and Big Shoulders Stencil",
+   "type": "Big Shoulders Stencil and Gelasio",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=north",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-north-1.webp",
    "beats": [
@@ -1033,7 +1033,7 @@
      "#c74b24"
     ]
    },
-   "type": "Georgia with Geist Mono",
+   "type": "Gelasio with Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=ridge",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-ridge-1.webp",
    "beats": [
@@ -1335,7 +1335,7 @@
      "#954826"
     ]
    },
-   "type": "Georgia and Geist",
+   "type": "Gelasio and Geist",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=silt",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-silt-1.webp",
    "beats": [
@@ -1458,7 +1458,7 @@
      "#3736ff"
     ]
    },
-   "type": "Geist Black and Geist Mono",
+   "type": "Dela Gothic One and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=offset",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-offset-1.webp",
    "beats": [
@@ -1588,7 +1588,7 @@
      "#d8b477"
     ]
    },
-   "type": "Georgia and Geist Mono",
+   "type": "Gelasio and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=hour",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-hour-1.webp",
    "beats": [
@@ -1722,7 +1722,7 @@
      "#ad2d15"
     ]
    },
-   "type": "Georgia and Geist Mono",
+   "type": "Gelasio and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=wave",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-wave-1.webp",
    "beats": [
@@ -1848,7 +1848,7 @@
      "#411dd1"
     ]
    },
-   "type": "Geist, Geist Mono and Georgia",
+   "type": "Gelasio and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=groove",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-groove-1.webp",
    "beats": [
@@ -2378,7 +2378,7 @@
      "#2557ea"
     ]
    },
-   "type": "Geist Black and Geist Mono",
+   "type": "Rowdies and Geist",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=crease",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-crease-1.webp",
    "beats": [
@@ -2654,7 +2654,7 @@
      "#ffb21c"
     ]
    },
-   "type": "Geist Light and Geist Mono",
+   "type": "Dosis Light and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=flat",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-flat-1.webp",
    "beats": [
@@ -2723,7 +2723,7 @@
      "#ff4d30"
     ]
    },
-   "type": "Geist Black and Geist Mono",
+   "type": "Gabarito Black and Geist Mono",
    "url": "https://yoloizaac.github.io/no-more-slop/make/?ref=lane",
    "image": "https://yoloizaac.github.io/no-more-slop/make/web/screens/web-lane-1.webp",
    "beats": [
@@ -4581,6 +4581,513 @@
    "image": "https://yoloizaac.github.io/no-more-slop/last-light/window.jpg"
   }
  ],
+ "backgrounds": [
+  {
+   "id": "felt",
+   "name": "Felt texture",
+   "group": "Materials",
+   "what": "Pieces of wool felt, sewn onto a sheet of felt.",
+   "when": "Toy libraries, nurseries, craft kits, costumes and anything sewn by hand.",
+   "careful": "In pale colours it turns into sign 30, basic pastels. Use full colours, show the stitches and let the pieces make a picture.",
+   "make": "Draw flat shapes and a second picture that says how high each one lies. A shader adds hairs in many directions, frays the edges and throws a shadow to the lower right.",
+   "tags": [
+    "wool",
+    "fabric",
+    "cloth",
+    "textile",
+    "stitch",
+    "sewing",
+    "craft",
+    "kids",
+    "soft",
+    "fuzzy",
+    "train",
+    "toy"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#felt",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/felt.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/felt.webp"
+  },
+  {
+   "id": "grass",
+   "name": "Grass texture",
+   "group": "Materials",
+   "what": "Thousands of single blades, mown in stripes.",
+   "when": "Football clubs, parks, gardens, golf, picnics and dog walks.",
+   "careful": "Plain green noise looks like carpet. Blades need light tips, dark roots and a direction, and something real has to sit on them.",
+   "make": "Draw short curved strokes in layers from dark to light, and lean them the other way in every second stripe. Where a white line runs, make the strokes white.",
+   "tags": [
+    "lawn",
+    "turf",
+    "pitch",
+    "field",
+    "football",
+    "soccer",
+    "garden",
+    "green",
+    "park"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#grass",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/grass.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/grass.webp"
+  },
+  {
+   "id": "paper",
+   "name": "Paper texture",
+   "group": "Materials",
+   "what": "An old sheet with folds, spots and fibres, and ink that has sunk in.",
+   "when": "Print rooms, archives, letters, recipes, maps and anything that was on paper first.",
+   "careful": "Faint noise over beige is not paper yet. Give it folds, uneven edges and stains, and break the print where the fold is.",
+   "make": "Add slow brown clouds, a darker rim, small spots and fine fibres. Give each fold one light side and one dark side, then multiply the print over it.",
+   "tags": [
+    "parchment",
+    "old",
+    "vintage",
+    "print",
+    "fold",
+    "crease",
+    "stain",
+    "letter",
+    "document",
+    "rhinoceros"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#paper",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/paper.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/paper.webp"
+  },
+  {
+   "id": "graphite",
+   "name": "Speckled graphite",
+   "group": "Materials",
+   "what": "Dark, rough metal with bright specks where the light hits.",
+   "when": "Cast iron, tools, climbing, engines, pencils and coffee roasting.",
+   "careful": "A black page with one glowing accent is sign 29, neon colours. Here a single lamp makes everything bright, and the specks follow it.",
+   "make": "Build a bumpy surface from noise, light it with one low lamp and keep the few specks that face it.",
+   "tags": [
+    "iron",
+    "metal",
+    "cast",
+    "black",
+    "dark",
+    "stone",
+    "grain",
+    "sparkle",
+    "pan",
+    "charcoal",
+    "pencil"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#graphite",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/graphite.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/graphite.webp"
+  },
+  {
+   "id": "water",
+   "name": "Water ripples",
+   "group": "Light and glass",
+   "what": "The floor of a pool through moving water, with the light it bends.",
+   "when": "Swimming, surfing, spas, ferries and aquariums.",
+   "careful": "Waves behind a form pull the eyes away from it. Keep them slow, keep the tiles so people see a place, and stop them when they leave the screen.",
+   "make": "Add up a dozen small waves. Shift the floor by the slope of the surface, and brighten it where the surface bends like a lens.",
+   "tags": [
+    "pool",
+    "sea",
+    "caustics",
+    "swim",
+    "waves",
+    "aqua",
+    "blue",
+    "sunlight"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#water",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/water.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/water.webp"
+  },
+  {
+   "id": "fluted",
+   "name": "Fluted glass",
+   "group": "Light and glass",
+   "what": "Ribbed glass that cuts whatever stands behind it into strips.",
+   "when": "Juice bars, kitchens, bathrooms, hotels and any place with a door like that.",
+   "careful": "Glass over a purple blur is sign 8, liquid glass. Put something real behind the ribs and keep the words off the strips.",
+   "make": "Split the picture into even strips. In each strip show a wider piece of it, mirrored and squeezed, then add a dark groove and a thin bright line.",
+   "tags": [
+    "reeded",
+    "ribbed",
+    "shower",
+    "door",
+    "blur",
+    "refraction",
+    "stripes",
+    "citrus",
+    "orange"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#fluted",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/fluted.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/fluted.webp"
+  },
+  {
+   "id": "lens",
+   "name": "Lens distortion",
+   "group": "Light and glass",
+   "what": "A photo bent round by a very wide lens.",
+   "when": "Cameras, skating, concerts, rooms for rent and anything filmed up close.",
+   "careful": "Bent words cannot be read, and a page that bends everywhere looks broken. Bend one round picture and leave the type straight.",
+   "make": "For every point, measure how far it is from the middle and read the photo further out, growing fast near the rim. Read red, green and blue a hair apart.",
+   "tags": [
+    "fisheye",
+    "barrel",
+    "bulge",
+    "wide",
+    "angle",
+    "camera",
+    "warp",
+    "photo"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#lens",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/lens.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/lens.webp"
+  },
+  {
+   "id": "iridescent",
+   "name": "Iridescent shapes",
+   "group": "Light and glass",
+   "what": "A soap film that changes colour with its thickness.",
+   "when": "Science museums, soap, shells, beetles and oil on a wet street.",
+   "careful": "A soft pink and blue ball is sign 22, the radial orb. Take the colours from real soap film, keep most of the shape dark and show a window reflected in it.",
+   "make": "Work out how red, green and blue light bounce off both sides of a film. Make the film thin at the top and thick at the bottom, then add the window.",
+   "tags": [
+    "holographic",
+    "bubble",
+    "soap",
+    "oil",
+    "pearl",
+    "rainbow",
+    "shimmer",
+    "film"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#iridescent",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/iridescent.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/iridescent.webp"
+  },
+  {
+   "id": "blurred",
+   "name": "Blurred photos",
+   "group": "Light and glass",
+   "what": "A photo so blurred that only its colours are left.",
+   "when": "Walks, restaurants, markets, concerts and photos with good colours and too much detail.",
+   "careful": "With nothing sharp in it, a blur turns into sign 1, a harsh gradient. Keep one part sharp and lay a dark tint from the photo under the words.",
+   "make": "Shrink the photo to about 30 dots across and enlarge it in small steps. Draw the sharp part on top.",
+   "tags": [
+    "blur",
+    "bokeh",
+    "depth",
+    "focus",
+    "gaussian",
+    "frosted",
+    "flowers",
+    "photo"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#blurred",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/blurred.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/blurred.webp"
+  },
+  {
+   "id": "thermal",
+   "name": "Thermal gradients",
+   "group": "Colour that changes",
+   "what": "The view of a heat camera, where colour means temperature.",
+   "when": "Insulation, heating, baking, forges, running and volcanoes.",
+   "careful": "Orange into blue without a meaning is sign 1, a harsh gradient. Let every colour stand for a temperature and show the scale beside it.",
+   "make": "Draw the subject in greys, where white is hot. Keep it small, blur it a little, then swap every grey for a colour from one scale of six.",
+   "tags": [
+    "heat",
+    "map",
+    "heatmap",
+    "infrared",
+    "camera",
+    "temperature",
+    "warm",
+    "cold",
+    "house"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#thermal",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/thermal.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/thermal.webp"
+  },
+  {
+   "id": "grainy",
+   "name": "Grainy gradients",
+   "group": "Colour that changes",
+   "what": "A soft change of colour with visible grain, as on fast film.",
+   "when": "Fruit, sunsets, records, lampshades and anything round and ripe.",
+   "careful": "Grain does not rescue sign 1, the harsh gradient. Blend neighbours on the colour wheel, and let the blend follow a shape such as the side of a peach.",
+   "make": "Blend the colours along the light on a round shape, then add coarse noise to the brightness and leave the hue alone.",
+   "tags": [
+    "noise",
+    "film",
+    "risograph",
+    "texture",
+    "gradient",
+    "peach",
+    "fruit"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#grainy",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/grainy.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/grainy.webp"
+  },
+  {
+   "id": "stippled",
+   "name": "Stippled gradients",
+   "group": "Colour that changes",
+   "what": "A shade made of grains that thin out towards one side.",
+   "when": "Cocoa, sand, flour, spices, pollen and spray paint.",
+   "careful": "Even dots in rows are sign 23, the dot grid. Powder falls at random, in several sizes, and stops where something covered the plate.",
+   "make": "Give every spot a chance to hold a grain, higher where it should be dark. Do that for five sizes of grain and leave out the shape of a fork.",
+   "tags": [
+    "dust",
+    "powder",
+    "spray",
+    "dots",
+    "airbrush",
+    "grains",
+    "cocoa",
+    "sand",
+    "speckle"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#stippled",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/stippled.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/stippled.webp"
+  },
+  {
+   "id": "blueprint",
+   "name": "Blueprint grids",
+   "group": "Lines and dots",
+   "what": "White lines on blue, over a grid that has a scale.",
+   "when": "Boat building, model planes, furniture plans, bridges and repair guides.",
+   "careful": "A grid with nothing on it is decoration. Draw something that could be built, let one square mean a length and write one measurement down.",
+   "make": "Describe the shape with a few formulas, then draw its side, its top and its cross sections on the same grid.",
+   "tags": [
+    "plan",
+    "drawing",
+    "technical",
+    "engineering",
+    "architecture",
+    "cyanotype",
+    "blue",
+    "boat"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#blueprint",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/blueprint.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/blueprint.webp"
+  },
+  {
+   "id": "contour",
+   "name": "Contour lines",
+   "group": "Lines and dots",
+   "what": "Lines that join places of equal height, as on a hiking map.",
+   "when": "Mountain huts, trail runs, ski clubs, vineyards and weather.",
+   "careful": "Random wavy lines are filler. Give the land a summit and a lake, make every fifth line thicker and mark the place you are talking about.",
+   "make": "Give every point a height and draw a line wherever it passes a round number. Shade the slopes as if the sun stood at the upper left.",
+   "tags": [
+    "topographic",
+    "topo",
+    "map",
+    "height",
+    "hiking",
+    "terrain",
+    "mountain",
+    "trail"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#contour",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/contour.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/contour.webp"
+  },
+  {
+   "id": "halftone",
+   "name": "Halftone",
+   "group": "Lines and dots",
+   "what": "A photo printed in dots of different sizes, so one ink gives many shades.",
+   "when": "Museums, gigs, newspapers, zines and record sleeves.",
+   "careful": "Dots without a picture in them are sign 23, the dot grid. Start with a photo in strong light and print the second ink slightly out of line.",
+   "make": "Turn a grid by 45 degrees and draw a dot at every crossing, as large as the photo is dark there. Repeat with a second colour at another angle.",
+   "tags": [
+    "dots",
+    "print",
+    "newspaper",
+    "comic",
+    "pop",
+    "art",
+    "screen",
+    "zine",
+    "cat"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#halftone",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/halftone.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/halftone.webp"
+  },
+  {
+   "id": "dithered",
+   "name": "Dithered images",
+   "group": "Lines and dots",
+   "what": "A photo in four colours, mixed by scattering dots in a fixed pattern.",
+   "when": "Stargazing, old computers, handheld games and night photos.",
+   "careful": "It says old computer, so it needs a reason. Keep the dots large enough to see, stay with one hue and never resize the finished picture.",
+   "make": "Shrink the photo to about 200 dots high. Compare each dot with a table of 64 steps, round it to one of four colours and enlarge it without smoothing.",
+   "tags": [
+    "bayer",
+    "pixel",
+    "retro",
+    "one",
+    "bit",
+    "game",
+    "low",
+    "resolution",
+    "bitmap",
+    "saturn"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#dithered",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/dithered.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/dithered.webp"
+  },
+  {
+   "id": "ascii",
+   "name": "ASCII and pixels",
+   "group": "Lines and dots",
+   "what": "A moving picture typed in letters.",
+   "when": "Film nights, typewriters, coding clubs, poetry and zines.",
+   "careful": "Green letters on black in a small window are sign 14, the terminal window. Print it dark on pale like a page, and spell something with the letters.",
+   "make": "Shrink each frame until one dot is one letter. Put letters where it is dark, points where it is grey and nothing where it is light. Give screen readers the headline only.",
+   "tags": [
+    "text",
+    "art",
+    "characters",
+    "letters",
+    "typewriter",
+    "terminal",
+    "muybridge",
+    "bison",
+    "film",
+    "animation"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#ascii",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/ascii.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/ascii.webp"
+  },
+  {
+   "id": "squares",
+   "name": "Square-dot grids",
+   "group": "Lines and dots",
+   "what": "A grid of small squares that switch on and off.",
+   "when": "City nights, bus arrivals, uptime, seat plans and calendars.",
+   "careful": "A grey grid behind a headline is sign 23. Let every square be something people could count, such as a window, a seat or a day.",
+   "make": "Draw blocks of different heights on one grid, give every square a chance to be lit and switch a few of them now and then.",
+   "tags": [
+    "pixel",
+    "matrix",
+    "windows",
+    "city",
+    "night",
+    "uptime",
+    "board",
+    "lights",
+    "calendar",
+    "seats"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#squares",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/squares.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/squares.webp"
+  },
+  {
+   "id": "mosaic",
+   "name": "Pixel mosaics",
+   "group": "Lines and dots",
+   "what": "A picture laid in tiles, small where there is detail and large where there is none.",
+   "when": "Tile makers, swimming baths, museums, quilts and metro stations.",
+   "careful": "Plain pixels look like a photo that failed to load. Add grout, tilt the tiles a little and leave one edge unfinished.",
+   "make": "Cut the picture into large squares and split a square in four while its colours still differ. Paint each one in its average colour with a light and a dark edge.",
+   "tags": [
+    "tiles",
+    "tesserae",
+    "ceramic",
+    "square",
+    "pixelated",
+    "bathroom",
+    "flamingo",
+    "bird"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#mosaic",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/mosaic.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/mosaic.webp"
+  },
+  {
+   "id": "landscape",
+   "name": "Single-hue landscapes",
+   "group": "Views",
+   "what": "Ridges behind ridges in one colour, paler the further away they are.",
+   "when": "Night trains, cabins, camping, tea and long stories.",
+   "careful": "In purple it turns into sign 20. Take the hue from the subject, and give people one thing to find, such as a train on a bridge.",
+   "make": "Draw eight wavy ridges from back to front, each darker than the last. Fade the foot of each into mist and put trees on the nearest.",
+   "tags": [
+    "mountains",
+    "layers",
+    "fog",
+    "mist",
+    "hills",
+    "ridge",
+    "forest",
+    "sunset",
+    "monochrome",
+    "train"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#landscape",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/landscape.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/landscape.webp"
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud sky",
+   "group": "Views",
+   "what": "Heaped summer clouds in a blue sky.",
+   "when": "Laundry, kites, flying, mattresses, weather and holidays.",
+   "careful": "White haze on pale blue is sign 30, and white words vanish in it. Use a strong blue, give the clouds a dark foot and hang the words on something solid.",
+   "make": "Pile round noise into domes with flat feet. Light each lump from the side of the sun, shade the ones behind it and let them drift.",
+   "tags": [
+    "sky",
+    "clouds",
+    "weather",
+    "air",
+    "blue",
+    "cumulus",
+    "laundry"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#cloud",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/cloud.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/cloud.webp"
+  },
+  {
+   "id": "painting",
+   "name": "Impressionist paintings",
+   "group": "Views",
+   "what": "A view in short strokes that come together from a distance.",
+   "when": "Hotels by the sea, gardens, wine, galleries and travel.",
+   "careful": "A famous painting fights with the words on top of it. Use one that is free to use, say who painted it, and give the type a wall of its own.",
+   "make": "Paint over any photo with four sizes of brush, large ones first. Let each stroke follow the edges under it and give every hair its own shade.",
+   "tags": [
+    "monet",
+    "oil",
+    "brush",
+    "strokes",
+    "art",
+    "canvas",
+    "impressionism",
+    "sea",
+    "window"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/backgrounds/#painting",
+   "code": "https://yoloizaac.github.io/no-more-slop/backgrounds/code/painting.html",
+   "image": "https://yoloizaac.github.io/no-more-slop/backgrounds/shots/painting.webp"
+  }
+ ],
  "terms": [
   {
    "id": "kerning",
@@ -4949,6 +5456,625 @@
    ],
    "url": "https://yoloizaac.github.io/no-more-slop/terms/#shared-element-transition",
    "image": "https://yoloizaac.github.io/no-more-slop/terms/shots/shared-element-transition.webp"
+  }
+ ],
+ "signs": [
+  {
+   "id": "harsh-gradients",
+   "name": "Harsh gradients",
+   "group": "Colour and light",
+   "why": "It fills an empty banner without deciding anything, so every site that does it looks alike.",
+   "fix": "Use one flat colour. For depth, blend two neighbours on the colour wheel and add a little grain. Keep gradients out of the letters.",
+   "fine": "Fine when the blend shows something real, such as heat, dusk or deep water.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "gradient",
+    "purple",
+    "pink",
+    "orange",
+    "blend",
+    "fade",
+    "background",
+    "text"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#harsh-gradients",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/harsh-gradients.webp"
+  },
+  {
+   "id": "lucide-icons",
+   "name": "Lucide icons",
+   "group": "Letters and icons",
+   "why": "The set comes with a kit many AI builders start from, so the same thin wrench, clock and shield turn up everywhere.",
+   "fix": "Leave the icon out when the word already says it. Where a picture helps, draw or photograph the real thing.",
+   "fine": "Fine for small tools people know by sight, such as search, play and close.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "icon",
+    "set",
+    "feather",
+    "tabler",
+    "line",
+    "outline",
+    "shadcn",
+    "wrench",
+    "clock",
+    "shield"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#lucide-icons",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/lucide-icons.webp"
+  },
+  {
+   "id": "pure-white",
+   "name": "Pure white background",
+   "group": "Colour and light",
+   "why": "#ffffff is what a page has before anybody picks a colour.",
+   "fix": "Give the page a paper colour with a trace of your main hue in it, and set the text in near black.",
+   "fine": "Fine behind product photos that were shot on white, and on anything that will be printed.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "#ffffff",
+    "#fff",
+    "blank",
+    "paper",
+    "cream",
+    "ground",
+    "page",
+    "colour"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#pure-white",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/pure-white.webp"
+  },
+  {
+   "id": "rainbow-colouring",
+   "name": "Rainbow colouring",
+   "group": "Colour and light",
+   "why": "Every label gets its own colour, so no colour means anything.",
+   "fix": "Pick one accent and give it one job, such as marking what is ready. Everything else stays in the text colour.",
+   "fine": "Fine when the colour is the information, as on a train map or a chart with a key.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "colorful",
+    "colours",
+    "badge",
+    "label",
+    "tag",
+    "status",
+    "multicolour",
+    "palette"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#rainbow-colouring",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/rainbow-colouring.webp"
+  },
+  {
+   "id": "drop-shadows",
+   "name": "Drop shadows",
+   "group": "Boxes",
+   "why": "The same soft blur sits under every box, so everything floats and nothing comes first.",
+   "fix": "Separate things with space, a line or a tint. Save shadows for what really lies on top, such as a menu or a dialog.",
+   "fine": "Fine under one open menu, or under the thing you are dragging.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "shadow",
+    "box-shadow",
+    "floating",
+    "card",
+    "elevation",
+    "blur"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#drop-shadows",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/drop-shadows.webp"
+  },
+  {
+   "id": "three-cards",
+   "name": "Three feature cards in a row",
+   "group": "Boxes",
+   "why": "Three equal boxes with an icon, a title and two lines is what most templates put under the first screen.",
+   "fix": "Make the thing most people came for big, with its price or its proof. Put the rest in a plain list.",
+   "fine": "Fine when there are three equal choices, such as three class times.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "features",
+    "columns",
+    "grid",
+    "equal",
+    "cards",
+    "icon",
+    "title",
+    "text"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#three-cards",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/three-cards.webp"
+  },
+  {
+   "id": "emojis",
+   "name": "Emojis",
+   "group": "Letters and icons",
+   "why": "An emoji in front of every heading is how chatbots lay out an answer.",
+   "fix": "Take them out of headings, buttons and lists. If a line then looks weak, put a number in it.",
+   "fine": "Fine in chat, in comments and wherever a person typed one.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "emoji",
+    "rocket",
+    "heart",
+    "lightning",
+    "heading",
+    "bullet"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#emojis",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/emojis.webp"
+  },
+  {
+   "id": "liquid-glass",
+   "name": "Liquid glass",
+   "group": "Boxes",
+   "why": "It borrows Apple’s 2025 look, and the words on it get harder to read with every new picture behind them.",
+   "fix": "Put words on a solid panel. Keep glass for small controls over a picture, and measure the contrast at the worst spot.",
+   "fine": "Fine for a play button on a film, where the picture matters more than the button.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "glassmorphism",
+    "blur",
+    "frosted",
+    "transparent",
+    "see-through",
+    "backdrop",
+    "apple"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#liquid-glass",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/liquid-glass.webp"
+  },
+  {
+   "id": "em-dashes",
+   "name": "Em dashes",
+   "group": "Words and proof",
+   "why": "Chatbots lean on the long dash so much that readers now look for it.",
+   "fix": "Use a full stop, a comma or a colon. Search everything for long dashes before you publish, buttons and page titles included.",
+   "fine": "Fine in a quote from a book, and in the work of people who have always written that way.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "dash",
+    "hyphen",
+    "punctuation",
+    "long",
+    "en",
+    "copy",
+    "writing"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#em-dashes",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/em-dashes.webp"
+  },
+  {
+   "id": "default-fonts",
+   "name": "Inter, Geist or Space Grotesk",
+   "group": "Letters and icons",
+   "why": "Geist comes with a new Next.js project, and Inter came with it before that. They tell people that nobody chose a font.",
+   "fix": "Pick a headline font that suits the subject, and test it with your own name and prices. The small text can stay plain.",
+   "fine": "Fine when it is the brand’s own font, or inside a busy tool where the letters should disappear.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "font",
+    "typeface",
+    "type",
+    "default",
+    "sans",
+    "grotesk",
+    "headline"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#default-fonts",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/default-fonts.webp"
+  },
+  {
+   "id": "left-stripe",
+   "name": "Coloured left stripe",
+   "group": "Boxes",
+   "why": "A rounded box with one coloured edge is the stock way to say look here.",
+   "fix": "Write a short heading and let space or a tint set the note apart. Put anything urgent at the top of the page.",
+   "fine": "Fine for quotes in a long article, and for added and removed lines in a code tool.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "border",
+    "left",
+    "callout",
+    "note",
+    "accent",
+    "edge",
+    "alert"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#left-stripe",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/left-stripe.webp"
+  },
+  {
+   "id": "fake-testimonials",
+   "name": "Fake testimonials",
+   "group": "Words and proof",
+   "why": "Five stars, a first name and nothing to check it against.",
+   "fix": "Quote real people with their full name, the date and a link to where they said it. If you have no quotes yet, show the work.",
+   "fine": "Never fine. In the US, made-up reviews are against a federal rule, AI-written ones included.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "reviews",
+    "quotes",
+    "stars",
+    "social",
+    "proof",
+    "customers",
+    "sarah",
+    "chen",
+    "ratings"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#fake-testimonials",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/fake-testimonials.webp"
+  },
+  {
+   "id": "bento-grids",
+   "name": "Bento grids",
+   "group": "Boxes",
+   "why": "Rounded boxes in mixed sizes look designed, while their sizes say nothing about what matters.",
+   "fix": "Show one big picture with labels on it. For many small facts, use a list or a table.",
+   "fine": "Fine for a dashboard where every box holds a live number.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "bento",
+    "box",
+    "tiles",
+    "mosaic",
+    "rounded",
+    "grid",
+    "cards"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#bento-grids",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/bento-grids.webp"
+  },
+  {
+   "id": "terminal-window",
+   "name": "Terminal window",
+   "group": "Boxes",
+   "why": "Three coloured dots and some green text make any business look like a developer tool.",
+   "fix": "Show what your customer will really see: the ticket, the receipt or the screen they get.",
+   "fine": "Fine for command line tools, because there the terminal is the product.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "code",
+    "mac",
+    "window",
+    "dots",
+    "command",
+    "line",
+    "console",
+    "red",
+    "yellow",
+    "green"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#terminal-window",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/terminal-window.webp"
+  },
+  {
+   "id": "not-x-its-y",
+   "name": "“It’s not X, it’s Y”",
+   "group": "Words and proof",
+   "why": "It knocks down something nobody said, so that the second half sounds deep.",
+   "fix": "Delete the first half. Put a fact in the second.",
+   "fine": "Fine when people do mix the two up, such as a brake cable and a gear cable.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "not",
+    "just",
+    "but",
+    "slogan",
+    "headline",
+    "copy",
+    "writing",
+    "contrast",
+    "tagline"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#not-x-its-y",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/not-x-its-y.webp"
+  },
+  {
+   "id": "checkmark-bullets",
+   "name": "Checkmark bullets",
+   "group": "Letters and icons",
+   "why": "A tick in front of “Quality service” dresses up a line that says nothing.",
+   "fix": "Write plain lines with a fact in each: a time, a price or a part. Keep ticks for comparing.",
+   "fine": "Fine in a table that compares two things, and in a list people tick off themselves.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "tick",
+    "check",
+    "list",
+    "green",
+    "included",
+    "benefits",
+    "bullet"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#checkmark-bullets",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/checkmark-bullets.webp"
+  },
+  {
+   "id": "pricing-tiers",
+   "name": "Three pricing tiers",
+   "group": "Boxes",
+   "why": "Basic, Pro and Enterprise turn up even where people pay for something else entirely.",
+   "fix": "Show what you really charge, in the unit people pay in: by job, by seat or by month.",
+   "fine": "Fine when you do sell three plans, and one line can say who each of them is for.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "price",
+    "plans",
+    "basic",
+    "pro",
+    "enterprise",
+    "most",
+    "popular",
+    "subscription"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#pricing-tiers",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/pricing-tiers.webp"
+  },
+  {
+   "id": "no-demo",
+   "name": "No real product demo",
+   "group": "Words and proof",
+   "why": "Vague shapes and a Get started button leave people guessing what they would get.",
+   "fix": "Put the real thing on the first screen: a part that works, a recording or an honest photo.",
+   "fine": "Fine before launch if you say so, with a date and a sketch.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "screenshot",
+    "hero",
+    "illustration",
+    "picture",
+    "abstract",
+    "shapes",
+    "blob",
+    "try"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#no-demo",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/no-demo.webp"
+  },
+  {
+   "id": "soft-corners",
+   "name": "Soft corner radius",
+   "group": "Boxes",
+   "why": "Every box, photo and button shares the same corner, so the page looks poured from one mould.",
+   "fix": "Give corners a job. Paper is square, buttons are round, and a box inside a box gets the outer corner minus the gap.",
+   "fine": "Fine when the product itself is round and soft, such as a toy or a pillow.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "border-radius",
+    "rounded",
+    "corners",
+    "16px",
+    "round",
+    "square"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#soft-corners",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/soft-corners.webp"
+  },
+  {
+   "id": "purple-and-black",
+   "name": "Purple and black",
+   "group": "Colour and light",
+   "why": "Violet on near black is the look a tool falls back on when nobody describes the product.",
+   "fix": "Take the colours from something real in the subject. These come from the lid of a puncture repair tin.",
+   "fine": "Fine for a nightclub, a planetarium or a brand that already owns purple.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "violet",
+    "indigo",
+    "dark",
+    "mode",
+    "palette",
+    "night"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#purple-and-black",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/purple-and-black.webp"
+  },
+  {
+   "id": "no-skeletons",
+   "name": "No skeleton loaders",
+   "group": "Waiting and moving",
+   "why": "Generated pages are built around the finished screen, so the wait gets a spinner and then everything jumps.",
+   "fix": "Hold the space with grey shapes in the size of what is coming. When it arrives, nothing moves.",
+   "fine": "Fine to leave out when the answer comes at once. A flash of grey is worse than a short wait.",
+   "suits": "websites and apps",
+   "tags": [
+    "loading",
+    "spinner",
+    "wait",
+    "placeholder",
+    "shimmer",
+    "jump",
+    "grey"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#no-skeletons",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/no-skeletons.webp"
+  },
+  {
+   "id": "radial-orbs",
+   "name": "Radial orbs",
+   "group": "Colour and light",
+   "why": "Blurred glows float behind the headline, and nothing on the page gives off light.",
+   "fix": "Let the light come from something: a lamp, a window or a screen. Or leave the background flat.",
+   "fine": "Fine when the glow is the subject, such as a lamp shop or the northern lights.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "glow",
+    "blur",
+    "blob",
+    "radial",
+    "gradient",
+    "background",
+    "aurora",
+    "light"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#radial-orbs",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/radial-orbs.webp"
+  },
+  {
+   "id": "dot-grids",
+   "name": "Dot grids",
+   "group": "Colour and light",
+   "why": "It is wallpaper borrowed from drawing apps, where the dots are there to line things up.",
+   "fix": "Make every dot stand for something people can count, or take the pattern out.",
+   "fine": "Fine in a tool where things snap to the grid.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "dots",
+    "pattern",
+    "grid",
+    "lines",
+    "background",
+    "wallpaper",
+    "texture"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#dot-grids",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/dot-grids.webp"
+  },
+  {
+   "id": "sparkle-icons",
+   "name": "Sparkle icons",
+   "group": "Letters and icons",
+   "why": "The four-pointed star says that there is AI inside, and leaves out what the button does.",
+   "fix": "Name what people get when they press. “Get my price” needs no star.",
+   "fine": "Fine on something that sparkles, such as a ring or a clean car.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "star",
+    "ai",
+    "magic",
+    "generate",
+    "button",
+    "four-pointed"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#sparkle-icons",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/sparkle-icons.webp"
+  },
+  {
+   "id": "animated-arrows",
+   "name": "Animated arrows",
+   "group": "Waiting and moving",
+   "why": "The arrow keeps nudging because “Learn more” does not say where it goes.",
+   "fix": "Name the next page in the link, underline it and leave the arrow out.",
+   "fine": "Fine once, when something is off the screen and easy to miss.",
+   "suits": "websites and apps",
+   "tags": [
+    "arrow",
+    "nudge",
+    "bounce",
+    "learn",
+    "more",
+    "link",
+    "chevron",
+    "scroll"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#animated-arrows",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/animated-arrows.webp"
+  },
+  {
+   "id": "no-terms",
+   "name": "No terms page",
+   "group": "Words and proof",
+   "why": "The page takes orders and never says what was agreed.",
+   "fix": "Write one short page in plain words and link it before people pay: what it costs, when they pay and what happens if something goes wrong.",
+   "fine": "Fine on a page that sells nothing and has no accounts.",
+   "suits": "websites and apps",
+   "tags": [
+    "tos",
+    "terms",
+    "of",
+    "service",
+    "conditions",
+    "legal",
+    "agreement",
+    "footer"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#no-terms",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/no-terms.webp"
+  },
+  {
+   "id": "no-privacy",
+   "name": "No privacy policy",
+   "group": "Words and proof",
+   "why": "The form asks for a phone number and nothing says what happens to it.",
+   "fix": "Say it next to the field: what you use it for and when you delete it. Link a page with the rest.",
+   "fine": "Fine when a page has no form and counts nobody.",
+   "suits": "websites and apps",
+   "tags": [
+    "data",
+    "personal",
+    "gdpr",
+    "pdpa",
+    "email",
+    "phone",
+    "number",
+    "cookies"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#no-privacy",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/no-privacy.webp"
+  },
+  {
+   "id": "hover-animations",
+   "name": "Hover animations",
+   "group": "Waiting and moving",
+   "why": "Every card lifts under the mouse, even the ones that do nothing when you press them.",
+   "fix": "React only where a press does something. A change of colour or an underline within 150 ms is enough.",
+   "fine": "Fine when the movement shows what a thing does, such as a cover that opens.",
+   "suits": "websites and apps",
+   "tags": [
+    "mouse",
+    "over",
+    "lift",
+    "scale",
+    "tilt",
+    "card",
+    "grow",
+    "transition"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#hover-animations",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/hover-animations.webp"
+  },
+  {
+   "id": "neon-colours",
+   "name": "Neon colours",
+   "group": "Colour and light",
+   "why": "Lime and cyan that glow on black look like the menu of a game, whatever the page sells.",
+   "fix": "Turn the strength down, use the brightest colour once on each screen and keep glow off the letters.",
+   "fine": "Fine for an arcade, a bar or a real neon sign.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "glow",
+    "lime",
+    "cyan",
+    "bright",
+    "cyberpunk",
+    "text",
+    "shadow"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#neon-colours",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/neon-colours.webp"
+  },
+  {
+   "id": "basic-pastels",
+   "name": "Basic pastel colours",
+   "group": "Colour and light",
+   "why": "Pink, mint, lilac and baby blue turn up together when a page should feel friendly and nobody chose a colour.",
+   "fix": "Take one tint from your subject and set it against something strong.",
+   "fine": "Fine for sweets, baby clothes and anything else that comes in these colours.",
+   "suits": "websites, apps, slides, posters and video",
+   "tags": [
+    "pink",
+    "mint",
+    "lavender",
+    "baby",
+    "blue",
+    "pale",
+    "soft",
+    "tint"
+   ],
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/#basic-pastels",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/basic-pastels.webp"
   }
  ],
  "collection": [

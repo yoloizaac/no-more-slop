@@ -1,5 +1,6 @@
 siteKit.add({
   id:'glyph',name:'Counter Type',category:'Tools',type:'Big Shoulders Stencil and Geist Mono',palette:['#cdd7fa','#171737','#e3492c'],images:[],fonts:['display','soft'],
+  about:'Try your own word in three typefaces. Change the weight and the spacing, then look closely at every letter.',
   why:'Try a word in three typefaces and see how weight, width and spacing change the line.',
   method:'Use a single oversized specimen as the cover. Keep the word, face and settings when moving into the editor. Make the specimen fit the viewport as the visitor types.',
   tags:'typography design tool editor font foundry tester letter glyph stencil blue editorial',
@@ -12,6 +13,7 @@ siteKit.add({
 <header><button data-go="0" class="brand">Counter<span>◉</span></button>
 <nav><button data-tab data-go="0">Faces</button><button data-tab data-go="1">Try type</button><button data-tab data-go="2">Glyphs</button></nav></header>
 <main>
+ <h1 class="unseen" data-crop>Counter, three typefaces to try</h1>
  <section data-view class="cover">
   <div class="row space strip mono"><span id="face-name"></span><span>Specimen <b id="edition"></b> / 03</span></div>
   <div class="stage"><div data-word>Rhythm</div></div>
@@ -24,8 +26,8 @@ siteKit.add({
   <div class="stage"><div data-word></div></div>
   <div class="dials">
     <label>Typeface<select id="family"><option>Big Shoulders Stencil</option><option>Geist</option><option>Alegreya Sans</option></select></label>
-    <label>Weight <output id="kg"></output><input type="range" min="100" max="900" step="10" value="730" id="weight"></label>
-    <label>Letter spacing <output id="em"></output><input type="range" min="-5" max="14" value="-2" id="tracking"></label>
+    <label for="weight">Weight <output id="kg"></output><input type="range" min="100" max="900" step="10" value="730" id="weight"></label>
+    <label for="tracking">Letter spacing <output id="em"></output><input type="range" min="-5" max="14" value="-2" id="tracking"></label>
   </div>
  </section>
  <section data-view class="charset" hidden>
@@ -36,7 +38,7 @@ siteKit.add({
   css:`
 body{padding:0 4.3vw}
 header{height:clamp(79px,7vw,126px);border-bottom:2px solid var(--ink)}
-.brand{font:730 clamp(25px,2.7vw,48px) Geist;letter-spacing:-.076em}
+.brand{font:800 clamp(28px,3vw,53px) "BS Stencil",Arial,sans-serif;letter-spacing:-.005em}
 .brand span{vertical-align:super;font-size:.42em;margin-left:4px}
 nav button{font-size:clamp(14px,1.41vw,22px);letter-spacing:-.038em}
 .strip{padding:1.8vw 0 2.3vw}
@@ -60,13 +62,14 @@ output{float:right;font:500 14px "Geist Mono"}
 .character{position:relative;height:69svh;display:grid;place-items:center;background:var(--ink);color:var(--paper)}
 .character small{position:absolute;bottom:6%;left:6%}
 #big{line-height:1;font-size:min(31vw,52svh)}
-h2{font-size:clamp(32px,4.2vw,80px);letter-spacing:-.063em;margin-bottom:2vw;font-weight:550}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font:750 clamp(36px,4.8vw,90px)/1.1 "BS Stencil",Arial,sans-serif;margin-bottom:2vw}
 #alphabet{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
 #alphabet button{min-width:0;line-height:1;aspect-ratio:1;font-size:2.7vw;border:1px solid #16173560}
 #alphabet [aria-pressed=true],#alphabet button:hover{background:var(--ink);color:var(--paper)}
 @media(max-width:730px){
  body{padding:0 5vw}nav button{font-size:13px}
- .strip{padding:34px 0;gap:24px}.strip span:last-child{text-align:right}
+ .strip{padding:34px 0;gap:24px}.strip button{min-height:44px;margin-block:-12px}.strip span:last-child{text-align:right}
  .stage{height:48svh}.tester .stage{height:29svh}
  .choices{flex-direction:column;gap:19px;align-items:stretch;padding:29px 0}#faces button{flex:1}.continue{padding-block:14px}
  #faces button{font-size:14px;padding:12px 6px}

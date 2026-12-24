@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressionist paintings</title>
+<!-- Impressionist paintings, from No More Slop. https://yoloizaac.github.io/no-more-slop/backgrounds/#painting -->
+<style>
+  /* The type on the card. Swap in your own. */
+  @font-face { font-family: "Bodoni Moda"; font-weight: 400; src: url(https://yoloizaac.github.io/no-more-slop/shared/fonts/bodoni-moda-400.woff2) }
+  body { margin: 0 }
+  .ground { position: relative; height: 100vh; overflow: hidden; container-type: size; background: #e6ccb3 }
+  .ground canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+  .ground h1 { position: absolute; z-index: 1; margin: 0; color: #3c2119; font: 400 1px/0.98 "Bodoni Moda", system-ui, sans-serif; text-wrap: balance; left: 64%; top: 17%; width: 31%; font-size: min(8.4cqw, 14.8cqh); text-align: left }
+  @container (max-aspect-ratio: 1/1) { .ground h1 { left: 7%; top: 8.5%; width: 86%; font-size: min(15.3cqw, 8.6cqh); text-align: left } }
+</style>
+<section class="ground"><canvas aria-hidden="true"></canvas><h1>Leave the window open</h1></section>
+<script>
+// The colours. Change these first.
+const ink = ['#e6ccb3','#ceb293','#fdf7f2','#3c2119','#9d8372']
+// To use your own picture, put it beside this page, write its file name here and set own to true.
+const photo = 'https://yoloizaac.github.io/no-more-slop/backgrounds/pictures/cliff-walk.webp', own = false
+// Small helpers.
+const frame=(w,h)=>Math.min(w,h,Math.max(w,h)*.5625)
+const dice=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const sheet=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c.getContext('2d',{willReadFrequently:true})}
+const cover=(g,pic,x,y,w,h,ax=.5,ay=.5)=>{
+    let W=pic.naturalWidth||pic.width,H=pic.naturalHeight||pic.height;const {a,b}=g.getTransform(),fit=()=>Math.max(w/W,h/H)
+    // Some browsers skip dots when they make a picture much smaller in one go, so a large one is halved first.
+    while(W>1&&fit()*Math.hypot(a,b)<.5){const c=document.createElement('canvas');c.width=W=Math.ceil(W/2);c.height=H=Math.ceil(H/2);c.getContext('2d').drawImage(pic,0,0,W,H);pic=c}
+    const s=fit();g.drawImage(pic,(W-w/s)*ax,(H-h/s)*ay,w/s,h/s,x,y,w,h)
+  }
+const hills=(x,y)=>{
+    const r=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s)},i=Math.floor(x),j=Math.floor(y),s=t=>t*t*(3-2*t),a=s(x-i),b=s(y-j)
+    return (r(i,j)*(1-a)+r(i+1,j)*a)*(1-b)+(r(i,j+1)*(1-a)+r(i+1,j+1)*a)*b
+  }
+// The drawing.
+const scene={
+  draw(g,w,h,ink,pic){
+    const wide=w>h,q=Math.min(1.25,Math.sqrt(1.9e6/(w*h))),X=Math.round(w*q),Y=Math.round(h*q),u=frame(X,Y)/1000,W=X/u,H=Y/u,d=dice(5),k=.3,sx=Math.round(W*k),sy=Math.round(H*k),s=sheet(sx,sy)
+    // The part of the card that shows the view.
+    const [vx,vy,vw,vh]=wide?[W*.055,H*.09,W*.50,H*.75]:[W*.09,H*.42,W*.82,H*.47];cover(s,pic,vx*k-6,vy*k-6,vw*k+12,vh*k+12,.55,.35)
+    const c=s.getImageData(0,0,sx,sy).data,out=new ImageData(X,Y),px=out.data,grey=(x,y)=>{const o=(Math.max(0,Math.min(sy-1,y|0))*sx+Math.max(0,Math.min(sx-1,x|0)))*4;return (c[o]*.3+c[o+1]*.59+c[o+2]*.11)/255}
+    // Big strokes first, then smaller ones only where the picture has detail. Every hair of the brush leaves its own line of paint.
+    for(const [size,step,detail] of [[52,30,0],[26,14,0],[14,8.5,.03],[7.5,5.4,.075]])for(let gy=vy-step;gy<vy+vh+step;gy+=step)for(let gx=vx-step;gx<vx+vw+step;gx+=step){
+      const x=gx+(d()-.5)*step*1.6,y=gy+(d()-.5)*step*1.6,a=x*k,b=y*k,e=Math.max(1.2,size*k*.3),dx=grey(a+e,b)-grey(a-e,b),dy=grey(a,b+e)-grey(a,b-e),much=Math.hypot(dx,dy);if(much<detail)continue
+      const o=(Math.max(0,Math.min(sy-1,b|0))*sx+Math.max(0,Math.min(sx-1,a|0)))*4,angle=(much>.045?Math.atan2(dy,dx)+Math.PI/2:(hills(x/210,y/160)-.5)*2.4)+(d()-.5)*.5,long=size*(1.7+d()*1.7)*u,half=size*.5*u,ca=Math.cos(angle),sa=Math.sin(angle),warm=(d()-.5)*20,light=.94+d()*.13
+      for(let j=-half;j<=half;j+=.72){
+        const hair=light*(1+(d()-.5)*.17-.05*j/half),from=d()*long*.12*(1+Math.abs(j/half)),to=long*(1-d()*.16*(1+Math.abs(j/half)))
+        const r=c[o]*hair+warm,g2=c[o+1]*hair+warm*.2,b2=c[o+2]*hair-warm*.7
+        for(let i=from;i<to;i+=.8){const X1=x*u+(i-long/2)*ca-j*sa|0,Y1=y*u+(i-long/2)*sa+j*ca|0;if(X1<0||Y1<0||X1>=X||Y1>=Y)continue;const p=(Y1*X+X1)*4;px[p]=r;px[p+1]=g2;px[p+2]=b2;px[p+3]=255}
+      }
+    }
+    // Thick paint catches the light on one side.
+    const copy=new Uint8ClampedArray(px);for(let y=1;y<Y-1;y++)for(let x=1;x<X-1;x++){const p=(y*X+x)*4;if(!copy[p+3])continue;const e=(copy[p-X*4-4+1]-copy[p+X*4+4+1])*.16;px[p]+=e;px[p+1]+=e;px[p+2]+=e}
+    const b=sheet(X,Y);b.putImageData(out,0,0)
+    // The room: a plastered wall and an open window with a deep sill.
+    const z=frame(w,h)/1000;g.fillStyle=ink[0];g.fillRect(0,0,w,h);const wall=g.createLinearGradient(w,0,0,h);wall.addColorStop(0,ink[2]+'55');wall.addColorStop(1,ink[1]+'90');g.fillStyle=wall;g.fillRect(0,0,w,h)
+    g.save();g.beginPath();g.rect(vx*z,vy*z,vw*z,vh*z);g.clip();g.imageSmoothingQuality='high';g.drawImage(b.canvas,0,0,w,h);g.restore();g.scale(z,z)
+    const inner=(a,b,x1,y1)=>{const s=g.createLinearGradient(vx,vy,x1,y1);s.addColorStop(0,'#1a120866');s.addColorStop(1,'#1a120800');g.fillStyle=s;g.fillRect(vx,vy,a,b)};inner(46,vh,vx+46,vy);inner(vw,40,vx,vy+40)
+    const bar=(x,y,a,b)=>{g.fillStyle='#1a120838';g.fillRect(x+7,y+8,a,b);g.fillStyle=ink[2];g.fillRect(x,y,a,b);g.fillStyle=ink[4]+'66';g.fillRect(a>b?x:x+a-5,a>b?y+b-5:y,a>b?a:5,a>b?5:b)}
+    const t=24;bar(vx-t,vy-t,t,vh+t);bar(vx+vw,vy-t,t,vh+t);bar(vx-t,vy-t,vw+2*t,t);bar(vx+vw/2-9,vy,18,vh);bar(vx,vy+vh*.30,vw,14)
+    g.fillStyle='#1a120830';g.fillRect(vx-70,vy+vh+38,vw+160,26);g.fillStyle=ink[2];g.fillRect(vx-62,vy+vh,vw+124,44);g.fillStyle=ink[4]+'80';g.fillRect(vx-62,vy+vh+36,vw+124,8)
+  }
+}
+const box = document.querySelector('.ground'), canvas = box.querySelector('canvas'), g = canvas.getContext('2d')
+let pic, time = 0
+function draw() {
+  const k = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(box.clientWidth * k), h = Math.round(box.clientHeight * k)
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+  g.save(); scene.draw(g, w, h, ink, pic, time, [0, 0, 1], { photo: own && pic, headline: box.textContent.trim() }); g.restore()
+}
+pic = new Image; pic.crossOrigin = 'anonymous'; pic.src = photo; pic.onload = () => {
+  let wait; new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(draw, 80) }).observe(box)
+}
+</script>
+</html>

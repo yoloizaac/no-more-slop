@@ -9,7 +9,7 @@ from struct import unpack
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 from playwright.sync_api import sync_playwright
-from make import ROOT, HOST, local_page
+from make import ROOT, HOST, checks, local_page
 
 HERE = ROOT / 'make/prints'
 HOME = HOST + 'make/?for=poster'
@@ -284,7 +284,7 @@ def check_poems(page,folder,offline=False):
     el('#print-prompt').click()
     prompt=page.evaluate('window.clip')
     assert 'Private words' in prompt and '1800 × 2400' in prompt and '@charles.unemployed' in prompt
-    assert prompt.split('Before you finish, check these details')[1].count('\n- ')==9 and 'Touch target' not in prompt
+    assert checks(prompt)==[9,25] and 'Touch target' not in prompt
     el('#reel-share').click()
     assert page.evaluate('window.clip')=='https://yoloizaac.github.io/no-more-slop/make/?for=poster&poster=close'
     el('#print-file').set_input_files(ROOT/'make/web/images/lake.webp')

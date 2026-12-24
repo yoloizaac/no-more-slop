@@ -1,5 +1,6 @@
 siteKit.add({
   id:'nobody',name:'Nobody',category:'Fashion',type:'Archivo Condensed and Geist',palette:['#dfe4df','#17181c','#e2330d'],images:[],fonts:['tall'],
+  about:'Clothes cut for nobody in particular. Watch them walk, change their colours and check the coat length for your height.',
   why:'Show clothes in motion. A walk tells you more about a coat than a flat picture does.',
   method:'Keep one figure in the middle and move the world past it. Give each word of the headline its own colour and its own outfit. Let the outfit change exactly at the colour line, so a visitor can stop halfway and compare two looks.',
   tags:'fashion clothing clothes apparel lookbook runway coat outfit style shop boutique label brand streetwear model walk scroll character portfolio',
@@ -24,7 +25,7 @@ siteKit.add({
 </section>
 <section data-view class="fit" hidden>
  <div class="ask"><h2>Cut for nobody in particular.</h2>
-  <label class="tall">Your height <output id="cm"></output><input id="height" type="range" min="145" max="200" value="168"></label>
+  <label class="tall" for="height">Your height <output id="cm"></output><input id="height" type="range" min="145" max="200" value="168"></label>
   <div class="tabs" id="cuts" role="group" aria-label="Coat length"><button>Short</button><button>Regular</button><button>Long</button></div>
   <p id="ends" aria-live="polite"></p></div>
  <div class="ruler" id="ruler"><canvas id="hang" aria-hidden="true"></canvas><div id="marks"></div></div>
@@ -61,7 +62,7 @@ canvas{position:absolute;pointer-events:none}
 .rail canvas{z-index:1}
 .pieces{padding:min(2.4vw,3.4svh) 4vw;display:flex;flex-direction:column;justify-content:center}
 .pieces .tabs{align-self:start}
-h2{font-size:min(6.2vw,11.5svh);line-height:.86}
+h2{font-size:min(6.2vw,11.5svh);line-height:.86;text-wrap:balance}
 .pieces h2{margin:min(2vw,3svh) 0 min(1.2vw,1.8svh)}
 #list>div{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;border-top:2px solid var(--ink);padding:min(.7vw,1.15svh) 0;min-height:52px}
 #list .name{text-align:left;font-size:clamp(18px,1.6vw,28px);font-weight:620;min-height:44px;letter-spacing:-.035em}
@@ -69,8 +70,9 @@ h2{font-size:min(6.2vw,11.5svh);line-height:.86}
 #list .off .name span{text-decoration:line-through 3px}#list .off .dots{visibility:hidden}
 #list b{font-weight:600;font-size:clamp(16px,1.3vw,23px);min-width:3.2em;text-align:right}
 #list .off b{opacity:.55}
-.dots{display:flex;gap:6px}.dots button{width:34px;height:34px;border:2px solid #0000;padding:3px;background-clip:content-box;background-color:var(--c)}
-.dots [aria-pressed=true]{border-color:var(--ink)}
+.dots{display:flex;gap:2px;margin-block:-5px}.dots button{width:38px;height:44px;display:grid;place-items:center}
+.dots button:before{content:"";box-sizing:border-box;width:34px;height:34px;border:2px solid #0000;padding:3px;background:var(--c) content-box}
+.dots [aria-pressed=true]:before{border-color:var(--ink)}
 #sum{border-top:2px solid var(--ink);padding-top:min(1vw,1.6svh);font-size:clamp(17px,1.45vw,25px);font-weight:560;line-height:1.3;min-height:3.6em;text-wrap:balance}
 .fit{grid-template-columns:.9fr 1.1fr}
 .ask{padding:min(2.4vw,3.4svh) 4vw;align-self:center}
@@ -91,7 +93,7 @@ h2{font-size:min(6.2vw,11.5svh);line-height:.86}
  .look,.fit{display:block;min-height:0}.rail{height:min(92vw,43svh);min-height:270px}
  .pieces{padding:14px 5vw 20px}.pieces .tabs button{padding:.6em .8em;font-size:14px;min-height:44px}
  h2{font-size:min(13.5vw,8svh)}.pieces h2{margin:14px 0 8px}
- #list>div{gap:12px;padding:3px 0;min-height:48px}#list .name{font-size:18px}#list .name small{display:none}.dots button{width:32px;height:32px}
+ #list>div{gap:12px;padding:3px 0;min-height:48px}#list .name{font-size:18px}#list .name small{display:none}.dots button{width:36px}.dots button:before{width:32px;height:32px}
  #sum{min-height:0;font-size:17px;padding-top:12px}
  .ask{padding:16px 5vw 14px}.tall{margin:14px 0 4px}#ends{margin-top:14px;font-size:20px;min-height:2.4em;max-width:none}
  .fit .tabs button{padding:.55em 1em;min-height:44px}.ruler{height:calc(100svh - 58px - 346px);min-height:380px}#marks span{padding-left:5vw}
@@ -458,7 +460,9 @@ h2{font-size:min(6.2vw,11.5svh);line-height:.86}
     const redraw=()=>{W=0;paint();doll();hang()}
     new MutationObserver(redraw).observe(document.body,{attributes:true,attributeFilter:['data-screen']})
     addEventListener('resize',redraw)
-    document.fonts.ready.then(redraw)
+    // The words set how wide each zone is, so the loop waits for their letters.
+    world.style.visibility='hidden';stage.style.background=looks[0].bg
+    document.fonts.ready.then(()=>{redraw();world.style.visibility=''})
     pace(still?0:1);pieces();hang();requestAnimationFrame(frame)
   }
 })

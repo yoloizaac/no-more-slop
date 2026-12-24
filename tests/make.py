@@ -15,6 +15,12 @@ HOST = 'https://library.invalid/'
 mimetypes.add_type('image/webp', '.webp')
 mimetypes.add_type('font/woff2', '.woff2')
 
+def checks(prompt):
+    """How many design terms and how many signs of AI-made work a prompt asks to check at its end."""
+    terms, signs = prompt.split('Before you finish, check these details')[1].split('Before you finish, take out')
+    return [part.count('\n- ') for part in (terms, signs)]
+
+
 def check_gallery(page):
     cards = page.locator('#gallery .card')
     assert cards.count() == 50
@@ -199,7 +205,7 @@ def check(browser, width, output):
     page.locator('.card a').click()
     page.locator('#prompt').click()
     prompt = page.evaluate('window.clip')
-    assert '25 seconds' in prompt and prompt.split('Before you finish, check these details')[1].count('\n- ') == 9
+    assert '25 seconds' in prompt and checks(prompt) == [9, 25]
     page.locator('#start').click()
     page.locator('#new').click()
     page.wait_for_function("project.draft.ref==='fix'")

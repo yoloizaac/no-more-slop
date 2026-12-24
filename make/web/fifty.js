@@ -1,5 +1,6 @@
 siteKit.add({
   id:'fifty',name:'Fifty',category:'Product',type:'Chakra Petch and Geist',palette:['#0b0c0e','#f1efe8','#ff6a1f'],images:['fifty-parts','fifty-face','fifty-glow'],fonts:['tech'],
+  about:'Fifty is a 50 mm lens for $890. Take it apart, turn the aperture ring and order it for your camera.',
   why:'Show what is inside. A product that comes apart as people scroll explains its price better than a list does.',
   method:'Draw every part once from the same parallel camera. Then moving a part on the page is exact, and one scroll can take the product apart, stop at each piece and put it back together. Keep the giant name behind it and the price in view.',
   tags:'product launch camera lens photography photographer gadget device hardware electronics tech exploded view teardown parts 3d scroll premium dark shop buy apple',
@@ -42,7 +43,7 @@ siteKit.add({
   <p id="works"></p>
   <label class="hood"><input type="checkbox" id="hood"><span>Metal hood, screws on</span><b>$60</b></label>
   <div class="total"><b id="total">$890</b><span>Ships 14 January from Porto</span></div>
-  <button class="go">Order a Fifty</button><p id="done" role="status"></p>
+  <button class="go">Order a Fifty</button><p id="done" role="status"></p><div class="fine"><details><summary>Terms</summary><p>You pay when the lens ships. Send it back within 30 days and you get all of it back, postage too. We repair it free for five years.</p></details><details><summary>Privacy</summary><p>We use your address for the parcel and your email for the tracking number. We keep both for the five years of the guarantee, then delete them.</p></details></div>
  </form>
 </section>
 </main>`,
@@ -86,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:36px;border:0;border-radiu
 .order{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;overflow:hidden}
 #fit{width:100%;height:100vh;height:100dvh;display:block}
 form{padding:84px clamp(22px,5vw,84px) 30px 0;max-width:560px}
-form h2{font-size:clamp(38px,4.2vw,66px);line-height:.98;letter-spacing:-.055em;margin-bottom:24px}
+form h2{font-size:clamp(38px,4.2vw,66px);line-height:.98;letter-spacing:-.055em;margin-bottom:24px;text-wrap:balance}
 .mounts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .mounts button{min-height:64px;border-radius:10px;background:#24262b;font:700 24px/1 "Chakra Petch",sans-serif}
 .mounts button:hover{background:#363941}.mounts [aria-pressed=true]{background:var(--ink)!important;color:var(--paper)}

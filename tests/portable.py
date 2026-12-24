@@ -47,6 +47,8 @@ def verify(browser, target):
     page.locator('#sequences').click()
     page.locator('[data-mode=website]').click()
     assert page.locator('.site-card').count() == 27
+    # Every website can be downloaded without a connection, so its fonts and pictures have to be in the file.
+    assert page.evaluate('Promise.all(siteKit.sites.map(s=>siteKit.build(s).then(h=>h.includes("@font-face"))))') == [True] * 27
     assert not page.locator('#web-pack').count()
     page.locator('.site-card a[href*="ref=forma"]').click()
     page.locator('#web-next').click()
@@ -83,7 +85,7 @@ def verify(browser, target):
     page.locator('#brief').fill('Make a workshop demo for a local team.')
     page.locator('#runtime').select_option('45')
     page.locator('#copy-brief').click()
-    assert 'workshop demo' in page.evaluate('window.clip') and '–45 s' in page.evaluate('window.clip')
+    assert 'workshop demo' in page.evaluate('window.clip') and ' to 45 s' in page.evaluate('window.clip')
     page.locator('#deep-link').click()
     assert 'workshop demo' not in page.evaluate('window.clip')
     with page.expect_download() as sheet:

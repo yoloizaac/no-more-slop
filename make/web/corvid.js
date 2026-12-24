@@ -1,5 +1,6 @@
 siteKit.add({
   id:'corvid',name:'Corvid',category:'Cars',type:'Archivo Condensed and Geist',palette:['#0a0a0b','#f1f0ec','#e8281c'],images:['corvid-light','corvid-paint','corvid-road'],fonts:['plate','tall'],
+  about:'See the Corvid coupe under one bar of light, choose a paint and book a drive after dark in Turin, Lyon or Bremen.',
   why:'Give the visitor the light, not a slideshow. A dark shape makes them look for the lines themselves.',
   method:'Start with a black car in a black room and one bar of light. Paint the name on the wall behind it, so the same bar lights both. Then use that light to judge the paint, and let the headlamps find the figures on road signs.',
   tags:'car cars automotive vehicle motor electric coupe launch reveal configurator paint colour studio light reflection 3d webgl dark night road test drive dealer showroom motorbike',
@@ -31,7 +32,7 @@ siteKit.add({
  <div id="book" role="group" aria-label="Book a drive" hidden><h2>Drives start after dark.</h2>
   <label>Where<select id="place"><option>Turin, north ring</option><option>Lyon, canal car park</option><option>Bremen, pier 3</option></select></label>
   <label>When<select id="hour"><option>Thursday 20:30</option><option>Friday 21:00</option><option>Saturday 21:30</option></select></label>
-  <p id="booked" aria-live="polite"></p><div class="row"><button class="solid" id="confirm">Book this drive</button><button class="line" id="shut">Close</button></div></div>
+  <p id="booked" aria-live="polite"></p><div class="row"><button class="solid" id="confirm">Book this drive</button><button class="line" id="shut">Close</button></div><div class="fine"><details><summary>Terms</summary><p>The drive is free and takes 40 minutes. Bring a licence you have held for two years. Somebody from Corvid sits beside you.</p></details><details><summary>Privacy</summary><p>We keep your name and number until the day after the drive, then we delete them.</p></details></div></div>
 </section>
 </main>`,
   css:`
@@ -64,7 +65,7 @@ input[type=range]::-moz-range-thumb{width:46px;height:10px;border:0;border-radiu
 .paint .say p{max-width:21ch;margin:0;min-height:3.48em}
 .chips{display:flex;gap:clamp(10px,1.5vw,26px)}.chips button{position:relative;width:clamp(74px,8vw,132px);padding-bottom:16px;text-align:left;font-weight:600;color:#c4c3bf}
 .chips i{display:block;height:clamp(40px,3.4vw,58px);margin-bottom:8px;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff38}.chips [aria-pressed=true],.chips button:hover{color:var(--ink)}
-.cost{display:grid;justify-items:end;text-align:right;line-height:1.3}.cost strong{font-size:clamp(24px,2.2vw,38px);font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.cost span{color:#c4c3bf;margin-bottom:12px}
+.cost{display:grid;justify-items:end;text-align:right;line-height:1.3}.cost strong{font:850 clamp(32px,2.9vw,50px)/1.1 "Archivo Condensed"}.cost span{color:#c4c3bf;margin-bottom:12px}
 .road .say p{max-width:none;min-height:1.16em}.road .row{gap:26px}
 #book{position:absolute;z-index:3;right:3vw;bottom:min(2.2vw,3.4svh);width:min(400px,94vw);background:#1a1a1c;padding:26px;display:grid;gap:14px;cursor:auto}
 #book h2{font:850 clamp(32px,2.6vw,46px)/.95 "Archivo Condensed";text-transform:uppercase;letter-spacing:0;margin-bottom:4px;text-wrap:balance}

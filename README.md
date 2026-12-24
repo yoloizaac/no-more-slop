@@ -10,7 +10,9 @@
 | [App styles](https://yoloizaac.github.io/no-more-slop/?show=app) | One weather app drawn in 19 styles |
 | [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 58 small animations with code to copy |
 | [Videos](https://yoloizaac.github.io/no-more-slop/?show=video) | Launches, explainers, hackathon demos and short films |
+| [Backgrounds](https://yoloizaac.github.io/no-more-slop/?show=background) | 22 backgrounds, each drawn for one subject |
 | [Design terms](https://yoloizaac.github.io/no-more-slop/?show=term) | 20 small details, each drawn without it and with it |
+| [AI signs](https://yoloizaac.github.io/no-more-slop/?show=sign) | 30 things that make a design look AI-made, each drawn next to its fix |
 
 Press Ctrl K (Command K on a Mac) to search all of them from any of these pages.
 
@@ -22,7 +24,7 @@ Paste this into your AI agent, then add your brief underneath:
 Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
 ```
 
-[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, design terms, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
+[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, backgrounds, design terms, AI signs, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
 
 ## Make a slide, make a site
 
@@ -155,7 +157,7 @@ To follow an example with your own images, open a site and choose **Use my scree
 
 **Make my project** keeps your pictures, the reference palette and the directions for each matched shot. PowerPoint puts the directions in speaker notes. Your original files stay on your device. Shared reference links contain no uploaded images. Exported projects include the pictures you chose.
 
-Use **Save site** for the whole sequence and **Save screen** for just the current view. In **Saved**, choose screens from several websites or compare two saved sites. **Show all saved** brings back your slide and film bookmarks. In any project, **Look** includes the 24 website palettes.
+Use **Save site** for the whole sequence and **Save screen** for just the current view. In **Saved**, choose screens from several websites or compare two saved sites. **Show all saved** brings back your slide and film bookmarks. In any project, **Look** includes the 27 website palettes.
 
 For a ready-made overview, **Reference sheet** puts all three desktop and phone views side by side. **Use all 3 screens** starts a project with the example images.
 
@@ -179,15 +181,45 @@ At the bottom, four common screens are fixed: a sign-in code, a paywall, a produ
 
 The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. We drew and wrote every move again from scratch.
 
+## Backgrounds
+
+[22 backgrounds](https://yoloizaac.github.io/no-more-slop/backgrounds/) to put behind a headline when a flat colour looks empty. Each one is drawn for a subject: felt for a toy library, water for lane swimming, a blueprint for a boat builder. Every card says when to use it and what goes wrong with it.
+
+Type your own headline, pick a colour or press **Use my photo**. All 22 change at once and your photo stays on your device. The number on each card is the contrast at the weakest spot behind the words.
+
+Press **Full screen** to look at one on its own, then **Save** it as a picture. **Copy code** gives you the background as one web page. The same 22 pages are in [backgrounds/code](backgrounds/code) for AI agents, which cannot press the button. **Copy prompt** asks your AI to draw the same background for your subject.
+
+The 22 names come from [a reel by @charles.unemployed](https://www.instagram.com/reel/DffEWqKhKWo/). The drawings and the code were made for this library. The photos and prints are in the public domain, and [each source is listed](https://yoloizaac.github.io/no-more-slop/backgrounds/pictures/SOURCES.md).
+
 ## Design terms
 
 [20 design terms](https://yoloizaac.github.io/no-more-slop/terms/) names the small details that make a design look finished, such as kerning, line length, touch target and stagger. Each one is drawn twice on the same night ferry, once without it and once with it. Below each picture you can read what the word means and what to check, and copy the code.
 
 Seven of the pictures are live. Search for a port, dim the cabin light or lower the ramp, first without the detail and then with it. Press **Take all 20 away** to see the whole page without them.
 
-**Copy prompt** asks your AI to check one detail in your project. **Copy all 20 as a checklist** asks it to check all of them. The website prompts in this library already end with the full list. The prompts for slides, posters and videos end with the nine checks that suit them.
+**Copy prompt** asks your AI to check one detail in your project. **Copy all 20 as a checklist** asks it to check all of them. The website prompts in this library already end with the full list and all 30 [AI signs](#ai-signs). The prompts for slides, posters and videos end with the nine checks and 25 signs that suit them.
 
 The list of words comes from a reel by [@charles.unemployed](https://www.instagram.com/charles.unemployed/). The pictures, meanings and code were made for this library.
+
+## AI signs
+
+[30 AI signs](https://yoloizaac.github.io/no-more-slop/signs/) shows what makes people say "AI made this": harsh gradients, three cards in a row, a badge above the headline. Each one is drawn next to its fix. One sign on its own proves nothing. Look again when several turn up together.
+
+One bicycle repair shop is made twice, with all 30 signs and with none. Press a number to find that sign on the page.
+
+### Check your own page
+
+[Paste your HTML or open a file](https://yoloizaac.github.io/no-more-slop/signs/#check). The checker opens the page at laptop and phone size, puts a number on every sign it finds and says how to fix it. It also reports faint text, words that overlap or get cut off, dead links, fields without a label and pages that scroll sideways. Your page stays on your device.
+
+If the page is already open in your browser, drag **Find AI signs** to your bookmarks bar and press it there. Some sites block outside scripts. Paste the HTML of those.
+
+To check a page from a script, load [check.js](https://yoloizaac.github.io/no-more-slop/signs/check.js) in it and call `vibeCheck()`. You get the signs, the faults and the place of each one.
+
+When a sign belongs to your brand, name it on the `html` tag, as in `data-vibe-keep="default-fonts"`. The report then lists it as kept. This library does that with Geist, which is sign 10.
+
+The checker cannot tell whether your prices, quotes and claims are true. You have to read those yourself.
+
+The 30 signs come from [a reel by @nataindata](https://www.instagram.com/reel/DepDOSDt1bD/). The shop, the pictures, the fixes and the checker were made for this library.
 
 ## Slide and video references
 
@@ -205,7 +237,7 @@ Export a PowerPoint with editable headings and speaker notes, a slide PNG, a sil
 
 The editor saves drafts in your browser and can use IndexedDB for larger projects. If storage is unavailable or another tab has saved a newer version, use **Save project file** before leaving. Open the JSON with **Open project** to recover your work. Clearing site data removes browser drafts.
 
-[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 23 slide and video plans, 24 websites and 347 visuals including 30 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
+[Download the offline library](https://yoloizaac.github.io/no-more-slop/make/offline.zip). Extract the ZIP and open **Reference library.html** in Chrome or Edge. This edition includes the editor, 23 slide and video plans, 27 websites and 347 visuals including 30 posters, six Style Audition scenes and four motion studies. Open the website for the full films with their soundtracks and links to the original collection.
 
 **[Watch the 50-second demo](https://yoloizaac.github.io/no-more-slop/?demo=1)** · [Try Motion lab](https://yoloizaac.github.io/no-more-slop/?view=motion) · [Open the motion library](https://yoloizaac.github.io/no-more-slop/) · [Play the MP4 directly](https://yoloizaac.github.io/no-more-slop/demo.mp4)
 
@@ -219,8 +251,8 @@ Studio renders each frame at 30 fps when the browser supports H.264 encoding thr
 
 ## Watch the films
 
-- [Aphelion · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion) — Eleven shots connect the second hand of a watch to a wheel in orbit.
-- [Soundings · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=soundings) — Nine shots follow a lighthouse beam below the water.
+- [Aphelion · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=aphelion). Eleven shots connect the second hand of a watch to a wheel in orbit.
+- [Soundings · Storyboard format @3dsense](https://yoloizaac.github.io/no-more-slop/make/?ref=soundings). Nine shots follow a lighthouse beam below the water.
 
 These two original films include a widescreen cut and a portrait cut with the finished shot above its drawing. Switch cuts to compare the same instant. The editor starts with paired stills and timings. Download the MP4 for the full animation and sound. The [film source](films/source.zip) includes the renderers, drawing code, scores and build instructions.
 
@@ -228,8 +260,8 @@ Choose **Compare** to drag between a pencil panel and the finished frame. **Copy
 
 ### Change
 
-- [Change · Reference @jordans.archivess](https://yoloizaac.github.io/no-more-slop/change/) — Watch the orbit, switch to the [laptop cut](https://yoloizaac.github.io/no-more-slop/change/?cut=laptop) or [download the source](change/source.zip).
-- [Change II · Reference @mind.of.vighnesh](https://yoloizaac.github.io/no-more-slop/change/ii/) — Follow the 27 blocks, try the [widescreen cut](https://yoloizaac.github.io/no-more-slop/change/ii/?cut=slide) or [download the source](change/ii/source.zip).
+- [Change · Reference @jordans.archivess](https://yoloizaac.github.io/no-more-slop/change/). Watch the orbit, switch to the [laptop cut](https://yoloizaac.github.io/no-more-slop/change/?cut=laptop) or [download the source](change/source.zip).
+- [Change II · Reference @mind.of.vighnesh](https://yoloizaac.github.io/no-more-slop/change/ii/). Follow the 27 blocks, try the [widescreen cut](https://yoloizaac.github.io/no-more-slop/change/ii/?cut=slide) or [download the source](change/ii/source.zip).
 
 Choose a cut to keep watching from the same moment. **Scroll through** lets you study eight shots at your own pace. Each film page includes an offline player. The projects use audio and imagery from the supplied recordings. Check permissions before reusing that material.
 
@@ -252,6 +284,8 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 ## Check a local copy
 
 Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links. Run `python tests/terms.py` to check the design terms: every picture in both versions, the controls inside them and the copied text.
+
+Run `python tests/backgrounds.py` to check the 22 backgrounds: every drawing, the contrast behind the words, the saved pictures and the copied pages. After you change a background, run it with `--write` first to save the pages in `backgrounds/code` again. Run `python tests/signs.py` to check the AI signs page, the sealed frame and the bookmark. Run `python tests/vibe_check.py` to check the checker. It has to find all 30 signs on the first shop, none on the second, and read 197 small pages correctly. Add `webkit firefox` to try all three in the engines of Safari and Firefox.
 
 Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 

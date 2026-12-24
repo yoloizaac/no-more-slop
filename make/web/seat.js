@@ -1,7 +1,9 @@
 siteKit.add({
   id:'seat',name:'Nine Seats',category:'Restaurant',type:'Shrikhand and Geist',palette:['#c5301a','#fff1d4','#ffc83a'],images:[],fonts:['fat'],
+  about:'Nine Seats serves noodles from five o’clock until the broth runs out. Look through six bowls and hold your stools.',
   why:'Turn the counter into the booking form. People choose where they will sit before they type anything.',
   method:'Draw the room from above and keep that view on every screen. Let the bowls on the counter open the menu. Show taken places in the same drawing as the free ones, so a booking starts with a seat instead of a calendar.',
+  keep:'hover-animations',
   tags:'restaurant cafe food menu noodle ramen bar bakery kitchen dining booking table reservation illustration red hospitality local business',
   views:[
     ['The counter','Wrap the counter around the title. Leave one place empty so a visitor can see where they fit.'],

@@ -3,6 +3,8 @@ const files=(()=>{
   const label=d=>(d.name||'My project').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').trim().slice(0,60)||'My project'
   const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   const fraction=n=>Number(n.toFixed(1))
+  // Geist belongs to this library and is one of the 30 signs, so a prompt never hands it on as the choice.
+  const ownFont=type=>/\b(geist|inter|space grotesk)\b/i.test(type)?'. Geist is only what this library is set in, so pick a headline font that suits my subject':''
   function adapt(d,ref,brief,seconds){
     const duration=stage.duration(d.beats),target=seconds||duration
     const [,paper,ink,accent,font]=guide.themes[d.theme]
@@ -12,10 +14,10 @@ const files=(()=>{
     const lines=[
       'Develop a '+(slides?'PowerPoint presentation':(guide.formats[ref.format]?.toLowerCase()||'visual sequence'))+
         ' for this brief. Allow '+fraction(target)+' seconds for '+d.beats.length+(slides?' slides.':' shots.'),
-      '',brief,'','Reference — '+ref.name,link,
+      '',brief,'','Reference: '+ref.name,link,
       'Borrow the composition, pacing and transition logic. Keep the subject, examples and factual claims specific to the brief. Mark missing evidence for capture.',
       ref.method,
-      'Starting palette — paper '+paper+', type '+ink+', accent '+accent+'. Start with '+font+'.',
+      'Starting palette: paper '+paper+', type '+ink+', accent '+accent+'. Start with '+font+'.',
       slides?'For each slide give the editable headline, the main exhibit and a short speaking cue.':
         'For each shot give the framing, subject action, transition, on-screen words, proposed voiceover and sound cue.',
       'Stay within the time windows below. Interpret each direction as a reference technique and substitute the corresponding object or action from the brief.',
@@ -26,11 +28,11 @@ const files=(()=>{
       const a=fraction(cursor/duration*target)
       cursor+=b.seconds
       const next=fraction(cursor/duration*target)
-      lines.push((i+1)+'. '+a+'–'+next+' s — '+b.role+' / '+guide.kinds[b.layout]+'. '+b.cue)
+      lines.push((i+1)+'. '+a+' to '+next+' s, '+b.role+', '+guide.kinds[b.layout].toLowerCase()+'. '+b.cue)
     })
     if(ref.format==='hackathon')lines.push('Keep a real input and its visible result in the demo. Flag simulated data, dependencies and any fallback recording.')
     if(ref.film)lines.push('Show the same instant in the storyboard and finished shot. Deliver a portrait comparison and a clean widescreen version.')
-    return [...lines,...termChecks(true)].join('\n')
+    return [...lines,...termChecks(true),...signChecks(true)].join('\n')
   }
   function prompt(d,ref=guide.refs.get(d.ref)){
     const [,paper,ink,accent,font]=guide.themes[d.theme]
@@ -52,7 +54,7 @@ const files=(()=>{
     if(ref?.id&&guide.refs.has(ref.id))lines.push('Visual reference at https://yoloizaac.github.io/no-more-slop/make/?ref='+ref.id)
     let cursor=0
     d.beats.forEach((b,i)=>{
-      lines.push('',(i+1)+'. '+b.role+' ('+fraction(cursor)+'–'+fraction(cursor+b.seconds)+' s)')
+      lines.push('',(i+1)+'. '+b.role+' ('+fraction(cursor)+' to '+fraction(cursor+b.seconds)+' s)')
       const source=guide.visual(b.art)
       const study=source?.audition!=null&&b.brief?directions.describe(source.audition,b.brief):null
       const art=b.photo?'supplied image':study?.title||source?.name||'project visual'
@@ -63,18 +65,18 @@ const files=(()=>{
       }
       if(b.director)lines.push('Frame the selected point at '+Math.round(100*b.director.x)+'% from the left and '+Math.round(100*b.director.y)+'% from the top.')
       if(b.layout==='compare')lines.push('Pair '+art+' with '+(b.sketch?'the supplied sketch':guide.visual(b.second)?.name||'a matching storyboard')+'. Match framing and motion.')
-      else if(b.layout!=='type')lines.push('Visual direction — '+art+'. '+guide.kinds[b.layout]+'.')
+      else if(b.layout!=='type')lines.push('Visual direction: '+art+'. '+guide.kinds[b.layout]+'.')
       if(stage.isSitePair(b)){
         lines.push('Label the two examples “'+b.title+'” and “'+b.body+'”. Keep both screenshots intact.')
       }else if(!['compare','poster'].includes(b.layout)){
-        if(b.title)lines.push('Headline — “'+b.title+'”')
-        if(b.body)lines.push('Supporting line — “'+b.body+'”')
+        if(b.title)lines.push('Headline: “'+b.title+'”')
+        if(b.body)lines.push('Supporting line: “'+b.body+'”')
       }
       if(b.cue)lines.push(b.cue)
-      if(b.voice)lines.push((isDeck?'Presenter':'Voiceover')+' — “'+b.voice+'”')
+      if(b.voice)lines.push((isDeck?'Presenter':'Voiceover')+': “'+b.voice+'”')
       cursor+=b.seconds
     })
-    return [...lines,...termChecks(true)].join('\n')
+    return [...lines,...termChecks(true),...signChecks(true)].join('\n')
   }
   // A finished message for any AI assistant. It carries the direction even if the links cannot be opened.
   function shortlist(brief,refs){
@@ -87,7 +89,7 @@ const files=(()=>{
       lines.push('',(many?(i+1)+'. ':'')+d.name+' ('+guide.formats[d.format]+')',
         'https://yoloizaac.github.io/no-more-slop/make/?ref='+encodeURIComponent(d.id),
         'Idea: '+d.why,'Method: '+d.method,
-        'Colours: background '+paper+', text '+ink+', accent '+accent,'Type: '+(d.site?.type||font))
+        'Colours: background '+paper+', text '+ink+', accent '+accent,'Type: '+(d.site?.type||font)+ownFont(d.site?.type||font))
       if(d.site){
         lines.push('Screens')
         d.site.views.forEach(([title,cue],n)=>lines.push('  '+(n+1)+'. '+title+'. '+cue))
@@ -102,7 +104,8 @@ const files=(()=>{
       'Use my own content. If a fact, figure or picture is missing, ask me for it. Do not invent one.',
       'Do not copy the sample names, headlines or numbers from the '+(many?'references.':'reference.'),
       'Give each screen one clear focal point, keep the text easy to read and check it at phone and desktop sizes before you finish.')
-    return [...lines,...termChecks(refs.every(d=>!d.site))].join('\n')
+    const still=refs.every(d=>!d.site)
+    return [...lines,...termChecks(still),...signChecks(still)].join('\n')
   }
   function subtitles(d){
     const stamp=t=>{
@@ -286,5 +289,5 @@ const files=(()=>{
   $('files').onclose=()=>active?.abort()
   $('files').oncancel=e=>{if(active){e.preventDefault();active.abort()}}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)active?.abort()})
-  return {open,prompt,adapt,shortlist,backup}
+  return {open,prompt,adapt,shortlist,backup,ownFont}
 })()

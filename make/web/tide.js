@@ -1,5 +1,6 @@
 siteKit.add({
-  id:'tide',name:'Pelagic Index',category:'Editorial',type:'Georgia and Geist Mono',palette:['#061d23','#e2f6ed','#91ecdd'],images:['jelly','shoal','shafts'],
+  id:'tide',name:'Pelagic Index',category:'Editorial',type:'Gelasio and Geist Mono',palette:['#061d23','#e2f6ed','#91ecdd'],images:['jelly','shoal','shafts'],fonts:['book','slant'],
+  about:'The Pelagic Index looks closely at jellyfish: the bell, the bloom and first light.',
   why:'Let a visitor move through an illustrated dive by following a single light.',
   method:'Pin the name of the current scene to the left edge. Leave enough open water around the subject for annotation. Use an explicit control for camera changes so people can read at their own pace.',
   tags:'ocean science storytelling conservation underwater immersive cinematic dark jellyfish nature marine',
@@ -28,13 +29,13 @@ siteKit.add({
  <div class="note"><strong class="mono">Silhouettes</strong><p>A small school of fish marks the edge of the light. Look just below the surface.</p></div>
 </section>
 </main>
-<footer class="row space"><span class="mono">Field studies &nbsp; / &nbsp; 01—03</span>
+<footer class="row space"><span class="mono">Field studies &nbsp; / &nbsp; 01 to 03</span>
 <nav><button data-tab data-go="0">Bell</button><button data-tab data-go="1">Bloom</button><button data-tab data-go="2">Light</button></nav>
 <button id="next" aria-label="Next scene">→</button></footer>`,
   css:`
 body{--gutter:5vw;background:#04141e}
 header,footer{position:absolute;inset:0 var(--gutter) auto;z-index:2;padding:2.7vw 0}
-.brand{font:italic 400 clamp(23px,2.2vw,41px)/1 Georgia;display:flex;align-items:center;gap:.47em;letter-spacing:-.046em}
+.brand{font:italic 400 clamp(23px,2.2vw,41px)/1 Gelasio,Georgia,serif;display:flex;align-items:center;gap:.47em;letter-spacing:-.046em}
 .brand svg{width:1.32em}
 #annotate{border:1px solid #d5fffa66;padding:12px 18px;border-radius:24px}
 section{min-height:max(600px,100svh);isolation:isolate;position:relative;overflow:hidden}
@@ -42,7 +43,7 @@ section img,section:after{position:absolute;inset:0;width:100%;height:100%;z-ind
 section img{object-position:50% 42%}
 section:after{content:"";background:linear-gradient(90deg,#01141fc2,transparent 38%,transparent 60%,#010f17a6),linear-gradient(to top,#00131db0,transparent 22%,transparent 76%,#00151b87)}
 .copy{position:absolute;top:28%;left:var(--gutter)}
-h1{font:400 clamp(86px,11.6vw,247px)/.81 Georgia;letter-spacing:-.083em;margin:2.2vw 0 0}
+h1{font:400 clamp(86px,11.6vw,247px)/.81 Gelasio,Georgia,serif;letter-spacing:-.083em;margin:2.2vw 0 0}
 h1 i{color:var(--accent)}
 .note{position:absolute;right:var(--gutter);top:46%;max-width:16vw;font-size:clamp(15px,1.24vw,22px);line-height:1.38;text-shadow:0 1px 9px #04141e}
 .note p{margin-top:9px;max-width:22ch}

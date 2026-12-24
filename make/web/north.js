@@ -1,6 +1,7 @@
 siteKit.add({
- id:'north',name:'North Works',category:'Portfolio',type:'Geist Bold and Big Shoulders Stencil',fonts:['display'],palette:['#fcf9ee','#201a21','#ee432c'],
+ id:'north',name:'North Works',category:'Portfolio',type:'Big Shoulders Stencil and Gelasio',fonts:['display','slant'],palette:['#fcf9ee','#201a21','#ee432c'],
  images:['bird','crane','music'],
+ about:'North Works is an independent illustration and motion studio. See three of its projects.',
  why:'Let people browse an illustrator’s portfolio by picture or by project name.',
  method:'Make the grid feel like a stack of physical prints. Repeat one index number and project name in the list and detail view. Keep a quiet page behind the large artwork.',
  tags:'illustration studio creative agency designer portfolio graphic branding poster collage typographic case study art',
@@ -20,7 +21,7 @@ siteKit.add({
  <button><img src="@crane" alt="Paper Moon, a crane over a red mountain"><span>02 &nbsp; Paper Moon</span></button>
  <button><img src="@music" alt="Afterbeat, lettering around a vinyl record"><span>03 &nbsp; Afterbeat</span></button>
  </div>
- <div class="foot row space"><span>Independent illustration<br>and motion studio</span><span class="mono">Selected work<br>01 — 03</span></div>
+ <div class="foot row space"><span>Independent illustration<br>and motion studio</span><span class="mono">Selected work<br>01 to 03</span></div>
 </section>
 <section data-view hidden class="index"><h2>Project index</h2><div id="projects"></div></section>
 <section data-view hidden class="detail">
@@ -30,24 +31,23 @@ siteKit.add({
 </section>
 </main>`,
  css:`
-body{background-color:var(--paper);background-image:radial-gradient(#39292523 .68px,transparent .86px);background-size:13px 13px}
 header{width:91%;margin:auto;height:clamp(69px,6.45vw,98px);border-bottom:2px solid var(--ink)}
-.logo{font-size:clamp(26px,2.8vw,54px);letter-spacing:-.113em;font-weight:850;line-height:1}
+.logo{font:850 clamp(30px,3.2vw,60px)/1 "BS Stencil",Arial,sans-serif;letter-spacing:-.01em}
 .logo span{color:var(--accent);font-size:.68em;margin-left:.26em;vertical-align:top}
 nav button{font-size:clamp(15px,1.3vw,25px);font-weight:630;letter-spacing:-.04em}
 .wall{position:relative;min-height:max(49.8vw,calc(100svh - clamp(69px,6.45vw,98px)));isolation:isolate;overflow:hidden}
-h1{font-size:15.9vw;letter-spacing:-.068em;font-weight:780;line-height:1;text-align:center;margin-top:1vw}
-h1 i{font:italic 400 1.16em/.86 Georgia;letter-spacing:-.092em;color:var(--accent)}
-.pins button{position:absolute;width:32.8%;top:39%;left:6%;padding:.75vw .75vw .58vw;background:white;box-shadow:.4vw 1.35vw 2.5vw #2a111e40;border:1px solid #22141c23;transform:rotate(-12deg);transition:scale .25s,translate .25s;text-align:left}
+h1{font:850 17.4vw/.92 "BS Stencil",Arial,sans-serif;letter-spacing:-.012em;text-align:center;margin-top:1vw}
+h1 i{font:italic 400 1.04em/.86 Gelasio,Georgia,serif;letter-spacing:-.092em;margin-left:.03em;color:var(--accent)}
+.pins button{position:absolute;width:32.8%;top:39%;left:6%;padding:.75vw .75vw .58vw;background:white;box-shadow:.4vw 1.35vw 2.5vw #2a111e40;border:1px solid #22141c23;transform:rotate(-12deg);text-align:left}
 .pins button:nth-child(2){left:33%;transform:rotate(6deg);top:31%;z-index:2}
 .pins button:nth-child(3){left:62%;top:41%;transform:rotate(-6deg)}
-.pins button:hover,.pins button:focus-visible{z-index:4;scale:1.075;translate:0 -12px}
+.pins button:hover,.pins button:focus-visible{z-index:4}
 .pins img{width:100%}
 .pins span{display:block;font:510 clamp(11px,.91vw,16px) "Geist Mono";margin-top:.55vw}
 .foot{position:absolute;bottom:4%;left:4.5%;right:4.5%;font-size:clamp(16px,1.6vw,26px);font-weight:580;line-height:1.14;letter-spacing:-.04em}
 .foot span+span{text-align:right;line-height:1.4}
 .index{width:91%;margin:4.1vw auto}
-h2{font-size:clamp(55px,7.9vw,155px);letter-spacing:-.081em;line-height:1.04;font-weight:610}
+h2{font:800 clamp(60px,8.6vw,168px)/1.04 "BS Stencil",Arial,sans-serif;letter-spacing:-.012em}
 #projects{margin-top:2.8vw}
 #projects button{width:100%;display:grid;grid-template-columns:7% 41% 25% 20% 7%;text-align:left;border-block-start:1px solid;align-items:center;padding:1vw 0}
 #projects b{font:730 4.53vw/1 "BS Stencil";text-transform:uppercase;letter-spacing:-.01em}
@@ -63,20 +63,20 @@ h2{font-size:clamp(55px,7.9vw,155px);letter-spacing:-.081em;line-height:1.04;fon
 .detail button:hover{color:var(--accent)}
 @media(max-width:720px){
  .wall{min-height:max(630px,calc(100svh - 69px))}
- h1{font-size:16.1vw;margin-top:9vw}
+ h1{font-size:18vw;margin-top:9vw}
  .pins button{width:min(65vw,35svh);top:20%;left:9%;padding:7px}
  .pins button:nth-child(2){left:29%;top:37%}
  .pins button:nth-child(3){left:12%;top:57%;z-index:3}
  .pins button:hover,.pins button:focus-visible{z-index:5}
  .foot{bottom:3%}
  .index{margin:46px auto}
- h2{font-size:13vw}
+ h2{font-size:14.5vw}
  #projects{margin-top:36px}
  #projects button{grid-template-columns:10% 49% 33% 8%;padding:24px 0}
  #projects img{height:20vw;grid-column:3;grid-row:1/3}#projects em{grid-column:4;grid-row:1/3;font-size:5.3vw}
  #projects b{font-size:8.42vw}#projects small{grid-column:2;grid-row:2;font-size:10px}
  .detail{display:block;padding:46px 7%}.detail figure{margin-bottom:46px}
- .detail h2{font-size:18vw;margin:21px 0}.detail .row{margin-top:35px;padding-top:17px}
+ .detail h2{font-size:18vw;margin:21px 0}.detail .row{margin-top:35px;padding-top:6px}.detail button{min-height:44px}
 }
 `,
  setup:({$,all,show})=>{

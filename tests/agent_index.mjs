@@ -35,6 +35,7 @@ for(const src of scripts.slice(0,last+1).filter(s=>!s.endsWith('shared/roof.js')
 const {guide,siteKit,posterKit,fieldGuide}=vm.runInContext('({guide,siteKit,posterKit,fieldGuide})',page)
 
 const missing=[]
+const inside=name=>{if(!fs.existsSync(path.join(root,name)))missing.push(name);return site+name}
 function picture(relative){
   if(!relative)return
   const url=new URL(relative,make)
@@ -69,12 +70,14 @@ const posters=[...posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.na
   ...guide.glass.map(g=>({id:g.id,name:g.name,series:'Fluted glass',why:g.why,url:make+g.href,image:picture(g.image),colours:[...g.colours]}))]
 const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
   'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. '+
-  'Before you finish, check the work against every entry in terms that suits it.'
+  'Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it.'
 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
 const {terms,termGroups}=vm.runInContext(fs.readFileSync(path.join(root,'terms/words.js'),'utf8')+'\n;({terms,termGroups})',vm.createContext({}))
+const {signs,signGroups,signFaults}=vm.runInContext(fs.readFileSync(path.join(root,'signs/words.js'),'utf8')+'\n;({signs,signGroups,signFaults})',vm.createContext({}))
+const {backgrounds,backgroundGroups}=vm.runInContext(fs.readFileSync(path.join(root,'backgrounds/words.js'),'utf8')+'\n;({backgrounds,backgroundGroups})',vm.createContext({}))
 const {rows,image:still}=vm.runInContext(fs.readFileSync(path.join(root,'library/reviews.js'),'utf8')+'\n;collection',vm.createContext({}))
 
 const line=(name,url,note)=>'- ['+name+']('+url+'): '+note
@@ -95,22 +98,27 @@ const films=[['Change','change/','One question breaks into a dozen objects. Four
 ].map(([name,url,why,image])=>({name,why,url:site+url,image:picture('../'+image)}))
 const words20=terms.map(t=>({id:t.id,name:t.name,group:termGroups.find(g=>g[0]===t.group)[1],what:t.what,check:t.check+(t.web?' '+t.web:''),code:t.code,
   suits:t.still?'websites, apps, slides, posters and video':'websites and apps',tags:words(t.also),url:site+'terms/#'+t.id,image:picture('../terms/shots/'+t.id+'.webp')}))
+const signs30=signs.map(s=>({id:s.id,name:s.name,group:signGroups.find(g=>g[0]===s.group)[1],why:s.why,fix:s.fix+(s.web?' '+s.web:''),fine:s.fine,
+  suits:s.still?'websites, apps, slides, posters and video':'websites and apps',tags:words(s.also),url:site+'signs/#'+s.id,image:picture('../signs/shots/'+s.id+'.webp')}))
+const grounds22=backgrounds.map(b=>({id:b.id,name:b.name,group:backgroundGroups.find(g=>g[0]===b.group)[1],what:b.what,when:b.when,careful:b.careful,make:b.make,
+  tags:words(b.also),url:site+'backgrounds/#'+b.id,code:inside('backgrounds/code/'+b.id+'.html'),image:picture('../backgrounds/shots/'+b.id+'.webp')}))
 const collection=rows.map(r=>({id:r.id,name:r.title,group:r.group,type:r.face,url:site+r.path+'/index.html#'+r.slide,image:picture('../'+still(r))}))
-if(missing.length)throw Error('Pictures missing from the repo: '+[...new Set(missing)].join(', '))
-const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,terms:words20,collection},null,1)+'\n'
+if(missing.length)throw Error('Files missing from the repo: '+[...new Set(missing)].join(', '))
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,backgrounds:grounds22,terms:words20,signs:signs30,collection},null,1)+'\n'
 
 const llms=[
   '# No More Slop','',
   '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
-  'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations, videos and design terms.','',
+  'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations, videos, backgrounds, design terms and AI signs.','',
   'How to use this library when you design something:','',
-  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, design terms (terms) and animated slides (collection).',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs) and animated slides (collection).',
   '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
   '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
-  '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects.',
+  '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.',
   '5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.',
-  '6. Before you finish, check the work against the '+terms.length+' design terms at the end of this file and fix what fails.',
-  '7. A brand guide or a specific brief takes priority over anything here.','',
+  '6. Before you finish, check the work against the '+terms.length+' design terms and the '+signs.length+' signs of AI-made work at the end of this file and fix what fails.',
+  '7. A website can be checked by a program too. Load '+site+'signs/check.js in the finished page and call vibeCheck(). It returns the signs and faults it found and where they are. Nothing leaves the page.',
+  '8. A brand guide or a specific brief takes priority over anything here.','',
   ...Object.entries(guide.formats).flatMap(([id,name])=>['## '+name,'',
     ...references.filter(r=>r.format===id).map(r=>line(r.name,r.url,r.why)),'']),
   ...posterKit.series.flatMap(s=>['## Posters: '+s.name,'',s.about,'',
@@ -124,8 +132,13 @@ const llms=[
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),'',
+  '## Backgrounds','',backgrounds.length+' backgrounds, each drawn for a subject it belongs to. Open one to try your own words, colour and photo, then copy its code. The same code is a page of its own at '+site+'backgrounds/code/NAME.html, with the name that follows # in the links below. A background needs a reason, so choose the one your subject brings along.','',
+  ...backgroundGroups.flatMap(([id,name])=>['### '+name,'',...backgrounds.filter(b=>b.group===id).map(b=>line(b.name,site+'backgrounds/#'+b.id,b.what+' For: '+b.when+' Careful: '+b.careful)),'']),
   '## Design terms','',terms.length+' details to check in the finished work. Each link shows the same picture without the detail and with it. Those marked for the web only suit websites and apps.','',
-  ...termGroups.flatMap(([id,name])=>['### '+name,'',...words20.filter(t=>t.group===name).map(t=>line(t.name+(t.suits.includes('slides')?'':' (web)'),t.url,t.what+' '+t.check)),''])
+  ...termGroups.flatMap(([id,name])=>['### '+name,'',...words20.filter(t=>t.group===name).map(t=>line(t.name+(t.suits.includes('slides')?'':' (web)'),t.url,t.what+' '+t.check)),'']),
+  '## Signs of AI-made work','',signs.length+' things that make people say a machine made this, each with what to do instead. One on its own proves nothing. Those marked for the web only show up on websites and apps.','',
+  ...signGroups.flatMap(([id,name])=>['### '+name,'',...signs30.filter(s=>s.group===name).map(s=>line(s.name+(s.suits.includes('slides')?'':' (web)'),s.url,s.why+' '+s.fix+' '+s.fine)),'']),
+  '### Other faults on websites','','The checker reports these too.','',...Object.values(signFaults).map(f=>'- '+f),''
 ].join('\n')
 
 const outputs={'catalog.json':catalog,'llms.txt':llms}

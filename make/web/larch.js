@@ -1,5 +1,6 @@
 siteKit.add({
   id:'larch',name:'Larch Lane Clinic',category:'Health',type:'Alegreya Sans and Geist',palette:['#c6ebdd','#0b3a3e','#eca67d'],images:[],fonts:['soft'],
+  about:'Ask for an appointment at Larch Lane Clinic in one sentence. See the free times and what to bring.',
   why:'Ask for an appointment in one plain sentence. The three choices sit on sticking plasters inside it.',
   method:'Write the form as something a person would say. Mark each choice with the same plaster, then carry that shape through the timetable and the confirmation. Use native menus so the sentence works with a keyboard, a screen reader and a phone.',
   tags:'health medical clinic doctor hospital dentist pharmacy patient wellness care booking appointment form calendar friendly accessible service',
@@ -25,7 +26,7 @@ siteKit.add({
  <div class="row acts"><button class="solid" id="other" data-go="1">Choose another time</button><button class="link" id="cancel">Cancel this visit</button></div></div>
  <div class="bring"><h3>Bring</h3><div id="bring"></div><p>The door is on Larch Lane, next to the chemist. Ring the lower bell if you need the ramp.</p></div>
 </section>
-<footer>Sample clinic. In an emergency, call your local emergency number.</footer>
+<footer><p>Sample clinic. In an emergency, call your local emergency number.</p><div class="fine"><details><summary>Terms</summary><p>Cancel by noon the day before and the visit costs nothing. If you come more than ten minutes late, we may have to give you another time.</p></details><details><summary>Privacy</summary><p>We keep your name, your number and what the visit is for. Only the clinic staff read it. Ask at the desk to see it or to have it corrected.</p></details></div></footer>
 </main>`,
   css:`
 body{--tone:#eca67d;--deep:#0b3a3e;min-height:100svh;display:grid;grid-template-rows:auto 1fr}
@@ -51,18 +52,19 @@ label.plaster:focus-within{outline:4px solid var(--deep);outline-offset:4px}sele
 .big b{font-size:min(12.5vw,22.5svh);line-height:.9}
 .big span{font:600 clamp(16px,min(1.75vw,3.1svh),32px)/1.2 Geist;letter-spacing:-.03em;text-wrap:balance;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
 .big:hover{transform:rotate(-13deg) translateY(-5px)}
-.tones{display:flex;gap:18px;align-items:center;margin-top:min(2vw,3svh);font-weight:600}
+.tones{display:flex;gap:18px;align-items:center;margin:calc(min(2vw,3svh) - 7px) 0 -7px;font-weight:600}
 #tones{gap:7px}
-#tones button{width:56px;height:30px;border-radius:15px;border:3px solid #0000;background:linear-gradient(90deg,#0000 33%,#ffffffa8 33% 67%,#0000 67%),var(--tone);background-clip:padding-box}
-#tones [aria-pressed=true]{border-color:var(--deep)}
+#tones button{width:56px;height:44px;display:grid;align-items:center}
+#tones button:before{content:"";box-sizing:border-box;height:30px;border-radius:15px;border:3px solid #0000;background:linear-gradient(90deg,#0000 33%,#ffffffa8 33% 67%,#0000 67%),var(--tone);background-clip:padding-box}
+#tones [aria-pressed=true]:before{border-color:var(--deep)}
 .times,.visit{padding:min(1.6vw,2.4svh) 4vw 2vw}
-h2{font-size:min(4.6vw,8.4svh);line-height:1}
+h2{font-size:min(4.6vw,8.4svh);line-height:1;text-wrap:balance}
 .link{text-decoration:underline;text-underline-offset:5px;font-weight:600;min-height:44px;font-size:clamp(15px,1.2vw,21px)}
 #week{display:grid;grid-template-columns:4.4em repeat(5,1fr);grid-template-rows:auto repeat(10,minmax(min(5.7svh,3.4vw),1fr));gap:0 10px;margin-top:min(1.6vw,2.6svh);font-size:clamp(14px,1.18vw,20px)}
 #week p{font-weight:650;padding:0 0 9px;font-size:1.1em}
-#week p.shut{opacity:.55;font-weight:500}
+#week p.shut{opacity:.76;font-weight:500}
 #week span{font-family:"Geist Mono";font-size:.88em;padding-top:.32em;opacity:.78}
-#week .lunch{grid-column:2/-1;font:500 .92em Geist;opacity:.66}
+#week .lunch{grid-column:2/-1;font:500 .92em Geist;opacity:.8}
 #week hr{grid-column:1/-1;border:0;border-top:1px solid #0b3a3e30;margin:0;align-self:start}
 #week .plaster{align-self:center;height:min(4.9svh,40px);min-height:32px;font-weight:660;border-radius:12px;transform:none;padding:0 26px;box-shadow:none;background-size:5px 5px}
 #week .plaster:before{inset:0 20px}
@@ -80,7 +82,7 @@ h3{font-size:clamp(28px,3vw,52px);line-height:1}
 #bring input:checked{border-color:var(--deep);background:linear-gradient(90deg,#0000 30%,#fff 30% 70%,#0000 70%),var(--tone)}
 #bring input:checked+span{text-decoration:line-through 2px}
 .bring p{line-height:1.45;max-width:36ch;font-size:clamp(15px,1.15vw,20px)}
-footer{padding:12px 4vw 18px;font-size:clamp(13px,1vw,17px);font-weight:520}
+footer{padding:12px 4vw 18px;font-size:clamp(13px,1vw,17px);font-weight:520;display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}footer .fine{flex:1 1 130px;font-size:inherit;font-weight:inherit}
 @media(max-width:760px) and (orientation:portrait){
  header{height:64px;padding:0 5vw}nav{gap:15px}nav button{font-size:14px}
  .ask{padding:min(20px,2.4svh) 5vw 0;display:flex;flex-direction:column;min-height:0}
@@ -88,7 +90,7 @@ footer{padding:12px 4vw 18px;font-size:clamp(13px,1vw,17px);font-weight:520}
  .big{position:relative;right:auto;bottom:auto;margin:auto 0 auto -1.5vw;width:93vw;height:min(41vw,22svh);transform:rotate(-7deg);border-radius:10vw;padding:0 15vw;gap:3.6vw;font-size:20vw}
  .big:before{inset:0 14vw}.big b{font-size:min(27vw,16svh)}.big span{font-size:clamp(16px,4.6vw,26px)}
  .big:hover{transform:rotate(-7deg)}
- .tones{justify-content:space-between;margin:0 0 6px;gap:8px;font-size:15px;white-space:nowrap}#tones{gap:2px}#tones button{width:42px;height:28px}
+ .tones{justify-content:space-between;margin:-8px 0 -2px;gap:8px;font-size:15px;white-space:nowrap}#tones{gap:2px}#tones button{width:42px}#tones button:before{height:28px}
  .times,.visit{padding:12px 5vw 16px}.times .row{display:block}h2{font-size:clamp(29px,8.6vw,54px)}
  #week{grid-template-columns:2.3em repeat(5,1fr);gap:0 4px;grid-template-rows:auto repeat(10,minmax(44px,5.7svh));margin-top:8px;font-size:13px}
  #week p{font-size:14px;letter-spacing:-.04em}#week span{font-size:12px}#week .plaster{padding:0;height:38px;border-radius:10px;font-size:13px;letter-spacing:-.05em}#week .plaster:before{inset:0 7px}
@@ -96,7 +98,7 @@ footer{padding:12px 4vw 18px;font-size:clamp(13px,1vw,17px);font-weight:520}
  footer{padding:8px 5vw 14px;font-size:13px}
 }
 @media(max-width:359px){nav{gap:10px}nav button{font-size:13px}.logo{font-size:20px}.tones p{display:none}#week p{font-size:12px}#week .plaster{font-size:12px}}
-@media(orientation:landscape) and (max-height:480px){.ask{min-height:270px}.tones{margin-top:4px}.tones p{display:none}#tones button{width:44px;height:26px}}`,
+@media(orientation:landscape) and (max-height:480px){.ask{min-height:270px}.tones{margin-top:4px}.tones p{display:none}#tones button{width:44px}#tones button:before{height:26px}}`,
   setup:({$,all,show})=>{
     const visits={
       'a check-up':{who:'Check-up',staff:'a nurse',minutes:20,bring:['A list of your medicines','Glasses, if you wear them']},
