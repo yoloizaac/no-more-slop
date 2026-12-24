@@ -16,17 +16,19 @@
   <meta property="og:title" content="No More Slop">
   <meta property="og:description" content="Slides, websites, posters, app styles, animations, videos, backgrounds, design terms and the 30 signs of AI-made work, in one library.">
   <meta property="og:url" content="https://yoloizaac.github.io/no-more-slop/">
-  <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
+  <meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/library/front.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
-  <meta property="og:image:alt" content="No More Slop above the windows of a Singapore housing estate at night.">
+  <meta property="og:image:alt" content="Start from something good, above a wall of slanted windows onto posters and websites.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/social.jpg">
+  <meta name="twitter:image" content="https://yoloizaac.github.io/no-more-slop/library/front.jpg">
+  <link rel="preload" href="shared/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="shared/type.css">
-  <link rel="stylesheet" href="library/library.css?v=4">
+  <link rel="stylesheet" href="library/library.css?v=5">
   <link rel="stylesheet" href="pack-gallery/motion/player.css">
   <link rel="stylesheet" href="library/motion.css?v=7">
-  <link rel="stylesheet" href="library/selection.css?v=12">
+  <link rel="stylesheet" href="library/selection.css?v=13">
+  <link rel="stylesheet" href="library/front.css">
 </head>
 <body>
 <script src="shared/roof.js"></script>
@@ -44,13 +46,47 @@
   </svg>
 
   <main class="wrap">
-    <form id="brief-start" action="make/" role="search">
-      <label for="brief-q">What are you making?</label>
-      <input id="brief-q" name="q" type="search" placeholder="A pitch deck for a climate startup" autocomplete="off" enterkeyhint="search" required>
-      <button class="primary">Find references</button>
-    </form>
+    <section id="start" aria-labelledby="start-title">
+      <h1 id="start-title">Start from something good</h1>
+      <div class="ask">
+        <p>More than 300 slides, websites, posters, app styles and animations, all free. Take one and make it yours.</p>
+        <form id="brief-start" action="make/" role="search">
+          <div class="say"><label for="brief-q">What are you making?</label><span id="found" role="status"></span></div>
+          <div class="field"><input id="brief-q" name="q" type="search" placeholder="A noodle shop" autocomplete="off" enterkeyhint="search" required><button class="primary">Find references</button></div>
+          <p id="brief-try">Try <button type="button">restaurant</button> <button type="button">wedding</button> <button type="button">music</button> <button type="button">car launch</button></p>
+        </form>
+      </div>
+    </section>
+    <section class="feature" aria-label="Pieces from the library">
+      <div class="blades fresh">
+        <a class="blade" href="make/?ref=nobody" style="--f:50%"><img src="make/web/screens/web-nobody-1.webp" alt=""><span class="tag"><b>Nobody</b>Website</span></a>
+        <a class="blade" href="make/?for=poster&amp;poster=cherry" style="--f:60%"><img src="make/pairs/cherry.webp" alt=""><span class="tag"><b>Cherry</b>Poster</span></a>
+        <a class="blade" href="make/?ref=offset" style="--f:58%"><img src="make/web/screens/web-offset-1.webp" alt=""><span class="tag"><b>Offset Festival</b>Website</span></a>
+        <article class="blade open" id="train" aria-labelledby="feature-title">
+          <img id="sky" src="stills/sengkang/00.webp?v=2" alt="A lit window in a Singapore housing estate above the train line" fetchpriority="high">
+          <button class="peek" type="button" aria-label="Open One light on"></button>
+          <div class="scene">
+            <h2 id="feature-title">One light on</h2>
+            <p id="story-line">Kai waits for his mum to get home.</p>
+            <div class="play-options">
+              <a class="feature-play primary" id="story-play" href="pack-gallery/pan-hdb/index.html"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play story</a>
+              <a class="feature-play primary" id="watch-demo" href="demo.mp4">Watch demo</a>
+            </div>
+            <label for="walk"><span id="moment">1:14 am</span><span id="stop" hidden></span></label>
+            <input id="walk" type="range" min="0" max="12" value="0" aria-label="Scrub from night to morning">
+          </div>
+        </article>
+        <a class="blade" href="make/?ref=late" style="--f:50%"><img src="make/web/screens/web-late-1.webp" alt=""><span class="tag"><b>Late</b>Website</span></a>
+        <a class="blade" href="make/?for=poster&amp;poster=two-thousandth" style="--f:50%"><img src="make/pairs/two-thousandth.webp" alt=""><span class="tag"><b>1/2000</b>Poster</span></a>
+        <a class="blade" href="motion/studio/" style="--f:30%"><video src="motion/clips/fox-and-owl.mp4" poster="motion/clips/fox-and-owl.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="tag"><b>Fox &amp; Owl</b>Slide you can edit</span></a>
+        <a class="blade" href="make/?for=poster&amp;poster=maansteen" style="--f:50%"><img src="make/pairs/maansteen.webp" alt=""><span class="tag"><b>Maansteen</b>Poster</span></a>
+      </div>
+      <button id="tour" type="button" hidden>Pause</button>
+    </section>
+
     <div id="tools-row">
       <button data-view="collection" aria-pressed="true" hidden>← Everything</button>
+      <a href="motion/">Editable designs</a>
       <button data-view="motion" aria-pressed="false">Motion lab</button>
       <a href="?view=motion#films" class="films-link">Films</a>
       <a href="motion/studio/">Slide studio</a>
@@ -134,32 +170,6 @@
         </section>
       </div>
     </section>
-    <section class="feature" aria-labelledby="feature-title">
-      <img id="sky" src="stills/sengkang/00.webp?v=2" alt="A lit window in a Singapore housing estate above the train line" fetchpriority="high">
-      <div class="shade"></div>
-      <div class="feature-copy">
-        <p class="eyebrow"><i class="window" aria-hidden="true"></i> Sengkang, Singapore</p>
-        <h1 id="feature-title">One <em>light</em> on</h1>
-        <p id="story-line">Kai waits for his mum to get home.</p>
-        <div class="play-options">
-          <a class="feature-play primary" id="story-play" href="pack-gallery/pan-hdb/index.html"><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Play story</a>
-          <a class="feature-play primary" id="watch-demo" href="demo.mp4">Watch demo <span>0:50</span></a>
-        </div>
-      </div>
-      <div class="scrubber">
-        <label for="walk"><span id="moment">1:14 am</span><span id="stop">01 / 13</span></label>
-        <div><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
-        <input id="walk" type="range" min="0" max="12" value="0" aria-label="Scrub from night to morning">
-        <svg class="icon" aria-hidden="true"><use href="#sun"/></svg></div>
-      </div>
-    </section>
-
-    <a id="make-yours" href="motion/">
-      <span><strong>Make a slide, make a site</strong>Nine moving designs. Change the words, colours and pictures, then download your own.</span>
-      <img src="motion/clips/card.jpg" alt="" width="1200" height="420" loading="lazy">
-      <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-    </a>
-
     <section id="method" aria-labelledby="review-title" hidden>
       <div class="rubric">
         <p class="eyebrow">Design review <span class="divider">/</span> 75 entries</p>
@@ -318,6 +328,7 @@
   <script src="pack-gallery/motion/moon.js"></script>
   <script src="library/motion.js?v=8"></script>
   <script src="library/selection.js?v=2"></script>
-  <script src="library/library.js?v=15"></script>
+  <script src="library/library.js?v=16"></script>
+  <script src="library/front.js"></script>
 </body>
 </html>

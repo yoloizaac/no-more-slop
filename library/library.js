@@ -246,10 +246,9 @@
     })
     document.body.classList.toggle('review', review)
     $('#method').hidden = !review
-    $('#brief-start').hidden = review || motion
     $('#tools-row [data-view=collection]').hidden = !review && !motion
     $('#tools-row').hidden = direct && !review && !motion
-    $('.feature').hidden = $('#make-yours').hidden = review || motion || direct
+    $('.feature').hidden = $('#start').hidden = review || motion || direct
     $('#catalogue').hidden = motion
     for (const button of $$('[data-view]')) {
       button.setAttribute('aria-pressed', button.dataset.view === (motion ? 'motion' : review ? 'review' : 'collection'))

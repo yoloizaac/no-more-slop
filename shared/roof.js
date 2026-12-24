@@ -51,7 +51,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
   // Everything in the library as one list. The front page draws its grid from the same rows.
   const load=()=>loading??=fetch(root+'catalog.json').then(r=>r.json()).then(c=>{
     const at=u=>u&&u.replace(c.site,root)
-    const item=(kind,label,x,note,more='')=>({kind,label,name:x.name,note,url:at(x.url),image:at(x.image),colour:x.colour??x.colours?.[0]??x.palette?.background,id:x.id,words:[kinds[kind],label,x.name,note,more].join(' ').toLowerCase()})
+    const item=(kind,label,x,note,more='')=>({kind,label,name:x.name,note,url:at(x.url),image:at(x.image),colour:x.colour??x.colours?.[0]??x.palette?.background,id:x.id,more,words:[kinds[kind],label,x.name,note,more].join(' ').toLowerCase()})
     return items=[
       ...c.references.map(x=>item(formats[x.format],x.format==='website'?x.type:x.formatName,x,x.why,[x.formatName,x.format,x.method,...x.tags].join(' '))),
       ...c.posters.map(x=>item('poster',x.series,x,x.why)),
