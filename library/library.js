@@ -155,7 +155,7 @@
     stage.closest('.entry').onpointerenter = go
   }
   function otherCard(row) {
-    const el = document.createElement('article'), live = !row.image || ['term','sign'].includes(row.kind)
+    const el = document.createElement('article'), live = !row.image || !row.still && ['term','sign'].includes(row.kind)
     el.className = 'entry kind-' + row.kind
     // The link lies over the example, not around it, because an example presses its own buttons.
     el.innerHTML = (!live ? '<a class="poster" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy"></a>' :

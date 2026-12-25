@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-vibe-keep="default-fonts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before a website goes public · No More Slop</title>
+<meta name="description" content="42 checks for a website that strangers will use: security, broken pages, privacy, search, releases and alerts. Each one says how to prove it is done.">
+<meta property="og:title" content="Before a website goes public · No More Slop">
+<meta property="og:description" content="42 checks, and how to prove each one. Tick them here or hand the list to your AI.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/launch/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../shared/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/type.css">
+<style>
+:root{--ink:#1d1e1b;--paper:#f8f7f2;--night:#0f3547;--red:#e24a28;--strip:clamp(84px,9vw,136px)}
+*{box-sizing:border-box}
+html{font:500 18px/1.45 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.02em;scroll-padding-top:calc(var(--strip) + 24px)}
+body{margin:0;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{padding-inline:clamp(16px,3.6vw,64px)}
+.hero{background:var(--night);color:#fff4dc;padding-block:clamp(30px,4vw,70px) clamp(20px,2.4vw,40px)}
+h1{margin:0 0 0 -.05em;font-size:clamp(56px,12.6vw,250px);font-weight:800;line-height:.84;letter-spacing:-.08em}
+.hero p{margin:clamp(20px,2.4vw,38px) 0 0;max-width:47ch;font-size:clamp(18px,1.5vw,23px);text-wrap:pretty}
+/* The train moves one step for each tick and leaves when everything is done. */
+.line{position:sticky;top:0;z-index:5;height:var(--strip);background:var(--night);color:#fff4dc;overflow:hidden}
+.rail{position:absolute;inset:auto 0 0;height:20px;background:#e9d9b4;border-top:5px solid #7b3b28}
+.count{position:absolute;right:clamp(16px,3.6vw,64px);top:clamp(8px,1vw,16px);margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.train{position:absolute;bottom:23px;left:clamp(16px,3.6vw,64px);height:calc(var(--strip)*.45);width:auto;transform:translateX(calc(var(--go,0)*(100vw - 100% - clamp(32px,7.2vw,128px))));transition:transform .9s cubic-bezier(.3,0,.15,1)}
+.train.away{transform:translateX(110vw);transition:transform 2.2s cubic-bezier(.6,0,.9,.6)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:clamp(26px,3vw,48px) 0}
+.pick p{margin:0 8px 0 0;font-weight:650}
+.pick button{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:100px;background:none;font-weight:620}
+.pick button:hover{background:#ebe8dc}.pick [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#copy{margin-left:auto;background:#f2683f;border-color:#f2683f}#copy:hover{background:#ff8661}
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(28px,6vw,110px);padding-block:clamp(52px,6vw,110px) 0}
+.group header{align-self:start;position:sticky;top:calc(var(--strip) + 28px)}
+h2{margin:0 0 14px -.04em;font-size:clamp(40px,5.2vw,96px);font-weight:800;line-height:.9;letter-spacing:-.07em;text-wrap:balance}
+.group header p{margin:0;max-width:32ch}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding-bottom:34px}
+input{appearance:none;width:44px;height:44px;margin:-6px 0 0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+input:before{content:"";width:30px;height:30px;border:2.5px solid var(--ink);background:#fff;transform:skewX(-14deg)}
+input:hover:before{background:#ffe1d6}input:checked:before{background:var(--red)}
+h3{margin:0 0 5px;font-size:clamp(21px,1.75vw,29px);font-weight:720;line-height:1.12;letter-spacing:-.045em}
+h3 label{cursor:pointer}li p{margin:0 0 7px;max-width:62ch;text-wrap:pretty}li b{font-weight:700}
+li:has(:checked) p{color:#62645f}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,6vw,110px);margin-top:70px;padding-block:44px 70px;border-top:2px solid var(--ink)}footer p{margin:0 0 10px;max-width:54ch;text-wrap:pretty}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.group,footer{grid-template-columns:minmax(0,1fr)}.group header{position:static}#copy{margin-left:0}}
+@media(max-width:620px){:root{--strip:98px}.train{height:34px}.pick p{flex:1 0 100%}.pick button{padding:0 15px;font-size:17px}#copy{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){.train,.train.away{transition:none}}
+@media print{.line,.pick{display:none}.hero{background:none;color:inherit}.group header{position:static}}
+</style>
+</head>
+<body>
+<script src="../shared/roof.js"></script>
+<main>
+<header class="wrap hero"><h1>Before you go public</h1><p>What a website needs before strangers use it, and how to prove each part. Tick them off and the train leaves.</p></header>
+<div class="line"><svg class="train" viewBox="0 0 640 92" aria-hidden="true"><path fill="#1c2a30" d="M30 78h590v12H30z"/><path fill="#f4efe1" d="M8 8h194v72H8zM208 8h194v72H208zM408 8h150c40 0 70 34 74 72H408z"/><path fill="#d23a20" d="M8 58h194v11H8zM208 58h194v11H208zM408 58h219l3 11H408z"/><path fill="#ffd98a" d="M20 20h34v26H20zM102 20h34v26h-34zM142 20h34v26h-34zM220 20h34v26h-34zM302 20h34v26h-34zM342 20h34v26h-34zM420 20h34v26h-34zM502 20h34v26h-34z"/><path fill="#17323e" d="M562 20c22 3 38 14 48 28h-48z"/><path fill="#c3cfcd" d="M62 18h15v60H62zM80 18h15v60H80zM262 18h15v60h-15zM280 18h15v60h-15zM462 18h15v60h-15zM480 18h15v60h-15z"/></svg><div class="rail"></div><p class="count" id="count" role="status"></p></div>
+<div class="wrap pick" role="group" aria-label="What your site does"><p>My site also does this:</p><span id="needs" style="display:contents"></span><button id="copy" type="button">Copy the list for my AI</button></div>
+<div id="all" class="wrap"></div>
+</main>
+<footer class="wrap"><div><p>Most small sites need only the short list. Skip what does not fit yours, but know why you skipped it.</p><p>This is a working list and not legal advice. Privacy and cookie rules differ by country.</p></div>
+<div><p>Your ticks stay in this browser. Nothing is sent anywhere.</p><p>Does the page look made by a machine? <a href="../signs/">Check it for 30 signs</a>. Is an AI reading this? The same list is plain text in <a href="checklist.md">checklist.md</a>.</p></div></footer>
+<p id="said" class="quiet" role="status"></p>
+<script src="list.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

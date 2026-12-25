@@ -67,7 +67,7 @@
   function bar(x){
     const a=Object.assign(document.createElement('a'),{className:'blade',href:x.url}),tag=Object.assign(document.createElement('span'),{className:'tag'})
     a.append(Object.assign(new Image(),{src:x.image,alt:''}),tag)
-    tag.append(Object.assign(document.createElement('b'),{textContent:x.name}),({slides:'Slides',website:'Website',poster:'Poster',app:'App style',video:'Video',background:'Background'})[x.kind])
+    tag.append(Object.assign(document.createElement('b'),{textContent:x.name}),({slides:'Slides',website:'Website',poster:'Poster',app:'App style',animation:'Animation',video:'Video',background:'Background'})[x.kind])
     return a
   }
   function hang(blades,first){

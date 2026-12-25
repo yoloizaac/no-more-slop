@@ -8,11 +8,11 @@
 | [Websites](https://yoloizaac.github.io/no-more-slop/?show=website) | 27 references and four sites to edit and download |
 | [Posters](https://yoloizaac.github.io/no-more-slop/?show=poster) | 30 posters you can edit |
 | [App styles](https://yoloizaac.github.io/no-more-slop/?show=app) | One weather app drawn in 19 styles |
-| [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 58 small animations with code to copy |
+| [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 70 small animations and 8 scroll effects with code to copy |
 | [Videos](https://yoloizaac.github.io/no-more-slop/?show=video) | Launches, explainers, hackathon demos and short films |
 | [Backgrounds](https://yoloizaac.github.io/no-more-slop/?show=background) | 22 backgrounds, each drawn for one subject |
 | [Design terms](https://yoloizaac.github.io/no-more-slop/?show=term) | 20 small details, each drawn without it and with it |
-| [AI signs](https://yoloizaac.github.io/no-more-slop/?show=sign) | 30 things that make a design look AI-made, each drawn next to its fix |
+| [AI signs](https://yoloizaac.github.io/no-more-slop/?show=sign) | 30 things that make a design look AI-made, each drawn next to its fix, and [10 for video edits](https://yoloizaac.github.io/no-more-slop/signs/video/) |
 
 Press Ctrl K (Command K on a Mac) to search all of them from any of these pages.
 
@@ -24,7 +24,7 @@ Paste this into your AI agent, then add your brief underneath:
 Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
 ```
 
-[catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, backgrounds, design terms, AI signs, templates, films and animated slides. After changing a reference, rebuild both files with `node tests/agent_index.mjs`.
+[launch/checklist.md](https://yoloizaac.github.io/no-more-slop/launch/checklist.md) is the list to go through before a website goes public. [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, backgrounds, design terms, AI signs, video signs, templates, films and animated slides. After changing a reference, rebuild the files with `node tests/agent_index.mjs`.
 
 ## Make a slide, make a site
 
@@ -183,6 +183,16 @@ At the bottom, four common screens are fixed: a sign-in code, a paywall, a produ
 
 The ideas came from reels by [@charles.unemployed](https://www.instagram.com/charles.unemployed/), [@arshan.adili](https://www.instagram.com/arshan.adili/), [@ale.uiux](https://www.instagram.com/ale.uiux/), [@code.xr](https://www.instagram.com/code.xr/), [@theecommguy](https://www.instagram.com/theecommguy/), [@memorisely](https://www.instagram.com/memorisely/) and [@ali.builds.things](https://www.instagram.com/ali.builds.things/). The page footer links to each one. The idea for the Pointer group came from @awe0_io. We drew and wrote every move again from scratch.
 
+## Before you go public
+
+[42 checks](https://yoloizaac.github.io/no-more-slop/launch/) for a website that strangers will use, from leaked keys to a restored backup. Each one says what to do and what you have to see before it counts as done. Choose what your site does, because a small site needs only 26 of them. Tick them off, or copy the list for your AI. Your ticks stay in your browser.
+
+## Scroll effects
+
+[Eight scroll effects](https://yoloizaac.github.io/no-more-slop/scroll/) that fill the screen and run on the scroll position. You fly through a letter, watch a night turn into morning, and ride a lift down to the ground floor. Copy the code or a prompt for each one. With less motion turned on, every effect is one still picture.
+
+The idea comes from [Scroll-Craft](https://github.com/nateherkai/scroll-craft) by Nate Herk, a free skill that teaches a coding agent to build a whole website around scrolling. These eight were drawn and written from scratch.
+
 ## Backgrounds
 
 [22 backgrounds](https://yoloizaac.github.io/no-more-slop/backgrounds/) to put behind a headline when a flat colour looks empty. Each one is drawn for a subject: felt for a toy library, water for lane swimming, a blueprint for a boat builder. Every card says when to use it and what goes wrong with it.
@@ -206,6 +216,8 @@ The list of words comes from a reel by [@charles.unemployed](https://www.instagr
 ## AI signs
 
 [30 AI signs](https://yoloizaac.github.io/no-more-slop/signs/) shows what makes people say "AI made this": harsh gradients, three cards in a row, a badge above the headline. Each one is drawn next to its fix. One sign on its own proves nothing. Look again when several turn up together.
+
+[10 signs of an AI-made video](https://yoloizaac.github.io/no-more-slop/signs/video/) covers what a still picture cannot show: cuts that miss the beat, zooms without a reason, captions over a face. Each sign plays next to its fix from one clock. **Copy all ten as a check** gives your AI a list to go through on its own finished edit. The idea of checking an edit against plain rules comes from [Stop Claude making slop edits](https://motionlibrary.live/no-slop) by Alex, @alexmediacrafts.
 
 One bicycle repair shop is made twice, with all 30 signs and with none. Press a number to find that sign on the page.
 
@@ -287,7 +299,7 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 
 Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links. Run `python tests/terms.py` to check the design terms: every picture in both versions, the controls inside them and the copied text.
 
-Run `python tests/backgrounds.py` to check the 22 backgrounds: every drawing, the contrast behind the words, the saved pictures and the copied pages. After you change a background, run it with `--write` first to save the pages in `backgrounds/code` again. Run `python tests/signs.py` to check the AI signs page, the sealed frame and the bookmark. Run `python tests/vibe_check.py` to check the checker. It has to find all 30 signs on the first shop, none on the second, and read 197 small pages correctly. Add `webkit firefox` to try all three in the engines of Safari and Firefox.
+Run `python tests/backgrounds.py` to check the 22 backgrounds: every drawing, the contrast behind the words, the saved pictures and the copied pages. After you change a background, run it with `--write` first to save the pages in `backgrounds/code` again. Run `python tests/signs.py` to check the AI signs page, the sealed frame and the bookmark. Run `python tests/launch.py` to check the launch list. Run `python tests/video_signs.py` to check that every video sign differs from its fix, plays, pauses and rests. Run `python tests/vibe_check.py` to check the checker. It has to find all 30 signs on the first shop, none on the second, and read 197 small pages correctly. Add `webkit firefox` to try all three in the engines of Safari and Firefox.
 
 Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 

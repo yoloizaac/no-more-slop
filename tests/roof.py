@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from make import HOST, ROOT, local_page
 
 PAGES = {'': None, 'make/': None, 'make/?for=website': 'website', 'make/glass/': 'poster', 'styles/': 'app',
-         'moves/': 'animation', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
+         'moves/': 'animation', 'scroll/': 'animation', 'launch/': 'website', 'signs/video/': 'sign', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
          'terms/': 'term', 'signs/': 'sign', 'backgrounds/': 'background', 'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
 KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video', 'background', 'term', 'sign')
 FOCUS = 'document.activeElement.shadowRoot?.activeElement?.tagName'
@@ -26,7 +26,7 @@ def check(browser, width):
 
     # The front page lists every item in the catalog, plus the six newest studies.
     catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf8'))
-    everything = sum(len(rows) for rows in catalog.values() if isinstance(rows, list)) + 6
+    everything = sum(len(rows) for name, rows in catalog.items() if isinstance(rows, list) and name != 'launch') + 6
     page.goto(HOST)
     page.wait_for_function('n=>document.querySelector("#total").textContent==n', arg=str(everything))
     assert page.locator('.entry').count() == everything

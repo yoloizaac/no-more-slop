@@ -6,14 +6,16 @@ It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) l
 
 How to use this library when you design something:
 
-1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs) and animated slides (collection).
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).
 2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
 3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
 4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.
 5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.
-6. Before you finish, check the work against the 20 design terms and the 30 signs of AI-made work at the end of this file and fix what fails.
+6. Before you finish, check the work against the 20 design terms and the 30 signs of AI-made work at the end of this file and fix what fails. For a video, also check the 10 signs of an AI-made video.
 7. A website can be checked by a program too. Load https://yoloizaac.github.io/no-more-slop/signs/check.js in the finished page and call vibeCheck(). It returns the signs and faults it found and where they are. Nothing leaves the page.
-8. A brand guide or a specific brief takes priority over anything here.
+8. A website should be built around one real thing from its subject, shown big and used to explain something. An apple that rots as you scroll says more about hidden decay than three cards do. Give each screen one idea, a short headline and room around it, and give the page one action.
+9. Before the public uses a website, work through [42 launch checks](https://yoloizaac.github.io/no-more-slop/launch/checklist.md). They cover security, broken pages, privacy, search, releases, alerts and AI features. Each has a proof to see before you call it done.
+10. A brand guide or a specific brief takes priority over anything here.
 
 ## PowerPoint
 
@@ -286,6 +288,19 @@ A mouse can hover and a finger cannot. Each card says what happens on a touch sc
 - [Compass field](https://yoloizaac.github.io/no-more-slop/moves/#compass): Fill an empty page, such as a missing page, and still show the way out. The needles follow you, then swing back to the button. Each one takes the short way round. Touch: Touch the field and the needles turn to your finger. Let go and they point home again.
 - [Repel dots](https://yoloizaac.github.io/no-more-slop/moves/#repel): Give a waiting page or a short word something to play with. Dots jump away fast and come back slowly. The word is always readable again when you stop. Touch: Press or drag sideways and the dots make room for your finger. They return when you lift it.
 
+## Scroll effects
+
+8 full-screen effects that run on the scroll position. Each has its own HTML, CSS and script to copy, and is one still picture for people who ask for less motion. One or two on a page is plenty.
+
+- [Through a letter](https://yoloizaac.github.io/no-more-slop/scroll/#through): Open a page. The headline is a door, and the first picture waits behind it. The zoom grows by the same share at every step, so it feels like one even push. The hole stays in place while the word grows past you.
+- [Play the hours](https://yoloizaac.github.io/no-more-slop/scroll/#time): Show a change that takes hours: a night, a season, a building going up. Thirteen still pictures melt into each other, so there is no video to load. It runs backwards just as well.
+- [Words that land](https://yoloizaac.github.io/no-more-slop/scroll/#words): Say one thing that matters, in one sentence. Two words are there from the start, so nobody meets an empty screen. Each word sets off before the one in front has landed. The whole sentence stands still at the end, so people can read it.
+- [A word between buildings](https://yoloizaac.github.io/no-more-slop/scroll/#depth): Give a flat drawing some depth, with the headline as part of the scene. What is close moves the most. The word sits between two layers, so the roofs cover its feet.
+- [Turn down into sideways](https://yoloizaac.github.io/no-more-slop/scroll/#rail): Walk past a row of work, dishes or products, one after the other. The pieces hang at different heights and sizes, so it reads as a wall and not as a slider. The row is exactly as long as the pictures need.
+- [Wipe to the better one](https://yoloizaac.github.io/no-more-slop/scroll/#wipe): Compare two versions of one thing: before and after, day and night, plan and house. Both pictures stand still and only the edge moves, so the eye compares the same spot. It waits a little at both ends.
+- [Drop them on a pile](https://yoloizaac.github.io/no-more-slop/scroll/#pile): Go through a few cases or projects, with each one big enough to look at. Every card lands at its own angle and the ones below shrink a little, so you can see how many have passed.
+- [Take the lift down](https://yoloizaac.github.io/no-more-slop/scroll/#lift): End a page. A number counts down to something people have been waiting for. The floors pass faster in the middle, like a real lift. The doors open only when it has stopped.
+
 ## Nine moving designs
 
 See all nine in the [gallery](https://yoloizaac.github.io/no-more-slop/motion/).
@@ -455,3 +470,18 @@ The checker reports these too.
 - Line text up on the left. Centre only one or two short lines.
 - Let the headline start the page.
 - Cut the small label. The heading can stand alone.
+
+## Signs of an AI-made video
+
+10 things about cuts, movement and captions that make people say an AI edited this. Each link plays the sign next to its fix. Check the finished file, not the plan.
+
+- [Cuts that land on nothing](https://yoloizaac.github.io/no-more-slop/signs/video/#off-beat): The picture changes whenever the program felt like it. You hear the song and see something else. Put every change on a beat. With a voice, put it on the first word of the line it shows. Check: List every cut with its time and the beat or word it lands on. Move or remove the ones that land on nothing.
+- [One speed all the way](https://yoloizaac.github.io/no-more-slop/signs/video/#one-speed): Things slide at a constant speed and stop dead, like a parcel on a belt. Start fast and land soft. The dots show where the bowl is every few frames, and they bunch up where it settles. Check: Name the ease and the length of every move. Nothing that travels may be linear.
+- [A new trick for every word](https://yoloizaac.github.io/no-more-slop/signs/video/#party-tricks): One spins, one bounces, one flies in. The variety means nothing, so nothing stands out. Give things with the same job the same entrance, a few frames apart. Keep the different one for the thing that matters. Check: List how each element enters. Everything with the same role shares one entrance and only the hero differs.
+- [Zooming for no reason](https://yoloizaac.github.io/no-more-slop/signs/video/#drunk-camera): The camera drifts in and out because a still shot felt empty. Hold the shot. Push in once, on the word that counts, and stay there until the next cut. Check: For every camera move, write the word or beat that causes it. Remove a move that has no cause.
+- [Everything talks at once](https://yoloizaac.github.io/no-more-slop/signs/video/#all-at-once): Stickers, arrows, badges and captions share one second. The eye picks none of them. One idea per scene, with one thing leading it. Check: Say what each scene is about in three words. Remove everything in it that is not that.
+- [Dead between the moves](https://yoloizaac.github.io/no-more-slop/signs/video/#frozen): Something pops up, then three seconds of a frozen picture. It turns into a slideshow. Keep a little life in every shot: a slow push, some steam, a hand that moves. Check: Find every stretch where no pixel changes. Add one slow movement that belongs to the scene.
+- [A fade between everything](https://yoloizaac.github.io/no-more-slop/signs/video/#fade-fade): Halfway through each fade there are two pictures and you can read neither. Cut. Or let the end of one move start the next, like this egg yolk that becomes the next background. Check: Replace every crossfade with a plain cut or with one shape that carries over into the next scene.
+- [Fast but razor sharp](https://yoloizaac.github.io/no-more-slop/signs/video/#no-blur): A real camera smears fast things. Without that they seem to jump from place to place. Average several moments inside each frame. The faster the move, the longer the streak. Check: Render at least eight moments per frame for anything that crosses the screen, then compare one moving frame with and without.
+- [Words over the face](https://yoloizaac.github.io/no-more-slop/signs/video/#face-text): The whole sentence sits on the person who says it, at a size nobody reads in time. Two to four words at a time, beside or under the face, each one lit as it is said. Check: Check a frame from every shot. No caption may touch a face or sit under the buttons of the app.
+- [Icons instead of the real thing](https://yoloizaac.github.io/no-more-slop/signs/video/#stock-parts): A rocket, a bulb and some sparkles on a purple gradient. It could be about anything. Show the thing itself. A noodle shop has noodles. Check: List every icon, stock clip and generated person. Replace each one with my own photo, clip or drawing, or ask me for it.

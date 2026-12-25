@@ -62,6 +62,8 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
       ...(c.backgrounds??[]).map(x=>item('background',x.group,x,x.what,[x.when,'texture',...x.tags].join(' '))),
       ...c.terms.map(x=>item('term',x.group,x,x.what,[x.check,...x.tags].join(' '))),
       ...(c.signs??[]).map(x=>item('sign',x.group,x,x.why,[x.fix,'fix mistake',...x.tags].join(' '))),
+      // These are drawn on their own page only, so a list shows the picture.
+      ...(c.videoSigns??[]).map(x=>({...item('sign',x.group,x,x.why,x.fix+' fix mistake edit film cut'),still:true})),
       ...c.collection.map(x=>({...item('slides',x.group,x,'Animated slides, '+x.group.toLowerCase(),x.type+' motion animation'),deck:true}))
     ]
   }).catch(()=>{loading=null;return items=null})
@@ -105,7 +107,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
   function mark(){
     const q=new URLSearchParams(location.search)
     const now=!here?q.get('show')??(q.has('group')&&!q.has('view')?'slides':null):here==='make/'?formats[q.get('for')]:
-      /^styles\//.test(here)?'app':/^moves\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^motion\/site/.test(here)?'website':
+      /^styles\//.test(here)?'app':/^(moves|scroll)\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^(motion\/site|launch\/)/.test(here)?'website':
       /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':/^terms\//.test(here)?'term':/^signs\//.test(here)?'sign':/^backgrounds\//.test(here)?'background':null
     for(const a of shadow.querySelectorAll('nav a')){if(a.dataset.kind===now){a.setAttribute('aria-current',here?'true':'page');$('nav').scrollLeft=a.offsetLeft-$('nav').clientWidth/2}else a.removeAttribute('aria-current')}
   }

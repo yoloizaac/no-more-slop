@@ -1,7 +1,7 @@
-// Writes catalog.json and llms.txt from the scripts that draw the library page,
+// Writes catalog.json, llms.txt and launch/checklist.md from the scripts that draw the library page,
 // so an AI agent reads the same references a visitor sees.
 //   node tests/agent_index.mjs           rebuild both files
-//   node tests/agent_index.mjs --check   exit 1 if either file is out of date
+//   node tests/agent_index.mjs --check   exit 1 if a file is out of date
 import fs from 'node:fs'
 import path from 'node:path'
 import vm from 'node:vm'
@@ -70,13 +70,16 @@ const posters=[...posterKit.series.flatMap(s=>s.items.map(d=>({id:d.id,name:d.na
   ...guide.glass.map(g=>({id:g.id,name:g.name,series:'Fluted glass',why:g.why,url:make+g.href,image:picture(g.image),colours:[...g.colours]}))]
 const howToUse='Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. '+
   'Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. '+
-  'Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it.'
+  'Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it. For a video, also check videoSigns. For a website the public will use, also go through launch.'
 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields','point'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
+const {scrolls}=vm.runInContext(fs.readFileSync(path.join(root,'scroll/effects.js'),'utf8')+'\n;({scrolls})',vm.createContext({}))
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
 const {terms,termGroups}=vm.runInContext(fs.readFileSync(path.join(root,'terms/words.js'),'utf8')+'\n;({terms,termGroups})',vm.createContext({}))
 const {signs,signGroups,signFaults}=vm.runInContext(fs.readFileSync(path.join(root,'signs/words.js'),'utf8')+'\n;({signs,signGroups,signFaults})',vm.createContext({}))
+const {videoSigns}=vm.runInContext(fs.readFileSync(path.join(root,'signs/video/signs.js'),'utf8')+'\n;({videoSigns})',vm.createContext({}))
+const {launch,launchGroups,launchNeeds,launchText}=vm.runInContext(fs.readFileSync(path.join(root,'launch/list.js'),'utf8')+'\n;({launch,launchGroups,launchNeeds,launchText})',vm.createContext({}))
 const {backgrounds,backgroundGroups}=vm.runInContext(fs.readFileSync(path.join(root,'backgrounds/words.js'),'utf8')+'\n;({backgrounds,backgroundGroups})',vm.createContext({}))
 const {rows,image:still}=vm.runInContext(fs.readFileSync(path.join(root,'library/reviews.js'),'utf8')+'\n;collection',vm.createContext({}))
 
@@ -91,6 +94,7 @@ const moving=[
 ]
 const styles=looks.map(s=>({id:s.id,name:s.name,when:s.when,rules:[...s.rules],avoid:s.ruin,type:s.type,url:site+'styles/#'+s.id,image:picture('../styles/shots/'+s.id+'.webp')}))
 const moves=small.moves.map(m=>{const [,group,colour]=small.groups.find(g=>g[0]===m.group);return {id:m.id,name:m.name,group,use:m.use,detail:m.see,touch:m.touch,url:site+'moves/#'+m.id,colour}})
+  .concat(scrolls.map(m=>({id:m.id,name:m.name,group:'Scroll',use:m.use,detail:m.see,url:site+'scroll/#'+m.id,image:picture('../scroll/shots/'+m.id+'.webp'),colour:m.colour})))
 const templates=moving.map(([name,url,why,clip])=>({name,why,format:name==='Motion studio'?'slides':'website',url:site+url,image:picture('../motion/clips/'+clip+'.jpg')}))
 const films=[['Change','change/','One question breaks into a dozen objects. Four cuts, 20 seconds.','change/shot-2.webp'],
   ['Change II','change/ii/','A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.','change/ii/shot-2.webp'],
@@ -100,25 +104,29 @@ const words20=terms.map(t=>({id:t.id,name:t.name,group:termGroups.find(g=>g[0]==
   suits:t.still?'websites, apps, slides, posters and video':'websites and apps',tags:words(t.also),url:site+'terms/#'+t.id,image:picture('../terms/shots/'+t.id+'.webp')}))
 const signs30=signs.map(s=>({id:s.id,name:s.name,group:signGroups.find(g=>g[0]===s.group)[1],why:s.why,fix:s.fix+(s.web?' '+s.web:''),fine:s.fine,
   suits:s.still?'websites, apps, slides, posters and video':'websites and apps',tags:words(s.also),url:site+'signs/#'+s.id,image:picture('../signs/shots/'+s.id+'.webp')}))
+const signsVideo=videoSigns.map(s=>({id:s.id,name:s.name,group:'Video edits',why:s.why,fix:s.fix,check:s.ask,suits:'video and animation',url:site+'signs/video/#'+s.id,image:picture('../signs/video/shots/'+s.id+'.webp')}))
 const grounds22=backgrounds.map(b=>({id:b.id,name:b.name,group:backgroundGroups.find(g=>g[0]===b.group)[1],what:b.what,when:b.when,careful:b.careful,make:b.make,
   tags:words(b.also),url:site+'backgrounds/#'+b.id,code:inside('backgrounds/code/'+b.id+'.html'),image:picture('../backgrounds/shots/'+b.id+'.webp')}))
+const launch42=launch.map(c=>({id:c.id,name:c.name,group:launchGroups.find(g=>g[0]===c.group)[1],needed:c.needs.length?c.needs.map(n=>launchNeeds.find(x=>x[0]===n)[1]):'every site',do:c.do,proof:c.prove,url:site+'launch/#'+c.id}))
 const collection=rows.map(r=>({id:r.id,name:r.title,group:r.group,type:r.face,url:site+r.path+'/index.html#'+r.slide,image:picture('../'+still(r))}))
 if(missing.length)throw Error('Files missing from the repo: '+[...new Set(missing)].join(', '))
-const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,backgrounds:grounds22,terms:words20,signs:signs30,collection},null,1)+'\n'
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,backgrounds:grounds22,terms:words20,signs:signs30,videoSigns:signsVideo,launch:launch42,collection},null,1)+'\n'
 
 const llms=[
   '# No More Slop','',
   '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
   'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations, videos, backgrounds, design terms and AI signs.','',
   'How to use this library when you design something:','',
-  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs) and animated slides (collection).',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).',
   '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
   '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
   '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.',
   '5. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos.',
-  '6. Before you finish, check the work against the '+terms.length+' design terms and the '+signs.length+' signs of AI-made work at the end of this file and fix what fails.',
+  '6. Before you finish, check the work against the '+terms.length+' design terms and the '+signs.length+' signs of AI-made work at the end of this file and fix what fails. For a video, also check the '+videoSigns.length+' signs of an AI-made video.',
   '7. A website can be checked by a program too. Load '+site+'signs/check.js in the finished page and call vibeCheck(). It returns the signs and faults it found and where they are. Nothing leaves the page.',
-  '8. A brand guide or a specific brief takes priority over anything here.','',
+  '8. A website should be built around one real thing from its subject, shown big and used to explain something. An apple that rots as you scroll says more about hidden decay than three cards do. Give each screen one idea, a short headline and room around it, and give the page one action.',
+  '9. Before the public uses a website, work through ['+launch.length+' launch checks]('+site+'launch/checklist.md). They cover security, broken pages, privacy, search, releases, alerts and AI features. Each has a proof to see before you call it done.',
+  '10. A brand guide or a specific brief takes priority over anything here.','',
   ...Object.entries(guide.formats).flatMap(([id,name])=>['## '+name,'',
     ...references.filter(r=>r.format===id).map(r=>line(r.name,r.url,r.why)),'']),
   ...posterKit.series.flatMap(s=>['## Posters: '+s.name,'',s.about,'',
@@ -129,6 +137,8 @@ const llms=[
   ...looks.map(s=>line(s.name,site+'styles/#'+s.id,s.when+' '+s.rules[0]+' Avoid: '+s.ruin)),'',
   '## Small animations','',small.moves.length+' small animations for buttons, waits, menus, forms, headlines, switches and pointers. Each has its own HTML, CSS and script to copy, and stays still for people who ask for less motion.','',
   ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see+(m.touch?' Touch: '+m.touch:''))),'']),
+  '## Scroll effects','',scrolls.length+' full-screen effects that run on the scroll position. Each has its own HTML, CSS and script to copy, and is one still picture for people who ask for less motion. One or two on a page is plenty.','',
+  ...scrolls.map(m=>line(m.name,site+'scroll/#'+m.id,m.use+' '+m.see)),'',
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),'',
@@ -138,15 +148,19 @@ const llms=[
   ...termGroups.flatMap(([id,name])=>['### '+name,'',...words20.filter(t=>t.group===name).map(t=>line(t.name+(t.suits.includes('slides')?'':' (web)'),t.url,t.what+' '+t.check)),'']),
   '## Signs of AI-made work','',signs.length+' things that make people say a machine made this, each with what to do instead. One on its own proves nothing. Those marked for the web only show up on websites and apps.','',
   ...signGroups.flatMap(([id,name])=>['### '+name,'',...signs30.filter(s=>s.group===name).map(s=>line(s.name+(s.suits.includes('slides')?'':' (web)'),s.url,s.why+' '+s.fix+' '+s.fine)),'']),
-  '### Other faults on websites','','The checker reports these too.','',...Object.values(signFaults).map(f=>'- '+f),''
+  '### Other faults on websites','','The checker reports these too.','',...Object.values(signFaults).map(f=>'- '+f),'',
+  '## Signs of an AI-made video','',videoSigns.length+' things about cuts, movement and captions that make people say an AI edited this. Each link plays the sign next to its fix. Check the finished file, not the plan.','',
+  ...signsVideo.map(s=>line(s.name,s.url,s.why+' '+s.fix+' Check: '+s.check)),''
 ].join('\n')
 
-const outputs={'catalog.json':catalog,'llms.txt':llms}
+const checklist='# Before a website goes public\n\nThe same list with ticks is at '+site+'launch/. Lines marked with a condition only apply to a site that does that.\n\n'+
+  launchText(launchNeeds.map(n=>n[0])).replace(/^- \[ \] (.+?)\. /gm,(line,name)=>{const c=launch.find(c=>c.name===name);return c.needs.length?line+'('+c.needs.map(n=>launchNeeds.find(x=>x[0]===n)[1]).join(', or ')+'.) ':line})
+const outputs={'catalog.json':catalog,'llms.txt':llms,'launch/checklist.md':checklist}
 const read=file=>fs.existsSync(file)?fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n'):null
 if(process.argv.includes('--check')){
   const stale=Object.keys(outputs).filter(name=>read(path.join(root,name))!==outputs[name])
   if(stale.length){console.error('Out of date: '+stale.join(', ')+'. Run node tests/agent_index.mjs');process.exit(1)}
-  console.log('catalog.json and llms.txt match the library')
+  console.log('catalog.json, llms.txt and the launch checklist match the library')
 }else{
   for(const [name,text] of Object.entries(outputs)){
     fs.writeFileSync(path.join(root,name),text)

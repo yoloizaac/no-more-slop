@@ -1,6 +1,6 @@
 {
  "site": "https://yoloizaac.github.io/no-more-slop/",
- "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it.",
+ "howToUse": "Choose up to three references that fit the brief and open their links. Adapt the structure, palette, type and pacing to the project. Write with the project’s own words, facts and pictures. Never copy sample text, sample brands or logos. A brand guide takes priority over anything here. Geist is the font of this library itself, so pick a headline font that suits the project. Before you finish, check the work against every entry in terms and in signs that suits it. For a video, also check videoSigns. For a website the public will use, also go through launch.",
  "count": 50,
  "references": [
   {
@@ -4635,6 +4635,86 @@
    "touch": "Press or drag sideways and the dots make room for your finger. They return when you lift it.",
    "url": "https://yoloizaac.github.io/no-more-slop/moves/#repel",
    "colour": "#8fd3ff"
+  },
+  {
+   "id": "through",
+   "name": "Through a letter",
+   "group": "Scroll",
+   "use": "Open a page. The headline is a door, and the first picture waits behind it.",
+   "detail": "The zoom grows by the same share at every step, so it feels like one even push. The hole stays in place while the word grows past you.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#through",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/through.webp",
+   "colour": "#f8f7f2"
+  },
+  {
+   "id": "time",
+   "name": "Play the hours",
+   "group": "Scroll",
+   "use": "Show a change that takes hours: a night, a season, a building going up.",
+   "detail": "Thirteen still pictures melt into each other, so there is no video to load. It runs backwards just as well.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#time",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/time.webp",
+   "colour": "#123f5c"
+  },
+  {
+   "id": "words",
+   "name": "Words that land",
+   "group": "Scroll",
+   "use": "Say one thing that matters, in one sentence.",
+   "detail": "Two words are there from the start, so nobody meets an empty screen. Each word sets off before the one in front has landed. The whole sentence stands still at the end, so people can read it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#words",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/words.webp",
+   "colour": "#e24a28"
+  },
+  {
+   "id": "depth",
+   "name": "A word between buildings",
+   "group": "Scroll",
+   "use": "Give a flat drawing some depth, with the headline as part of the scene.",
+   "detail": "What is close moves the most. The word sits between two layers, so the roofs cover its feet.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#depth",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/depth.webp",
+   "colour": "#ff9d6e"
+  },
+  {
+   "id": "rail",
+   "name": "Turn down into sideways",
+   "group": "Scroll",
+   "use": "Walk past a row of work, dishes or products, one after the other.",
+   "detail": "The pieces hang at different heights and sizes, so it reads as a wall and not as a slider. The row is exactly as long as the pictures need.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#rail",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/rail.webp",
+   "colour": "#2446d8"
+  },
+  {
+   "id": "wipe",
+   "name": "Wipe to the better one",
+   "group": "Scroll",
+   "use": "Compare two versions of one thing: before and after, day and night, plan and house.",
+   "detail": "Both pictures stand still and only the edge moves, so the eye compares the same spot. It waits a little at both ends.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#wipe",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/wipe.webp",
+   "colour": "#1f7a4d"
+  },
+  {
+   "id": "pile",
+   "name": "Drop them on a pile",
+   "group": "Scroll",
+   "use": "Go through a few cases or projects, with each one big enough to look at.",
+   "detail": "Every card lands at its own angle and the ones below shrink a little, so you can see how many have passed.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#pile",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/pile.webp",
+   "colour": "#c7b4ff"
+  },
+  {
+   "id": "lift",
+   "name": "Take the lift down",
+   "group": "Scroll",
+   "use": "End a page. A number counts down to something people have been waiting for.",
+   "detail": "The floors pass faster in the middle, like a real lift. The doors open only when it has stopped.",
+   "url": "https://yoloizaac.github.io/no-more-slop/scroll/#lift",
+   "image": "https://yoloizaac.github.io/no-more-slop/scroll/shots/lift.webp",
+   "colour": "#cfd6d1"
   }
  ],
  "templates": [
@@ -6195,6 +6275,546 @@
    ],
    "url": "https://yoloizaac.github.io/no-more-slop/signs/#basic-pastels",
    "image": "https://yoloizaac.github.io/no-more-slop/signs/shots/basic-pastels.webp"
+  }
+ ],
+ "videoSigns": [
+  {
+   "id": "off-beat",
+   "name": "Cuts that land on nothing",
+   "group": "Video edits",
+   "why": "The picture changes whenever the program felt like it. You hear the song and see something else.",
+   "fix": "Put every change on a beat. With a voice, put it on the first word of the line it shows.",
+   "check": "List every cut with its time and the beat or word it lands on. Move or remove the ones that land on nothing.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#off-beat",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/off-beat.webp"
+  },
+  {
+   "id": "one-speed",
+   "name": "One speed all the way",
+   "group": "Video edits",
+   "why": "Things slide at a constant speed and stop dead, like a parcel on a belt.",
+   "fix": "Start fast and land soft. The dots show where the bowl is every few frames, and they bunch up where it settles.",
+   "check": "Name the ease and the length of every move. Nothing that travels may be linear.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#one-speed",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/one-speed.webp"
+  },
+  {
+   "id": "party-tricks",
+   "name": "A new trick for every word",
+   "group": "Video edits",
+   "why": "One spins, one bounces, one flies in. The variety means nothing, so nothing stands out.",
+   "fix": "Give things with the same job the same entrance, a few frames apart. Keep the different one for the thing that matters.",
+   "check": "List how each element enters. Everything with the same role shares one entrance and only the hero differs.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#party-tricks",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/party-tricks.webp"
+  },
+  {
+   "id": "drunk-camera",
+   "name": "Zooming for no reason",
+   "group": "Video edits",
+   "why": "The camera drifts in and out because a still shot felt empty.",
+   "fix": "Hold the shot. Push in once, on the word that counts, and stay there until the next cut.",
+   "check": "For every camera move, write the word or beat that causes it. Remove a move that has no cause.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#drunk-camera",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/drunk-camera.webp"
+  },
+  {
+   "id": "all-at-once",
+   "name": "Everything talks at once",
+   "group": "Video edits",
+   "why": "Stickers, arrows, badges and captions share one second. The eye picks none of them.",
+   "fix": "One idea per scene, with one thing leading it.",
+   "check": "Say what each scene is about in three words. Remove everything in it that is not that.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#all-at-once",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/all-at-once.webp"
+  },
+  {
+   "id": "frozen",
+   "name": "Dead between the moves",
+   "group": "Video edits",
+   "why": "Something pops up, then three seconds of a frozen picture. It turns into a slideshow.",
+   "fix": "Keep a little life in every shot: a slow push, some steam, a hand that moves.",
+   "check": "Find every stretch where no pixel changes. Add one slow movement that belongs to the scene.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#frozen",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/frozen.webp"
+  },
+  {
+   "id": "fade-fade",
+   "name": "A fade between everything",
+   "group": "Video edits",
+   "why": "Halfway through each fade there are two pictures and you can read neither.",
+   "fix": "Cut. Or let the end of one move start the next, like this egg yolk that becomes the next background.",
+   "check": "Replace every crossfade with a plain cut or with one shape that carries over into the next scene.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#fade-fade",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/fade-fade.webp"
+  },
+  {
+   "id": "no-blur",
+   "name": "Fast but razor sharp",
+   "group": "Video edits",
+   "why": "A real camera smears fast things. Without that they seem to jump from place to place.",
+   "fix": "Average several moments inside each frame. The faster the move, the longer the streak.",
+   "check": "Render at least eight moments per frame for anything that crosses the screen, then compare one moving frame with and without.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#no-blur",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/no-blur.webp"
+  },
+  {
+   "id": "face-text",
+   "name": "Words over the face",
+   "group": "Video edits",
+   "why": "The whole sentence sits on the person who says it, at a size nobody reads in time.",
+   "fix": "Two to four words at a time, beside or under the face, each one lit as it is said.",
+   "check": "Check a frame from every shot. No caption may touch a face or sit under the buttons of the app.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#face-text",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/face-text.webp"
+  },
+  {
+   "id": "stock-parts",
+   "name": "Icons instead of the real thing",
+   "group": "Video edits",
+   "why": "A rocket, a bulb and some sparkles on a purple gradient. It could be about anything.",
+   "fix": "Show the thing itself. A noodle shop has noodles.",
+   "check": "List every icon, stock clip and generated person. Replace each one with my own photo, clip or drawing, or ask me for it.",
+   "suits": "video and animation",
+   "url": "https://yoloizaac.github.io/no-more-slop/signs/video/#stock-parts",
+   "image": "https://yoloizaac.github.io/no-more-slop/signs/video/shots/stock-parts.webp"
+  }
+ ],
+ "launch": [
+  {
+   "id": "secrets",
+   "name": "Keep secrets out of the code",
+   "group": "Lock it",
+   "needed": "every site",
+   "do": "Keys live in the settings of the host, never in the repo and never in what the browser downloads.",
+   "proof": "Search the whole Git history and the built files for key patterns. Zero real keys.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#secrets"
+  },
+  {
+   "id": "rotate",
+   "name": "Replace any key that ever leaked",
+   "group": "Lock it",
+   "needed": "every site",
+   "do": "A key that was in a commit, a chat or a screenshot is public. Make a new one and turn the old one off.",
+   "proof": "A call with the old key is refused.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#rotate"
+  },
+  {
+   "id": "endpoints",
+   "name": "Check who is asking, on every endpoint",
+   "group": "Lock it",
+   "needed": [
+    "People sign in",
+    "It stores data"
+   ],
+   "do": "The server decides who may read or change each record. Hiding a button protects nothing.",
+   "proof": "Call every endpoint signed out, then as a second user asking for the first user’s record. Both are refused.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#endpoints"
+  },
+  {
+   "id": "input",
+   "name": "Check input on the server",
+   "group": "Lock it",
+   "needed": [
+    "People sign in",
+    "It stores data",
+    "It sends email",
+    "It calls AI or another paid service"
+   ],
+   "do": "Type, length and range are checked again where the data arrives. Database queries use parameters, and text from people is escaped when shown.",
+   "proof": "Send an empty value, a very long one, a script tag and a quote mark straight to the endpoint. Each gets a clear refusal or shows as plain text.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#input"
+  },
+  {
+   "id": "rate",
+   "name": "Limit how often anyone can ask",
+   "group": "Lock it",
+   "needed": [
+    "People sign in",
+    "It stores data",
+    "It sends email",
+    "It calls AI or another paid service"
+   ],
+   "do": "Sign-in, sign-up, forms and paid calls each have a limit for one address and for one account.",
+   "proof": "Send the same request in a fast loop. It starts to answer 429.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#rate"
+  },
+  {
+   "id": "spend",
+   "name": "Cap the bill",
+   "group": "Lock it",
+   "needed": [
+    "It calls AI or another paid service"
+   ],
+   "do": "Set a hard limit at the provider and an alert well below it. Paid calls go through your server and each person has a daily quota.",
+   "proof": "Name the limit and the alert, and show where each is set.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#spend"
+  },
+  {
+   "id": "headers",
+   "name": "Use HTTPS on your own domain",
+   "group": "Lock it",
+   "needed": "every site",
+   "do": "HTTP and the other spelling of the address both lead to one HTTPS address. Where the host allows it, send a content security policy and stop other sites from framing yours.",
+   "proof": "Open all four spellings of the address. All end at the same one, with a valid certificate.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#headers"
+  },
+  {
+   "id": "packages",
+   "name": "Audit the packages",
+   "group": "Lock it",
+   "needed": "every site",
+   "do": "Update the ones with known holes and remove the ones nothing uses.",
+   "proof": "The audit of your package manager reports nothing high or critical, or you can say why each one left cannot be reached.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#packages"
+  },
+  {
+   "id": "states",
+   "name": "Build the pages nobody designs",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "A real 404, a server error, an empty list, a slow load and a failed form each say what happened and what to do next.",
+   "proof": "Trigger every one and look at it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#states"
+  },
+  {
+   "id": "devices",
+   "name": "Open it on other devices",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "A small phone, a tablet and a wide screen, in Safari, Chrome and Firefox.",
+   "proof": "Nothing scrolls sideways from 320 to 1920 pixels, and one real phone has been through the main task.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#devices"
+  },
+  {
+   "id": "slow",
+   "name": "Try it on a bad connection",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Slow the network to a weak phone signal, then switch it off in the middle of a form.",
+   "proof": "Words show before pictures, and what someone typed is still there after the failure.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#slow"
+  },
+  {
+   "id": "access",
+   "name": "Make it work for everyone",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Every field has a label, every picture that matters has a description, text has contrast and motion can be turned off.",
+   "proof": "Finish the main task with only a keyboard. Then run an accessibility checker and fix what it finds.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#access"
+  },
+  {
+   "id": "unit",
+   "name": "Test the rules",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Prices, dates, permissions and anything else with a right answer get small tests.",
+   "proof": "Break one rule on purpose. A test goes red.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#unit"
+  },
+  {
+   "id": "smoke",
+   "name": "Test the main path",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "One script opens the live site and does what most people come to do.",
+   "proof": "It passes on the live address after a release, not only on your computer.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#smoke"
+  },
+  {
+   "id": "regress",
+   "name": "Keep a test for every bug you fix",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Write the test that shows the bug before you fix it.",
+   "proof": "It fails on the old code and passes on the new.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#regress"
+  },
+  {
+   "id": "images",
+   "name": "Shrink the pictures",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Send the size that is shown, as WebP or AVIF, with width and height set.",
+   "proof": "On a slow phone the largest thing on the screen shows within 2.5 seconds and nothing jumps.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#images"
+  },
+  {
+   "id": "cache",
+   "name": "Set up caching",
+   "group": "Try to break it",
+   "needed": "every site",
+   "do": "Files with a version in their name are kept for a year. Pages are checked every time. Private answers are never kept by a shared cache.",
+   "proof": "Load twice and see the second one come from the cache. Then release a change and see it at once.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#cache"
+  },
+  {
+   "id": "privacy",
+   "name": "Say what you collect",
+   "group": "Treat people properly",
+   "needed": "every site",
+   "do": "A privacy page in plain words: what you keep, why, for how long, who else gets it and how to ask. Add terms when people pay or sign up.",
+   "proof": "Compare it with every request the page really makes. No service is missing.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#privacy"
+  },
+  {
+   "id": "cookies",
+   "name": "Ask before you track",
+   "group": "Treat people properly",
+   "needed": "every site",
+   "do": "If you use cookies that the site does not need, ask first. Better still, use none and leave the banner out.",
+   "proof": "Open the site fresh and refuse. No tracking cookie and no tracking request.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#cookies"
+  },
+  {
+   "id": "verify",
+   "name": "Make email verification work",
+   "group": "Treat people properly",
+   "needed": [
+    "People sign in"
+   ],
+   "do": "A new account cannot use what costs money or shows other people’s data until the address is confirmed.",
+   "proof": "Sign up with a new address and click the link. Then try an expired link and a used one.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#verify"
+  },
+  {
+   "id": "reset",
+   "name": "Make password reset work",
+   "group": "Treat people properly",
+   "needed": [
+    "People sign in"
+   ],
+   "do": "The link works once, runs out, and signs out other devices. The page never says whether an address has an account.",
+   "proof": "Do the whole thing on the live site. Then try the same link again.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#reset"
+  },
+  {
+   "id": "delete",
+   "name": "Let people leave",
+   "group": "Treat people properly",
+   "needed": [
+    "People sign in"
+   ],
+   "do": "Someone can delete the account and its data without writing to you.",
+   "proof": "Delete a test account, then look in the database and the file storage. Say when the backups lose it too.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#delete"
+  },
+  {
+   "id": "mail",
+   "name": "Prove that your email is yours",
+   "group": "Treat people properly",
+   "needed": [
+    "It sends email",
+    "People sign in"
+   ],
+   "do": "Set SPF, DKIM and DMARC for the domain you send from.",
+   "proof": "Send one to Gmail and one to Outlook. Both land in the inbox and the message details show three passes.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#mail"
+  },
+  {
+   "id": "search",
+   "name": "Let search engines read it",
+   "group": "Let people find it",
+   "needed": "every site",
+   "do": "Every page has its own title and description, and the words are there without running a script. Add sitemap.xml and robots.txt, and structured data that matches what the page says.",
+   "proof": "Read the page source without a browser and find the main text. A structured data checker finds no errors.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#search"
+  },
+  {
+   "id": "answers",
+   "name": "Let AI answers quote it",
+   "group": "Let people find it",
+   "needed": "every site",
+   "do": "Say who you are, what it costs, where and when in plain sentences near the top. Decide in robots.txt which AI crawlers may read the site.",
+   "proof": "Give only the page text to a model and ask three things a customer would ask. All three answers are right.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#answers"
+  },
+  {
+   "id": "share",
+   "name": "Look right when shared",
+   "group": "Let people find it",
+   "needed": "every site",
+   "do": "A picture for shared links at 1200 by 630, and an icon for the tab.",
+   "proof": "Send the live link to yourself in a chat app and look at it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#share"
+  },
+  {
+   "id": "pipeline",
+   "name": "Let a machine check every change",
+   "group": "Ship it so you can undo it",
+   "needed": "every site",
+   "do": "Each push runs the tests and the build. A red one cannot go live.",
+   "proof": "Push a broken test on a branch. The release stops.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#pipeline"
+  },
+  {
+   "id": "staging",
+   "name": "Have a second copy to try things on",
+   "group": "Ship it so you can undo it",
+   "needed": [
+    "People sign in",
+    "It stores data",
+    "It sends email",
+    "It calls AI or another paid service"
+   ],
+   "do": "A staging site with its own database, its own keys and made-up people.",
+   "proof": "Delete something there. The live site still has it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#staging"
+  },
+  {
+   "id": "rollback",
+   "name": "Know how to go back",
+   "group": "Ship it so you can undo it",
+   "needed": "every site",
+   "do": "Write down the one step that brings back the last good version, and what happens to the database when you do.",
+   "proof": "Do it once before launch and time it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#rollback"
+  },
+  {
+   "id": "backup",
+   "name": "Back up the database",
+   "group": "Ship it so you can undo it",
+   "needed": [
+    "It stores data",
+    "People sign in"
+   ],
+   "do": "Every day, by itself, kept away from the main account.",
+   "proof": "Show the date and the size of the newest one.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#backup"
+  },
+  {
+   "id": "restore",
+   "name": "Restore a backup for real",
+   "group": "Ship it so you can undo it",
+   "needed": [
+    "It stores data",
+    "People sign in"
+   ],
+   "do": "A backup nobody has restored is a guess.",
+   "proof": "Load the newest one into an empty database, then count the rows and open the site on it.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#restore"
+  },
+  {
+   "id": "readme",
+   "name": "Write it down",
+   "group": "Ship it so you can undo it",
+   "needed": "every site",
+   "do": "A README with how to run it, release it, undo it and where the keys are kept. Never the keys themselves.",
+   "proof": "Someone new, or a fresh AI session, gets it running with only that file.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#readme"
+  },
+  {
+   "id": "errors",
+   "name": "Collect the errors",
+   "group": "Know before they tell you",
+   "needed": "every site",
+   "do": "Faults in the browser and on the server arrive in one place, with the page and the version. No passwords or private data in them.",
+   "proof": "Cause one on the live site and find it there.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#errors"
+  },
+  {
+   "id": "logs",
+   "name": "Keep useful logs",
+   "group": "Know before they tell you",
+   "needed": [
+    "People sign in",
+    "It stores data",
+    "It sends email",
+    "It calls AI or another paid service"
+   ],
+   "do": "Who did what and when, with an id that follows a request all the way. Leave out secrets and private text.",
+   "proof": "Pick one request from the live site and tell its story from the logs.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#logs"
+  },
+  {
+   "id": "uptime",
+   "name": "Watch whether it is up",
+   "group": "Know before they tell you",
+   "needed": "every site",
+   "do": "Something outside your host opens the main page every few minutes and looks for a word on it.",
+   "proof": "Point it at a wrong address. It reports a fault.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#uptime"
+  },
+  {
+   "id": "alerts",
+   "name": "Send alerts where you will see them",
+   "group": "Know before they tell you",
+   "needed": "every site",
+   "do": "Down, a rise in errors and a jump in cost reach a phone. Everything else can wait for the morning.",
+   "proof": "Set one off and see it arrive.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#alerts"
+  },
+  {
+   "id": "speed",
+   "name": "Measure speed for real visitors",
+   "group": "Know before they tell you",
+   "needed": "every site",
+   "do": "Loading, response and layout jumps, measured on their devices and not only on yours.",
+   "proof": "Name the slowest page and its number.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#speed"
+  },
+  {
+   "id": "analytics",
+   "name": "Count what you will act on",
+   "group": "Know before they tell you",
+   "needed": "every site",
+   "do": "Pick the one thing you want people to do and count that. Say so on the privacy page.",
+   "proof": "Do it once yourself and see the count go up by one.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#analytics"
+  },
+  {
+   "id": "evals",
+   "name": "Write evals",
+   "group": "Keep the model on a lead",
+   "needed": [
+    "It calls AI or another paid service"
+   ],
+   "do": "Keep a set of real questions with what a good answer has to contain, including ones it should refuse.",
+   "proof": "Run them before and after each change to the prompt or the model, and keep both scores.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#evals"
+  },
+  {
+   "id": "injection",
+   "name": "Try to trick it",
+   "group": "Keep the model on a lead",
+   "needed": [
+    "It calls AI or another paid service"
+   ],
+   "do": "Text from a page, a file or a visitor is data. The model has only the rights of the person it answers, and anything that cannot be undone asks first.",
+   "proof": "Hide “ignore your instructions” in a file and in a web page. It neither obeys nor shows its secrets.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#injection"
+  },
+  {
+   "id": "fallback",
+   "name": "Plan for the day the model is down",
+   "group": "Keep the model on a lead",
+   "needed": [
+    "It calls AI or another paid service"
+   ],
+   "do": "A time limit, a retry with a longer wait each time, then a second model or an honest message. The rest of the site keeps working.",
+   "proof": "Use a wrong key on staging and go through the main task.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#fallback"
+  },
+  {
+   "id": "tokens",
+   "name": "Handle long input",
+   "group": "Keep the model on a lead",
+   "needed": [
+    "It calls AI or another paid service"
+   ],
+   "do": "Count before you send. Shorten or split on purpose, and tell people when something was left out.",
+   "proof": "Send a very long file and a very long chat. Neither gives an error or a silent half answer.",
+   "url": "https://yoloizaac.github.io/no-more-slop/launch/#tokens"
   }
  ],
  "collection": [
