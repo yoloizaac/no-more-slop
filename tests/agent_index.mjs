@@ -75,6 +75,7 @@ const howToUse='Choose up to three references that fit the brief and open their 
 const motion=vm.createContext({window:{},console})
 const small=vm.runInContext(['tap','change','headline','around','fields','point'].map(f=>fs.readFileSync(path.join(root,'moves/'+f+'.js'),'utf8')).join('\n')+'\n;({groups,moves})',motion)
 const {scrolls}=vm.runInContext(fs.readFileSync(path.join(root,'scroll/effects.js'),'utf8')+'\n;({scrolls})',vm.createContext({}))
+const {scenes}=vm.runInContext(fs.readFileSync(path.join(root,'openings/scenes.js'),'utf8')+'\n;({scenes})',vm.createContext({}))
 const looks=vm.runInContext(['kit','quiet','touch','pictures','loud','numbers'].map(f=>fs.readFileSync(path.join(root,'styles/'+f+'.js'),'utf8')).join('\n')+'\n;styles',vm.createContext({}))
 const {terms,termGroups}=vm.runInContext(fs.readFileSync(path.join(root,'terms/words.js'),'utf8')+'\n;({terms,termGroups})',vm.createContext({}))
 const {signs,signGroups,signFaults}=vm.runInContext(fs.readFileSync(path.join(root,'signs/words.js'),'utf8')+'\n;({signs,signGroups,signFaults})',vm.createContext({}))
@@ -95,6 +96,7 @@ const moving=[
 const styles=looks.map(s=>({id:s.id,name:s.name,when:s.when,rules:[...s.rules],avoid:s.ruin,type:s.type,url:site+'styles/#'+s.id,image:picture('../styles/shots/'+s.id+'.webp')}))
 const moves=small.moves.map(m=>{const [,group,colour]=small.groups.find(g=>g[0]===m.group);return {id:m.id,name:m.name,group,use:m.use,detail:m.see,touch:m.touch,url:site+'moves/#'+m.id,colour}})
   .concat(scrolls.map(m=>({id:m.id,name:m.name,group:'Scroll',use:m.use,detail:m.see,url:site+'scroll/#'+m.id,image:picture('../scroll/shots/'+m.id+'.webp'),colour:m.colour})))
+const openings=scenes.map(m=>({id:m.id,name:m.name,use:m.use,detail:m.see,words:m.words,idea:m.from[0]+', '+m.from[1],url:site+'openings/#'+m.id,image:picture('../openings/shots/'+m.id+'.webp'),colour:m.colour}))
 const templates=moving.map(([name,url,why,clip])=>({name,why,format:name==='Motion studio'?'slides':'website',url:site+url,image:picture('../motion/clips/'+clip+'.jpg')}))
 const films=[['Change','change/','One question breaks into a dozen objects. Four cuts, 20 seconds.','change/shot-2.webp'],
   ['Change II','change/ii/','A puzzle breaks into 27 moving blocks. Five cuts, 23 seconds.','change/ii/shot-2.webp'],
@@ -110,14 +112,14 @@ const grounds22=backgrounds.map(b=>({id:b.id,name:b.name,group:backgroundGroups.
 const launch42=launch.map(c=>({id:c.id,name:c.name,group:launchGroups.find(g=>g[0]===c.group)[1],needed:c.needs.length?c.needs.map(n=>launchNeeds.find(x=>x[0]===n)[1]):'every site',do:c.do,proof:c.prove,url:site+'launch/#'+c.id}))
 const collection=rows.map(r=>({id:r.id,name:r.title,group:r.group,type:r.face,url:site+r.path+'/index.html#'+r.slide,image:picture('../'+still(r))}))
 if(missing.length)throw Error('Files missing from the repo: '+[...new Set(missing)].join(', '))
-const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,templates,films,backgrounds:grounds22,terms:words20,signs:signs30,videoSigns:signsVideo,launch:launch42,collection},null,1)+'\n'
+const catalog=JSON.stringify({site,howToUse,count:references.length,references,posters,styles,moves,openings,templates,films,backgrounds:grounds22,terms:words20,signs:signs30,videoSigns:signsVideo,launch:launch42,collection},null,1)+'\n'
 
 const llms=[
   '# No More Slop','',
   '> A free library of '+references.length+' design references and '+posters.length+' editable posters for websites, slides, demos, explainers, launches and short videos.','',
   'It is one website. The [front page]('+site+') lists everything and filters it by slides, websites, posters, app styles, animations, videos, backgrounds, design terms and AI signs.','',
   'How to use this library when you design something:','',
-  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).',
+  '1. Read [catalog.json]('+site+'catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), openings for a website, templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).',
   '2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.',
   '3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.',
   '4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.',
@@ -139,6 +141,8 @@ const llms=[
   ...small.groups.flatMap(([id,name,,note])=>['### '+name,'',note,'',...small.moves.filter(m=>m.group===id).map(m=>line(m.name,site+'moves/#'+m.id,m.use+' '+m.see+(m.touch?' Touch: '+m.touch:''))),'']),
   '## Scroll effects','',scrolls.length+' full-screen effects that run on the scroll position. Each has its own HTML, CSS and script to copy, and is one still picture for people who ask for less motion. One or two on a page is plenty.','',
   ...scrolls.map(m=>line(m.name,site+'scroll/#'+m.id,m.use+' '+m.see)),'',
+  '## Openings people remember','',scenes.length+' first screens for a portfolio or a small business, each built around one joke that belongs to its owner. Each has its own HTML, CSS and script to copy, and a still picture for people who ask for less motion. The people in them are made up, apart from Albrecht Dürer. Take the idea, then use your own subject, words and object.','',
+  ...openings.map(m=>line(m.name,m.url,m.use+' '+m.detail)),'',
   '## Nine moving designs','',
   'See all nine in the [gallery]('+site+'motion/).','',
   ...moving.map(([name,url,note])=>line(name,site+url,note)),'',

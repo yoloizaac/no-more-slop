@@ -4717,6 +4717,118 @@
    "colour": "#cfd6d1"
   }
  ],
+ "openings": [
+  {
+   "id": "serious",
+   "name": "The serious case",
+   "use": "Make one joke with one object. The word says one thing and the picture says the other.",
+   "detail": "One duck lands on the dot of the i. Another runs along the second line and stays there as the full stop.",
+   "words": "briefcase suitcase rubber duck toy children books illustrator",
+   "idea": "Danilo De Marco, https://www.danilodemarco.com/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#serious",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/serious.webp",
+   "colour": "#0f5b3e"
+  },
+  {
+   "id": "liquid",
+   "name": "Two jobs, one window",
+   "use": "Show the two sides of one person, or a before and an after.",
+   "detail": "The rings round the window hold the hours in between, so day turns into night at the edge. The train never moves.",
+   "words": "train night city split window blob",
+   "idea": "Maksym Bleibtgleich, https://bleibtgleich.dev/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#liquid",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/liquid.webp",
+   "colour": "#31174f"
+  },
+  {
+   "id": "toast",
+   "name": "Hot off the toaster",
+   "use": "Open with a line that changes: new work, an offer, a mood.",
+   "detail": "The letters come out orange and cool down on the wall. The lever is a real button, and it makes the next line.",
+   "words": "toaster bread kitchen headline writer",
+   "idea": "Thibaut Crépelle, https://www.thibaut.cool/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#toast",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/toast.webp",
+   "colour": "#0f5049"
+  },
+  {
+   "id": "fight",
+   "name": "The fight poster",
+   "use": "Turn a portfolio into a printed thing that flies in and lands on the table.",
+   "detail": "Once it has landed, the poster is the page: you can select the text and follow the link. Point at a fighter, or tap it, to see a punch.",
+   "words": "boxing match pencil paper illustrator",
+   "idea": "Niccolò Miranda, https://www.niccolomiranda.com/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#fight",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/fight.webp",
+   "colour": "#d42a1e"
+  },
+  {
+   "id": "fluff",
+   "name": "No fluff",
+   "use": "Say what you do in four words, and throw out the others while people watch.",
+   "detail": "Every swallowed letter goes down the hose as a lump. Press the machine and it gives the words back.",
+   "words": "vacuum cleaner hoover words developer",
+   "idea": "Martin at Ollivere, https://ollivere.webflow.io/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#fluff",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/fluff.webp",
+   "colour": "#8fcfe4"
+  },
+  {
+   "id": "wash",
+   "name": "Through the washing machine",
+   "use": "Lead from your first line into another world, with one long push.",
+   "detail": "The door is a real hole, so the sea is there from the start. The words sit on the wall and fly past you with it.",
+   "words": "laundry sock sea island",
+   "idea": "Danilo De Marco, https://www.danilodemarco.com/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#wash",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/wash.webp",
+   "colour": "#ff7a1a"
+  },
+  {
+   "id": "strips",
+   "name": "Cut up a face",
+   "use": "Put your own face first without the stiff portrait.",
+   "detail": "The face is whole for a moment between two cuts, so people know who it is. The picture from the camera stays in the browser.",
+   "words": "portrait glitch painting Dürer camera",
+   "idea": "Unknown Reality Studio, https://unknownrealityarchive.com/?content=FregmentedFace",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#strips",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/strips.webp",
+   "colour": "#1a0f0a"
+  },
+  {
+   "id": "arcade",
+   "name": "Press start",
+   "use": "Turn a menu into something people want to press.",
+   "detail": "The stick leans to your pointer. The arrow keys move between the buttons, and the last one you pressed stays lit.",
+   "words": "game joystick buttons display",
+   "idea": "Thibaut Crépelle, https://www.thibaut.cool/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#arcade",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/arcade.webp",
+   "colour": "#ff8fb1"
+  },
+  {
+   "id": "table",
+   "name": "Everything on the table",
+   "use": "Show a lot of work at once and let people dig through it.",
+   "detail": "Some of the work lies under the words and some on top, and the top layer moves faster. The table has no edge in any direction.",
+   "words": "posters drag endless canvas designer",
+   "idea": "2xA, https://2xa.studio/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#table",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/table.webp",
+   "colour": "#f2e205"
+  },
+  {
+   "id": "pots",
+   "name": "Frames that fit",
+   "use": "Show a few products one after the other, each with its own character.",
+   "detail": "Every frame starts as a plain rectangle and takes the outline of what is in it as you scroll.",
+   "words": "pottery ceramics vase mug bowl shop products",
+   "idea": "Simon Dupety and Joffrey Spitzer, https://bulbs.simondupety.com/",
+   "url": "https://yoloizaac.github.io/no-more-slop/openings/#pots",
+   "image": "https://yoloizaac.github.io/no-more-slop/openings/shots/pots.webp",
+   "colour": "#f1e6d2"
+  }
+ ],
  "templates": [
   {
    "name": "Motion studio",

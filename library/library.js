@@ -163,7 +163,7 @@
       '<div class="byline"><div><h3><a></a></h3><p></p></div></div>'
     for (const a of el.querySelectorAll('a')) a.href = row.url
     el.querySelector('h3 a').textContent = row.title
-    el.querySelector('p').textContent = single[row.kind] + (['website','app'].includes(row.kind) && row.label !== 'Ready to edit' ? '' : ' · ' + row.label)
+    el.querySelector('p').textContent = single[row.kind] + (['website','app'].includes(row.kind) && !['Ready to edit','Opening'].includes(row.label) ? '' : ' · ' + row.label)
     if (!live) el.querySelector('img').src = row.image
     else {
       const stage = el.querySelector('.live')

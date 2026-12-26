@@ -57,6 +57,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
       ...c.posters.map(x=>item('poster',x.series,x,x.why)),
       ...c.styles.map(x=>item('app',x.type,x,x.when,'screen mobile')),
       ...c.moves.map(x=>item('animation',x.group,x,x.use,'move motion')),
+      ...(c.openings??[]).map(x=>item('website','Opening',x,x.use,x.detail+' '+x.words+' openings hero first screen landing homepage portfolio funny')),
       ...c.templates.map(x=>item(x.format,'Ready to edit',x,x.why,'template download')),
       ...c.films.map(x=>item('video','Short film',x,x.why)),
       ...(c.backgrounds??[]).map(x=>item('background',x.group,x,x.what,[x.when,'texture',...x.tags].join(' '))),
@@ -107,7 +108,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#151
   function mark(){
     const q=new URLSearchParams(location.search)
     const now=!here?q.get('show')??(q.has('group')&&!q.has('view')?'slides':null):here==='make/'?formats[q.get('for')]:
-      /^styles\//.test(here)?'app':/^(moves|scroll)\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^(motion\/site|launch\/)/.test(here)?'website':
+      /^styles\//.test(here)?'app':/^(moves|scroll)\//.test(here)?'animation':/^make\/glass/.test(here)?'poster':/^(motion\/site|launch\/|openings\/)/.test(here)?'website':
       /^(motion\/)?studio/.test(here)?'slides':/^(change|last-light)/.test(here)?'video':/^terms\//.test(here)?'term':/^signs\//.test(here)?'sign':/^backgrounds\//.test(here)?'background':null
     for(const a of shadow.querySelectorAll('nav a')){if(a.dataset.kind===now){a.setAttribute('aria-current',here?'true':'page');$('nav').scrollLeft=a.offsetLeft-$('nav').clientWidth/2}else a.removeAttribute('aria-current')}
   }

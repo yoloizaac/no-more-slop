@@ -80,7 +80,7 @@ def library(page):
     page.locator('[data-group=Saved]').click()
     assert page.locator('.entry').count() == 2
     page.locator('.films-link').click()
-    page.wait_for_function("document.querySelector('#films').getBoundingClientRect().top < innerHeight")
+    page.wait_for_function("document.querySelector('#films')?.getBoundingClientRect().top < innerHeight")
     assert page.locator('#films .short-film').count() == 5
     assert page.locator('#films .paired').count() == 2
     page.locator('#lab-studies button').nth(3).click()

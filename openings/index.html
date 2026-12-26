@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-vibe-keep="default-fonts harsh-gradients neon-colours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 openings people remember · No More Slop</title>
+<meta name="description" content="Ten first screens with a joke in them, each with the code and a prompt to copy: a case full of ducks, a toaster that makes headlines, a vacuum cleaner that eats words and more.">
+<meta property="og:title" content="10 openings people remember · No More Slop">
+<meta property="og:description" content="A case full of ducks, a toaster that makes headlines and eight more. Copy the code of each one.">
+<meta property="og:image" content="https://yoloizaac.github.io/no-more-slop/openings/cover.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../shared/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/type.css">
+<style>
+:root{--ink:#1d1e1b;--paper:#f8f7f2}
+*{box-sizing:border-box}
+html{font:500 18px/1.42 Geist,system-ui,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.02em}
+body{margin:0;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid #e24a28;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{padding-inline:clamp(16px,3.6vw,64px)}
+.note{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,6vw,120px);align-items:end;padding-block:clamp(40px,6vw,104px) clamp(56px,8vw,140px)}
+.note h2{margin:0 0 0 -.04em;font-size:clamp(50px,8.4vw,160px);font-weight:800;line-height:.88;letter-spacing:-.075em;text-wrap:balance}
+.note p{margin:0 0 12px;max-width:44ch;font-size:clamp(18px,1.35vw,21px);text-wrap:pretty}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pick button{min-height:48px;padding:0 22px;border:0;border-radius:100px;background:var(--ink);color:var(--paper);font-weight:620;cursor:pointer}
+.pick button+button{background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.pick button:hover{background:#e24a28;color:var(--ink);box-shadow:none}
+#jump{padding-bottom:clamp(56px,8vw,140px)}
+#jump div{display:flex;flex-wrap:wrap;gap:0 26px;font-size:clamp(20px,2vw,30px);font-weight:640;letter-spacing:-.045em}
+#jump a{display:flex;align-items:center;min-height:52px;text-decoration-thickness:2px;text-decoration-color:#e24a28;text-underline-offset:6px}
+#jump a:hover{color:#b8330f}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,6vw,120px);padding-block:44px 70px;border-top:2px solid var(--ink)}
+footer p{margin:0 0 10px;max-width:52ch}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.note,footer{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<script src="../shared/roof.js"></script>
+<main>
+<h1 class="quiet">Ten openings people remember</h1>
+<div id="acts"></div>
+<nav id="jump" class="wrap" aria-label="Go to an opening" hidden><div></div></nav>
+</main>
+<footer class="wrap"><div><p>Nine of these people do not exist, and Albrecht Dürer never had a website. The page is here to show how much of a person fits on one screen. Copy the one that is closest to you, then put your own joke in it.</p><p>Every opening is plain HTML, CSS and a short script, with no library. When a device asks for less motion, each one is a still picture.</p></div>
+<div><p>The ideas come from eight real websites that <a href="https://www.instagram.com/reel/Dd08uX3ocwk/">Julia (@design4me__) put in one reel</a>. Go and see them. There is a link under every opening. All ten here were drawn, modelled and written from scratch.</p><p>Dürer painted the portrait in 1500 and it is free for anybody to use. Looking for the rest of the page? <a href="../scroll/">Eight scroll effects</a> and <a href="../moves/">70 small animations</a>.</p></div></footer>
+<p id="said" class="quiet" role="status"></p>
+<script src="scenes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

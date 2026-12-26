@@ -5,7 +5,7 @@
 | Pick | What you get |
 | --- | --- |
 | [Slides](https://yoloizaac.github.io/no-more-slop/?show=slides) | PowerPoint references, animated decks and slides you can edit |
-| [Websites](https://yoloizaac.github.io/no-more-slop/?show=website) | 27 references and four sites to edit and download |
+| [Websites](https://yoloizaac.github.io/no-more-slop/?show=website) | 27 references, [ten openings](https://yoloizaac.github.io/no-more-slop/openings/) to copy and four sites to edit and download |
 | [Posters](https://yoloizaac.github.io/no-more-slop/?show=poster) | 30 posters you can edit |
 | [App styles](https://yoloizaac.github.io/no-more-slop/?show=app) | One weather app drawn in 19 styles |
 | [Animations](https://yoloizaac.github.io/no-more-slop/?show=animation) | 70 small animations and 8 scroll effects with code to copy |
@@ -24,7 +24,7 @@ Paste this into your AI agent, then add your brief underneath:
 Read https://yoloizaac.github.io/no-more-slop/llms.txt, choose up to three references that fit my brief, and adapt their layout, palette, type and pacing to my own content.
 ```
 
-[launch/checklist.md](https://yoloizaac.github.io/no-more-slop/launch/checklist.md) is the list to go through before a website goes public. [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, backgrounds, design terms, AI signs, video signs, templates, films and animated slides. After changing a reference, rebuild the files with `node tests/agent_index.mjs`.
+[launch/checklist.md](https://yoloizaac.github.io/no-more-slop/launch/checklist.md) is the list to go through before a website goes public. [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json) holds the same references with palettes, shot timings and image links. It also lists the posters, app styles, animations, openings, backgrounds, design terms, AI signs, video signs, templates, films and animated slides. After changing a reference, rebuild the files with `node tests/agent_index.mjs`.
 
 ## Make a slide, make a site
 
@@ -187,6 +187,12 @@ The ideas came from reels by [@charles.unemployed](https://www.instagram.com/cha
 
 [42 checks](https://yoloizaac.github.io/no-more-slop/launch/) for a website that strangers will use, from leaked keys to a restored backup. Each one says what to do and what you have to see before it counts as done. Choose what your site does, because a small site needs only 26 of them. Tick them off, or copy the list for your AI. Your ticks stay in your browser.
 
+## Openings people remember
+
+[Ten first screens](https://yoloizaac.github.io/no-more-slop/openings/) for a portfolio, each built around one joke. A briefcase opens on a crowd of rubber ducks. A vacuum cleaner eats the words that say nothing. A washing machine turns out to be the way to the sea. Copy the code or a prompt for each one, then put in your own name, subject and joke.
+
+The ideas come from eight real websites in [a reel by Julia, @design4me__](https://www.instagram.com/reel/Dd08uX3ocwk/): [Danilo De Marco](https://www.danilodemarco.com/), [Maksym Bleibtgleich](https://bleibtgleich.dev/), [Thibaut Crépelle](https://www.thibaut.cool/), [Niccolò Miranda](https://www.niccolomiranda.com/), [Ollivere](https://ollivere.webflow.io/), [Unknown Reality Studio](https://unknownrealityarchive.com/?content=FregmentedFace), [2xA](https://2xa.studio/) and [Simon Dupety and Joffrey Spitzer](https://bulbs.simondupety.com/). All ten here were modelled, drawn and written from scratch. The portrait is by Albrecht Dürer, from 1500.
+
 ## Scroll effects
 
 [Eight scroll effects](https://yoloizaac.github.io/no-more-slop/scroll/) that fill the screen and run on the scroll position. You fly through a letter, watch a night turn into morning, and ride a lift down to the ground floor. Copy the code or a prompt for each one. With less motion turned on, every effect is one still picture.
@@ -299,7 +305,7 @@ This edition adapts the illustrations, typefaces and decks from [Collaboration95
 
 Run `python tests/roof.py` with Python Playwright and Chrome to check the shared header, the full list, the search and older links. Run `python tests/terms.py` to check the design terms: every picture in both versions, the controls inside them and the copied text.
 
-Run `python tests/backgrounds.py` to check the 22 backgrounds: every drawing, the contrast behind the words, the saved pictures and the copied pages. After you change a background, run it with `--write` first to save the pages in `backgrounds/code` again. Run `python tests/signs.py` to check the AI signs page, the sealed frame and the bookmark. Run `python tests/launch.py` to check the launch list. Run `python tests/video_signs.py` to check that every video sign differs from its fix, plays, pauses and rests. Run `python tests/vibe_check.py` to check the checker. It has to find all 30 signs on the first shop, none on the second, and read 197 small pages correctly. Add `webkit firefox` to try all three in the engines of Safari and Firefox.
+Run `python tests/backgrounds.py` to check the 22 backgrounds: every drawing, the contrast behind the words, the saved pictures and the copied pages. After you change a background, run it with `--write` first to save the pages in `backgrounds/code` again. Run `python tests/signs.py` to check the AI signs page, the sealed frame and the bookmark. Run `python tests/launch.py` to check the launch list. Run `python tests/openings.py` to check that every opening moves, rests, copies and answers to a mouse, a finger and a keyboard. Run `python tests/video_signs.py` to check that every video sign differs from its fix, plays, pauses and rests. Run `python tests/vibe_check.py` to check the checker. It has to find all 30 signs on the first shop, none on the second, and read 197 small pages correctly. Add `webkit firefox` to try all three in the engines of Safari and Firefox.
 
 Run `python make/portable.py` and then `python tests/studies.py` with Python Playwright and Chrome to check the study controls, both types of bookmark, project files, presentation export and offline operation.
 

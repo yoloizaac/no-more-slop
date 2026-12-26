@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from make import HOST, ROOT, local_page
 
 PAGES = {'': None, 'make/': None, 'make/?for=website': 'website', 'make/glass/': 'poster', 'styles/': 'app',
-         'moves/': 'animation', 'scroll/': 'animation', 'launch/': 'website', 'signs/video/': 'sign', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
+         'moves/': 'animation', 'scroll/': 'animation', 'openings/': 'website', 'launch/': 'website', 'signs/video/': 'sign', 'motion/': None, 'motion/studio/': 'slides', 'motion/site/': 'website',
          'terms/': 'term', 'signs/': 'sign', 'backgrounds/': 'background', 'studio/': 'slides', 'references/': None, 'change/': 'video', 'change/ii/': 'video', 'last-light/': 'video'}
 KINDS = ('slides', 'website', 'poster', 'app', 'animation', 'video', 'background', 'term', 'sign')
 FOCUS = 'document.activeElement.shadowRoot?.activeElement?.tagName'
@@ -66,7 +66,7 @@ def check(browser, width):
     assert page.evaluate(FOCUS) == 'INPUT'
     for words, link in (('bento', 'styles/#bento'), ('hold to', 'moves/#hold'), ('cherry', 'poster=cherry'),
                         ('swarm', 'v5-swarm/'), ('corvid', 'ref=corvid'), ('record', 'motion/record/'), ('line height', 'terms/#leading'),
-                        ('purple', 'signs/#purple-and-black'), ('grass', 'backgrounds/#grass')):
+                        ('purple', 'signs/#purple-and-black'), ('grass', 'backgrounds/#grass'), ('duck', 'openings/#serious'), ('vacuum', 'openings/#fluff')):
         page.keyboard.press('Control+A')
         page.keyboard.type(words)
         header.locator(f'.list a[href*="{link}"]').first.wait_for()

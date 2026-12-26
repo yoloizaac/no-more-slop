@@ -6,7 +6,7 @@ It is one website. The [front page](https://yoloizaac.github.io/no-more-slop/) l
 
 How to use this library when you design something:
 
-1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).
+1. Read [catalog.json](https://yoloizaac.github.io/no-more-slop/catalog.json). It has the palette, type, method, shot timings and image links for every reference, plus the posters, app styles, animations (moves), openings for a website, templates, films, backgrounds, design terms (terms), signs of AI-made work (signs, and videoSigns for video edits), checks before a website goes public (launch) and animated slides (collection).
 2. Choose up to three references that fit the brief. Match the format first, then the subject and mood.
 3. Open their links and images before you design. The pages need JavaScript, so use the image links if you cannot run it.
 4. Adapt the structure, palette, type and pacing to the project. Vary the choice between projects. Geist is the font of this library itself, so pick a headline font that suits the project.
@@ -300,6 +300,21 @@ A mouse can hover and a finger cannot. Each card says what happens on a touch sc
 - [Wipe to the better one](https://yoloizaac.github.io/no-more-slop/scroll/#wipe): Compare two versions of one thing: before and after, day and night, plan and house. Both pictures stand still and only the edge moves, so the eye compares the same spot. It waits a little at both ends.
 - [Drop them on a pile](https://yoloizaac.github.io/no-more-slop/scroll/#pile): Go through a few cases or projects, with each one big enough to look at. Every card lands at its own angle and the ones below shrink a little, so you can see how many have passed.
 - [Take the lift down](https://yoloizaac.github.io/no-more-slop/scroll/#lift): End a page. A number counts down to something people have been waiting for. The floors pass faster in the middle, like a real lift. The doors open only when it has stopped.
+
+## Openings people remember
+
+10 first screens for a portfolio or a small business, each built around one joke that belongs to its owner. Each has its own HTML, CSS and script to copy, and a still picture for people who ask for less motion. The people in them are made up, apart from Albrecht Dürer. Take the idea, then use your own subject, words and object.
+
+- [The serious case](https://yoloizaac.github.io/no-more-slop/openings/#serious): Make one joke with one object. The word says one thing and the picture says the other. One duck lands on the dot of the i. Another runs along the second line and stays there as the full stop.
+- [Two jobs, one window](https://yoloizaac.github.io/no-more-slop/openings/#liquid): Show the two sides of one person, or a before and an after. The rings round the window hold the hours in between, so day turns into night at the edge. The train never moves.
+- [Hot off the toaster](https://yoloizaac.github.io/no-more-slop/openings/#toast): Open with a line that changes: new work, an offer, a mood. The letters come out orange and cool down on the wall. The lever is a real button, and it makes the next line.
+- [The fight poster](https://yoloizaac.github.io/no-more-slop/openings/#fight): Turn a portfolio into a printed thing that flies in and lands on the table. Once it has landed, the poster is the page: you can select the text and follow the link. Point at a fighter, or tap it, to see a punch.
+- [No fluff](https://yoloizaac.github.io/no-more-slop/openings/#fluff): Say what you do in four words, and throw out the others while people watch. Every swallowed letter goes down the hose as a lump. Press the machine and it gives the words back.
+- [Through the washing machine](https://yoloizaac.github.io/no-more-slop/openings/#wash): Lead from your first line into another world, with one long push. The door is a real hole, so the sea is there from the start. The words sit on the wall and fly past you with it.
+- [Cut up a face](https://yoloizaac.github.io/no-more-slop/openings/#strips): Put your own face first without the stiff portrait. The face is whole for a moment between two cuts, so people know who it is. The picture from the camera stays in the browser.
+- [Press start](https://yoloizaac.github.io/no-more-slop/openings/#arcade): Turn a menu into something people want to press. The stick leans to your pointer. The arrow keys move between the buttons, and the last one you pressed stays lit.
+- [Everything on the table](https://yoloizaac.github.io/no-more-slop/openings/#table): Show a lot of work at once and let people dig through it. Some of the work lies under the words and some on top, and the top layer moves faster. The table has no edge in any direction.
+- [Frames that fit](https://yoloizaac.github.io/no-more-slop/openings/#pots): Show a few products one after the other, each with its own character. Every frame starts as a plain rectangle and takes the outline of what is in it as you scroll.
 
 ## Nine moving designs
 
